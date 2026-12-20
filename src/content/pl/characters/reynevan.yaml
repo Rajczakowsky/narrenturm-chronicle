@@ -1,0 +1,61 @@
+banner:
+  overline: "Śląsk, 1425 · Medyk i zielarz"
+  name: Reynevan
+  otherNames:
+    - "Reinmar z Bielawy (von Bielau)"
+    - "Reinmar von Hagenau"
+    - "Lancelot z Wozu"
+    - "Cyprian"
+  role: "Medyk i zielarz; główny bohater trylogii."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Reynevan, właściwie Reinmar z Bielawy, to młody śląski szlachcic i wykształcony medyk, który staje się centralną postacią całej trylogii husyckiej. Kształcony we Wrocławiu, Świdnicy i Brzegu, a następnie na Uniwersytecie Karola w Pradze, zdobył gruntowną wiedzę medyczną oraz pierwsze szlify w sztukach tajemnych, co stawia go na pograniczu nauki akademickiej i praktyk budzących podejrzliwość Kościoła. Jest biegły w swoim fachu i oddany chorym, ale jednocześnie młody, porywczy i zbyt skory do zaufania. Leczenie pozostaje jego prawdziwym powołaniem: nie potrafi przejść obojętnie obok cierpiącego człowieka, kimkolwiek by on był, i woli nieść ulgę niż wydawać wyroki. Obok medycznej praktyki napędza go niespokojny głód ukrytej wiedzy — od zielarstwa po sztuki uznawane przez duchowieństwo za czary — którym oddaje się raczej z ciekawości niż z żądzy władzy.
+
+  Jest również romantykiem. Wierzy w miłość, honor i lojalność z żarliwością, której jego epoka rzadko sprzyja, a decyzje podejmuje pod wpływem emocji, zanim zdąży rozważyć ich cenę. Uważa się przede wszystkim za Ślązaka, a położenie tej ziemi między Czechami, Polską i krajami niemieckimi kształtuje jego losy, dając mu oparcie w kilku światach, lecz pełną przynależność w żadnym. Na początku nie jest ani żołnierzem, ani przywódcą — wkracza w zawieruchę dziejową jako uczony, lecz niedoświadczony młodzieniec, rozdarty między pracą lekarza, osobistymi uczuciami i narastającym zamętem religijnym oraz politycznym wojen husyckich.
+
+inShort:
+  fullName: "Reinmar z Bielawy (von Bielau)"
+  origin: "Bielawa na Śląsku; rodzina rycerska"
+  traits:
+    - idealista
+    - porywczy
+    - lojalny
+    - zbyt łatwowierny
+  occupation: "medyk i zielarz"
+  firstAppearance: "Narrenturm, rozdz. prolog"
+
+quote:
+  text: "Być neutralnym w walce dobra ze złem, to opowiedzieć się po stronie zła."
+  speaker: Reynevan
+  ref: "LP rozdz. 9"
+
+road:
+  - tome: I
+    panel: "Ścigany śląski medyk szuka ucieczki przed pościgiem i Inkwizycją."
+    summary: "W pierwszej części trylogii Reynevan staje się zbiegiem we własnym kraju, wciągniętym między losy najbliższych, rycerską zemstę, podejrzenia Świętego Oficjum oraz pierwsze siatki sympatyków husytyzmu. Na trakcie zyskuje dwóch towarzyszy: Szarleja i Samsona Miodka. Jego droga prowadzi przez śląskie miasta, klasztory, zajazdy i rycerskie dwory, aż wreszcie sprowadza go w mury tytułowej Wieży Błaznów."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Po tym, jak husyckie Sierotki z Hradca Králové wyzwalają go z Narrenturmu, Reynevan wiąże swój los z ruchem husyckim i rusza ku Czechom (N rozdz. 29)."
+  - tome: II
+    panel: "Medyk i emisariusz krąży między wojną, tajnymi misjami i sprawami serca."
+    summary: "W drugim tomie Reynevan porusza się między Pragą, polowymi wojskami Taboru i Sierotek a tajnymi zadaniami wywiadowczymi, które ponownie sprowadzają go na Śląsk. Podejmuje się posług i misji na rzecz husytów, nie rezygnując jednak z celów prywatnych: szukania pomocy dla Samsona, tropienia winnych rodzinnej tragedii oraz podążania za nowym, głębokim uczuciem."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Podczas bitwy pod Starym Wielisławiem dobija leżącego na polu księcia Jana Ziębickiego pchnięciem rohatyny, a następnie pędzi do Ziębic, by uwolnić Juttę de Apolda, lecz dowiaduje się, że dziewczyna została już wcześniej uprowadzona (BB rozdz. 25)."
+  - tome: III
+    panel: "Ścigany wygnaniec szuka ukochanej w coraz mroczniejszej wojnie."
+    summary: "W finałowej części trylogii ścigany na Śląsku Reynevan nadal wspiera sprawę husycką, próbując jednocześnie odnaleźć ukochaną kobietę. U jego boku trwają dawni towarzysze, lecz rola samego medyka staje się coraz ciemniejsza w miarę, jak wciągają go działania szpiegowskie, dywersja i pragnienie odwetu. Wojna wokół niego staje się coraz bardziej bezwzględna, osobiste straty narastają, a bieg wydarzeń niesie go ku kolejnym kampaniom, uwięzieniu oraz ostatnim wielkim bitwom ruchu husyckiego."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Biskup Konrad publicznie obkłada go wieczystą anatemą w katedrze wrocławskiej, a po latach tułaczki, niewoli w Lelowie i klęsce pod Lipanami Reynevan wraca do Elenczy w Skałce i na pytanie, czy przyjechał na długo, odpowiada, że chyba zostanie (LP rozdz. 24)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski nie czyni z Reynevana prostego, nieskazitelnego herosa. Jego lekarskie powołanie nakazuje nieść pomoc i chronić życie, lecz romantyczny idealizm, porywcze decyzje oraz głód odwetu nieustannie wpychają go w sam środek przemocy. Szarlej zderza jego wiarę w wielkie idee ze sceptycyzmem doświadczonego realisty, natomiast Samson Miodek wprowadza perspektywę wykraczającą poza ludzkie spory. Poprzez losy medyka autor poddaje rycerski romans próbie w świecie rządzonym przez rodowe wróżdy, inkwizycyjne śledztwa, siatki wywiadowcze i zmienne sojusze polityczne. Jego zaangażowanie po stronie husytów nie przynosi łatwych odpowiedzi moralnych, pokazując, że obóz reform potrafi być równie bezwzględny jak jego przeciwnicy, a śląskie pochodzenie bohatera osadza opowieść na pograniczu, gdzie język, wiara i polityczna lojalność rzadko idą w parze.
+
+heroMedia:
+  key: characters/reynevan-hero
+  alt: "Reynevan — młody śląski medyk"

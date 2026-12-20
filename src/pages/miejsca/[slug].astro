@@ -1,0 +1,191 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import EntryLink from '../../components/astro/EntryLink.astro';
+import HistoryList from '../../components/astro/HistoryList.astro';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import Prose from '../../components/astro/Prose.astro';
+import Quote from '../../components/astro/Quote.astro';
+import RoadList from '../../components/astro/RoadList.astro';
+import SectionHead from '../../components/astro/SectionHead.astro';
+import SectionIndex from '../../components/astro/SectionIndex.astro';
+import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
+import { resolveRef } from '../../lib/content';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const places = await getCollection('places');
+  return places.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'places'>;
+}
+
+const { entry } = Astro.props;
+const place = entry.data;
+const people = await Promise.all(
+  (place.whoYoullMeet ?? []).map(async (person) => ({
+    person,
+    entry: person.character ? await resolveRef(person.character, ['characters', 'whos-who']) : null,
+  })),
+);
+
+const sections = [
+  { id: 'where', label: ui.place.where },
+  { id: 'books', label: ui.place.road },
+  { id: 'people', label: ui.place.people },
+  { id: 'events', label: ui.place.events },
+  { id: 'history', label: ui.place.history },
+  { id: 'versus', label: ui.place.versus },
+  { id: 'sapkowski', label: ui.place.sapkowski },
+];
+---
+
+<BaseLayout title={place.banner.name} description={place.banner.role} sources={place.history.sources}>
+  <section class="hero" aria-labelledby="place-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">{place.banner.overline}</p>
+        <h1 class="display" id="place-title">{place.banner.name}</h1>
+        {place.banner.otherNames && <p class="fine">{place.banner.otherNames.join(' · ')}</p>}
+        <p class="lead">{place.banner.role}</p>
+        <p class="label">{place.banner.label}</p>
+        <ul class="chips" aria-label={ui.place.appearsIn}>
+          {
+            place.banner.appearsIn.map((item) => (
+              <li>
+                {ui.tome[item.tome]} · {ui.presence[item.presence]}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {place.banner.media && <MediaFrame media={place.banner.media} wide />}
+    </div>
+  </section>
+
+  <SectionIndex items={sections} />
+
+  <section class="section" id="where">
+    <div class="wrap grid-2">
+      <div>
+        <SectionHead medal="01" label={ui.place.where} title={place.whereLies.heading} />
+        <Prose text={place.whereLies.profile} drop />
+      </div>
+      <aside class="panel">
+        <h2 class="panel-title">{ui.place.inShort}</h2>
+        <dl class="meta">
+          <div><dt>{ui.place.type}</dt><dd>{place.summary.type}</dd></div>
+          <div><dt>{ui.place.region}</dt><dd>{place.summary.region}</dd></div>
+          {place.summary.ruler && <div><dt>{ui.place.ruler}</dt><dd>{place.summary.ruler}</dd></div>}
+          <div><dt>{ui.place.tomes}</dt><dd>{place.summary.tomes}</dd></div>
+          <div><dt>{ui.place.firstAppearance}</dt><dd>{place.summary.firstAppearance}</dd></div>
+          <div><dt>{ui.place.atlas}</dt><dd>{place.summary.atlas}</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-label={place.banner.name}>
+    <div class="wrap">
+      <Quote text={place.quote.text} speaker={place.quote.speaker} cite={place.quote.ref} />
+    </div>
+  </section>
+
+  <section class="section" id="books">
+    <div class="wrap" data-track="book">
+      <SectionHead medal="02" label={ui.place.road} title={ui.place.road} />
+      <RoadList tomes={place.road} />
+    </div>
+  </section>
+
+  {
+    people.length > 0 && (
+      <section class="section" id="people">
+        <div class="wrap">
+          <SectionHead medal="03" label={ui.place.people} title={ui.place.people} />
+          <ul class="plain-list">
+            {people.map(({ person, entry: linked }) => (
+              <li class="panel">
+                <EntryLink entry={linked} fallback={person.name} />
+                <p>{person.role}</p>
+                <p class="fine">
+                  {person.tomes.map((tome) => ui.tome[tome]).join(' · ')}
+                  {person.ref ? ` · ${person.ref}` : ''}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="events">
+    <div class="wrap">
+      <SectionHead medal="04" label={ui.place.events} title={ui.place.events} />
+      <ol class="timeline">
+        {
+          place.events.map((event) => (
+            <li>
+              <p class="label">{event.date}</p>
+              <p>{event.text}</p>
+              {event.ref && <p class="fine">{event.ref}</p>}
+              {event.spoiler && (
+                <SpoilerLatch label={event.spoiler.label} scope={event.spoiler.scope}>
+                  <Prose text={event.spoiler.text} />
+                </SpoilerLatch>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="history" data-track="history">
+    <div class="wrap stack">
+      <SectionHead medal="05" label={ui.place.history} title={ui.place.history} />
+      <div>
+        <h3 class="panel-title">{ui.place.circa}</h3>
+        <Prose text={place.history.circa} />
+      </div>
+      <div>
+        <h3 class="panel-title">{ui.place.anachronisms}</h3>
+        <ul>
+          {place.history.anachronisms.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3 class="panel-title">{ui.place.timeline}</h3>
+        <HistoryList entries={place.history.timeline} />
+      </div>
+      <div>
+        <h3 class="panel-title">{ui.place.today}</h3>
+        <Prose text={place.history.today} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="versus" data-track="history">
+    <div class="wrap">
+      <SectionHead medal="06" label={ui.place.versus} title={ui.place.versus} />
+      <Prose text={place.booksVsHistory} />
+    </div>
+  </section>
+
+  <section class="section" id="sapkowski" data-track="book">
+    <div class="wrap">
+      <SectionHead medal="07" label={ui.place.sapkowski} title={ui.place.sapkowski} />
+      <Prose text={place.whatSapkowskiDoes} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .plain-list {
+    display: grid;
+    gap: 0.8rem;
+  }
+</style>

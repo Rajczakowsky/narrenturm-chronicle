@@ -1,0 +1,21 @@
+---
+import SectionMedal from './SectionMedal.astro';
+
+interface Props {
+  id?: string;
+  medal?: string;
+  label: string;
+  title: string;
+}
+
+const { id, medal, label, title } = Astro.props;
+---
+
+<div class="secthead">
+  {medal && <SectionMedal value={medal} />}
+  <div>
+    <p class="label">{label}</p>
+    <hr class="rule" />
+    <h2 class="h2" id={id}>{title}</h2>
+  </div>
+</div>

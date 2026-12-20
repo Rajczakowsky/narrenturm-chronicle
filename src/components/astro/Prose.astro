@@ -1,0 +1,21 @@
+---
+import { paragraphs } from '../../lib/content';
+
+interface Props {
+  text?: string;
+  drop?: boolean;
+}
+
+const { text = '', drop = false } = Astro.props;
+const blocks = paragraphs(text);
+---
+
+{
+  blocks.length > 0 && (
+    <div class:list={['prose', { drop }]}>
+      {blocks.map((block) => (
+        <p>{block}</p>
+      ))}
+    </div>
+  )
+}

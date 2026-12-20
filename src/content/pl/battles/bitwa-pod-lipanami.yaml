@@ -1,0 +1,147 @@
+banner:
+  date: "niedziela, in crastino Cantianorum, 30 maja 1434"
+  overline: "Czechy środkowe, maj 1434 · Bratobójcze starcie"
+  name: "Bitwa pod Lipanami"
+  otherNames:
+    - "lipański conflictus"
+  role: "Rozstrzygające starcie epilogu trylogii kończące epokę wojen husyckich."
+  place: lipany
+  appearsIn:
+    - tome: III
+      presence: on-scene
+    - tome: II
+      presence: mentioned
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "niedziela, in crastino Cantianorum, 30 maja 1434 (LP rozdz. 22)"
+  place: "Lipany i stok Lipskiej Góry (pod Hrzibami) (LP rozdz. 22)"
+  tome: "Lux perpetua, rozdz. 22"
+  result: "Koalicja kalikstyńsko-katolicka rozbija Tabor i Sierotki; ginie Prokop Goły (LP rozdz. 22)."
+  heroPresence: "Reynevan walczy w wagenburgu u boku Jana Czapka, po czym ucieka (LP rozdz. 22)."
+  spoiler:
+    label: "Tom III"
+    scope: III
+    text: "Pełna treść bitwy i jej wynik."
+
+whoFought:
+  heading: "Tabor i Sierotki kontra koalicja kalikstynów i katolików"
+  sides:
+    - name: "Taboryci i Sierotki"
+      commanders: ["Prokop Goły", "Prokupek", "Jan Czapek z San", "Ondrzej Kerzsky", "Jira z Rzeczycy", "Zygmunt z Vranova", "Jan Kolda z Żampachu", "Rohacz z Dube"]
+      strength: "10 tysięcy piechoty i 700 konnych, wagenburg z 480 wozów i 40 hufnic"
+      goal: "obronić radykalny obóz husycki i utrzymać niezależność wojsk polnych od ugody z cesarzem Zygmuntem"
+    - name: "Koalicja panów katolickich i kalikstynów"
+      commanders: ["Menhart z Hradca", "Dziwisz Borzek z Miletinka", "Alesz Vrzesztiovsky ze Szternberka", "Wilem Kostka z Postupic", "Jan Szvihovsky"]
+      strength: "13 tysięcy zbrojnych, w tym 1500 koni ciężkiej jazdy"
+      goal: "rozbić wycofujące się spod Pragi wojska radykałów i narzucić ugodę z cesarzem"
+  keyFigures:
+    - name: "Prokop Goły"
+      side: "Taboryci i Sierotki"
+      role: "głównodowodzący Taboru, walczy na wozie w wagenburgu"
+      historical: true
+      ref: "LP rozdz. 22"
+    - name: "Prokupek"
+      side: "Taboryci i Sierotki"
+      role: "kaznodzieja Sierotek, trwa z monstrancją w wagenburgu"
+      historical: true
+      ref: "LP rozdz. 22"
+    - name: "Jan Czapek z San"
+      side: "Taboryci i Sierotki"
+      role: "hejtman Sierotek, próbuje powstrzymać wyjście z wozów"
+      historical: true
+      ref: "LP rozdz. 22"
+    - name: "Menhart z Hradca"
+      side: "Koalicja"
+      role: "jeden z głównych baronów obozu ugodowego"
+      historical: true
+      ref: "LP rozdz. 22"
+
+phases:
+  - title: "Zerwanie rokowań i ostrzał"
+    description: "Próba pokojowego zakończenia sporu upada z powodu wzajemnej nienawiści. Przybyły ze Śląska Biedrzych ze Strażnicy wzywa do zgody, lecz zostaje zelżony i zmuszony do odejścia ze swoimi ludźmi. Z obu stron odzywają się hufnice, taraśnice i rusznice, zasnuwając całe pole gęstym dymem."
+    diagramNote: "Obie armie stoją naprzeciw siebie między Hrzibami a Lipanami na stoku Lipskiej Góry, prowadząc ciężką wymianę ognia w dymie."
+  - title: "Pozorowany odwrót i wyjście z hradby"
+    description: "Żelaźni rożmberscy panowie uderzają w dym ku wagenburgowi, lecz odparci ogniem podają tył. Wśród Taboru i Sierotek wybucha krzyk, że wróg ucieka. Mimo rozpaczliwych rozkazów Jana Czapka z San, by zewrzeć wozy, piechota i wojsko polne otwierają wagenburg i rzucają się gromadą w pościg."
+    diagramNote: "Ciężka jazda rożmberska cofa się spod wagenburga, wyciągając piechotę Taboru i Sierotek w otwarte pole."
+  - title: "Zasadzka i załamanie pościgu"
+    description: "Z zasnutych dymem pozycji kalikstynów spada na rozproszoną piechotę grad kul, siekańców i bełtów, a zaraz za nim szarżuje pancerna jazda. Równocześnie zawracają pozorujący ucieczkę rożmberscy, dopadając rozwartego taboru."
+    diagramNote: "Pancerna jazda koalicji uderza z frontu na rozproszoną piechotę, podczas gdy rożmberscy zawracają i wbijają się w otwarty wagenburg."
+  - title: "Rozerwanie wagenburga i rzeź"
+    description: "Kontratak lekkiej jazdy Ondrzeja Kerzskiego zostaje zmieciony kopiami, a rożmberscy pancerni zarzucają na wozy łańcuchy z hakami i przewracają je, otwierając drogę kalikstyńskiej kawalerii. Walka zamienia się w rzeź trwającą do późnego wieczora; giną Zygmunt z Vranova, Prokop Goły i Prokupek."
+    diagramNote: "Rożmberscy rozrywają ściany wagenburga hakami i łańcuchami, a jazda koalicji wdziera się do wnętrza obozu."
+
+result: "Całkowita klęska Taboru i Sierotek; ginie blisko dwa tysiące Bożych bojowników z Prokopem Gołym na czele, a wojska polne przestają istnieć."
+
+inBooks: |
+  Reynevan przybywa ze Śląska z Biedrzychem ze Strażnicy, lecz pod Lipanami staje w wagenburgu u boku Jana Czapka z San. Gdy rożmberscy wbijają się w rozwarty tabor, skacze w wir walki: rąbie mieczem pierwszego kopijnika, uchyla się przed ciosem drugiego, a trzeciego obala stającym dęba koniem. Widząc śmierć Vranova, Prokopa Gołego i Prokupka, ulega strachowi i ucieka z Czapkiem na trakt koliński, gdzie zrozpaczony odmawia dalszej walki.
+
+quote:
+  text: "Na oczach Reynevana rożmberscy pancerni zarzucili na wozy wagenburga łańcuchy z hakami, obrócili konie, targnęli. Wozy przewróciły się, przygniatając strzelców i kuszników. W wyłom wwaliła się kalikstyńska jazda, konni rzeką wtargnęli się do wewnątrz, kłując, rąbiąc i tratując."
+  ref: "LP rozdz. 22"
+
+whatItChanges: |
+  Dla Reynevana Lipany są chwilą załamania i ostatecznego pożegnania z wojennym idealizmem: zamiast bohaterskiej śmierci w obronie wiary wybiera paniczną ucieczkę, zamykając swój udział w wojnach husyckich. W historii trylogii klęska kładzie kres potędze taborycko-sierocych wojsk polnych, torując drogę ugodzie kalikstynów i katolików z cesarzem Zygmuntem Luksemburskim.
+
+aftermath:
+  - when: "Bezpośrednio po bitwie"
+    text: "Zwycięzcy pędzą ponad siedemset pojmanych Bożych bojowników do stodół pod Czeskim Brodem i palą ich żywcem"
+    ref: "LP rozdz. 22"
+  - when: "Na trakcie kolińskim"
+    text: "Jan Czapek z San jedzie do Kolina z zamiarem dalszej walki, a Reynevan odłącza się od niego"
+    ref: "LP rozdz. 22"
+  - when: "1436"
+    text: "Zygmunt Luksemburski wjeżdża do Pragi; Biedrzych ze Strażnicy układa się z cesarzem i wiedzie resztki taborytów na Węgry przeciw Turkom"
+  - when: "1436–1437"
+    text: "Nieprzejednani wodzowie (Ambroż, Kolda, Rohacz z Dube) wznawiają wojnę, zakończoną zdobyciem zamku Sion i straceniem Rohacza w Pradze"
+
+history:
+  dateAndPlace: "Niedziela 30 maja 1434 roku, między wsią Hřiby a Lipską Górą na południe od Lipan, około 40 km na wschód od Pragi."
+  timeline:
+    - year: "Maj 1434"
+      text: "Po upadku Nowego Miasta Praskiego i zwinięciu oblężenia Pilzna wojska Taboru i Sierotek Prokopa Wielkiego cofają się na wschód, ścigane przez koalicję utrakwistów i katolików."
+    - year: "30 maja 1434"
+      text: "Związek Pański pod wodzą Diviša Bořka z Miletínka pozorowanym odwrotem wyciąga radykałów z wagenburga na stoku Lipskiej Góry i rozbija ich uderzeniem ukrytej jazdy."
+    - year: "Po 30 maja 1434"
+      text: "W bitwie ginie około 1300 radykałów (w tym Prokop Wielki i Prokůpek), a około 700 jeńców zostaje spalonych w stodołach pod Českým Brodem."
+    - year: "1435–1437"
+      text: "Zwycięstwo otwiera drogę do kompaktatów i uznania Zygmunta Luksemburskiego w Pradze (1436); resztki oporu gasną pod Křečem (1435) i po zdobyciu Sionu (1437)."
+  sources:
+    - name: "Wikipedia — Bitwa pod Lipanami"
+      url: "https://pl.wikipedia.org/wiki/Bitwa_pod_Lipanami"
+      note: "wtórne"
+    - name: "e-stredovek.cz"
+      url: "https://www.e-stredovek.cz/en/post/battle-of-lipany/"
+      note: "wtórne; cytuje źródła pierwotne"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "niedziela, in crastino Cantianorum, 30 maja 1434"
+    inHistory: "niedziela, 30 maja 1434"
+    verdict: "zgodne"
+  - aspect: "miejsce"
+    inBooks: "między Kurzymiem a Czeskim Brodem, Hrziby, Lipany, stok Lipskiej Góry"
+    inHistory: "między wsią Hřiby a Lipską Górą koło Lipan"
+    verdict: "zgodne"
+  - aspect: "dowódcy"
+    inBooks: "Prokop Goły, Prokupek, Jan Czapek, Kerzsky, Kolda, Rohacz; Menhart, Borzek, Kostka, Szvihovsky"
+    inHistory: "Prokop Wielki, Prokůpek, Jan Čapek z Sán; Diviš Bořek z Miletínka, Menhart z Hradca, Oldřich z Rožmberka"
+    verdict: "zgodne"
+  - aspect: "liczebność"
+    inBooks: "Tabor i Sierotki: 10 tys. piechoty, 700 konnych, 480 wozów; koalicja: 13 tys. (1500 jazdy)"
+    inHistory: "źródła podają od 6–18 tys. po stronie radykałów i ok. 13–20 tys. po stronie koalicji"
+    verdict: "zgodne"
+  - aspect: "wynik"
+    inBooks: "rozbicie wagenburga, śmierć obu Prokopów, zagłada wojsk polnych"
+    inHistory: "zwycięstwo koalicji, śmierć obu Prokopów, koniec wojen husyckich"
+    verdict: "zgodne"
+  - aspect: "straty"
+    inBooks: "blisko 2 tys. zabitych (w przypisie do Nysy: 1300); ponad 700 spalonych jeńców"
+    inHistory: "ok. 1300 zabitych radykałów, ok. 700 spalonych jeńców, ok. 200 zabitych po stronie koalicji"
+    verdict: "zgodne"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan walczy w wagenburgu i ucieka z Czapkiem"
+    inHistory: "postać fikcyjna"
+    verdict: "książka dodaje"
+
+nextBattle: "Brak — ostatnia bitwa na scenie w trylogii."

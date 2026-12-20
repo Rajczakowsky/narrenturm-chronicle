@@ -1,0 +1,34 @@
+---
+import SpoilerLatch from './SpoilerLatch.astro';
+
+interface Entry {
+  year: string;
+  text: string;
+  spoilerScope?: 'I' | 'II' | 'III';
+}
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol class="timeline">
+  {
+    entries.map((entry) => (
+      <li>
+        {entry.spoilerScope ? (
+          <SpoilerLatch label={entry.year} scope={entry.spoilerScope}>
+            <p>{entry.text}</p>
+          </SpoilerLatch>
+        ) : (
+          <>
+            <p class="label">{entry.year}</p>
+            <p>{entry.text}</p>
+          </>
+        )}
+      </li>
+    ))
+  }
+</ol>

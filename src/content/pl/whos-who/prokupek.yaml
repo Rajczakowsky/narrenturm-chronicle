@@ -1,0 +1,18 @@
+name: "Prokupek"
+idline: "Kaznodzieja Sierotek · Postać historyczna · Tomy II–III"
+summary: "Prokupek, zwany Małym, był kaznodzieją armii Sierotek. W trylogii stoi z monstrancją w wagenburgu pod Lipanami i ginie w rzezi."
+tomes: [II, III]
+books:
+  - tome: III
+    text: "W książkach Prokupek pojawia się jako głos Sierotek przy sztabie i na polu bitwy. Pod Lipanami trwa z monstrancją aż do końca."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Ginie pod Lipanami, upuszczając monstrancję."
+history: "Prokůpek (zm. 1434) był husyckim kaznodzieją związanym z Sierotkami. Zginął pod Lipanami."
+note: "Szczegóły walki z monstrancją są literacką interpretacją Sapkowskiego."
+refs:
+  - "LP 22"
+related:
+  - jan-capek
+  - bitwa-pod-lipanami

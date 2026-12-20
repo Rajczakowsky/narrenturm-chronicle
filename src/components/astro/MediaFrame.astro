@@ -1,0 +1,30 @@
+---
+import { ui } from '../../i18n/pl';
+import { resolveMediaSrc } from '../../lib/media';
+
+interface Media {
+  key: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  media?: Media | null;
+  wide?: boolean;
+}
+
+const { media, wide = false } = Astro.props;
+const src = media ? resolveMediaSrc(media.key) : null;
+---
+
+<figure class="media-slot">
+  <div class:list={['frame', { 'frame-wide': wide }]}>
+    {
+      src && media && (
+        <img src={src} alt={media.alt} onerror="this.classList.add('missing')" />
+      )
+    }
+    <span class="media-fallback">{ui.media.missing}</span>
+  </div>
+  {media?.caption && <figcaption>{media.caption}</figcaption>}
+</figure>

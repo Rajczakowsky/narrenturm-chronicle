@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const factions = await getCollection('factions');
+---
+
+<BaseLayout title={ui.faction.indexTitle} description={ui.faction.indexLead}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">{ui.nav.factions}</p>
+      <h1 class="display">{ui.faction.indexTitle}</h1>
+      <p class="lead">{ui.faction.indexLead}</p>
+    </div>
+  </section>
+
+  <section class="section" id="index">
+    <div class="wrap">
+      <ol class="index-list">
+        {
+          factions.map((faction, index) => (
+            <li>
+              <a href={`#${faction.id}`}>
+                <span class="num">{String(index + 1).padStart(2, '0')}</span>
+                <span>
+                  <strong>{faction.data.banner.name}</strong>
+                  <br />
+                  {faction.data.banner.shortLine}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="bands">
+    <div class="wrap stack">
+      {
+        factions.map((faction) => (
+          <article class="panel grid-2" id={faction.id}>
+            {faction.data.heroMedia && <MediaFrame media={faction.data.heroMedia} wide />}
+            <div>
+              <p class="label">{faction.data.banner.overline}</p>
+              <h2 class="panel-title">
+                <a href={`/frakcje/${faction.id}`}>{faction.data.banner.name}</a>
+              </h2>
+              <p>{faction.data.banner.role}</p>
+              <p>{faction.data.inShort.goal}</p>
+              <ul class="chips">
+                {faction.data.banner.appearsIn.map((item) => (
+                  <li>
+                    {ui.tome[item.tome]} · {ui.presence[item.presence]}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

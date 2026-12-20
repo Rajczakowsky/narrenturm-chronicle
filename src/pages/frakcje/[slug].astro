@@ -1,0 +1,228 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import EntryLink from '../../components/astro/EntryLink.astro';
+import HistoryList from '../../components/astro/HistoryList.astro';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import Prose from '../../components/astro/Prose.astro';
+import Quote from '../../components/astro/Quote.astro';
+import RoadList from '../../components/astro/RoadList.astro';
+import SectionHead from '../../components/astro/SectionHead.astro';
+import SectionIndex from '../../components/astro/SectionIndex.astro';
+import { resolveRef } from '../../lib/content';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const factions = await getCollection('factions');
+  return factions.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'factions'>;
+}
+
+const { entry } = Astro.props;
+const faction = entry.data;
+const people = await Promise.all(
+  (faction.whoYoullMeet ?? []).map(async (person) => ({
+    person,
+    entry: person.person ? await resolveRef(person.person, ['characters', 'whos-who']) : null,
+  })),
+);
+const relations = await Promise.all(
+  (faction.relations ?? []).map(async (relation) => ({
+    relation,
+    entry: relation.faction ? await resolveRef(relation.faction, 'factions') : null,
+  })),
+);
+
+const sections = [
+  { id: 'identity', label: ui.faction.identity },
+  { id: 'trilogy', label: ui.faction.road },
+  ...(faction.branches ? [{ id: 'branches', label: ui.faction.branches }] : []),
+  { id: 'goals', label: ui.faction.goals },
+  ...(people.length ? [{ id: 'people', label: ui.faction.people }] : []),
+  ...(relations.length ? [{ id: 'relations', label: ui.faction.relations }] : []),
+  { id: 'timeline', label: ui.faction.timeline },
+  { id: 'versus', label: ui.faction.versus },
+  { id: 'sapkowski', label: ui.faction.sapkowski },
+];
+---
+
+<BaseLayout title={faction.banner.name} description={faction.banner.role} sources={faction.history.sources}>
+  <section class="hero" aria-labelledby="faction-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">{faction.banner.overline}</p>
+        <h1 class="display" id="faction-title">{faction.banner.name}</h1>
+        {faction.banner.otherNames && <p class="fine">{faction.banner.otherNames.join(' · ')}</p>}
+        <p class="lead">{faction.banner.role}</p>
+        <p>{faction.banner.shortLine}</p>
+        <ul class="chips" aria-label={ui.faction.appearsIn}>
+          {
+            faction.banner.appearsIn.map((item) => (
+              <li>
+                {ui.tome[item.tome]} · {ui.presence[item.presence]}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {faction.heroMedia && <MediaFrame media={faction.heroMedia} wide />}
+    </div>
+  </section>
+
+  <SectionIndex items={sections} />
+
+  <section class="section" id="identity">
+    <div class="wrap grid-2">
+      <div>
+        <SectionHead medal="01" label={ui.faction.identity} title={faction.whoTheyAre.heading} />
+        <Prose text={faction.whoTheyAre.body} drop />
+      </div>
+      <aside class="panel">
+        <h2 class="panel-title">{ui.faction.inShort}</h2>
+        <dl class="meta">
+          <div><dt>{ui.faction.leaders}</dt><dd>{faction.inShort.leaders}</dd></div>
+          <div><dt>{ui.faction.bases}</dt><dd>{faction.inShort.bases}</dd></div>
+          <div><dt>{ui.faction.emblem}</dt><dd>{faction.inShort.emblem}</dd></div>
+          <div><dt>{ui.faction.goal}</dt><dd>{faction.inShort.goal}</dd></div>
+          <div><dt>{ui.faction.allies}</dt><dd>{faction.inShort.allies}</dd></div>
+          <div><dt>{ui.faction.enemies}</dt><dd>{faction.inShort.enemies}</dd></div>
+          <div><dt>{ui.faction.firstAppearance}</dt><dd>{faction.inShort.firstAppearance}</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  {
+    faction.quote && (
+      <section class="section" aria-label={faction.quote.speaker ?? faction.banner.name}>
+        <div class="wrap">
+          <Quote text={faction.quote.text} speaker={faction.quote.speaker} cite={faction.quote.ref} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="trilogy">
+    <div class="wrap" data-track="book">
+      <SectionHead medal="02" label={ui.faction.road} title={ui.faction.road} />
+      <RoadList tomes={faction.road} />
+    </div>
+  </section>
+
+  {
+    faction.branches && (
+      <section class="section" id="branches">
+        <div class="wrap">
+          <SectionHead medal="03" label={ui.faction.branches} title={ui.faction.branches} />
+          <div class="grid-2">
+            {faction.branches.map((branch) => (
+              <article class="panel">
+                <h3 class="panel-title">{branch.name}</h3>
+                <p>{branch.description}</p>
+                <p class="fine">{ui.faction.roleInPlot}: {branch.roleInPlot}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="goals">
+    <div class="wrap grid-2">
+      <SectionHead medal="04" label={ui.faction.goals} title={ui.faction.goals} />
+      <div>
+        <h3 class="panel-title">{ui.faction.goal}</h3>
+        <ul>
+          {faction.goalsAndMethods.goals.map((goal) => <li>{goal}</li>)}
+        </ul>
+        <h3 class="panel-title">{ui.faction.methods}</h3>
+        <ul>
+          {faction.goalsAndMethods.methods.map((method) => <li>{method}</li>)}
+        </ul>
+        {faction.goalsAndMethods.arms && <p>{faction.goalsAndMethods.arms}</p>}
+      </div>
+    </div>
+  </section>
+
+  {
+    people.length > 0 && (
+      <section class="section" id="people">
+        <div class="wrap">
+          <SectionHead medal="05" label={ui.faction.people} title={ui.faction.people} />
+          <ul class="plain-list">
+            {people.map(({ person, entry: linked }) => (
+              <li class="panel">
+                <EntryLink entry={linked} fallback={person.name} />
+                <p>{person.role}</p>
+                <p class="fine">{person.tomes.map((tome) => ui.tome[tome]).join(' · ')}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    relations.length > 0 && (
+      <section class="section" id="relations">
+        <div class="wrap">
+          <SectionHead medal="06" label={ui.faction.relations} title={ui.faction.relations} />
+          <ul class="plain-list">
+            {relations.map(({ relation, entry: linked }) => (
+              <li class="panel">
+                <p class="label">{ui.relation[relation.type]}</p>
+                <EntryLink entry={linked} fallback={relation.with} />
+                <p>{relation.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="timeline" data-track="history">
+    <div class="wrap stack">
+      <SectionHead medal="07" label={ui.faction.history} title={ui.faction.timeline} />
+      <div>
+        <h3 class="panel-title">{ui.faction.circa}</h3>
+        <Prose text={faction.history.circa} />
+      </div>
+      <HistoryList entries={faction.history.timeline} />
+    </div>
+  </section>
+
+  <section class="section" id="versus" data-track="history">
+    <div class="wrap stack">
+      <SectionHead medal="08" label={ui.faction.versus} title={ui.faction.versus} />
+      <Prose text={faction.booksVsHistory} />
+      {
+        faction.mythVsBook && (
+          <div>
+            <h3 class="panel-title">{ui.faction.myth}</h3>
+            <Prose text={faction.mythVsBook} />
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" id="sapkowski" data-track="book">
+    <div class="wrap">
+      <SectionHead medal="09" label={ui.faction.sapkowski} title={ui.faction.sapkowski} />
+      <Prose text={faction.whatSapkowskiDoes} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .plain-list {
+    display: grid;
+    gap: 0.8rem;
+  }
+</style>

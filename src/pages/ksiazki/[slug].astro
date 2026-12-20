@@ -1,0 +1,284 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import EntryLink from '../../components/astro/EntryLink.astro';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import Prose from '../../components/astro/Prose.astro';
+import SectionHead from '../../components/astro/SectionHead.astro';
+import SectionIndex from '../../components/astro/SectionIndex.astro';
+import SectionMedal from '../../components/astro/SectionMedal.astro';
+import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
+import { resolveRef } from '../../lib/content';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  return books.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'books'>;
+}
+
+const { entry } = Astro.props;
+const book = entry.data;
+
+const [characters, places, battles, factions, nextBook] = await Promise.all([
+  Promise.all(book.inThisBook.characters.map(async (item) => ({ item, entry: await resolveRef(item.character, 'characters') }))),
+  Promise.all(book.inThisBook.places.map(async (item) => ({ item, entry: await resolveRef(item.place, 'places') }))),
+  Promise.all(book.inThisBook.battles.map(async (item) => ({ item, entry: await resolveRef(item.battle, 'battles') }))),
+  Promise.all(book.inThisBook.factions.map(async (item) => ({ item, entry: await resolveRef(item.faction, 'factions') }))),
+  book.nextVolume ? resolveRef(book.nextVolume.book, 'books') : Promise.resolve(null),
+]);
+
+const sections = [
+  { id: 'about', label: ui.book.about },
+  { id: 'before', label: ui.book.before },
+  { id: 'acts', label: ui.book.acts },
+  { id: 'inthis', label: ui.book.inThis },
+  { id: 'history', label: ui.book.history },
+  { id: 'why', label: ui.book.kind },
+  { id: 'next', label: ui.book.next },
+];
+
+const kind = [
+  { label: ui.book.tone, text: book.whatKindOfBook.tone },
+  { label: ui.book.humor, text: book.whatKindOfBook.humor },
+  { label: ui.book.themes, text: book.whatKindOfBook.themes },
+  { label: ui.book.warnings, text: book.whatKindOfBook.warnings },
+];
+---
+
+<BaseLayout title={book.title} description={book.tagline}>
+  <section class="hero" aria-labelledby="book-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">{ui.book.kicker}</p>
+        <h1 class="display" id="book-title">{book.title}</h1>
+        {book.englishTitle && <p>{ui.home.englishPrefix}: {book.englishTitle}</p>}
+        <p class="lead">{book.tagline}</p>
+        <dl class="meta">
+          <div><dt>{ui.book.published}</dt><dd>{book.firstPublished}</dd></div>
+          <div><dt>{ui.book.span}</dt><dd>{book.actionSpan}</dd></div>
+          <div><dt>{ui.book.where}</dt><dd>{book.setting}</dd></div>
+        </dl>
+        <div class="hero-actions">
+          <a class="btn primary" href="#before">{ui.book.newHere}</a>
+          <a class="btn" href="#acts">{ui.book.toActs}</a>
+        </div>
+      </div>
+      {book.heroMedia && <MediaFrame media={book.heroMedia} />}
+    </div>
+  </section>
+
+  <SectionIndex items={sections} />
+
+  <section class="section" id="glance" aria-labelledby="glance-title">
+    <div class="wrap">
+      <h2 class="h2" id="glance-title">{ui.book.glance}</h2>
+      <dl class="facts cols-4">
+        <div>
+          <dt>{ui.book.published}</dt>
+          <dd>{book.summary.polishEdition}</dd>
+        </div>
+        {book.summary.englishEdition && (
+          <div>
+            <dt>{ui.book.englishEdition}</dt>
+            <dd>{book.summary.englishEdition}</dd>
+          </div>
+        )}
+        <div>
+          <dt>{ui.book.setting}</dt>
+          <dd>{book.summary.placeAndTime}</dd>
+        </div>
+        {book.summary.length && (
+          <div>
+            <dt>{ui.book.length}</dt>
+            <dd>{book.summary.length}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap grid-2">
+      <div>
+        <SectionHead id="about-title" medal="01" label={ui.book.about} title={book.about.heading} />
+        <aside data-track="history">
+          <p class="label">{ui.book.historyAside}</p>
+          <Prose text={book.about.inRealHistory} />
+        </aside>
+      </div>
+      <div data-track="book">
+        <Prose text={book.about.body} drop />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before">
+    <div class="wrap">
+      <SectionHead medal="02" label={ui.book.before} title={ui.book.before} />
+      <div class="stack">
+        {book.beforeYouStart.map((note) => (
+          <article class="panel">
+            <h3 class="panel-title">{note.title}</h3>
+            <Prose text={note.body} />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="acts">
+    <div class="wrap">
+      <SectionHead medal="03" label={ui.book.acts} title={ui.book.acts} />
+      <ol class="road">
+        {book.plotActs.map((act) => (
+          <li>
+            <SectionMedal value={String(act.number)} />
+            <div class="stack">
+              <h3 class="panel-title">{act.title}</h3>
+              <p class="fine">{ui.book.chapters}: {act.chapters} · {ui.book.route}: {act.route}</p>
+              <div data-track="book">
+                <Prose text={act.summary} />
+                {act.spoiler && (
+                  <SpoilerLatch label={act.spoiler.label} scope={act.spoiler.scope}>
+                    <Prose text={act.spoiler.text} />
+                  </SpoilerLatch>
+                )}
+              </div>
+              {act.historyNote && (
+                <aside data-track="history">
+                  <p class="label">{ui.book.historyAside}</p>
+                  <Prose text={act.historyNote} />
+                </aside>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="inthis">
+    <div class="wrap">
+      <SectionHead medal="04" label={ui.book.inThis} title={ui.book.inThis} />
+      <div class="grid-2">
+        <div>
+          <h3 class="panel-title">{ui.book.characters}</h3>
+          <ul class="plain-list">
+            {characters.map(({ item, entry: person }) => (
+              <li class="panel">
+                <EntryLink entry={person} fallback={item.oneLiner} />
+                {person && <p>{item.oneLiner}</p>}
+                <p class="fine">{ui.book[item.historical]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="stack">
+          <div>
+            <h3 class="panel-title">{ui.book.places}</h3>
+            <ul class="plain-list">
+              {places.map(({ item, entry: place }) => (
+                <li>
+                  <EntryLink entry={place} fallback={item.role} />
+                  {
+                    (place || item.chapters) && (
+                      <p>{[place ? item.role : null, item.chapters].filter(Boolean).join(' · ')}</p>
+                    )
+                  }
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="panel-title">{ui.book.battles}</h3>
+            <ul class="plain-list">
+              {battles.map(({ item, entry: battle }) => (
+                <li>
+                  <EntryLink entry={battle} fallback={item.note} />
+                  {battle && <p>{item.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="panel-title">{ui.book.factions}</h3>
+            <ul class="plain-list">
+              {factions.map(({ item, entry: faction }) => (
+                <li>
+                  <EntryLink entry={faction} fallback={item.short} />
+                  {faction && <p>{item.short}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="history" data-track="history">
+    <div class="wrap">
+      <SectionHead medal="05" label={ui.book.history} title={ui.book.history} />
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{ui.book.topic}</th>
+            <th>{ui.book.inBook}</th>
+            <th>{ui.book.inHistory}</th>
+            <th>{ui.book.verdict}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {book.historyInThisBook.map((row) => (
+            <tr>
+              <th>{row.topic}</th>
+              <td>{row.inBook}</td>
+              <td>{row.inHistory}</td>
+              <td>{row.interpretation}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="why" data-track="book">
+    <div class="wrap">
+      <SectionHead medal="06" label={ui.book.kind} title={ui.book.kind} />
+      <div class="grid-2">
+        {kind.map((item) => (
+          <article class="panel">
+            <h3 class="panel-title">{item.label}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="wrap">
+      <SectionHead medal="07" label={ui.book.next} title={ui.book.next} />
+      {book.nextVolume ? (
+        <p>
+          {nextBook ? <a href={`/ksiazki/${nextBook.id}`}>{ui.home.openBook}</a> : <span class="soon-tag">{ui.soon}</span>}
+        </p>
+      ) : (
+        <p class="soon-tag">{ui.soon}</p>
+      )}
+      {book.nextVolume && <Prose text={book.nextVolume.note} />}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .plain-list {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+</style>

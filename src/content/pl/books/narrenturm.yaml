@@ -1,0 +1,121 @@
+title: Narrenturm
+englishTitle: "The Tower of Fools"
+tagline: "Śląsk, rok 1425. Młody medyk, zakazana miłość i wojna heretyków."
+firstPublished: 2002
+actionSpan: "Od lata do grudnia 1425"
+setting: Śląsk
+
+summary:
+  polishEdition: "2002, po polsku — superNOWA, Polska. Laureat Nagrody im. Janusza A. Zajdla 2002; nominacja do Nagrody Literackiej Nike 2003."
+  englishEdition: "The Tower of Fools — Przekład: David French. Gollancz (Wielka Brytania) i Orbit (USA), 27 października 2020."
+  placeAndTime: "Śląsk, rok 1425 — Od lata do początku grudnia, od Oleśnicy po Ziemię Kłodzką."
+  length: "Ok. 550 stron po angielsku — 549–576 stron zależnie od wydania. Prolog i 29 rozdziałów."
+
+about:
+  heading: "Medyk, skandal i wojna."
+  body: |
+    Reinmar z Bielawy, zwany Reynevanem, ma dwadzieścia trzy lata: to uzdolniony młody medyk, któremu ciągnie się do magii i który zbyt łatwo ufa ludziom. W śląskiej Oleśnicy zostaje przyłapany z Adelą von Stercza, żoną rycerza, a bracia jej męża chcą jego śmierci.
+
+    Więc ucieka, a książka staje się długim pościgiem przez Śląsk latem i jesienią 1425 roku. Po drodze Reynevan zyskuje dwóch nietypowych towarzyszy: Szarleja, oszusta o wielu imionach i cierpkim języku, oraz Samsona Miodka, olbrzyma z leśnego opactwa, który nieoczekiwanie zna łacinę. Nieznajomi pomagają mu w odpowiedniej chwili, a inni nieznajomi próbują go zabić.
+
+    Rozwścieczona rodzina to najmniejszy z jego kłopotów. Inkwizycja usłyszała szepty o czarach, podobno nocą jeżdżą zakapturzeni jeźdźcy w czerni, a za granicą husyci, zwolennicy reformatora Jana Husa, przemieniają spór o wiarę w wojnę, której nikt na Śląsku nie może zignorować.
+
+    To pościg, historia miłosna i czarna komedia na tle wojny, która naprawdę się wydarzyła. Reynevan chce tylko przeżyć i znów zobaczyć ukochaną. Zamiast tego dostaje historię.
+  inRealHistory: |
+    Wojny husyckie (1419–1434) naprawdę się odbyły. Gdy reformator Jan Hus spłonął na stosie w 1415 roku, jego zwolennicy w Czechach powstali przeciw Kościołowi i Zygmuntowi Luksemburskiemu. W 1425 roku, w którym toczy się ta książka, husyckie najazdy na Śląsk dopiero się zaczynają. Reynevan jest postacią zmyśloną; wielu ludzi wokół niego, jak książę ziębicki Jan czy Zawisza Czarny, żyło naprawdę.
+
+beforeYouStart:
+  - title: "Kim byli husyci?"
+    body: "Zwolennicy Jana Husa, czeskiego kaznodziei spalonego w Konstancji w lipcu 1415 roku. Po jego śmierci wielu Czechów domagało się reformy Kościoła, komunii pod dwiema postaciami dla zwykłych wiernych i nie chciało uznać Zygmunta Luksemburskiego za króla. Ich armie, słynne z walki zza kręgu opancerzonych wozów, rozbijały kolejne krucjaty. W 1425 roku wielki wódz Jan Žižka już nie żył, a ruch rozpadł się na rywalizujące stronnictwa."
+  - title: "Dlaczego Śląsk?"
+    body: "Śląsk był mozaiką małych księstw rządzonych przez Piastów, a biskup wrocławski stanowił odrębną siłę. Od XIV wieku księstwa należały do Korony Czeskiej, więc stały po stronie Zygmunta i Kościoła, tuż obok husyckich Czech. Mówiono tu po polsku, niemiecku i czesku, a Reynevan nazywa siebie po prostu Ślązakiem. W 1425 roku czyniło je to oczywistym celem husyckich najazdów."
+  - title: "Jak działa magia?"
+    body: "Cicho i za cenę. Ta magia jest bliższa średniowiecznym wierzeniom ludowym i na wpół zapomnianej wiedzy niż pojedynkom czarodziejów: zioła, maści, zaklęcia i silna wola, praktykowane głównie w ukryciu, bo Kościół poluje na czarowników. Reynevan studiował w Pradze zarówno medycynę, jak i magię, co czyni go równocześnie przydatnym i zagrożonym."
+  - title: "Kim są Czarni Jeźdźcy?"
+    body: "W tej książce głównie pogłoska: zakapturzeni rycerze w czerni, o których mówi się, że jeżdżą nocą i o których ludzie wolą nie mówić. To wymysł Sapkowskiego, a nie prawdziwy zakon, i książka nie spieszy się z wyjaśnieniami."
+
+plotActs:
+  - number: 1
+    title: "Skandal w Oleśnicy"
+    route: "Oleśnica → Powojowice i Balbinów"
+    chapters: "1–8"
+    summary: "Reynevan zostaje przyłapany z Adelą von Stercza w domu augustianów w Oleśnicy, a bracia jej męża ścigają go przez rynek, aż umyka Bramą Oławską. Krzyki Adeli o czarach ciągną się za nim, a Sterczowie wynajmują zawodowego zbira. Książę Konrad Kantner rozpatruje sprawę i podejmuje Zawiszę Czarnego. Na gościńcu brzeskim Reynevan jedzie z Zawiszą; tajemnicza Nikoletta odciąga prześladowców, a Horn odpędza napastników na moście. Kanonik ze Strzelina ukrywa go. W Balbinowie Reynevan znajduje martwego brata Peterlina."
+    historyNote: "Oleśnica, Brzeg, Oława i Strzelin to prawdziwe miasta. Książę Konrad V Kantner naprawdę rządził Oleśnicą. Zawisza Czarny był prawdziwym rycerzem, ale to spotkanie jest wymysłem powieści."
+  - number: 2
+    title: "Dwóch towarzyszy"
+    route: "Strzegom → Świdnica"
+    chapters: "9–13"
+    summary: "W klasztorze karmelitów za murami Strzegomia przeor oddaje Szarleja pod opiekę Reynevana. W lesie obaj trafiają na trzy czarownice. Szarlej prowadzi Reynevana do Dzierżki de Wirsing. W benedyktyńskim opactwie znajdują Samsona; po egzorcyzmie zaczyna on mówić nowym głosem i powala wilkołaka."
+    historyNote: "Strzegom i Świdnica to prawdziwe miasta. Klasztor benedyktynów wśród stawów jest prawdopodobnie zmyślony."
+  - number: 3
+    title: "Ścigani przez księstwa"
+    route: "Świdnica → Ziębice → droga do Barda"
+    chapters: "14–23"
+    summary: "W Świdnicy kompania musi uciekać. W Kromolinie Reynevan uczestniczy w zgromadzeniu „anielskiej milicji”, aż zjawiają się Sterczowie. 8 września kompania dociera do Ziębic na turniej; Adela wypiera się Reynevana. Potem droga pielgrzymów do Barda."
+    historyNote: "Ziębicami rządził prawdziwy książę Jan I. Bardo było prawdziwym miastem pielgrzymim."
+  - number: 4
+    title: "Bodak, sabat i Wieża"
+    route: "Bodak → Góra Grochowa → Narrenturm"
+    chapters: "24–28"
+    summary: "Kompania trafia do Bodaku. Reynevan leci na sabat na Górze Grochowej. Potem budzi się w Narrenturmie, wieży dla obłąkanych używanej jako więzienie inkwizycji. Następują tygodnie przesłuchań."
+    historyNote: "Frankenstein to dzisiejsze Ząbkowice Śląskie. Szpital św. Jerzego jest prawdziwy, ale Narrenturm jest wymysłem powieści."
+  - number: 5
+    title: "Rajd"
+    route: "Narrenturm → Ziemia Kłodzka"
+    chapters: "29"
+    summary: "Husycka armia z Hradca Králové przekracza Nysę i obiera Bardo za cel. Podczas rajdu więźniowie wychodzą z Wieży. Radków pada 1 grudnia, a Bardo dwa dni później. Reynevan darowuje życie rannemu Sterczowi. Książka kończy się obietnicą powrotu."
+    historyNote: "Husyci Ambrożego zdobyli Radków 1 grudnia 1425 i 3 grudnia spalili oba kościoły w Bardzie."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Końcowy rajd i uwolnienie."
+
+inThisBook:
+  characters:
+    - character: reynevan
+      oneLiner: "Młody medyk i niedouczony mag, który zbyt szybko ufa."
+      historical: fictional
+    - character: szarlej
+      oneLiner: "Oszust o wielu imionach, z cierpkim językiem i wprawną ręką."
+      historical: fictional
+    - character: samson-miodek
+      oneLiner: "Olbrzym z leśnego opactwa, o nieoczekiwanej znajomości łaciny."
+      historical: fictional
+  places:
+    - place: bardo
+      role: "finałowy cel rajdu i sanktuarium"
+      chapters: "21–23, 29"
+  battles:
+    - battle: bitwa-pod-lipanami
+      note: "nie występuje w tym tomie"
+  factions:
+    - faction: husyci
+      short: "Kielich, tabor i cztery artykuły: ruch reformacyjny, który odpierał krucjaty."
+
+historyInThisBook:
+  - topic: "Wojna"
+    inBook: "Wojny husyckie są tłem przez całą książkę: najpierw pogłoska i zagrożenie, potem coś bliższego."
+    inHistory: "Wojny husyckie, 1419–1434. Husycki nacisk na Śląsk zaczyna się w styczniu 1425."
+    interpretation: "Zgodne"
+  - topic: "Žižka"
+    inBook: "Nie żyje przed początkiem opowieści, a wszyscy go cytują."
+    inHistory: "Jan Žižka zmarł 11 października 1424; taborytów przejął Prokop Goły."
+    interpretation: "Zgodne"
+  - topic: "Husycki rajd"
+    inBook: "Książka kończy się rajdem na Ziemię Kłodzką. Padają Radków i Bardo."
+    inHistory: "Husyci Ambrożego zdobyli Radków 1 grudnia 1425 i 3 grudnia spalili kościoły w Bardzie."
+    interpretation: "Zgodne w zarysie"
+
+whatKindOfBook:
+  tone: "Przede wszystkim opowieść pościgowa, opowiedziana z dużą dawką humoru, która w jednym akapicie potrafi zrobić się ponura."
+  humor: "Reynevan to nie Geralt. Jest bystry i życzliwy, ale naiwny aż do głupoty, i książka często się z niego z tego powodu śmieje. Cynizm Szarleja jest przeciwwagą."
+  themes: "Pod pościgiem biegnie kilka wątków. Wiara służy za broń obu stronom sporu religijnego. Miłość wciąż wpędza Reynevana w kłopoty. Magia i ludowe wierzenia źle się godzą z Kościołem."
+  warnings: "To książka dla dorosłych: przemoc, seks i okrucieństwo są na kartach. Jest długa, obsada liczna, a pierwszy odcinek to głównie ucieczka."
+
+nextVolume:
+  book: bozy-bojownicy
+  note: "Tom II · Po angielsku: Warriors of God · pierwsze wydanie 2004 · akcja obejmuje 1427–1428. Podróż trwa dalej, dwa lata później."
+
+heroMedia:
+  key: books/narrenturm-hero
+  alt: "Narrenturm — wieża błaznów"

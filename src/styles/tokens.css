@@ -1,0 +1,80 @@
+/*
+ * Narrenturm Chronicle design tokens.
+ *
+ * Keep this file value-only so pages can compose their own layout and
+ * interaction styles without redefining the visual foundation.
+ */
+:root {
+  /* Surfaces */
+  --surface-base: #0a0604;
+  --surface-raised: #100a06;
+  --surface-panel: rgba(22, 12, 6, 0.78);
+  --surface-frame: #1a0e06;
+  --surface-glow: #2a1a0e;
+  --surface-deep: #080402;
+
+  /* Text ink */
+  --ink-primary: #f0e2c4;
+  --ink-muted: #cdb68f;
+  --ink-faint: #9a8b72;
+  --ink-cream: #f7ebd0;
+
+  /* Accent palette */
+  --accent-gold: #e0c075;
+  --accent-gold-bright: #f3dd9a;
+  --accent-gold-dim: #8a7340;
+  --accent-ember: #e35a1a;
+  --accent-ember-deep: #8a1c0c;
+  --accent-spoiler: #ffb48a;
+
+  /* Borders and hairlines */
+  --border-hairline: rgba(224, 192, 117, 0.34);
+  --border-hairline-soft: rgba(224, 192, 117, 0.16);
+  --border-spoiler: rgba(255, 140, 90, 0.5);
+
+  /* Font families */
+  --font-display: "UnifrakturMaguntia", "Times New Roman", serif;
+  --font-heading: "Cinzel", "Cormorant Garamond", Palatino, serif;
+  --font-body: "Cormorant Garamond", "Times New Roman", serif;
+
+  /* Type scale */
+  --type-micro: 0.56rem;
+  --type-caption: 0.62rem;
+  --type-label: 0.72rem;
+  --type-small: 0.9rem;
+  --type-body: 1.25rem;
+  --type-lead: clamp(1.3rem, 1.7vw, 1.5rem);
+  --type-title-sm: clamp(2.2rem, 5vw, 4.2rem);
+  --type-title-lg: clamp(3rem, 8.6vw, 8rem);
+  --type-display: clamp(4.6rem, 13.5vw, 12.5rem);
+
+  /* Page and panel spacing */
+  --header-height: 68px;
+  --content-width: 1240px;
+  --page-gutter: clamp(2rem, 8vw, 6rem);
+  --section-space: clamp(6rem, 15vh, 11rem);
+  --section-head-gap: clamp(3rem, 7vh, 5.5rem);
+  --panel-pad: clamp(1.4rem, 2.4vw, 2.2rem);
+  --panel-gap: clamp(1.6rem, 3.4vw, 3.2rem);
+  --panel-stack-gap: 1.6rem;
+
+  /* Legacy names retained while panel pages migrate to the semantic tokens. */
+  --bg: var(--surface-base);
+  --bg2: var(--surface-raised);
+  --panel: var(--surface-panel);
+  --ink: var(--ink-primary);
+  --ink-dim: var(--ink-muted);
+  --cream: var(--ink-cream);
+  --gold: var(--accent-gold);
+  --gold-bright: var(--accent-gold-bright);
+  --gold-dim: var(--accent-gold-dim);
+  --ember: var(--accent-ember);
+  --ember-deep: var(--accent-ember-deep);
+  --line: var(--border-hairline);
+  --line-soft: var(--border-hairline-soft);
+  --head: var(--font-heading);
+  --body: var(--font-body);
+  --black: var(--font-display);
+  --pad: var(--section-space);
+  --hdr: var(--header-height);
+}

@@ -1,0 +1,166 @@
+banner:
+  overline: "Śląsk · Przełom Nysy · 1425–1429"
+  name: Bardo
+  otherNames:
+    - Góra Bardzka
+  role: Sanktuarium maryjne i brama Kotliny Kłodzkiej na szlaku najazdów.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: Miejsce rzeczywiste
+  media:
+    key: places/bardo-hero
+    alt: "Bardo w grudniu 1425, dym nad murami i dwoma kościołami, dziewięć pali przed bramą"
+    caption: "Tom I, rozdz. 29 — Bardo umierało w biciu swych dzwonów."
+
+summary:
+  type: Warowne miasto pograniczne z sanktuarium maryjnym przy przełomie Nysy.
+  region: Pogranicze śląsko-kłodzkie, nad rzeką Nysą.
+  ruler: "Cystersi z Kamieńca (w księstwie ziębickim, lennie czeskim); w książce dwa kościoły cysterskie."
+  tomes: "I (rozdz. 11, 21, 23, 24, 29 — na scenie), II (rozdz. 5, 19, 20, 25 — na scenie), III (rozdz. 1 — wspomniane)."
+  firstAppearance: "Tom I, rozdz. 11"
+  coordinates:
+    lat: 50.5061
+    lon: 16.7389
+  atlas: "miasto · Warowne miasteczko pielgrzymkowe strzegące przełomu Nysy między Śląskiem a Kotliną Kłodzką."
+
+whereLies:
+  heading: "Święte miejsce pielgrzymów na straży przełomu Nysy"
+  profile: |
+    Bardo leży na granicy Śląska i ziemi kłodzkiej, w miejscu, gdzie Nysa Kłodzka przecina zalesiony grzbiet i otwiera przejście ku Kłodzku. Przez miasto biegnie ważny gościniec łączący Wrocław, Ziębice i Frankenstein z Kotliną Kłodzką oraz dalszym szlakiem prowadzącym przez Broumov ku Czechom.
+
+    W świecie trylogii Bardo jest przede wszystkim słynnym ośrodkiem kultu Matki Boskiej Bardzkiej — świętej Figury na Górze Bardzkiej, do której zjeżdżają pątnicy i Bracia Mniejsi z całego regionu. Spore miasteczko otaczają obronne mury z bramą, a w jego obrębie wznoszą się dwa bogate kościoły cysterskie, czeski i niemiecki, które ściągają pielgrzymów i wzbudzają zawiść wrogów.
+
+    Z racji położenia na głównym szlaku między Czechami a Śląskiem Bardo staje się areną wojny w finale pierwszego tomu, miejscem przejazdu i wspomnień w drugim oraz punktem na mapie powrotów w trzecim.
+
+quote:
+  text: "Święte miejsce, panie Hagenau, powiadam wam, Bardo, przez Matkę Boską widać ulubione."
+  ref: "N rozdz. 21"
+
+road:
+  - tome: I
+    panel: "Cel pątników z Goleniowskich Borów i finałowy przystanek wyprawy Ambroża."
+    summary: "Jesienią do Barda zmierzają pielgrzymi, franciszkanie oraz poborca podatkowy w towarzystwie Tybalda Raabego, a podróżni mówią o ponownym objawieniu płaczącej Madonny. Zimą pod mury miasta podchodzi odwetowa wyprawa hradeckich husytów księdza Ambroża."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Zimą 1425 r. Sierotki Ambroża rozbijają bramę bombardą, zdobywają i palą Bardo w odwecie za spalenie dziewięciu więźniów przed murami (N rozdz. 29)."
+    sceneImage:
+      key: places/bardo-scene-i
+      alt: "Armia Ambroża klęka za pawężami naprzeciw murów Barda i dziewięciu osmalonych pali."
+  - tome: II
+    panel: "Punkt na trakcie ku Kotlinie Kłodzkiej i ślad dawnych wydarzeń."
+    summary: "Miasto powraca w rozmowach o przeszłości oraz jako cel ewakuacji ludności z pogranicza. W grudniu 1428 r. Reynevan przejeżdża tędy w drodze do Kotliny Kłodzkiej."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "W 1428 r. Sierotki Královca palą Bardo po raz wtóry, a w grudniu Reynevan mija je w drodze do Kotliny Kłodzkiej (BB rozdz. 20, 25)."
+  - tome: III
+    panel: "Wspomnienie we śnie i punkt na szlaku powrotów ze Śląska."
+    summary: "Bardo pojawia się już tylko we śnie we Wrocławiu i na trasie marszu wojsk."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Elencza śni o rzezi Barda, a Sierotki Královca wracają tędy spod Strzegomia (LP rozdz. 1)."
+
+whoYoullMeet:
+  - name: "Ambroż z Hradca"
+    character: ambroz-z-hradca
+    role: "prowadzi hradeckie Sierotki pod mury i dowodzi szturmem"
+    tomes: [I]
+    ref: "N rozdz. 29"
+  - name: Reynevan
+    character: reynevan
+    role: "świadek szturmu w 1425 r.; mija miasto w grudniu 1428 r."
+    tomes: [I, II]
+    ref: "N rozdz. 29, BB rozdz. 25"
+  - name: Szarlej
+    character: szarlej
+    role: "świadek szturmu Barda przy sztabie Ambroża"
+    tomes: [I]
+    ref: "N rozdz. 29"
+  - name: "Samson Miodek"
+    character: samson-miodek
+    role: "w taborze Ambroża, wynosi z miasta małego kotka"
+    tomes: [I]
+    ref: "N rozdz. 29"
+  - name: "Elencza von Stietencron"
+    character: elencza-von-stietencron
+    role: "wspomina miasto po 1425 r. i śni o nim we Wrocławiu"
+    tomes: [II, III]
+    ref: "BB rozdz. 5, LP rozdz. 1"
+
+events:
+  - date: "13 września 1425"
+    text: "Opodal Barda dochodzi do napadu na poborcę podatków"
+    ref: "BB rozdz. 5"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "ujawnienie"
+  - date: "Jesień 1425"
+    text: "Pielgrzymi i Tybald Raabe zmierzają ku Górze Bardzkiej, gdzie znów ma płakać Madonna"
+    ref: "N rozdz. 21"
+  - date: "Grudzień 1425"
+    text: "Husyci Ambroża zdobywają, łupią i palą Bardo po spaleniu dziewięciu więźniów przed murami"
+    ref: "N rozdz. 29"
+  - date: "Wiosna 1428"
+    text: "Uciekinierzy z kłodzkiego podgrodzia Rybaki mają kierować się na północ ku Bardu"
+    ref: "BB rozdz. 20"
+  - date: "Wiosna 1428"
+    text: "Sierotki Královca idące od Kłodzka palą Bardo po raz wtóry"
+    ref: "BB rozdz. 20"
+  - date: "Grudzień 1428"
+    text: "Reynevan mija spalone Bardo, przeprawia się przez Nysę i jedzie w Kotlinę Kłodzką"
+    ref: "BB rozdz. 25"
+  - date: "Luty 1429"
+    text: "Sierotki Královca w odwrocie spod Strzegomia maszerują do Czech traktem przez Bardo"
+    ref: "LP rozdz. 1"
+
+history:
+  circa: |
+    Około 1425: Niewielkie miasto na granicy śląsko-kłodzkiej u wylotu przełomu Nysy Kłodzkiej, własność cystersów z Kamieńca w księstwie ziębickim, słynące z kultu cudownej figurki Matki Boskiej; w zabudowie wyróżniały się dwa sąsiadujące kościoły cysterskie (starszy polsko-czeski z ok. 1315 r. i nowszy niemiecki z lat 1408–1417) oraz most na rzece Nysie z 1379 r.
+  anachronisms:
+    - "Gotycki kamienny most na Nysie Kłodzkiej w obecnej postaci (1515 r.)."
+    - "Obryw Skalny na północnym zboczu Góry Bardzkiej (powstał w 1598 r.)."
+    - "Kaplica Górska Matki Bożej na Kalwarii (wzniesiona w latach 1617–1619)."
+    - "Barokowa bazylika Nawiedzenia NMP (1685–1704) oraz murowany klasztor (1712–1716)."
+  timeline:
+    - year: "1096"
+      text: "Gród obronny Bardo wzmiankowany po raz pierwszy w kronice Kosmasa jako zniszczony przez czeskiego księcia Brzetysława II"
+    - year: "1299–1301"
+      text: "Opactwo cystersów z Kamieńca wykupuje teren dawnego grodu, a osada otrzymuje prawa miejskie i wchodzi w skład księstwa ziębickiego (lenno czeskie od 1337 r.)"
+    - year: "1315–1417"
+      text: "Powstają dwa sąsiednie kościoły cysterskie (polsko-czeski i niemiecki) oraz most na Nysie (1379 r.), obsługujące rosnący ruch pielgrzymkowy"
+    - year: "3 grudnia 1425"
+      text: "Husyci palą oba bardzkie kościoły; giną cystersi Bartłomiej i Jakub, a cudowną figurkę wywieziono do Kłodzka aż do 1436 r."
+    - year: "1467–1471"
+      text: "Wojna o tron czeski między Jerzym z Podiebradu a Maciejem Korwinem przynosi kolejne zniszczenia miasta i osłabienie pielgrzymek"
+    - year: "1685–1716"
+      text: "Po wojnie trzydziestoletniej wzniesiono obecną barokową świątynię w miejsce obu dawnych kościołów oraz murowany klasztor"
+    - year: "1810"
+      text: "Pruski edykt sekularyzacyjny znosi opactwo kamienieckie i kończy ponad pięćsetletnie rządy cystersów w Bardzie"
+  today: "Niewielkie miasto i sanktuarium maryjne nad przełomem Nysy Kłodzkiej w województwie dolnośląskim, znany ośrodek pielgrzymkowy i turystyczny."
+  sources:
+    - name: "Wikipedia (pl) — Bardo (miasto)"
+      url: "https://pl.wikipedia.org/wiki/Bardo_(miasto)"
+      note: "wtórne (historia terytorialna, rejestr zabytków, dane współczesne)"
+    - name: "Szlak Cysterski"
+      url: "http://szlakcysterski.opw.pl/?pokaz=obiekty_cysterskie&id=38&obiekt=Bardo"
+      note: "wtórne (za Monasticon Cisterciense Poloniae)"
+    - name: "Parafia Bardo — Historia Parafii"
+      url: "https://parafia-bardo.pl/historia-parafii/"
+      note: "wtórne (cytuje źródło pierwotne: kamieniecką Liber)"
+    - name: "Parafia Bardo — Historia Sanktuarium"
+      url: "https://parafia-bardo.pl/historia-sanktuarium/"
+      note: "wtórne (kalendarium dziejów sanktuarium i datacja obiektów)"
+
+booksVsHistory: |
+  Sapkowski wiernie zachowuje grudniową datę najazdu z 1425 r., oba kościoły cysterskie (czeski i niemiecki) oraz kult cudownej figury Matki Boskiej. W powieści Ambroż pali Bardo w odwecie za dziewięciu jeńców przed murami, z udziałem fikcyjnych bohaterów. Źródła potwierdzają spalenie obu kościołów 3 grudnia 1425 r. (śmierć cystersów Bartłomieja i Jakuba) oraz wywiezienie figurki do Kłodzka do 1436 r., nie notują natomiast ponownego spalenia w 1428 r. Szczegóły walk omawia strona bitwy Radków i Bardo.
+
+whatSapkowskiDoes: |
+  Bardo służy Sapkowskiemu jako symbol religijnego paradoksu epoki. W połowie pierwszego tomu jawi się z oddali jako święte, spokojne sanktuarium, w którym płacze Matka Boska i dokąd ciągną pątnicy. Gdy bohaterowie docierają tam w finale z armią Ambroża, to samo święte miejsce staje się areną wzajemnego okrucieństwa — spalonych przed murami kacerzy i wymordowanych w biciu dzwonów mieszczan. Zamiast cudu ocalenia pojawia się szeroki czarny ślad na bielutkim śniegu i kotek uratowany ze zgliszcz przez Samsona.

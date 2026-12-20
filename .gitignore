@@ -1,0 +1,5 @@
+public/dev-media
+node_modules
+dist
+.astro
+.env

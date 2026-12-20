@@ -1,0 +1,20 @@
+---
+import { ui } from '../../i18n/pl';
+
+interface Props {
+  label: string;
+  scope: 'I' | 'II' | 'III' | 'history';
+}
+
+const { label, scope } = Astro.props;
+---
+
+<details class="spoiler-latch">
+  <summary>
+    <span class="chip">{ui.spoiler.scope[scope]}</span>
+    {ui.spoiler.show}: {label}
+  </summary>
+  <div class="body">
+    <slot />
+  </div>
+</details>

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const places = await getCollection('places');
+---
+
+<BaseLayout title={ui.place.indexTitle} description={ui.place.indexLead}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">{ui.nav.places}</p>
+      <h1 class="display">{ui.place.indexTitle}</h1>
+      <p class="lead">{ui.place.indexLead}</p>
+    </div>
+  </section>
+
+  <section class="section" id="regions">
+    <div class="wrap stack">
+      {
+        places.map((place) => (
+          <article class="panel grid-2" id={place.id}>
+            {place.data.banner.media && <MediaFrame media={place.data.banner.media} wide />}
+            <div>
+              <p class="label">{place.data.summary.region}</p>
+              <h2 class="panel-title">
+                <a href={`/miejsca/${place.id}`}>{place.data.banner.name}</a>
+              </h2>
+              <p>{place.data.banner.role}</p>
+              <p>{place.data.summary.type}</p>
+              <ul class="chips">
+                {place.data.banner.appearsIn.map((item) => (
+                  <li>
+                    {ui.tome[item.tome]} · {ui.presence[item.presence]}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import { ui } from '../../i18n/pl';
+
+interface Item {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  items: Item[];
+  label?: string;
+}
+
+const { items, label = ui.footer.onThisPage } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <nav class="fnav sticky-index" aria-label={label}>
+      <div class="wrap">
+        <ul>
+          {items.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  )
+}

@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const battles = await getCollection('battles');
+---
+
+<BaseLayout title={ui.battle.indexTitle} description={ui.battle.indexLead}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">{ui.nav.battles}</p>
+      <h1 class="display">{ui.battle.indexTitle}</h1>
+      <p class="lead">{ui.battle.indexLead}</p>
+    </div>
+  </section>
+
+  <section class="section" id="key" aria-label={ui.battle.howTo}>
+    <div class="wrap panel">
+      <p class="label">{ui.battle.howTo}</p>
+      <p>{ui.battle.howToBody}</p>
+    </div>
+  </section>
+
+  <section class="section" id="list">
+    <div class="wrap stack">
+      {
+        battles.map((battle) => (
+          <article class="panel stack" id={battle.id}>
+            {battle.data.heroMedia && <MediaFrame media={battle.data.heroMedia} wide />}
+            <p class="label">{battle.data.banner.date}</p>
+            <h2 class="panel-title">
+              <a href={`/bitwy/${battle.id}`}>{battle.data.banner.name}</a>
+            </h2>
+            <p>{battle.data.banner.role}</p>
+            <p>{battle.data.summary.place}</p>
+            <ul class="chips">
+              {battle.data.banner.appearsIn.map((item) => (
+                <li>
+                  {ui.tome[item.tome]} · {ui.presence[item.presence]}
+                </li>
+              ))}
+            </ul>
+            {battle.data.summary.spoiler && (
+              <SpoilerLatch label={battle.data.summary.spoiler.label} scope={battle.data.summary.spoiler.scope}>
+                <p>{battle.data.summary.result}</p>
+              </SpoilerLatch>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

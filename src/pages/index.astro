@@ -1,0 +1,243 @@
+---
+import { getCollection } from 'astro:content';
+import MediaFrame from '../components/astro/MediaFrame.astro';
+import Prose from '../components/astro/Prose.astro';
+import SectionHead from '../components/astro/SectionHead.astro';
+import SpoilerLatch from '../components/astro/SpoilerLatch.astro';
+import { refId, resolveRef } from '../lib/content';
+import { ui } from '../i18n/pl';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const [books, characters, whosWho, places, battles, factions] = await Promise.all([
+  getCollection('books'),
+  getCollection('characters'),
+  getCollection('whos-who'),
+  getCollection('places'),
+  getCollection('battles'),
+  getCollection('factions'),
+]);
+
+const narrenturm = books.find((book) => book.id === 'narrenturm') ?? books[0];
+const companions = narrenturm
+  ? await Promise.all(
+      narrenturm.data.inThisBook.characters.map(async (item) => ({
+        item,
+        entry: await resolveRef(item.character, 'characters'),
+      })),
+    )
+  : [];
+
+const portraits: Record<string, { key: string; alt: string }> = {
+  reynevan: { key: 'characters/reynevan/reynevan-portrait', alt: 'Reynevan' },
+  szarlej: { key: 'characters/szarlej/szarlej-portrait', alt: 'Szarlej' },
+  'samson-miodek': { key: 'characters/samson/samson-half-body', alt: 'Samson Miodek' },
+};
+
+const counts = [
+  { n: characters.length, label: ui.home.counts.characters },
+  { n: whosWho.length, label: ui.home.counts.whosWho },
+  { n: places.length, label: ui.home.counts.places },
+  { n: battles.length, label: ui.home.counts.battles },
+  { n: factions.length, label: ui.home.counts.factions },
+];
+---
+
+<BaseLayout title={ui.siteName} description={narrenturm?.data.tagline ?? ui.disclaimer}>
+  <section class="hero" id="top" aria-labelledby="home-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">{ui.home.kicker}</p>
+        <h1 class="display" id="home-title">
+          <span>{ui.home.titleLead}</span>
+          <span>{ui.home.titleTail}</span>
+        </h1>
+        {narrenturm && <p class="lead">{narrenturm.data.tagline}</p>}
+        <p>{ui.home.fresh}</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#story">{ui.home.startStory}</a>
+          <a class="btn" href="#explore">{ui.home.exploreWorld}</a>
+        </div>
+      </div>
+      {
+        narrenturm?.data.heroMedia && (
+          <MediaFrame media={narrenturm.data.heroMedia} wide />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <SectionHead id="why-title" medal="01" label={ui.home.whyLabel} title={ui.home.whyTitle} />
+      <p class="lead">{ui.home.whyLead}</p>
+      <div class="card-grid cols-4">
+        <article class="card">
+          <h3>{ui.home.tiles.cast}</h3>
+          <p>{ui.home.tiles.castBody}</p>
+          <p class="chips">
+            {counts.map((count) => <span class="chip">{count.n} {count.label}</span>)}
+          </p>
+        </article>
+        <article class="card">
+          <h3>{ui.home.tiles.choice}</h3>
+          <p>{ui.home.tiles.choiceBody}</p>
+          <SpoilerLatch label={ui.home.tiles.demoLabel} scope="I">
+            <p>{ui.home.tiles.demoText}</p>
+          </SpoilerLatch>
+        </article>
+        <article class="card">
+          <h3>{ui.home.tiles.beside}</h3>
+          <p>{ui.home.tiles.besideBody}</p>
+        </article>
+        <article class="card">
+          <h3>{ui.home.tiles.languages}</h3>
+          <p>{ui.home.tiles.languagesBody}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="books" aria-labelledby="books-title">
+    <div class="wrap">
+      <SectionHead id="books-title" medal="02" label={ui.home.trilogyLabel} title={ui.home.trilogyTitle} />
+      <p class="lead">{ui.home.trilogyLead}</p>
+      <div class="card-grid cols-3">
+        {
+          books.map((book, index) => (
+            <article class="card">
+              {book.data.heroMedia && <MediaFrame media={book.data.heroMedia} wide />}
+              <p class="label">{ui.tome.I} · {book.data.actionSpan}</p>
+              <h3 id={`book-${index}`}>{book.data.title}</h3>
+              {book.data.englishTitle && (
+                <p>{ui.home.englishPrefix}: {book.data.englishTitle}</p>
+              )}
+              <p>{book.data.tagline}</p>
+              <p class="fine">{ui.home.published} {book.data.firstPublished}</p>
+              <a class="btn" href={`/ksiazki/${book.id}`}>{ui.home.openBook}</a>
+            </article>
+          ))
+        }
+        {
+          ui.home.forthcoming.map((book) => (
+            <article class="card">
+              <MediaFrame media={{ key: book.mediaKey, alt: book.alt }} wide />
+              <p class="label">{book.years}</p>
+              <h3>{book.title}</h3>
+              <p>{ui.home.englishPrefix}: {book.english}</p>
+              <p>{book.mood}</p>
+              <p>{book.blurb}</p>
+              <p class="fine">{book.published}</p>
+              <p class="soon-tag">{ui.soon}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    narrenturm && (
+      <section class="section" id="story" aria-labelledby="story-title">
+        <div class="wrap grid-2">
+          <div>
+            <SectionHead id="story-title" medal="03" label={ui.home.storyLabel} title={ui.home.storyTitle} />
+            <aside data-track="history">
+              <p class="label">{ui.home.historyAside}</p>
+              <Prose text={narrenturm.data.about.inRealHistory} />
+            </aside>
+          </div>
+          <div data-track="book">
+            <Prose text={narrenturm.data.about.body} drop />
+            <p class="label">{ui.home.trailLabel}</p>
+            <ol class="timeline">
+              {ui.home.trail.map((step, index) => (
+                <li>
+                  <p class="num">0{index + 1}</p>
+                  <h3 class="panel-title">{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="trio" aria-labelledby="trio-title">
+    <div class="wrap">
+      <SectionHead id="trio-title" medal="04" label={ui.home.trioLabel} title={ui.home.trioTitle} />
+      <p><a href="/postacie">{ui.home.allCharacters} →</a></p>
+      <ul class="card-grid cols-3">
+        {
+          companions.map(({ item, entry }) => {
+            const slug = refId(item.character);
+            const portrait = slug ? portraits[slug] : undefined;
+            const name =
+              entry?.collection === 'characters' ? entry.data.banner.name : (portrait?.alt ?? item.oneLiner);
+            return (
+              <li class="card">
+                <MediaFrame media={portrait ?? null} />
+                <h3>{entry ? <a href={`/postacie/${entry.id}`}>{name}</a> : name}</h3>
+                <p>{item.oneLiner}</p>
+                {entry && <a href={`/postacie/${entry.id}`}>{ui.home.meet} →</a>}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="author" aria-labelledby="author-title">
+    <div class="wrap grid-2">
+      <MediaFrame media={{ key: 'characters/sapkowski-portrait', alt: ui.home.authorPortrait }} />
+      <div>
+        <SectionHead id="author-title" medal="05" label={ui.home.authorLabel} title={ui.home.authorTitle} />
+        <p class="label">{ui.home.authorSub}</p>
+        <p>{ui.home.authorBody}</p>
+        <p class="soon-tag">{ui.home.authorPage}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="explore" aria-labelledby="explore-title">
+    <div class="wrap">
+      <SectionHead id="explore-title" medal="06" label={ui.home.exploreLabel} title={ui.home.exploreTitle} />
+      <p class="lead">{ui.home.exploreLead}</p>
+      <div class="card-grid cols-4">
+        <a class="door card" href="/postacie">
+          <p class="num">01 · {characters.length}</p>
+          <h3>{ui.nav.characters}</h3>
+          <p>{ui.home.doors.characters}</p>
+        </a>
+        <a class="door card" href="/miejsca">
+          <p class="num">02 · {places.length}</p>
+          <h3>{ui.nav.places}</h3>
+          <p>{ui.home.doors.places}</p>
+        </a>
+        <a class="door card" href="/bitwy">
+          <p class="num">03 · {battles.length}</p>
+          <h3>{ui.nav.battles}</h3>
+          <p>{ui.home.doors.battles}</p>
+        </a>
+        <a class="door card" href="/frakcje">
+          <p class="num">04 · {factions.length}</p>
+          <h3>{ui.nav.factions}</h3>
+          <p>{ui.home.doors.factions}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .card-grid {
+    margin-top: var(--panel-gap);
+  }
+
+  ul.card-grid {
+    list-style: none;
+    padding: 0;
+  }
+</style>

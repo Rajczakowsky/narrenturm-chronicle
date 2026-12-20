@@ -1,0 +1,66 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/panels.css';
+import SiteFooter from '../components/astro/SiteFooter.astro';
+import SiteHeader from '../components/astro/SiteHeader.astro';
+import { ui } from '../i18n/pl';
+
+interface Source {
+  name: string;
+  url?: string;
+  note?: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  sources?: Source[];
+}
+
+const { title, description = ui.disclaimer, sources = [] } = Astro.props;
+const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
+---
+
+<!doctype html>
+<html lang="pl" data-mode="book">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=UnifrakturMaguntia&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <SiteHeader />
+    <p class="disclaimer">{ui.disclaimer}</p>
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter sources={sources} />
+    <script>
+      const root = document.documentElement;
+      const setMode = (mode: string) => {
+        root.dataset.mode = mode;
+        document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]').forEach((button) => {
+          button.setAttribute('aria-pressed', button.dataset.modeBtn === mode ? 'true' : 'false');
+        });
+      };
+      document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]').forEach((button) => {
+        button.addEventListener('click', () => setMode(button.dataset.modeBtn ?? 'book'));
+      });
+      const menu = document.querySelector<HTMLButtonElement>('#menu');
+      const nav = document.querySelector('#nav');
+      menu?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('open') ?? false;
+        menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    </script>
+  </body>
+</html>

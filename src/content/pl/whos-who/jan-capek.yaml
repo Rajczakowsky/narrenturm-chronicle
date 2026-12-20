@@ -1,0 +1,26 @@
+name: "Jan Czapek z San"
+idline: "Hejtman polowy Sierotek · Postać historyczna · Tomy II–III"
+summary: "Jan Czapek z San był prawdziwym wodzem husyckim, jednym z przywódców Sierotek, najbardziej radykalnej armii husyckiej. W trylogii jest sojusznikiem Reynevana wśród husytów: twardym, rzeczowym żołnierzem, który wierzy w rewolucję — i w to, co mu ona dała."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Czapek pokazuje, czym jest rewolucja dla tych, którzy naprawdę ją wywalczyli. Ubogi drobny szlachcic, który poszedł na wojnę za sprawę, a skończył jako pan na zdobytym zamku, nie widzi w tym nic złego. Rewolucja, mówi, „jest po to, by się coś odmieniło. Przegranym na gorsze, wygranym na lepsze.” Nie po to robił rewolucję, żeby wracać do San, do zadupia, którego świnia omal nie obaliła, czochrając się o węgieł warowni. Jest odważny, praktyczny i twardy, jeńców trzyma dla okupu, zamiast ich palić, a na magię i na ideały, które się nie opłacają, nie ma czasu. Zamek, w którym ugaszcza Reynevana i Szarleja, wydarto panu Janowi z Michalovic; Czapek zapowiada, że zedrze stary herb i powiesi na ścianie własnego jelenia. Dla Reynevana to przyjazna twarz wśród husyckich wodzów, szczodry i dumny ze swojego nowego domu — „Na Michalovicach. Znaczy się, u mnie!” — ale nigdy bliski przyjaciel.
+  - tome: III
+    text: "Pod Lipanami, w bitwie, która złamała polowe armie husyckie, krzyczy, że wypad z taboru to pułapka, i każe zamknąć wozy; a gdy pułapka się zatrzaskuje, zjeżdża z pola z okrzykiem: „Dziś umykamy, by jutro móc bić się znowu!” Przez niego czytelnik ogląda, jak sprawa upada."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Pełna scena ucieczki z Czapkiem."
+history: |
+  Jan Czapek z San (ok. 1390 – ok. 1452) był jednym z głównych wodzów husyckich: drobnym szlachcicem spod Kolina, który doszedł do dowództwa Sierotek, armii polowej nazwanej tak po śmierci Jana Żiżki, i około 1431 roku został ich najwyższym hejtmanem. W 1433 poprowadził z polskimi sojusznikami wyprawę przeciw zakonowi krzyżackiemu, która dotarła do Bałtyku pod Gdańskiem; król Władysław II Jagiełło obdarował go za to wielbłądem. Wcześniejszy rachunek miał nierówny — klęska pod Náchodem w 1427 i katastrofalny odwrót ze Słowacji w 1431 — a później obwiniano go o Lipany.
+
+  Pod Lipanami 30 maja 1434 dowodził jazdą i wycofał się w stronę Kolina. Ten odwrót długo uważano za zdradę, choć współcześni historycy w większości to odrzucają. Ostatni raz jest poświadczony w 1452 roku.
+note: "Michalovice to prawdziwy zamek, zdobyty przez Sierotki w 1425; uczta na zamku i znajomość z Reynevanem są pomysłem Sapkowskiego. Sapkowski zachowuje odwrót do Kolina, ale najpierw każe Czapkowi nazwać wypad z taboru pułapką."
+refs:
+  - "N 22, 27"
+  - "BB 7–9, 16"
+  - "LP 22"
+related:
+  - reynevan
+  - bitwa-pod-lipanami

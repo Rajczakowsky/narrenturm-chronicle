@@ -1,0 +1,511 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import {
+  tomeSchema,
+  presenceSchema,
+  quoteSchema,
+  spoilerSchema,
+  mediaSlotSchema,
+  historyEntrySchema,
+  sourceSchema,
+  entityRefSchema,
+} from './content/_shared';
+
+/* ------------------------------------------------------------------ */
+/* Books                                                               */
+/* ------------------------------------------------------------------ */
+const bookSchema = z.object({
+  title: z.string(),
+  englishTitle: z.string().optional(),
+  tagline: z.string(),
+  firstPublished: z.number(),
+  actionSpan: z.string(), // "Od lata do grudnia 1425"
+  setting: z.string(),
+  summary: z.object({
+    polishEdition: z.string(),
+    englishEdition: z.string().optional(),
+    placeAndTime: z.string(),
+    length: z.string().optional(),
+  }),
+  about: z.object({
+    heading: z.string(),
+    body: z.string(),
+    inRealHistory: z.string(),
+  }),
+  beforeYouStart: z.array(
+    z.object({
+      title: z.string(),
+      body: z.string(),
+      sources: z.array(z.string()).optional(),
+    })
+  ),
+  plotActs: z.array(
+    z.object({
+      number: z.number(),
+      title: z.string(),
+      route: z.string(),
+      chapters: z.string(),
+      summary: z.string(),
+      historyNote: z.string().optional(),
+      spoiler: spoilerSchema.optional(),
+    })
+  ),
+  inThisBook: z.object({
+    characters: z.array(
+      z.object({
+        character: z.string(),
+        oneLiner: z.string(),
+        historical: z.enum(['fictional', 'historical', 'uncertain']),
+        alsoIn: z.array(tomeSchema).optional(),
+      })
+    ),
+    places: z.array(
+      z.object({
+        place: z.string(),
+        role: z.string(),
+        chapters: z.string().optional(),
+      })
+    ),
+    battles: z.array(
+      z.object({
+        battle: z.string(),
+        note: z.string(),
+        presence: z.string().optional(), // "Reynevan tam jest"
+      })
+    ),
+    factions: z.array(
+      z.object({
+        faction: z.string(),
+        short: z.string(),
+      })
+    ),
+  }),
+  historyInThisBook: z.array(
+    z.object({
+      topic: z.string(),
+      inBook: z.string(),
+      inHistory: z.string(),
+      interpretation: z.string(),
+    })
+  ),
+  whatKindOfBook: z.object({
+    tone: z.string(),
+    humor: z.string(),
+    themes: z.string(),
+    warnings: z.string(),
+  }),
+  nextVolume: z
+    .object({
+      book: z.string(),
+      note: z.string(),
+    })
+    .optional(),
+  heroMedia: mediaSlotSchema.optional(),
+});
+
+/* ------------------------------------------------------------------ */
+/* Characters (full pages)                                             */
+/* ------------------------------------------------------------------ */
+const characterSchema = z.object({
+  banner: z.object({
+    overline: z.string(),
+    name: z.string(),
+    otherNames: z.array(z.string()).optional(),
+    role: z.string(),
+    appearsIn: z.array(tomeSchema),
+  }),
+  whoIs: z.string(), // narrative panel
+  inShort: z.object({
+    fullName: z.string(),
+    origin: z.string(),
+    traits: z.array(z.string()),
+    occupation: z.string(),
+    firstAppearance: z.string(),
+  }),
+  quote: quoteSchema,
+  road: z.array(
+    z.object({
+      tome: tomeSchema,
+      panel: z.string(),
+      /** Optional so Tom II/III panels can put the entire gated paragraph inside `spoiler.text`. */
+      summary: z.string().optional(),
+      spoiler: spoilerSchema.optional(),
+    })
+  ),
+  /** Optional panels present on some of the 14 character pages. */
+  history: z.string().optional(),
+  booksVsHistory: z.string().optional(),
+  relations: z
+    .array(
+      z.object({
+        with: z.string(),
+        type: z.enum(['enemy', 'ally', 'complex']),
+        note: z.string(),
+        faction: z.string().optional(),
+      })
+    )
+    .optional(),
+  whatSapkowskiDoes: z.string(),
+  heroMedia: mediaSlotSchema.optional(),
+  // Backlinks: places, battles, factions that reference this character replace manual lists
+});
+
+/* ------------------------------------------------------------------ */
+/* Who's Who (minor character cards)                                   */
+/* ------------------------------------------------------------------ */
+const whosWhoSchema = z.object({
+  name: z.string(),
+  idline: z.string(), // "Hejtman polowy Sierotek · Postać historyczna · Tomy II–III"
+  summary: z.string(),
+  tomes: z.array(tomeSchema),
+  /** Per-tome narrative blocks so Tom II/III can be gated separately. */
+  books: z.array(
+    z.object({
+      tome: tomeSchema,
+      text: z.string(),
+      spoiler: spoilerSchema.optional(),
+    })
+  ),
+  history: z.string().optional(), // fictional characters may not have one
+  note: z.string().optional(),
+  refs: z.array(z.string()).optional(), // "N 22, 27 · BB 7–9, 16 · LP 22"
+  related: z.array(entityRefSchema).optional(),
+});
+
+/* ------------------------------------------------------------------ */
+/* Places                                                              */
+/* ------------------------------------------------------------------ */
+const placeSchema = z.object({
+  banner: z.object({
+    overline: z.string(),
+    name: z.string(),
+    otherNames: z.array(z.string()).optional(),
+    role: z.string(),
+    appearsIn: z.array(
+      z.object({
+        tome: tomeSchema,
+        presence: presenceSchema,
+      })
+    ),
+    label: z.string(), // "Miejsce rzeczywiste"
+    media: mediaSlotSchema.optional(),
+  }),
+  summary: z.object({
+    type: z.string(),
+    region: z.string(),
+    ruler: z.string().optional(),
+    tomes: z.string(),
+    firstAppearance: z.string(),
+    coordinates: z
+      .object({ lat: z.number(), lon: z.number() })
+      .optional(),
+    atlas: z.string(),
+  }),
+  whereLies: z.object({
+    heading: z.string(),
+    profile: z.string(),
+  }),
+  quote: quoteSchema,
+  road: z.array(
+    z.object({
+      tome: tomeSchema,
+      panel: z.string(),
+      /** Optional so later tomes can put the entire gated paragraph inside `spoiler.text`. */
+      summary: z.string().optional(),
+      spoiler: spoilerSchema.optional(),
+      sceneImage: mediaSlotSchema.optional(),
+    })
+  ),
+  whoYoullMeet: z
+    .array(
+      z.object({
+        /** Always present so unindexed names still render as plain text. */
+        name: z.string(),
+        /** Optional slug in `characters` or `whos-who`. Missing files render as `name`. */
+        character: entityRefSchema.optional(),
+        role: z.string(),
+        tomes: z.array(tomeSchema),
+        ref: z.string().optional(),
+      })
+    )
+    .optional(),
+  events: z.array(
+    z.object({
+      date: z.string(),
+      text: z.string(),
+      ref: z.string().optional(),
+      spoiler: spoilerSchema.optional(),
+    })
+  ),
+  history: z.object({
+    circa: z.string(),
+    anachronisms: z.array(z.string()),
+    timeline: z.array(historyEntrySchema),
+    today: z.string(),
+    sources: z.array(sourceSchema),
+  }),
+  booksVsHistory: z.string(),
+  whatSapkowskiDoes: z.string(),
+});
+
+/* ------------------------------------------------------------------ */
+/* Battles                                                             */
+/* ------------------------------------------------------------------ */
+const battleSchema = z.object({
+  banner: z.object({
+    date: z.string(),
+    overline: z.string(),
+    name: z.string(),
+    otherNames: z.array(z.string()).optional(),
+    role: z.string(),
+    place: z.string().optional(),
+    appearsIn: z.array(
+      z.object({
+        tome: tomeSchema,
+        presence: presenceSchema,
+      })
+    ),
+    label: z.string(),
+  }),
+  summary: z.object({
+    date: z.string(),
+    place: z.string(),
+    tome: z.string(),
+    result: z.string(),
+    heroPresence: z.string().optional(),
+    spoiler: spoilerSchema.optional(),
+  }),
+  whoFought: z.object({
+    heading: z.string(),
+    sides: z.array(
+      z.object({
+        name: z.string(),
+        commanders: z.array(z.string()),
+        strength: z.string(),
+        goal: z.string(),
+      })
+    ),
+    keyFigures: z.array(
+      z.object({
+        name: z.string(),
+        side: z.string(),
+        role: z.string(),
+        historical: z.boolean(),
+        ref: z.string().optional(),
+      })
+    ),
+  }),
+  phases: z.array(
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      diagramNote: z.string().optional(),
+    })
+  ),
+  result: z.string(),
+  inBooks: z.string(), // narrative of hero involvement
+  quote: quoteSchema,
+  whatItChanges: z.string(),
+  aftermath: z.array(
+    z.object({
+      when: z.string(),
+      text: z.string(),
+      ref: z.string().optional(),
+    })
+  ),
+  history: z.object({
+    dateAndPlace: z.string(),
+    timeline: z.array(historyEntrySchema),
+    sources: z.array(sourceSchema),
+  }),
+  booksVsHistory: z.array(
+    z.object({
+      aspect: z.string(),
+      inBooks: z.string(),
+      inHistory: z.string(),
+      verdict: z.string(),
+    })
+  ),
+  nextBattle: z.string().optional(),
+  heroMedia: mediaSlotSchema.optional(),
+});
+
+/* ------------------------------------------------------------------ */
+/* Factions                                                            */
+/* ------------------------------------------------------------------ */
+const factionSchema = z.object({
+  banner: z.object({
+    overline: z.string(),
+    name: z.string(),
+    otherNames: z.array(z.string()).optional(),
+    role: z.string(),
+    shortLine: z.string(),
+    emblem: z.string().optional(),
+    appearsIn: z.array(
+      z.object({
+        tome: tomeSchema,
+        presence: presenceSchema,
+      })
+    ),
+  }),
+  inShort: z.object({
+    leaders: z.string(),
+    bases: z.string(),
+    emblem: z.string(),
+    goal: z.string(),
+    allies: z.string(),
+    enemies: z.string(),
+    firstAppearance: z.string(),
+  }),
+  whoTheyAre: z.object({
+    heading: z.string(),
+    body: z.string(),
+  }),
+  quote: quoteSchema.optional(),
+  road: z.array(
+    z.object({
+      tome: tomeSchema,
+      panel: z.string(),
+      /** Optional so Tom II/III panels can put the entire gated paragraph inside `spoiler.text`. */
+      summary: z.string().optional(),
+      spoiler: spoilerSchema.optional(),
+    })
+  ),
+  branches: z
+    .array(
+      z.object({
+        name: z.string(),
+        description: z.string(),
+        roleInPlot: z.string(),
+      })
+    )
+    .optional(),
+  schism: z.string().optional(),
+  goalsAndMethods: z.object({
+    goals: z.array(z.string()),
+    methods: z.array(z.string()),
+    arms: z.string().optional(),
+  }),
+  whoYoullMeet: z
+    .array(
+      z.object({
+        /** Always present so unindexed names still render as plain text. */
+        name: z.string(),
+        /** Optional slug in `characters` or `whos-who`. Missing files render as `name`. */
+        person: entityRefSchema.optional(),
+        role: z.string(),
+        tomes: z.array(tomeSchema),
+      })
+    )
+    .optional(),
+  relations: z
+    .array(
+      z.object({
+        with: z.string(),
+        type: z.enum(['enemy', 'ally', 'complex']),
+        note: z.string(),
+        /** Optional faction slug. A missing file renders `with` as plain text. */
+        faction: z.string().optional(),
+      })
+    )
+    .optional(),
+  history: z.object({
+    circa: z.string(),
+    timeline: z.array(historyEntrySchema),
+    sources: z.array(sourceSchema),
+  }),
+  booksVsHistory: z.string(),
+  mythVsBook: z.string().optional(), // "MIT A KSIĄŻKA" panel present in some factions
+  whatSapkowskiDoes: z.string(),
+  heroMedia: mediaSlotSchema.optional(),
+});
+
+/* ------------------------------------------------------------------ */
+/* Future collections (lightweight, for reference alignment)           */
+/* ------------------------------------------------------------------ */
+const mapStopsSchema = z.object({
+  lat: z.number(),
+  lon: z.number(),
+  approximate: z.boolean().default(false),
+  type: z.enum(['place', 'battle', 'route-point']),
+  bookRoutes: z
+    .array(
+      z.object({
+        book: z.string(),
+        order: z.number(),
+      })
+    )
+    .optional(),
+  place: z.string().optional(),
+  battle: z.string().optional(),
+  blurb: z.string(),
+});
+
+const timelineSchema = z.object({
+  // Dual story/history tracks for 1419–1434
+  events: z.array(
+    z.object({
+      date: z.string(),
+      story: z.string().optional(),
+      history: z.string().optional(),
+      relatedPlaces: z.array(z.string()).optional(),
+      relatedBattles: z.array(z.string()).optional(),
+      spoiler: spoilerSchema.optional(),
+    })
+  ),
+});
+
+/* ------------------------------------------------------------------ */
+/* Collections (PL only for launch; EN will mirror under en/)          */
+/* ------------------------------------------------------------------ */
+const books = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/books' }),
+  schema: bookSchema,
+});
+
+const characters = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/characters' }),
+  schema: characterSchema,
+});
+
+const whosWho = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/whos-who' }),
+  schema: whosWhoSchema,
+});
+
+const places = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/places' }),
+  schema: placeSchema,
+});
+
+const battles = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/battles' }),
+  schema: battleSchema,
+});
+
+const factions = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/factions' }),
+  schema: factionSchema,
+});
+
+const mapStops = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/map-stops' }),
+  schema: mapStopsSchema,
+});
+
+const timeline = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/timeline' }),
+  schema: timelineSchema,
+});
+
+export const collections = {
+  books,
+  characters,
+  'whos-who': whosWho,
+  places,
+  battles,
+  factions,
+  'map-stops': mapStops,
+  timeline,
+};

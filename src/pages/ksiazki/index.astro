@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import SectionHead from '../../components/astro/SectionHead.astro';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const books = await getCollection('books');
+---
+
+<BaseLayout title={ui.book.indexTitle} description={ui.book.indexLead}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">{ui.nav.books}</p>
+      <h1 class="display">{ui.book.indexTitle}</h1>
+      <p class="lead">{ui.book.indexLead}</p>
+    </div>
+  </section>
+  <section class="section" id="list" aria-labelledby="books-list">
+    <div class="wrap">
+      <SectionHead id="books-list" medal="01" label={ui.home.trilogyLabel} title={ui.home.trilogyTitle} />
+      <div class="card-grid cols-3">
+        {
+          books.map((book) => (
+            <a class="card" href={`/ksiazki/${book.id}`}>
+              {book.data.heroMedia && <MediaFrame media={book.data.heroMedia} wide />}
+              <p class="label">{book.data.actionSpan}</p>
+              <h3>{book.data.title}</h3>
+              <p>{book.data.tagline}</p>
+              <p class="fine">{ui.home.published} {book.data.firstPublished}</p>
+            </a>
+          ))
+        }
+        {
+          ui.home.forthcoming.map((book) => (
+            <article class="card">
+              <MediaFrame media={{ key: book.mediaKey, alt: book.alt }} wide />
+              <p class="label">{book.years}</p>
+              <h3>{book.title}</h3>
+              <p>{book.blurb}</p>
+              <p class="soon-tag">{ui.soon}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

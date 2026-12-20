@@ -1,0 +1,133 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import EntryLink from '../../components/astro/EntryLink.astro';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import Prose from '../../components/astro/Prose.astro';
+import Quote from '../../components/astro/Quote.astro';
+import RoadList from '../../components/astro/RoadList.astro';
+import SectionHead from '../../components/astro/SectionHead.astro';
+import SectionIndex from '../../components/astro/SectionIndex.astro';
+import { backlinks } from '../../lib/content';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const characters = await getCollection('characters');
+  return characters.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'characters'>;
+}
+
+const { entry } = Astro.props;
+const person = entry.data;
+const related = await backlinks(entry.id);
+const short = person.inShort;
+
+const sections = [
+  { id: 'profile', label: ui.character.profile },
+  { id: 'journey', label: ui.character.road },
+  { id: 'sapkowski', label: ui.character.sapkowski },
+  ...(related.length ? [{ id: 'people', label: ui.character.related }] : []),
+];
+---
+
+<BaseLayout title={person.banner.name} description={person.banner.role}>
+  <section class="hero" aria-labelledby="person-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">{person.banner.overline}</p>
+        <h1 class="display" id="person-title">{person.banner.name}</h1>
+        <p class="lead">{person.banner.role}</p>
+        {person.banner.otherNames && <p class="fine">{person.banner.otherNames.join(' · ')}</p>}
+        <ul class="chips" aria-label={ui.character.appearsIn}>
+          {person.banner.appearsIn.map((tome) => <li>{ui.tome[tome]}</li>)}
+        </ul>
+      </div>
+      {person.heroMedia && <MediaFrame media={person.heroMedia} />}
+    </div>
+  </section>
+
+  <SectionIndex items={sections} />
+
+  <section class="section" id="profile">
+    <div class="wrap grid-2">
+      <div data-track="book">
+        <SectionHead medal="01" label={ui.character.profile} title={person.banner.name} />
+        <Prose text={person.whoIs} drop />
+      </div>
+      <aside class="panel">
+        <h2 class="panel-title">{ui.character.inShort}</h2>
+        <dl class="meta">
+          <div><dt>{ui.character.fullName}</dt><dd>{short.fullName}</dd></div>
+          <div><dt>{ui.character.origin}</dt><dd>{short.origin}</dd></div>
+          <div><dt>{ui.character.occupation}</dt><dd>{short.occupation}</dd></div>
+          <div><dt>{ui.character.firstAppearance}</dt><dd>{short.firstAppearance}</dd></div>
+          <div>
+            <dt>{ui.character.traits}</dt>
+            <dd>{short.traits.join(', ')}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-label={person.quote.speaker ?? person.banner.name}>
+    <div class="wrap">
+      <Quote text={person.quote.text} speaker={person.quote.speaker} cite={person.quote.ref} />
+    </div>
+  </section>
+
+  <section class="section" id="journey">
+    <div class="wrap">
+      <SectionHead medal="02" label={ui.character.road} title={ui.character.road} />
+      <div data-track="book">
+        <RoadList tomes={person.road} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sapkowski" data-track="book">
+    <div class="wrap">
+      <SectionHead medal="03" label={ui.character.sapkowski} title={ui.character.sapkowski} />
+      <Prose text={person.whatSapkowskiDoes} />
+    </div>
+  </section>
+
+  {
+    person.history && (
+      <section class="section" id="historia" data-track="history">
+        <div class="wrap">
+          <SectionHead medal="04" label={ui.place.history} title={ui.place.history} />
+          <Prose text={person.history} />
+          {person.booksVsHistory && <Prose text={person.booksVsHistory} />}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <section class="section" id="people">
+        <div class="wrap">
+          <SectionHead medal="05" label={ui.character.related} title={ui.character.related} />
+          <ul class="index-list">
+            {related.map((item) => (
+              <li>
+                <EntryLink entry={item} fallback={item.id} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .index-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+</style>

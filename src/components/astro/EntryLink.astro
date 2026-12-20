@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entryHref, entryTitle, type CollectionName } from '../../lib/content';
+
+interface Props {
+  entry: CollectionEntry<CollectionName> | null;
+  fallback: string;
+}
+
+const { entry, fallback } = Astro.props;
+---
+
+{entry ? <a href={entryHref(entry)}>{entryTitle(entry)}</a> : <span>{fallback}</span>}

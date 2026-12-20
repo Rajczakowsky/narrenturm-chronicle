@@ -1,0 +1,21 @@
+---
+interface Props {
+  text: string;
+  speaker?: string;
+  cite?: string;
+}
+
+const { text, speaker, cite } = Astro.props;
+---
+
+<blockquote class="pull">
+  <p>{text}</p>
+  {
+    (speaker || cite) && (
+      <footer>
+        {speaker && <span>{speaker}</span>}
+        {cite && <cite>{cite}</cite>}
+      </footer>
+    )
+  }
+</blockquote>

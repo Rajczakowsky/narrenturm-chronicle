@@ -1,0 +1,162 @@
+banner:
+  overline: "Instytucja Kościoła katolickiego i Trybunał Inkwizycji · Śląsk"
+  name: "Kościół i Inkwizycja"
+  otherNames:
+    - "Święte Oficjum"
+    - "Curia"
+    - "Sanctum Officium"
+  role: "Główna instytucja wyznaniowo-polityczna oraz trybunał ścigający herezję i chroniący feudalny porządek."
+  shortLine: "Ostoja dogmatu, potęgi feudalnej i walki z kacerstwem."
+  emblem: "Czarno-białe habity dominikańskie oraz szaty pontyfikalne."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Biskup Konrad z Oleśnicy, inkwizytor Grzegorz Hejncze, biskup Zbigniew Oleśnicki."
+  bases: "Ostrów Tumski we Wrocławiu, zamek w Nysie."
+  emblem: "Czarno-białe habity dominikańskie oraz szaty pontyfikalne."
+  goal: "Obrona katolickiego dogmatu, utrzymanie dóbr kościelnych i bezwzględne tępienie husytyzmu."
+  allies: "Książęta katoliccy, Liga Zygmunta Luksemburskiego."
+  enemies: "Husyci, bracia i siostry wolnego ducha, begardzi, apostaci."
+  firstAppearance: "Tom I, rozdz. 1 (wspomniani), Tom I, rozdz. 2 (na scenie)."
+
+whoTheyAre:
+  heading: "Bicz na kacerzy i filar stanowego ładu."
+  body: |
+    Struktura władzy kościelnej i sądownictwa wyznaniowego na Śląsku w powieści.
+
+    Kościół i Inkwizycja stanowią w trylogii najpotężniejszą polityczno-religijną siłę Śląska, łączącą najwyższą władzę duchowną i świecką. Na czele śląskiego Kościoła stoi książę-biskup wrocławski Konrad z Oleśnicy, sprawujący zarazem funkcję namiestnika króla Zygmunta Luksemburskiego. Osobny aparat stanowi Święte Oficjum, reprezentowane przez papieskiego inkwizytora Grzegorza Hejnczego, powołane do tropienia prądów kacerskich i eliminowania szpiegów.
+
+    Instytucja ta postrzega ruch husycki nie tylko jako śmiertelne zagrożenie dla czystości wiary i sakramentów, ale przede wszystkim jako zamach na posiadane dobra ziemskie, dziesięciny i feudalny porządek polityczny. W powieści wizerunek Kościoła jest złożony – od pragmatycznych ordynariuszy i cynicznych polityków, przez fanatycznych sędziów, po intelektualistów i umiarkowanych kanoników.
+
+    W dalszych tomach Trylogii Kościół i Inkwizycja stają się głównym organizatorem zbrojnego oporu przeciw najazdom husyckim, a aparat śledczy prowadzi skomplikowane dochodzenia wywiadowcze na terenie całego Śląska.
+
+quote:
+  text: "W tym tłumie są pewnie jacyś niewinni, może i dobrzy katolicy. Ale Bóg rozpozna swoje owieczki."
+  speaker: "Biskup Konrad z Oleśnicy, w myślach"
+  ref: "Narrenturm, rozdz. 27"
+
+road:
+  - tome: I
+    panel: "Kościół i Inkwizycja ścigają grzech cudzołóstwa i podejrzane księgi."
+    summary: "Ksiądz Jakub Gall oraz kanonik Otto Beess analizują zarzuty wobec Reynevana po jego ucieczce z Oleśnicy. Inkwizytor papieski Grzegorz Hejncze prowadzi przesłuchania na wrocławskim ratuszu, śledząc tajemnicze morderstwa kupców. Biskup Konrad radzi w stodole pod Dębowcem z legatem Orsinim i biskupem Zbigniewem Oleśnickim o zbrojnej krucjacie przeciw kacerzom."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "W finale tomu Inkwizycja więzi Reynevana i Szarleja w Narrenturmie pod Frankensteinem, gdzie inkwizytor Hejncze próbuje zwerbować medyka na szpiega, nim wieża zostanie wysadzona w powietrze."
+  - tome: II
+    panel: "W tomie II Kościół staje się organizatorem zbrojnej obrony Śląska."
+    # No public summary — the whole paragraph is gated
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Biskup Konrad z Oleśnicy rywalizuje z papieskim inkwizytorem Grzegorzem Hejncze o kontrolę nad sądownictwem wyznaniowym i organizuje pokazy palenia skazańców na wrocławskim podwalu. W marcu 1428 r. biskup osobiście dowodzi armią feudalną w przegranej bitwie na Mnisiej Łące pod Nysą. Biskup wydaje też surowe tajne instrukcje dotyczące więźniów politycznych."
+  - tome: III
+    panel: "W tomie III Inkwizycja i kapituła rzucają klątwy i prowadzą tajną dyplomację."
+    # No public summary — the whole paragraph is gated
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Biskup Konrad uroczyście rzuca klątwę wieczystą na Reynevana w katedrze wrocławskiej oraz rozwiązuje konwent klarysek. Inkwizytor Grzegorz Hejncze łączy siły z Urbanem Hornem, by zniszczyć gniazdo rozbójników na zamku Sensenberg. Biskup Konrad prowadzi w tajemnicy rokowania z biskupem krakowskim Oleśnickim, a w finale mianuje Birkarta von Grellenort zarządcą Śląska."
+
+branches:
+  - name: "Inkwizycja papieska (Święte Oficjum)"
+    description: "Kierowana przez wrocławskiego przeora dominikanów Grzegorza Hejncze; działa na mocy delegacji apostolskiej, kładąc nacisk na dowody procesowe i przesłuchania formalne."
+    roleInPlot: "Prowadzi dochodzenia śledcze i rywalizuje z inkwizycją biskupią."
+  - name: "Inkwizycja biskupia i Kuria wrocławska"
+    description: "Podporządkowana bezpośrednio biskupowi Konradowi z Oleśnicy; stosuje metody bezwzględne, egzekucje pokazowe i tajne akcje dywersyjne."
+    roleInPlot: "Stanowi narzędzie polityczne i militarne biskupa w walce o władzę."
+
+goalsAndMethods:
+  goals:
+    - "Utrzymanie jedności wyznaniowej oraz dóbr ziemskich Kościoła katolickiego."
+    - "Fizyczna likwidacja ruchu husyckiego i tłumienie wszelkich prądów reformatorskich."
+    - "Zapewnienie politycznej dominacji Episkopatu Śląskiego i namiestnika królewskiego."
+  methods:
+    - "Przesłuchania procesowe, tortury oraz egzekucje na stosie skazanych za kontumację."
+    - "Wyklęcie z Kościoła, anatemowanie oraz edykty banicyjne."
+    - "Tajne operacje dywersyjne, prowokacje oraz zbrojne rejzy na włości husyckie."
+  arms: "Białe habity dominikańskie, komże kapitulne, szaty pontyfikalne oraz wojska pancerne i poczety biskupie."
+
+whoYoullMeet:
+  - name: "Konrad z Oleśnicy"
+    person: konrad-z-olesnicy
+    role: "książę-biskup wrocławski i landeshauptmann Śląska"
+    tomes: [I, II, III]
+  - name: "Grzegorz Hejncze"
+    person: grzegorz-hejncze
+    role: "papieski inkwizytor i przeor dominikanów"
+    tomes: [I, II, III]
+  - name: "Zbigniew Oleśnicki"
+    person: zbigniew-olesnicki
+    role: "biskup krakowski i kierownik polityki polskiej"
+    tomes: [I, III]
+  - name: "Otto Beess"
+    person: otto-beess
+    role: "kanonik i prepozyt kapituły wrocławskiej"
+    tomes: [I, II, III]
+  - name: "Jakub Gall"
+    person: jakub-gall
+    role: "proboszcz oleśnicki i sekretarz biskupi"
+    tomes: [I]
+  - name: "Łukasz Bożyczko"
+    # no person reference — minor figure without a dedicated file
+    role: "diakon i pomocnik inkwizytora Hejnczego"
+    tomes: [III]
+  - name: "Birkart von Grellenort"
+    person: birkart-von-grellenort
+    role: "biskupi zaufany i zausznik"
+    tomes: [I, II, III]
+
+relations:
+  - with: "Husyci"
+    type: enemy
+    note: "śmiertelny wróg doktrynalny i militarny ścigany ogniem"
+    faction: husyci
+  - with: "Liga Zygmunta"
+    type: ally
+    note: "wspólny obóz polityczno-wojskowy broniący katolicyzmu"
+  - with: "Czarni Jeźdźcy"
+    type: ally
+    note: "tajne biskupie narzędzie do specjalnych zadań"
+  - with: "Książęta śląscy"
+    type: complex
+    note: "koalicja obronna, w której biskup wymusza uległość"
+
+history:
+  circa: |
+    Około 1425: Kościół katolicki na Śląsku tworzy zorganizowaną, bogatą i wpływową strukturę diecezjalną z centrum administracyjnym na Ostrówku we Wrocławiu. Biskup Konrad z Oleśnicy skupia w swoich rękach pełnię władzy kościelnej oraz wojskowej jako namiestnik królewski. Episkopat śląski dąży do bezwzględnego zdławienia prądów reformatorskich Wiklefa i Husa, rozbudowując aparat sądowniczy oraz mobilizując stan rycerski do obrony wiary.
+  timeline:
+    - year: "1417"
+      text: "Konrad z Oleśnicy zostaje biskupem wrocławskim."
+    - year: "1420"
+      text: "Wyrok wrocławski króla Zygmunta potępia husytów."
+    - year: "1421"
+      text: "Powołanie trybunału inkwizycyjnego dla diecezji wrocławskiej."
+    - year: "1428"
+      text: "Bitwa pod Nysą i najazd husycki na dobra biskupie."
+      spoilerScope: II
+    - year: "1433"
+      text: "Udział delegacji śląskiej na soborze w Bazylei."
+      spoilerScope: III
+    - year: "1447"
+      text: "Śmierć biskupa Konrada z Oleśnicy na zamku w Jelczu."
+  sources:
+    - name: "Encyklopedia PWN — Konrad z Oleśnicy"
+      url: "https://www.encyklopedia.pwn.pl"
+    - name: "K. Dola, Dzieje Kościoła na Śląsku"
+      note: "Opole 1996"
+
+booksVsHistory: |
+  Powieść wiernie odtwarza historyczne postacie biskupa Konrada z Oleśnicy oraz inkwizytora Grzegorza Hejnczego, oddając realiom dziejowym autentyczny antagonizm między politycznymi dążeniami śląskiego episkopatu a papieską Inkwizycją Apostolską. Pisarz trafnie osadza wydarzenia powieściowe na terytorium Śląska i Czech na tle skomplikowanej polityki dyplomatycznej monarchii Luksemburgów oraz edyktów soborowych. Głównym elementem literackiej fikcji w powieści pozostaje natomiast tajny wywiad biskupczy oraz uwikłanie bohaterów w dramatyczne pościgi wojsk.
+
+mythVsBook: |
+  Popularnym błędem jest postrzeganie XV-wiecznej Inkwizycji na Śląsku jako jednolitej i wszechmocnej machiny. W powieści wyraźnie pokazano podział na legalistyczną inkwizycję papieską Hejnczego oraz samowolną, polityczną inkwizycję biskupią Konrada.
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski wspaniale ukazuje instytucjonalne tło XV-wiecznego Kościoła katolickiego, pokazując głęboki rozłam między nauką Ewangelii a pragmatycznym dążeniem do utrzymania posiadanych dóbr ziemskich, prebend i wpływów politycznych. Jednocześnie autor unika jednowymiarowego paszkwilu – postacie takie jak kanonik Otto Beess czy inkwizytor Grzegorz Hejncze to wykształceni realiści i pragmatycy, którzy potrafią chłodno i trzeźwo oceniać sytuację polityczną oraz konsekwencje religijnego fanatyzmu.

@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
+import SectionHead from '../../components/astro/SectionHead.astro';
+import { ui } from '../../i18n/pl';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const characters = await getCollection('characters');
+---
+
+<BaseLayout title={ui.character.indexTitle} description={ui.character.indexLead}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">{ui.nav.characters}</p>
+      <h1 class="display">{ui.character.indexTitle}</h1>
+      <p class="lead">{ui.character.indexLead}</p>
+    </div>
+  </section>
+
+  <section class="section" id="index" aria-labelledby="cast-title">
+    <div class="wrap">
+      <SectionHead id="cast-title" medal="01" label={ui.character.indexTitle} title={ui.character.indexTitle} />
+      <ol class="index-list">
+        {
+          characters.map((character, index) => (
+            <li>
+              <a href={`#${character.id}`}>
+                <span class="num">{String(index + 1).padStart(2, '0')}</span>
+                <span>
+                  <strong>{character.data.banner.name}</strong>
+                  <br />
+                  {character.data.banner.role}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="whos-who">
+    <div class="wrap panel">
+      <p class="label">{ui.nav.whosWho}</p>
+      <p>{ui.character.whosWhoBand}</p>
+      <a class="btn" href="/kto-jest-kim">{ui.character.openWhosWho}</a>
+    </div>
+  </section>
+
+  <section class="section" id="circle">
+    <div class="wrap card-grid cols-3">
+      {
+        characters.map((character) => (
+          <a class="card" id={character.id} href={`/postacie/${character.id}`}>
+            {character.data.heroMedia && <MediaFrame media={character.data.heroMedia} />}
+            <p class="label">{character.data.banner.overline}</p>
+            <h2 class="panel-title">{character.data.banner.name}</h2>
+            <p>{character.data.banner.role}</p>
+            <ul class="chips">
+              {character.data.banner.appearsIn.map((tome) => (
+                <li>{ui.tome[tome]}</li>
+              ))}
+            </ul>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

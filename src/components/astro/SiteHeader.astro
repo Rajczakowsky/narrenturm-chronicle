@@ -1,0 +1,60 @@
+---
+import { ui } from '../../i18n/pl';
+
+const pathname = Astro.url.pathname;
+
+const items: { href: string; label: string; also?: string[]; sub?: { href: string; label: string } }[] = [
+  { href: '/ksiazki', label: ui.nav.books },
+  {
+    href: '/postacie',
+    label: ui.nav.characters,
+    sub: { href: '/kto-jest-kim', label: ui.nav.whosWho },
+  },
+  { href: '/miejsca', label: ui.nav.places },
+  { href: '/bitwy', label: ui.nav.battles },
+  { href: '/frakcje', label: ui.nav.factions },
+];
+
+function current(href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="site">
+  <div class="wrap hdr">
+    <a class="brand" href="/">{ui.siteName}</a>
+    <nav class="primary" id="nav" aria-label={ui.nav.label}>
+      <ul>
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+              {item.sub && (
+                <a class="sub" href={item.sub.href} aria-current={current(item.sub.href) ? 'page' : undefined}>
+                  {item.sub.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+        <li><span class="soon-tag">{ui.nav.map}</span></li>
+        <li><span class="soon-tag">{ui.nav.author}</span></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label={ui.mode.group}>
+        <button type="button" data-mode-btn="book" aria-pressed="true">{ui.mode.book}</button>
+        <button type="button" data-mode-btn="history" aria-pressed="false">{ui.mode.history}</button>
+      </div>
+      <div class="seg" role="group" aria-label={ui.lang.group}>
+        <button type="button" aria-pressed="true">{ui.lang.pl}</button>
+        <button type="button" disabled title={ui.lang.enSoon}>{ui.lang.en}</button>
+      </div>
+      <button type="button" class="menu-btn" id="menu" aria-expanded="false" aria-controls="nav">
+        {ui.menu}
+      </button>
+    </div>
+  </div>
+</header>

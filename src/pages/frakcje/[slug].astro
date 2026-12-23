@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import CastStrip from '../../components/astro/CastStrip.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
 import SectionHead from '../../components/astro/SectionHead.astro';
@@ -8,7 +9,7 @@ import SlideRail from '../../components/astro/SlideRail.astro';
 import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { entryHref, entryTitle, resolveRef } from '../../lib/content';
+import { entryHref, entryTitle, refId, resolveRef } from '../../lib/content';
 import { characterMedia, factionMedia } from '../../lib/media';
 
 export async function getStaticPaths() {
@@ -47,11 +48,16 @@ const armsMedia = {
 const people = await Promise.all(
   (faction.whoYoullMeet ?? []).map(async (person) => {
     const linked = person.person ? await resolveRef(person.person, ['characters', 'whos-who']) : null;
-    const portrait =
-      linked?.collection === 'characters'
-        ? { key: characterMedia(linked.id, 'portrait'), alt: entryTitle(linked) }
-        : null;
-    return { person, linked, portrait };
+    const name = linked ? entryTitle(linked) : person.name;
+    const personId = person.person ? refId(person.person) : null;
+    const key = person.portrait ?? (personId ? characterMedia(personId, 'portrait') : undefined);
+    return {
+      name,
+      role: person.role,
+      tomes: person.tomes,
+      href: linked ? entryHref(linked) : undefined,
+      media: key ? { key, alt: name } : null,
+    };
   }),
 );
 const relations = await Promise.all(
@@ -379,54 +385,14 @@ const sections = [
     </div>
   </section>
 
-  {
-    people.length > 0 && (
-      <section class="people band" id="people" aria-labelledby="people-title">
-        <div class="wrap people-head">
-          <div class="secthead">
-            <div>
-              <p class="label">{ui.faction.people}</p>
-              <hr class="rule" />
-              <h2 class="big" id="people-title">{ui.faction.people}</h2>
-            </div>
-          </div>
-          <div class="arrows">
-            <button type="button" id="people-prev" aria-label={ui.character.previousPerson}>
-              ←
-            </button>
-            <button type="button" id="people-next" aria-label={ui.character.nextPerson}>
-              →
-            </button>
-          </div>
-        </div>
-        <ul class="strip-h" id="people-strip" tabindex="0" aria-label={ui.character.stripLabel}>
-          {people.map(({ person, linked, portrait }) => {
-            const name = linked ? entryTitle(linked) : person.name;
-            const href = linked ? entryHref(linked) : undefined;
-            const card = (
-              <>
-                {portrait && <MediaFrame media={portrait} />}
-                <div class="pc-t">
-                  <div class="chips" aria-label={ui.faction.appearsIn}>
-                    {person.tomes.map((tome) => (
-                      <span class="chip">{ui.tome[tome]}</span>
-                    ))}
-                  </div>
-                  <h3>{name}</h3>
-                  <p>{person.role}</p>
-                </div>
-              </>
-            );
-            return (
-              <li class="pcard">
-                {href ? <a href={href}>{card}</a> : <div class="pc-nolink">{card}</div>}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    )
-  }
+  <CastStrip
+    id="people"
+    titleId="people-title"
+    label={ui.faction.people}
+    title={ui.faction.people}
+    regionLabel={ui.faction.peopleStrip}
+    cards={people}
+  />
 
   {
     relations.length > 0 && (
@@ -535,38 +501,6 @@ const sections = [
           }
         });
       });
-
-      var strip = document.getElementById('people-strip');
-      var prev = document.getElementById('people-prev');
-      var next = document.getElementById('people-next');
-      if (!strip || !prev || !next) return;
-      function step() {
-        var card = strip.querySelector('.pcard');
-        return card ? card.getBoundingClientRect().width + 24 : 280;
-      }
-      function update() {
-        prev.disabled = strip.scrollLeft < 4;
-        next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
-      }
-      prev.addEventListener('click', function () {
-        strip.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
-      });
-      next.addEventListener('click', function () {
-        strip.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
-      });
-      strip.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      strip.addEventListener('keydown', function (event) {
-        if (event.key === 'ArrowRight') {
-          next.click();
-          event.preventDefault();
-        }
-        if (event.key === 'ArrowLeft') {
-          prev.click();
-          event.preventDefault();
-        }
-      });
-      update();
     })();
   </script>
 </BaseLayout>

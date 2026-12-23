@@ -862,7 +862,7 @@ html.js .reveal.d3 {
 
   .book:hover .strip .frame img,
   .thumbs .frame:hover img,
-  .pcard a:hover .frame img {
+  .ccard a:hover .frame img {
     transform: none;
   }
 }
@@ -1652,6 +1652,14 @@ html.js .reveal.d3 {
   font-size: var(--type-title-sm);
 }
 
+.people.cast {
+  padding-bottom: calc(var(--section-space) * 0.8);
+}
+
+.people.cast .big {
+  font-size: var(--type-title-place);
+}
+
 .people-head {
   display: flex;
   flex-wrap: wrap;
@@ -1691,9 +1699,9 @@ html.js .reveal.d3 {
   cursor: default;
 }
 
-.strip-h {
+.cstrip {
   display: flex;
-  gap: var(--panel-gap);
+  gap: var(--panel-stack-gap);
   margin: 0;
   padding: 0 max(var(--page-gutter), calc((100vw - var(--content-width)) / 2)) 1.5rem;
   overflow-x: auto;
@@ -1704,64 +1712,109 @@ html.js .reveal.d3 {
   scrollbar-color: var(--accent-gold-dim) transparent;
 }
 
-.pcard {
-  flex: 0 0 clamp(16rem, 26vw, 21rem);
+.ccard {
+  flex: 0 0 clamp(12.5rem, 19vw, 15.625rem);
   scroll-snap-align: start;
 }
 
-.pcard a,
-.pcard .pc-nolink {
+.ccard a,
+.ccard .cc-nolink {
   display: block;
-  height: 100%;
-  color: inherit;
+  color: var(--ink-cream);
   text-decoration: none;
 }
 
-.pcard .frame {
-  aspect-ratio: 3 / 4;
-  border-color: var(--accent-gold-dim);
-  background: var(--surface-frame);
-  box-shadow: none;
-}
-
-.pcard .frame::after {
-  content: "";
+.ccard .vig {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 50%, transparent), transparent 40%);
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 45%, color-mix(in srgb, var(--surface-deep) 75%, transparent) 100%),
+    linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 60%, transparent), transparent 35%);
 }
 
-.pcard .frame img {
-  object-position: 50% 18%;
-  transition: transform 1s;
+.ccard .sil {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 78%;
+  height: 78%;
+  transform: translateX(-50%);
+  opacity: 0.9;
+  background:
+    radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--ink-faint) 42%, var(--surface-glow)) 0 17%, transparent 18%),
+    radial-gradient(ellipse 50% 42% at 50% 100%, color-mix(in srgb, var(--ink-faint) 42%, var(--surface-glow)) 0 98%, transparent 100%);
 }
 
-.pcard a:hover .frame img {
+.ccard .frame.is-empty .sil,
+.ccard .frame:has(img.missing) .sil {
+  display: block;
+}
+
+.ccard .frame img {
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ccard a:is(:hover, :focus-visible) .frame img {
   transform: scale(1.05);
 }
 
-.pc-t {
-  padding: 1.4rem 0.2rem 0;
+.ccard a:is(:hover, :focus-visible) .frame {
+  border-color: var(--accent-gold);
+  box-shadow:
+    inset 0 0 0 4px color-mix(in srgb, var(--surface-base) 90%, transparent),
+    inset 0 0 0 5px var(--border-hairline-soft),
+    0 0 0 1px var(--accent-gold),
+    0 8px 28px color-mix(in srgb, var(--accent-gold) 32%, transparent);
 }
 
-.pc-t h3 {
-  margin: 0 0 0.5rem;
+.cc-t {
+  padding: 1rem 0.2rem 0;
+}
+
+.cc-t h3 {
+  margin: 0 0 0.35rem;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: calc(var(--type-body) * 1.5);
-  line-height: 1.15;
+  font-size: calc(var(--type-body) * 1.16);
+  line-height: 1.1;
   color: var(--ink-cream);
 }
 
-.pc-t p {
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.45;
-  color: var(--ink-muted);
+.cc-t .life {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: var(--type-caption);
+  font-style: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
 }
 
-.pcard a:hover h3 {
+.cc-t .role {
+  margin: 0;
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-faint);
+}
+
+.ccard a:is(:hover, :focus-visible) .role {
+  color: var(--ink-primary);
+}
+
+.whotag {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--font-heading);
+  font-size: var(--type-caption);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.ccard a:is(:hover, :focus-visible) .whotag {
   color: var(--accent-gold-bright);
 }
 
@@ -1888,6 +1941,14 @@ html.js .reveal.d3 {
 
 @media (max-width: 560px) {
   .cue {
+    display: none;
+  }
+
+  .ccard {
+    flex-basis: 62vw;
+  }
+
+  .people.cast .arrows {
     display: none;
   }
 

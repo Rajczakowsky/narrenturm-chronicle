@@ -419,6 +419,8 @@ const factionSchema = z.object({
         name: z.string(),
         /** Optional slug in `characters` or `whos-who`. Missing files render as `name`. */
         person: entityRefSchema.optional(),
+        /** Logical portrait key when the painting is not filed under the person slug. */
+        portrait: z.string().optional(),
         role: z.string(),
         tomes: z.array(tomeSchema),
       })

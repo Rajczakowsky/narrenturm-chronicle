@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
+import CastStrip from "../../components/astro/CastStrip.astro";
 import MediaFrame from "../../components/astro/MediaFrame.astro";
 import Prose from "../../components/astro/Prose.astro";
 import SpoilerLatch from "../../components/astro/SpoilerLatch.astro";
@@ -380,65 +381,19 @@ const following =
     </section>
   )}
 
-  {people.length > 0 && (
-    <section class="people band" id="people" aria-labelledby="people-title">
-      <div class="wrap people-head">
-        <div class="secthead">
-          <div>
-            <p class="label">{ui.character.related}</p>
-            <hr class="rule" />
-            <h2 class="big" id="people-title">
-              {ui.character.around}
-            </h2>
-          </div>
-        </div>
-        <div class="arrows">
-          <button
-            type="button"
-            id="people-prev"
-            aria-label={ui.character.previousPerson}
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            id="people-next"
-            aria-label={ui.character.nextPerson}
-          >
-            →
-          </button>
-        </div>
-      </div>
-      <ul
-        class="strip-h"
-        id="people-strip"
-        tabindex="0"
-        aria-label={ui.character.stripLabel}
-      >
-        {people.map((item) => (
-          <li class="pcard">
-            {item.href ? (
-              <a href={item.href}>
-                <MediaFrame media={item.media} />
-                <div class="pc-t">
-                  <h3>{item.name}</h3>
-                  <p>{item.note}</p>
-                </div>
-              </a>
-            ) : (
-              <div class="pc-nolink">
-                <MediaFrame media={item.media} />
-                <div class="pc-t">
-                  <h3>{item.name}</h3>
-                  <p>{item.note}</p>
-                </div>
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  <CastStrip
+    id="people"
+    titleId="people-title"
+    label={ui.character.related}
+    title={ui.character.around}
+    regionLabel={ui.character.stripLabel}
+    cards={people.map((item) => ({
+      name: item.name,
+      role: item.note,
+      href: item.href,
+      media: item.media,
+    }))}
+  />
 
   <nav class="char-close" aria-label={ui.character.pager}>
     <div class="wrap pn">
@@ -504,39 +459,6 @@ const following =
           }
         });
       });
-
-      var strip = document.getElementById("people-strip");
-      var prev = document.getElementById("people-prev");
-      var next = document.getElementById("people-next");
-      if (!strip || !prev || !next) return;
-      function step() {
-        var card = strip.querySelector(".pcard");
-        return card ? card.getBoundingClientRect().width + 24 : 280;
-      }
-      function update() {
-        prev.disabled = strip.scrollLeft < 4;
-        next.disabled =
-          strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
-      }
-      prev.addEventListener("click", function () {
-        strip.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" });
-      });
-      next.addEventListener("click", function () {
-        strip.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" });
-      });
-      strip.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      strip.addEventListener("keydown", function (event) {
-        if (event.key === "ArrowRight") {
-          next.click();
-          event.preventDefault();
-        }
-        if (event.key === "ArrowLeft") {
-          prev.click();
-          event.preventDefault();
-        }
-      });
-      update();
     })();
   </script>
 </BaseLayout>

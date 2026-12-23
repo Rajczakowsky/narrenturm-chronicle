@@ -1,0 +1,145 @@
+---
+import { ui } from '../../i18n/pl';
+import { resolveMediaSrc } from '../../lib/media';
+
+interface Card {
+  name: string;
+  role: string;
+  tomes?: readonly ('I' | 'II' | 'III')[];
+  href?: string;
+  media?: { key: string; alt: string } | null;
+}
+
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  titleId?: string;
+  regionLabel: string;
+  cards: Card[];
+}
+
+const { id, label, title, regionLabel, cards } = Astro.props;
+const titleId = Astro.props.titleId ?? `${id}-title`;
+const tomes = ['I', 'II', 'III'] as const;
+
+function tomeLife(values?: readonly string[]): string {
+  if (!values?.length) return '';
+  const present = tomes.filter((tome) => values.includes(tome));
+  if (present.length === 0) return '';
+  const indexes = present.map((tome) => tomes.indexOf(tome));
+  const contiguous = indexes.every((value, index) => index === 0 || value === indexes[index - 1] + 1);
+  if (present.length > 1 && contiguous) return `${present[0]}–${present[present.length - 1]}`;
+  return present.join(', ');
+}
+---
+
+{
+  cards.length > 0 && (
+    <section class="people cast band" id={id} data-cast aria-labelledby={titleId}>
+      <div class="wrap people-head">
+        <div class="secthead">
+          <div>
+            <p class="label">{label}</p>
+            <hr class="rule" />
+            <h2 class="big" id={titleId}>
+              {title}
+            </h2>
+          </div>
+        </div>
+        <div class="arrows">
+          <button type="button" data-cast-prev aria-label={ui.character.previousPerson}>
+            ←
+          </button>
+          <button type="button" data-cast-next aria-label={ui.character.nextPerson}>
+            →
+          </button>
+        </div>
+      </div>
+      <ul class="cstrip" data-cast-scroller tabindex="0" aria-label={regionLabel}>
+        {cards.map((card) => {
+          const src = card.media ? resolveMediaSrc(card.media.key) : null;
+          const life = tomeLife(card.tomes);
+          const body = (
+            <>
+              <div class:list={['frame', { 'is-empty': !src }]}>
+                {src && card.media && (
+                  <img
+                    src={src}
+                    alt={card.media.alt}
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.classList.add('missing')"
+                  />
+                )}
+                <span class="sil" aria-hidden="true"></span>
+                <span class="vig" aria-hidden="true"></span>
+              </div>
+              <div class="cc-t">
+                {life && <p class="life">{life}</p>}
+                <h3>{card.name}</h3>
+                <p class="role">{card.role}</p>
+                {card.href && (
+                  <span class="whotag">
+                    {ui.character.openPerson} <span aria-hidden="true">→</span>
+                  </span>
+                )}
+              </div>
+            </>
+          );
+          return (
+            <li class="ccard">
+              {card.href ? <a href={card.href}>{body}</a> : <div class="cc-nolink">{body}</div>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )
+}
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-cast]').forEach((root) => {
+    if (root.dataset.castReady === 'true') return;
+    root.dataset.castReady = 'true';
+
+    const scroller = root.querySelector<HTMLElement>('[data-cast-scroller]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-cast-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-cast-next]');
+    if (!scroller || !prev || !next) return;
+
+    const step = () => {
+      const card = scroller.querySelector('li');
+      if (!card) return 240;
+      const gap = Number.parseFloat(getComputedStyle(scroller).columnGap || '0') || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const update = () => {
+      prev.disabled = scroller.scrollLeft < 4;
+      next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
+    };
+
+    prev.addEventListener('click', () => {
+      scroller.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
+    });
+    next.addEventListener('click', () => {
+      scroller.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
+    });
+    scroller.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        next.click();
+        event.preventDefault();
+      }
+      if (event.key === 'ArrowLeft') {
+        prev.click();
+        event.preventDefault();
+      }
+    });
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

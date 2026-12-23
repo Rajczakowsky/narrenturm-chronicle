@@ -78,10 +78,12 @@ goalsAndMethods:
 whoYoullMeet:
   - name: "Konrad z Oleśnicy"
     person: konrad-z-olesnicy
+    portrait: characters/bishop-konrad/portrait
     role: "książę-biskup wrocławski i landeshauptmann Śląska"
     tomes: [I, II, III]
   - name: "Grzegorz Hejncze"
     person: grzegorz-hejncze
+    portrait: characters/hejncze/portrait
     role: "papieski inkwizytor i przeor dominikanów"
     tomes: [I, II, III]
   - name: "Zbigniew Oleśnicki"
@@ -98,10 +100,12 @@ whoYoullMeet:
     tomes: [I]
   - name: "Łukasz Bożyczko"
     # no person reference — minor figure without a dedicated file
+    portrait: characters/bozyczko/portrait
     role: "diakon i pomocnik inkwizytora Hejnczego"
     tomes: [III]
   - name: "Birkart von Grellenort"
     person: birkart-von-grellenort
+    portrait: characters/wallcreeper/portrait
     role: "biskupi zaufany i zausznik"
     tomes: [I, II, III]
 

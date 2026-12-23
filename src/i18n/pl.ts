@@ -205,6 +205,7 @@ export const ui = {
     stripLabel: 'Powiązania, przewijane w bok',
     previousPerson: 'Poprzednia osoba',
     nextPerson: 'Następna osoba',
+    openPerson: 'Otwórz postać',
   },
   whosWho: {
     indexTitle: 'Kto jest kim',
@@ -307,6 +308,7 @@ export const ui = {
     methods: 'Metody',
     arms: 'Znaki i oręż',
     people: 'Kogo spotkasz',
+    peopleStrip: 'Kogo spotkasz, przewijane w bok',
     relations: 'Stosunki',
     history: 'Historia',
     bookAndHistory: 'Książka a historia',

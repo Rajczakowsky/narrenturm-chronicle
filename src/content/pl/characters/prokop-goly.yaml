@@ -1,0 +1,68 @@
+banner:
+  overline: "Czechy i Śląsk, 1427 · Najwyższy hejtman Taboru"
+  name: Prokop Goły
+  otherNames:
+    - "Prokop Wielki"
+    - "brat Prokop"
+    - "Prokop, zwany Gołym"
+  role: "Były ksiądz i najwyższy hejtman Taboru; polityczny i wojskowy przywódca husyckich wypraw wojennych."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Prokop Goły jest najwyższym hejtmanem i naczelnym sprawcą Taboru — głównodowodzącym taboryckich armii polnych. Przed wybuchem rewolucji był księdzem, wywodzącym się według przekazów z praskiego rodu staromiejskich patrycjuszy. Ukończył praskie Karolinum i wiele podróżował po zagranicznych uczelniach, a do ruchu husyckiego przystał zaraz po defenestracji. Przez pierwsze lata wojny pozostawał jednym z wielu taboryckich kaznodziejów, wyróżniając się rozsądkiem, zimną krwią oraz tolerancją, ale także niezależnością od surowych obyczajów braci — wbrew nakazom husyckiej liturgii nie nosił apostolskiej brody i co rano pedantycznie się golił, co przyniosło mu przydomek Goły. Po nominacji na naczelnego wodza i serii spektakularnych zwycięstw nad krzyżowcami zyskał również drugie miano: Wielki.
+
+  W świecie trylogii Prokop uosabia zdyscyplinowaną, bezlitosną potęgę husyckich Czech. Potrafi z równą swobodą rozmawiać z puszkarzami, próbować żołnierskiej kaszy przy obozowych kotłach i zagadywać do krzątających się przy kuchni kobiet oraz dzieci, jak prowadzić twardą grę dyplomatyczną z polskimi wysłannikami czy śląskimi książętami. Jednocześnie zachowuje chłodny dystans wobec prywatnych dramatów swoich podwładnych: wymaga bezwzględnego posłuszeństwa, a terror wobec wrogów traktuje jak narzędzie polityki i wypełnienie biblijnego prawa odwetu. Z Szarlejem łączy go tajemnicza znajomość z dawnych lat i wspólna przeszłość z czasów zagranicznych podróży, dla Reynevana zaś staje się wymagającym, nieprzeniknionym zwierzchnikiem w obozie Bożych bojowników.
+
+inShort:
+  fullName: "Prokop Goły (Prokop Wielki)"
+  origin: "Praga; rodzina staromiejskich patrycjuszy"
+  traits:
+    - opanowany
+    - bezwzględny
+    - przenikliwy strateg
+    - dbający o prostych żołnierzy
+  occupation: "duchowny taborycki, najwyższy hejtman i naczelny sprawca Taboru"
+  firstAppearance: "Narrenturm, rozdz. ?"
+
+quote:
+  text: "Poczekajcie, pójdziemy za niedługo na ościenne krainy, tam sobie postrzelacie, tam sobie poniszczycie."
+  speaker: Prokop Goły
+  ref: "BB rozdz. ?"
+
+road:
+  - tome: I
+    panel: "Nazwisko na liście radykałów zagrażających Śląskowi."
+    summary: "W pierwszym tomie Prokop nie pojawia się jeszcze osobiście na scenie i pozostaje postacią z tła wielkiej polityki. Jego imię pada jednak w rozmowach przeciwników husytyzmu jako jedno z nazwisk najgroźniejszych taboryckich przywódców — obok Bohusława ze Szwamberka, Jana Hviezdy z Vicemilic, Jana Czapka z San, Ambroża czy Biedrzycha ze Strażnicy — których działalność budzi lęk na Śląsku i skłania biskupa wrocławskiego Konrada do szukania sposobów powstrzymania lub opóźnienia nieuchronnego najazdu."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Podczas tajnej narady w stodole czeski informator wymienia Prokopa na liście przywódców Taboru wytypowanych do skrytobójczego wyeliminowania, lecz Pomurnik każe mu skupić się wyłącznie na pograniczu wokół Hradca Králové (N rozdz. ?)."
+  - tome: II
+    panel: "Naczelny wódz Taboru oblegający Kolín i najeżdżający Śląsk."
+    summary: "Po śmierci Bohusława ze Szwamberka Prokop staje na czele Taboru i wkracza na pierwszy plan jako architekt husyckich wypraw. Pod oblężonym Kolínem kieruje działaniami armii, powstrzymując puszkarzy przed bezmyślnym burzeniem czeskiego miasta, i wciąga Reynevana oraz jego towarzyszy w siatkę swoich zadań na Śląsku. Rozpoznaje Szarleja z dawnych podróży, a podczas kampanii śląskiej łączy dyscyplinę z bezwzględnością: potrafi jednym rozkazem powstrzymać grabież miast płacących wykup, by zaraz potem bez wahania wydać wrogów na rzeź i pożogę."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Pod wodzą Prokopa Boży bojownicy rozbijają śląskie wojska biskupa Konrada pod Nysą, zdobywają i palą kolejne miasta, w tym Głuchołazy, Rychbach i Chojnów, a sam hetman surowo zakazuje Reynevanowi prywatnej zemsty za śmierć brata, obiecując własny, bezlitosny odwet na śląskich zbrodniarzach (BB rozdz. ?)."
+  - tome: III
+    panel: "Wódz Wielkiej Rejzy i polityk strzegący jedności obozu."
+    summary: "W trzecim tomie Prokop znajduje się u szczytu potęgi: z zamku w Odrach kreśli na mapach kierunki kolejnych uderzeń na Śląsk, Łużyce i ziemie Rzeszy, prowadząc równocześnie twarde rozmowy z polskimi wysłannikami i zwalczając podejrzenia o zdradę w otoczeniu Zygmunta Korybuta. Czyni Reynevana swoim osobistym medykiem, ale w obliczu donosów wystawia jego lojalność na śmiertelną próbę przed przeprawą przez Muldę pod Kössern. Prowadzi też armię w głąb Saksonii i Frankonii, wymuszając wysokie okupy na niemieckich władcach i miastach."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Po powrocie z Wielkiej Rejzy i narastających rozłamach w łonie ruchu husyckiego dochodzi w maju 1434 roku do bitwy pod Lipanami, gdzie armia taborycko-sieroca zostaje rozbita przez kalikstynów i katolików — Prokop Goły ginie na polu walki wraz z niemal dwoma tysiącami Bożych bojowników (LP rozdz. ?)."
+
+whatSapkowskiDoes: |
+  Sapkowski buduje postać Prokopa Gołego na ostrym, niepokojącym kontraście. Hetman Taboru nie przypomina rozgorączkowanego fanatyka: jest wykształconym mieszczaninem, który goli brodę wbrew obyczajowi braci, troszczy się o prostych żołnierzy, żartuje przy kotłach i unika niepotrzebnego burzenia czeskich miast. Zarazem jednak ten sam człowiek z całkowitym spokojem wydaje rozkazy rzezi, przytacza biblijne wersety na usprawiedliwienie zagłady i je zacierkę z drewnianej łyżki na tle płonących Głuchołazów. W zamyśle autora Prokop uosabia dojrzałą, zinstytucjonalizowaną fazę rewolucji — moment, w którym religijny zapał zamienia się w sprawną machinę wojenną i chłodną rację stanu, niepozostawiającą miejsca na jednostkowe sumienie ani prywatną zemstę.
+
+history: |
+  Historyczny Prokop Holý, zwany później Wielkim, urodził się około 1380 roku i wychował w Pradze w domu zamożnego wuja-kupca, prawdopodobnie Jana z Cách. Dzięki jego majątkowi i kontaktom podróżował po Europie, dotarł aż do Jerozolimy, a po powrocie przyjął święcenia kapłańskie. Po wybuchu rewolucji husyckiej związał się ze stronnictwem taborytów i ideowo podążał za Janem Žižką. Od 1426 roku faktycznie stanął na czele zbrojnych sił Taboru jako director operationum Thaboritarum, stając się jednym z najbardziej wpływowych polityków i dowódców husyckich Czech. Łącząc taktykę wozową z dalekosiężnymi wyprawami łupieżczymi na Śląsk, Łużyce, Górne Węgry i kraje niemieckie, zmusił katolicką Europę do podjęcia rokowań nad czterema artykułami praskimi i rozbił kolejne krucjaty, między innymi pod Uściem nad Łabą, Tachowem i Domažlicami.
+
+  Od stycznia do kwietnia 1433 roku przewodniczył husyckiej delegacji na soborze w Bazylei, lecz we wrześniu tegoż roku po konflikcie pod obleganym Pilznem ustąpił z dowództwa wojskowego. Wrócił na czele sił radykalnych w kwietniu 1434 roku i zginął 30 maja 1434 roku w bratobójczej bitwie pod Lipanami.
+
+booksVsHistory: |
+  Sapkowski bardzo wiernie oddaje biografię, wykształcenie, przydomki oraz polityczny i wojskowy format Prokopa Gołego. Różnice ograniczają się do sfery obyczajowej i fabularnej — takich jak dolegliwości pleców leczone przez Reynevana czy wplecenie fikcyjnych bohaterów w kulisy rzeczywistych kampanii i negocjacji.
+
+heroMedia:
+  key: characters/prokop-goly/hero
+  alt: "Prokop Goły — najwyższy hejtman Taboru"

@@ -358,17 +358,24 @@ const following =
   </section>
 
   {person.history && (
-    <section class="section band" id="historia" data-track="history">
+    <section class="profile band" id="historia" aria-labelledby="historia-title">
       <div class="wrap">
         <div class="secthead">
           <div>
-            <p class="label">{ui.place.history}</p>
+            <p class="label">{ui.character.inHistory}</p>
             <hr class="rule" />
-            <h2 class="big">{ui.place.history}</h2>
+            <h2 class="big" id="historia-title">{ui.place.history}</h2>
           </div>
         </div>
-        <Prose text={person.history} />
-        {person.booksVsHistory && <Prose text={person.booksVsHistory} />}
+        <div class:list={[person.booksVsHistory && 'pgrid']}>
+          <Prose text={person.history} />
+          {person.booksVsHistory && (
+            <aside class="info" aria-label={ui.character.booksAndHistory}>
+              <h2 class="label">{ui.character.booksAndHistory}</h2>
+              <Prose text={person.booksVsHistory} />
+            </aside>
+          )}
+        </div>
       </div>
     </section>
   )}

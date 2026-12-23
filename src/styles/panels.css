@@ -704,14 +704,6 @@ section[id],
   scroll-margin-top: calc(var(--header-height) + 4rem);
 }
 
-html[data-mode='book'] [data-track='history'] {
-  display: none;
-}
-
-html[data-mode='history'] [data-track='book'] {
-  display: none;
-}
-
 .menu-btn {
   font-family: var(--font-heading);
   letter-spacing: 0.14em;
@@ -819,10 +811,6 @@ html[data-mode='history'] [data-track='book'] {
 
   .tools {
     gap: 0.4rem;
-  }
-
-  .tools .seg:first-child {
-    display: none;
   }
 
   .seg button {
@@ -1169,7 +1157,7 @@ html.js .reveal.d3 {
   padding: 0.08em 0.12em 0 0;
 }
 
-.profile .info {
+:is(.profile, #historia) .info {
   position: sticky;
   top: calc(var(--header-height) + 2rem);
   padding: var(--panel-pad);
@@ -1201,6 +1189,13 @@ html.js .reveal.d3 {
 
 .info .label {
   margin-bottom: 0.4rem;
+}
+
+#historia .info .prose p {
+  max-width: none;
+  margin-top: 0.9rem;
+  font-size: var(--type-body);
+  line-height: 1.5;
 }
 
 .info dl {
@@ -1810,7 +1805,7 @@ html.js .reveal.d3 {
     grid-template-columns: 1fr;
   }
 
-  .profile .info {
+  :is(.profile, #historia) .info {
     position: static;
   }
 

@@ -43,9 +43,8 @@ const sections = [
   { id: 'goals', label: ui.faction.goals },
   ...(people.length ? [{ id: 'people', label: ui.faction.people }] : []),
   ...(relations.length ? [{ id: 'relations', label: ui.faction.relations }] : []),
-  { id: 'timeline', label: ui.faction.timeline },
-  { id: 'versus', label: ui.faction.versus },
   { id: 'sapkowski', label: ui.faction.sapkowski },
+  { id: 'history', label: ui.faction.bookAndHistory },
 ];
 ---
 
@@ -106,7 +105,7 @@ const sections = [
   }
 
   <section class="section" id="trilogy">
-    <div class="wrap" data-track="book">
+    <div class="wrap">
       <SectionHead medal="02" label={ui.faction.road} title={ui.faction.road} />
       <RoadList tomes={faction.road} />
     </div>
@@ -186,36 +185,36 @@ const sections = [
     )
   }
 
-  <section class="section" id="timeline" data-track="history">
-    <div class="wrap stack">
-      <SectionHead medal="07" label={ui.faction.history} title={ui.faction.timeline} />
-      <div>
-        <h3 class="panel-title">{ui.faction.circa}</h3>
-        <Prose text={faction.history.circa} />
-      </div>
-      <HistoryList entries={faction.history.timeline} />
-    </div>
-  </section>
-
-  <section class="section" id="versus" data-track="history">
-    <div class="wrap stack">
-      <SectionHead medal="08" label={ui.faction.versus} title={ui.faction.versus} />
-      <Prose text={faction.booksVsHistory} />
-      {
-        faction.mythVsBook && (
-          <div>
-            <h3 class="panel-title">{ui.faction.myth}</h3>
-            <Prose text={faction.mythVsBook} />
-          </div>
-        )
-      }
-    </div>
-  </section>
-
-  <section class="section" id="sapkowski" data-track="book">
+  <section class="section" id="sapkowski">
     <div class="wrap">
-      <SectionHead medal="09" label={ui.faction.sapkowski} title={ui.faction.sapkowski} />
+      <SectionHead medal="07" label={ui.faction.sapkowski} title={ui.faction.sapkowski} />
       <Prose text={faction.whatSapkowskiDoes} />
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="wrap">
+      <SectionHead medal="08" label={ui.faction.history} title={ui.faction.bookAndHistory} />
+      <div class="history-compare">
+        <div>
+          <p class="history-kicker">{ui.faction.circa}</p>
+          <Prose text={faction.history.circa} />
+          <p class="history-kicker">{ui.faction.timeline}</p>
+          <HistoryList entries={faction.history.timeline} />
+        </div>
+        <div>
+          <p class="history-kicker">{ui.faction.versus}</p>
+          <Prose text={faction.booksVsHistory} />
+          {
+            faction.mythVsBook && (
+              <>
+                <p class="history-kicker">{ui.faction.myth}</p>
+                <Prose text={faction.mythVsBook} />
+              </>
+            )
+          }
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -224,5 +223,31 @@ const sections = [
   .plain-list {
     display: grid;
     gap: 0.8rem;
+  }
+
+  .history-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--section-head-gap);
+    align-items: start;
+  }
+
+  .history-kicker {
+    margin: 1.6rem 0 0.8rem;
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .history-compare > div > .history-kicker:first-child {
+    margin-top: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .history-compare {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -1,0 +1,58 @@
+banner:
+  overline: "Śląsk, 1425 · Ukochana Reynevana"
+  name: Nicoletta
+  otherNames:
+    - "Nikoletta Jasnowłosa"
+  role: "Tajemnicza nieznajoma, która ratuje Reynevana w ucieczce; jego wielka miłość."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Nicoletta to młoda śląska szlachcianka, którą Reynevan (Reinmar z Bielawy) spotyka na leśnym trakcie w chwili, gdy ściga go rodzina zdradzonego męża. Nieznajoma bez wahania zabiera mu opończę i odciąga pogoń, a na odchodnym przedstawia się imieniem z dawnego francuskiego romansu, jakby młody medyk był jej Alkasynem ściganym za miłość. Reynevan nie zna jej prawdziwego imienia ani rodu i odtąd myśli o niej jako o Nikolecie Jasnowłosej. Ten krótki, niemal baśniowy epizod staje się początkiem głębokiego uczucia, które z czasem całkowicie wypiera jego wcześniejsze, niedojrzałe fascynacje i nadaje kierunek dalszej wędrówce.
+
+  Bohaterka wyróżnia się odwagą, bystrością umysłu oraz rzadką u panien jej stanu samodzielnością. Nie czeka na rycerską opiekę ani cudzą łaskę — w chwili zagrożenia podejmuje błyskawiczne decyzje, potrafi wyprowadzić w pole napastników i zachować zimną krew tam, gdzie inni ulegają panice. W świecie rozdartym przez wojny religijne, śledztwa Inkwizycji i bezwzględne rozgrywki śląskich możnowładców uosabia postawę rozumnego idealizmu, wierności sobie oraz cichego sprzeciwu wobec okrucieństwa. Dla porywczego Reynevana staje się nie tylko obiektem romantycznej tęsknoty, lecz także moralnym punktem odniesienia: jej obecność i pamięć o niej pomagają mu przetrwać najcięższe próby na szlakach Śląska, Czech i Niemiec, zmuszając go do dojrzałości i wzięcia odpowiedzialności za własne wybory.
+
+inShort:
+  fullName: "Nicoletta"
+  origin: "śląska szlachcianka"
+  traits:
+    - odważna
+    - bystra
+    - niezależna
+    - wierna
+  occupation: "szlachcianka"
+  firstAppearance: "Narrenturm, rozdz. 5"
+
+quote:
+  text: "Światłość w ciemności świeci… I ciemność jej nie ogarnęła."
+  speaker: Nicoletta
+  ref: "LP rozdz. 18"
+
+road:
+  - tome: I
+    panel: "Tajemnicza wybawicielka pojawia się na szlaku ucieczki młodego medyka."
+    summary: "W pierwszej części trylogii bohaterka funkcjonuje jako tajemnicza nieznajoma, która niespodziewanie wkracza w życie uciekającego Reynevana. Występując pod przybranym imieniem Nikoletty, staje się dla niego symbolem ocalenia, bezinteresownej pomocy oraz nowej fascynacji, wypierającej dawne uniesienia. Jej postać wnosi do opowieści atmosferę dworskiej tajemnicy i romantycznej gry pozorów, w której nic nie jest do końca oczywiste. Mimo rzadkich spotkań jej obecność głęboko zapada w pamięć młodzieńca, stając się nowym punktem odniesienia w jego burzliwych losach na Śląsku."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Raubritterzy Buka von Krossig porywają ją dla okupu, biorąc za Katarzynę von Biberstein, lecz na zamku Bodak sama powala Paszkę Rymbabę, ucieka z Reynevanem na latającej ławie na sabat na Grochowej Górze, gdzie oddaje mu się w grocie, a o świcie znika (N rozdz. 23–25)."
+  - tome: II
+    panel: "Ukochana staje się moralną przewodniczką i oparciem w wojennej zawierusze."
+    summary: "W drugim tomie Reynevan wreszcie poznaje prawdę o tajemniczej nieznajomej, a ich uczucie dojrzewa w pełne partnerstwo. Dziewczyna okazuje się kobietą głęboko świadomą wyzwań epoki, poszukującą własnej drogi duchowej oraz niezależności od narzucanych jej ról. Dla głównego bohatera staje się ukochaną, która nie tylko odwzajemnia jego miłość, ale też stawia mu trudne pytania o sens walki, cenę misji i wierność własnym ideałom. Jej wewnętrzny spokój, ironię i rozwagę autor konsekwentnie przeciwstawia wojennemu szaleństwu ogarniającemu Śląsk i Czechy."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Wyjawia swoje prawdziwe imię — Jutta de Apolda, córka cześnika Bertolda z Schönau i Agnes de Apoldy — i spotyka się z Reynevanem jako konwersa w klasztorze klarysek w Białym Kościele (BB rozdz. 15); podczas najazdu księcia Jana Ziębickiego zostaje pojmana i przewieziona do Ziębic, skąd wykrada ją Inkwizycja i za wiedzą matki umieszcza w odosobnieniu (BB rozdz. 25)."
+  - tome: III
+    panel: "Nieobecna wybranka pozostaje celem poszukiwań i duchową siłą napędową."
+    summary: "W finałowej części trylogii bohaterka pozostaje celem, który wyznacza wszystkie najważniejsze działania Reynevana. Choć przez większą część tomu przebywa z dala od głównego bohatera, jej obecność jest odczuwalna w każdej jego decyzji, a wiara w ponowne spotkanie pozwala mu przetrwać kolejne klęski, zdrady i pułapki. Jej hart ducha oraz niezłomne pragnienie wolności nadają sens jego wędrówce przez spustoszone wojną krainy. W brutalnym świecie wojen husyckich jej postać niesie ideę czystego uczucia, stojącego ponad politycznymi i religijnymi podziałami."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Po pobycie w klasztorach w Nowogrodźcu i Marienstern ucieka od dominikanek w Cronschwitz wraz z Weroniką von Elsnitz dzięki pomocy Mikołaja z Kuzy, a w Bayreuth odnajduje ją Tybald Raabe (LP rozdz. 16); wkrótce jednak wpada w ręce Birkarta Grellenorta, który zaraża ją magiczną posocznicą, i umiera w ramionach Reynevana skracającego jej cierpienie ostatnim amuletem Telesmy (LP rozdz. 18)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski wykorzystuje postać Nicoletty jako dojrzałą przeciwwagę dla młodzieńczych złudzeń Reynevana oraz jako nośnik humanistycznego i ewangelicznego idealizmu. W przeciwieństwie do wcześniejszych, powierzchownych fascynacji medyka, uczucie do niej wymaga od bohatera odpowiedzialności, odwagi i przewartościowania całego życia. Autor świadomie przełamuje też schemat bezbronnej damy z rycerskiego romansu: zamiast biernie czekać na ratunek, bohaterka sama podejmuje walkę o własną wolność i godność. W mrokach XV-wiecznych wojen religijnych uosabia tytułową światłość, dla której warto bronić człowieczeństwa ponad fanatyzmem obu walczących stron.
+
+heroMedia:
+  key: characters/jutta-de-apolda/hero
+  alt: "Nicoletta — ukochana Reynevana"

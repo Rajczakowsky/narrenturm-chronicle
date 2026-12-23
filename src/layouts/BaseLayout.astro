@@ -23,7 +23,7 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
 ---
 
 <!doctype html>
-<html lang="pl" data-mode="book">
+<html lang="pl">
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -107,16 +107,6 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
       })();
     </script>
     <script>
-      const root = document.documentElement;
-      const setMode = (mode: string) => {
-        root.dataset.mode = mode;
-        document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]').forEach((button) => {
-          button.setAttribute('aria-pressed', button.dataset.modeBtn === mode ? 'true' : 'false');
-        });
-      };
-      document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]').forEach((button) => {
-        button.addEventListener('click', () => setMode(button.dataset.modeBtn ?? 'book'));
-      });
       const menu = document.querySelector<HTMLButtonElement>('#menu');
       const nav = document.querySelector('#nav');
       menu?.addEventListener('click', () => {

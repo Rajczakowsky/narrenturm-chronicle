@@ -105,12 +105,12 @@ const kind = [
     <div class="wrap grid-2">
       <div>
         <SectionHead id="about-title" medal="01" label={ui.book.about} title={book.about.heading} />
-        <aside data-track="history">
+        <aside>
           <p class="label">{ui.book.historyAside}</p>
           <Prose text={book.about.inRealHistory} />
         </aside>
       </div>
-      <div data-track="book">
+      <div>
         <Prose text={book.about.body} drop />
       </div>
     </div>
@@ -140,20 +140,22 @@ const kind = [
             <div class="stack">
               <h3 class="panel-title">{act.title}</h3>
               <p class="fine">{ui.book.chapters}: {act.chapters} · {ui.book.route}: {act.route}</p>
-              <div data-track="book">
-                <Prose text={act.summary} />
-                {act.spoiler && (
-                  <SpoilerLatch label={act.spoiler.label} scope={act.spoiler.scope}>
-                    <Prose text={act.spoiler.text} />
-                  </SpoilerLatch>
+              <div class:list={{ 'grid-2': Boolean(act.historyNote) }}>
+                <div>
+                  <Prose text={act.summary} />
+                  {act.spoiler && (
+                    <SpoilerLatch label={act.spoiler.label} scope={act.spoiler.scope}>
+                      <Prose text={act.spoiler.text} />
+                    </SpoilerLatch>
+                  )}
+                </div>
+                {act.historyNote && (
+                  <aside>
+                    <p class="label">{ui.book.historyAside}</p>
+                    <Prose text={act.historyNote} />
+                  </aside>
                 )}
               </div>
-              {act.historyNote && (
-                <aside data-track="history">
-                  <p class="label">{ui.book.historyAside}</p>
-                  <Prose text={act.historyNote} />
-                </aside>
-              )}
             </div>
           </li>
         ))}
@@ -220,7 +222,7 @@ const kind = [
     </div>
   </section>
 
-  <section class="section" id="history" data-track="history">
+  <section class="section" id="history">
     <div class="wrap">
       <SectionHead medal="05" label={ui.book.history} title={ui.book.history} />
       <div class="table-scroll">
@@ -248,7 +250,7 @@ const kind = [
     </div>
   </section>
 
-  <section class="section" id="why" data-track="book">
+  <section class="section" id="why">
     <div class="wrap">
       <SectionHead medal="06" label={ui.book.kind} title={ui.book.kind} />
       <div class="grid-2">

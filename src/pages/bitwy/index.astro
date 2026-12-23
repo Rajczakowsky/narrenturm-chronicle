@@ -18,17 +18,28 @@ const battles = await getCollection('battles');
   </section>
 
   <section class="section" id="key" aria-label={ui.battle.howTo}>
-    <div class="wrap panel">
+    <div class="wrap panel stack">
       <p class="label">{ui.battle.howTo}</p>
       <p>{ui.battle.howToBody}</p>
+      <div class="seg battle-filter" role="group" aria-label={ui.battle.filterGroup}>
+        <button type="button" data-battle-filter="all" aria-pressed="true">{ui.battle.filterAll}</button>
+        <button type="button" data-battle-filter="with" aria-pressed="false">{ui.battle.filterWith}</button>
+        <button type="button" data-battle-filter="without" aria-pressed="false">{ui.battle.filterWithout}</button>
+      </div>
     </div>
   </section>
 
   <section class="section" id="list">
     <div class="wrap stack">
+      <p class="fine" id="battle-filter-empty" hidden>{ui.battle.filterEmpty}</p>
       {
         battles.map((battle) => (
-          <article class="panel stack" id={battle.id}>
+          <article
+            class="panel stack"
+            id={battle.id}
+            data-battle-entry
+            data-on={battle.data.summary.heroPresence ? 'with' : 'without'}
+          >
             {battle.data.heroMedia && <MediaFrame media={battle.data.heroMedia} wide />}
             <p class="label">{battle.data.banner.date}</p>
             <h2 class="panel-title">
@@ -36,6 +47,10 @@ const battles = await getCollection('battles');
             </h2>
             <p>{battle.data.banner.role}</p>
             <p>{battle.data.summary.place}</p>
+            <p>
+              <span class="label">{ui.battle.datePlace}</span>
+              {battle.data.history.dateAndPlace}
+            </p>
             <ul class="chips">
               {battle.data.banner.appearsIn.map((item) => (
                 <li>
@@ -43,14 +58,51 @@ const battles = await getCollection('battles');
                 </li>
               ))}
             </ul>
-            {battle.data.summary.spoiler && (
+            {battle.data.summary.spoiler ? (
               <SpoilerLatch label={battle.data.summary.spoiler.label} scope={battle.data.summary.spoiler.scope}>
                 <p>{battle.data.summary.result}</p>
               </SpoilerLatch>
+            ) : (
+              <p>{battle.data.summary.result}</p>
             )}
           </article>
         ))
       }
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var filters = [].slice.call(document.querySelectorAll('[data-battle-filter]'));
+      var entries = [].slice.call(document.querySelectorAll('[data-battle-entry]'));
+      var empty = document.getElementById('battle-filter-empty');
+      function matches(on, filter) {
+        return filter === 'all' || (filter === 'with' && on === 'with') || (filter === 'without' && on === 'without');
+      }
+      function setFilter(filter) {
+        var shown = 0;
+        filters.forEach(function (button) {
+          button.setAttribute('aria-pressed', button.getAttribute('data-battle-filter') === filter ? 'true' : 'false');
+        });
+        entries.forEach(function (entry) {
+          var visible = matches(entry.getAttribute('data-on'), filter);
+          entry.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        if (empty) empty.hidden = shown > 0;
+      }
+      filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setFilter(button.getAttribute('data-battle-filter'));
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
+
+<style>
+  .battle-filter {
+    flex-wrap: wrap;
+    width: fit-content;
+    max-width: 100%;
+  }
+</style>

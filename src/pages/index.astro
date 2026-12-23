@@ -142,12 +142,12 @@ const counts = [
         <div class="wrap grid-2">
           <div>
             <SectionHead id="story-title" medal="03" label={ui.home.storyLabel} title={ui.home.storyTitle} />
-            <aside data-track="history">
+            <aside>
               <p class="label">{ui.home.historyAside}</p>
               <Prose text={narrenturm.data.about.inRealHistory} />
             </aside>
           </div>
-          <div data-track="book">
+          <div>
             <Prose text={narrenturm.data.about.body} drop />
             <p class="label">{ui.home.trailLabel}</p>
             <ol class="timeline">

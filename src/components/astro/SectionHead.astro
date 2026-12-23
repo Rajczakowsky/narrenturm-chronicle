@@ -6,16 +6,18 @@ interface Props {
   medal?: string;
   label: string;
   title: string;
+  /** Character-style head: no medal, full-width rule, display title. */
+  plain?: boolean;
 }
 
-const { id, medal, label, title } = Astro.props;
+const { id, medal, label, title, plain = false } = Astro.props;
 ---
 
-<div class="secthead">
-  {medal && <SectionMedal value={medal} />}
+<div class:list={['secthead', { plain }]}>
+  {!plain && medal && <SectionMedal value={medal} />}
   <div>
     <p class="label">{label}</p>
     <hr class="rule" />
-    <h2 class="h2" id={id}>{title}</h2>
+    <h2 class:list={[plain ? 'big' : 'h2']} id={id}>{title}</h2>
   </div>
 </div>

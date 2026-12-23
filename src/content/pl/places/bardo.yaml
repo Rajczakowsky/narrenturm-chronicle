@@ -13,7 +13,7 @@ banner:
       presence: mentioned
   label: Miejsce rzeczywiste
   media:
-    key: places/bardo-hero
+    key: places/bardo/hero
     alt: "Bardo w grudniu 1425, dym nad murami i dwoma kościołami, dziewięć pali przed bramą"
     caption: "Tom I, rozdz. 29 — Bardo umierało w biciu swych dzwonów."
 
@@ -49,9 +49,6 @@ road:
       label: "Tom I"
       scope: I
       text: "Zimą 1425 r. Sierotki Ambroża rozbijają bramę bombardą, zdobywają i palą Bardo w odwecie za spalenie dziewięciu więźniów przed murami (N rozdz. 29)."
-    sceneImage:
-      key: places/bardo-scene-i
-      alt: "Armia Ambroża klęka za pawężami naprzeciw murów Barda i dziewięciu osmalonych pali."
   - tome: II
     panel: "Punkt na trakcie ku Kotlinie Kłodzkiej i ślad dawnych wydarzeń."
     summary: "Miasto powraca w rozmowach o przeszłości oraz jako cel ewakuacji ludności z pogranicza. W grudniu 1428 r. Reynevan przejeżdża tędy w drodze do Kotliny Kłodzkiej."

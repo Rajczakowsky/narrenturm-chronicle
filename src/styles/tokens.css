@@ -46,6 +46,9 @@
   --type-lead: clamp(1.3rem, 1.7vw, 1.5rem);
   --type-title-sm: clamp(2.2rem, 5vw, 4.2rem);
   --type-title-lg: clamp(3rem, 8.6vw, 8rem);
+  /* Place prototype overrides of .big: people and events, then the history rail. */
+  --type-title-place: clamp(2.8rem, 7vw, 6rem);
+  --type-title-timeline: clamp(2.4rem, 6vw, 6rem);
   --type-display: clamp(4.6rem, 13.5vw, 12.5rem);
 
   /* Page and panel spacing */

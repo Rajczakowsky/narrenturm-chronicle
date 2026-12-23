@@ -224,7 +224,14 @@ const placeSchema = z.object({
       /** Optional so later tomes can put the entire gated paragraph inside `spoiler.text`. */
       summary: z.string().optional(),
       spoiler: spoilerSchema.optional(),
-      sceneImage: mediaSlotSchema.optional(),
+      /** Caption under the derived scene image. The image key stays derived; do not store a path here. */
+      scene: z
+        .object({
+          chapter: z.number().int().positive().optional(),
+          caption: z.string().optional(),
+          alt: z.string().optional(),
+        })
+        .optional(),
     })
   ),
   whoYoullMeet: z

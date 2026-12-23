@@ -19,7 +19,7 @@ export const spoilerSchema = z.object({
 });
 
 export const mediaSlotSchema = z.object({
-  key: z.string(), // logical R2 key, e.g. "places/bardo-hero" — never a full URL
+  key: z.string(), // logical R2 key, e.g. "places/bardo/hero" — never a full URL
   alt: z.string(),
   caption: z.string().optional(),
 });

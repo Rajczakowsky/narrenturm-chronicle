@@ -13,6 +13,11 @@ export function characterMedia(slug: string, slot: string): string {
   return `characters/${slug}/${slot}`;
 }
 
+/** Logical key for `images/places/<slug>/<slot>`, without an extension. */
+export function placeMedia(slug: string, slot: string): string {
+  return `places/${slug}/${slot}`;
+}
+
 /**
  * Resolve a logical media key to a URL.
  * An empty manifest in dev probes `public/dev-media/<key>.webp|.jpg|.png`.

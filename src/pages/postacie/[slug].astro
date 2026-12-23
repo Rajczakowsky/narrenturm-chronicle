@@ -216,7 +216,10 @@ const following = castIndex >= 0 && castIndex < cast.length - 1 ? cast[castIndex
         const span = ui.character.tomeSpan[tome.tome];
         const slot = tomeSlot[tome.tome];
         const stripMedia = { key: characterMedia(entry.id, slot), alt: title };
-        const sceneMedia = { key: characterMedia(entry.id, `${slot}-scene`), alt: title };
+        const sceneAlt = tome.scene?.alt?.trim() || person.banner.name;
+        const sceneCaption = tome.scene?.caption?.trim() ? tome.scene.caption.trim() : undefined;
+        const sceneChapter = tome.scene?.chapter;
+        const sceneMedia = { key: characterMedia(entry.id, `${slot}-scene`), alt: sceneAlt };
         return (
           <section class="book" id={`book-${tome.tome}`} aria-labelledby={`book-title-${tome.tome}`}>
             <div class="strip">
@@ -258,7 +261,18 @@ const following = castIndex >= 0 && castIndex < cast.length - 1 ? cast[castIndex
                       )}
                     </div>
                     <div class="scene">
-                      <MediaFrame media={sceneMedia} wide />
+                      <MediaFrame media={sceneMedia} wide>
+                        {(sceneChapter || sceneCaption) && (
+                          <figcaption slot="caption">
+                            {sceneChapter && (
+                              <span class="scene-chapter">
+                                {tome.tome} · {ui.character.chapter} {sceneChapter}
+                              </span>
+                            )}
+                            {sceneCaption}
+                          </figcaption>
+                        )}
+                      </MediaFrame>
                     </div>
                   </div>
                 </div>
@@ -443,3 +457,25 @@ const following = castIndex >= 0 && castIndex < cast.length - 1 ? cast[castIndex
     })();
   </script>
 </BaseLayout>
+
+<style>
+  .scene figcaption {
+    margin: var(--panel-stack-gap) 0 0;
+    color: var(--ink-muted);
+    font-size: calc(var(--type-body) * 0.9);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .scene figcaption .scene-chapter {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--type-caption);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+</style>

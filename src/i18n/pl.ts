@@ -187,6 +187,7 @@ export const ui = {
     spanEnd: '1434',
     tomeTitle: { I: 'Narrenturm', II: 'Boży bojownicy', III: 'Lux perpetua' },
     tomeSpan: { I: '1425', II: '1427–1428', III: '1429–1434' },
+    chapter: 'Rozdział',
     expand: 'Rozwiń tę część',
     expandSpoilers: 'Rozwiń · spoilery',
     collapse: 'Zwiń',

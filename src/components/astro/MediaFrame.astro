@@ -26,5 +26,7 @@ const src = media ? resolveMediaSrc(media.key) : null;
     }
     <span class="media-fallback">{ui.media.missing}</span>
   </div>
-  {media?.caption && <figcaption>{media.caption}</figcaption>}
+  <slot name="caption">
+    {media?.caption && <figcaption>{media.caption}</figcaption>}
+  </slot>
 </figure>

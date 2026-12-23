@@ -22,12 +22,12 @@ inShort:
     - przenikliwy strateg
     - dbający o prostych żołnierzy
   occupation: "duchowny taborycki, najwyższy hejtman i naczelny sprawca Taboru"
-  firstAppearance: "Narrenturm, rozdz. ?"
+  firstAppearance: "Narrenturm, rozdz. 14"
 
 quote:
   text: "Poczekajcie, pójdziemy za niedługo na ościenne krainy, tam sobie postrzelacie, tam sobie poniszczycie."
   speaker: Prokop Goły
-  ref: "BB rozdz. ?"
+  ref: "BB rozdz. 4"
 
 road:
   - tome: I
@@ -36,21 +36,21 @@ road:
     spoiler:
       label: "Tom I"
       scope: I
-      text: "Podczas tajnej narady w stodole czeski informator wymienia Prokopa na liście przywódców Taboru wytypowanych do skrytobójczego wyeliminowania, lecz Pomurnik każe mu skupić się wyłącznie na pograniczu wokół Hradca Králové (N rozdz. ?)."
+      text: "Podczas tajnej narady w stodole czeski informator wymienia Prokopa na liście przywódców Taboru wytypowanych do skrytobójczego wyeliminowania, lecz Pomurnik każe mu skupić się wyłącznie na pograniczu wokół Hradca Králové (N rozdz. 14)."
   - tome: II
     panel: "Naczelny wódz Taboru oblegający Kolín i najeżdżający Śląsk."
     summary: "Po śmierci Bohusława ze Szwamberka Prokop staje na czele Taboru i wkracza na pierwszy plan jako architekt husyckich wypraw. Pod oblężonym Kolínem kieruje działaniami armii, powstrzymując puszkarzy przed bezmyślnym burzeniem czeskiego miasta, i wciąga Reynevana oraz jego towarzyszy w siatkę swoich zadań na Śląsku. Rozpoznaje Szarleja z dawnych podróży, a podczas kampanii śląskiej łączy dyscyplinę z bezwzględnością: potrafi jednym rozkazem powstrzymać grabież miast płacących wykup, by zaraz potem bez wahania wydać wrogów na rzeź i pożogę."
     spoiler:
       label: "Tom II"
       scope: II
-      text: "Pod wodzą Prokopa Boży bojownicy rozbijają śląskie wojska biskupa Konrada pod Nysą, zdobywają i palą kolejne miasta, w tym Głuchołazy, Rychbach i Chojnów, a sam hetman surowo zakazuje Reynevanowi prywatnej zemsty za śmierć brata, obiecując własny, bezlitosny odwet na śląskich zbrodniarzach (BB rozdz. ?)."
+      text: "Pod wodzą Prokopa Boży bojownicy rozbijają śląskie wojska biskupa Konrada pod Nysą, zdobywają i palą kolejne miasta, w tym Głuchołazy, Rychbach i Chojnów, a sam hetman surowo zakazuje Reynevanowi prywatnej zemsty za śmierć brata, obiecując własny, bezlitosny odwet na śląskich zbrodniarzach (BB rozdz. 4, 18)."
   - tome: III
     panel: "Wódz Wielkiej Rejzy i polityk strzegący jedności obozu."
     summary: "W trzecim tomie Prokop znajduje się u szczytu potęgi: z zamku w Odrach kreśli na mapach kierunki kolejnych uderzeń na Śląsk, Łużyce i ziemie Rzeszy, prowadząc równocześnie twarde rozmowy z polskimi wysłannikami i zwalczając podejrzenia o zdradę w otoczeniu Zygmunta Korybuta. Czyni Reynevana swoim osobistym medykiem, ale w obliczu donosów wystawia jego lojalność na śmiertelną próbę przed przeprawą przez Muldę pod Kössern. Prowadzi też armię w głąb Saksonii i Frankonii, wymuszając wysokie okupy na niemieckich władcach i miastach."
     spoiler:
       label: "Tom III"
       scope: III
-      text: "Po powrocie z Wielkiej Rejzy i narastających rozłamach w łonie ruchu husyckiego dochodzi w maju 1434 roku do bitwy pod Lipanami, gdzie armia taborycko-sieroca zostaje rozbita przez kalikstynów i katolików — Prokop Goły ginie na polu walki wraz z niemal dwoma tysiącami Bożych bojowników (LP rozdz. ?)."
+      text: "Po powrocie z Wielkiej Rejzy i narastających rozłamach w łonie ruchu husyckiego dochodzi w maju 1434 roku do bitwy pod Lipanami, gdzie armia taborycko-sieroca zostaje rozbita przez kalikstynów i katolików — Prokop Goły ginie na polu walki wraz z niemal dwoma tysiącami Bożych bojowników (LP rozdz. 22)."
 
 whatSapkowskiDoes: |
   Sapkowski buduje postać Prokopa Gołego na ostrym, niepokojącym kontraście. Hetman Taboru nie przypomina rozgorączkowanego fanatyka: jest wykształconym mieszczaninem, który goli brodę wbrew obyczajowi braci, troszczy się o prostych żołnierzy, żartuje przy kotłach i unika niepotrzebnego burzenia czeskich miast. Zarazem jednak ten sam człowiek z całkowitym spokojem wydaje rozkazy rzezi, przytacza biblijne wersety na usprawiedliwienie zagłady i je zacierkę z drewnianej łyżki na tle płonących Głuchołazów. W zamyśle autora Prokop uosabia dojrzałą, zinstytucjonalizowaną fazę rewolucji — moment, w którym religijny zapał zamienia się w sprawną machinę wojenną i chłodną rację stanu, niepozostawiającą miejsca na jednostkowe sumienie ani prywatną zemstę.

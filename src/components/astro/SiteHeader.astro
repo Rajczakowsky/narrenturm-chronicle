@@ -3,19 +3,16 @@ import { ui } from '../../i18n/pl';
 
 const pathname = Astro.url.pathname;
 
-const items: { href: string; label: string; also?: string[]; sub?: { href: string; label: string } }[] = [
+const items: { href: string; label: string }[] = [
   { href: '/ksiazki', label: ui.nav.books },
-  {
-    href: '/postacie',
-    label: ui.nav.characters,
-    sub: { href: '/kto-jest-kim', label: ui.nav.whosWho },
-  },
+  { href: '/postacie', label: ui.nav.characters },
   { href: '/miejsca', label: ui.nav.places },
   { href: '/bitwy', label: ui.nav.battles },
   { href: '/frakcje', label: ui.nav.factions },
 ];
 
 function current(href: string): boolean {
+  if (href === '/postacie' && pathname.startsWith('/kto-jest-kim')) return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 ---
@@ -31,11 +28,6 @@ function current(href: string): boolean {
               <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
-              {item.sub && (
-                <a class="sub" href={item.sub.href} aria-current={current(item.sub.href) ? 'page' : undefined}>
-                  {item.sub.label}
-                </a>
-              )}
             </li>
           ))
         }

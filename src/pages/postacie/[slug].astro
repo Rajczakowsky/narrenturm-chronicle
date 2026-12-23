@@ -1,13 +1,10 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import EntryLink from '../../components/astro/EntryLink.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
-import Quote from '../../components/astro/Quote.astro';
-import RoadList from '../../components/astro/RoadList.astro';
-import SectionHead from '../../components/astro/SectionHead.astro';
-import SectionIndex from '../../components/astro/SectionIndex.astro';
-import { backlinks } from '../../lib/content';
+import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
+import { entryTitle, hrefFor, refId, resolveRef } from '../../lib/content';
+import { characterMedia } from '../../lib/media';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -20,86 +17,283 @@ interface Props {
   entry: CollectionEntry<'characters'>;
 }
 
+interface PersonCard {
+  id: string;
+  name: string;
+  note: string;
+  href?: string;
+  media: { key: string; alt: string };
+}
+
 const { entry } = Astro.props;
 const person = entry.data;
-const related = await backlinks(entry.id);
 const short = person.inShort;
+const epithet = person.profileEpithet ?? [person.banner.name];
 
-const sections = [
-  { id: 'profile', label: ui.character.profile },
-  { id: 'journey', label: ui.character.road },
-  { id: 'sapkowski', label: ui.character.sapkowski },
-  ...(related.length ? [{ id: 'people', label: ui.character.related }] : []),
-];
+function emphasis(line: string): { text: string; em: boolean }[] {
+  return line
+    .split(/(\*[^*]+\*)/g)
+    .filter((part) => part.length > 0)
+    .map((part) => {
+      const marked = part.startsWith('*') && part.endsWith('*') && part.length > 2;
+      return { em: marked, text: marked ? part.slice(1, -1) : part };
+    });
+}
+
+function readableId(id: string): string {
+  return id
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
+const tomeOrder = ['I', 'II', 'III'] as const;
+const tomeSlot = { I: 'tom-1', II: 'tom-2', III: 'tom-3' } as const;
+const heroMedia = person.heroMedia ?? { key: characterMedia(entry.id, 'hero'), alt: person.banner.name };
+const portraitMedia = { key: characterMedia(entry.id, 'portrait'), alt: person.banner.name };
+const quoteMedia = { key: characterMedia(entry.id, 'quote'), alt: person.quote.speaker ?? person.banner.name };
+const fullBodyMedia = { key: characterMedia(entry.id, 'full-body'), alt: person.banner.name };
+const books = (await getCollection('books')).sort(
+  (a, b) => a.data.firstPublished - b.data.firstPublished,
+);
+const bookByTome = new Map(books.slice(0, tomeOrder.length).map((book, index) => [tomeOrder[index], book]));
+
+const people: PersonCard[] = [];
+const seen = new Set<string>();
+
+for (const book of books) {
+  const cast = book.data.inThisBook.characters;
+  if (!cast.some((item) => item.character === entry.id)) continue;
+  for (const item of cast) {
+    if (item.character === entry.id || seen.has(item.character)) continue;
+    seen.add(item.character);
+    const related = await resolveRef(item.character, ['characters', 'whos-who']);
+    people.push({
+      id: item.character,
+      name: related ? entryTitle(related) : readableId(item.character),
+      note: item.oneLiner,
+      href: related ? hrefFor(related.collection, related.id) : undefined,
+      media: { key: characterMedia(item.character, 'portrait'), alt: related ? entryTitle(related) : readableId(item.character) },
+    });
+  }
+}
+
+for (const card of await getCollection('whos-who')) {
+  const mentions = card.data.related?.some((item) => refId(item) === entry.id) ?? false;
+  if (!mentions || seen.has(card.id)) continue;
+  seen.add(card.id);
+  people.push({
+    id: card.id,
+    name: card.data.name,
+    note: card.data.idline,
+    href: hrefFor('whos-who', card.id),
+    media: { key: characterMedia(card.id, 'portrait'), alt: card.data.name },
+  });
+}
+
+const cast = (await getCollection('characters')).sort((a, b) =>
+  a.data.banner.name.localeCompare(b.data.banner.name, 'pl'),
+);
+const castIndex = cast.findIndex((item) => item.id === entry.id);
+const previous = castIndex > 0 ? cast[castIndex - 1] : undefined;
+const following = castIndex >= 0 && castIndex < cast.length - 1 ? cast[castIndex + 1] : undefined;
 ---
 
 <BaseLayout title={person.banner.name} description={person.banner.role}>
-  <section class="hero" aria-labelledby="person-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">{person.banner.overline}</p>
-        <h1 class="display" id="person-title">{person.banner.name}</h1>
-        <p class="lead">{person.banner.role}</p>
-        {person.banner.otherNames && <p class="fine">{person.banner.otherNames.join(' · ')}</p>}
-        <ul class="chips" aria-label={ui.character.appearsIn}>
-          {person.banner.appearsIn.map((tome) => <li>{ui.tome[tome]}</li>)}
-        </ul>
+  <section class="hero chero" aria-labelledby="person-title">
+    <MediaFrame media={heroMedia} />
+    <div class="wrap hero-in">
+      <p class="kicker">{person.banner.overline}</p>
+      <h1 class="display" id="person-title">{person.banner.name}</h1>
+      {
+        person.banner.otherNames && person.banner.otherNames.length > 0 && (
+          <p class="alias">{person.banner.otherNames.join(' · ')}</p>
+        )
+      }
+      <p class="role">{person.banner.role}</p>
+      <div class="chips" aria-label={ui.character.appearsIn}>
+        <span class="lab">{ui.character.appearsIn}</span>
+        {person.banner.appearsIn.map((tome) => (
+          <span class="chip" title={ui.tome[tome]}>{tome}</span>
+        ))}
       </div>
-      {person.heroMedia && <MediaFrame media={person.heroMedia} />}
     </div>
+    <a class="cue" href="#profile">
+      <span>{ui.character.scroll}</span>
+      <i></i>
+    </a>
   </section>
 
-  <SectionIndex items={sections} />
-
-  <section class="section" id="profile">
-    <div class="wrap grid-2">
-      <div data-track="book">
-        <SectionHead medal="01" label={ui.character.profile} title={person.banner.name} />
+  <section class="profile band" id="profile" aria-labelledby="profile-title">
+    <div class="wrap pgrid">
+      <div class="profile-copy">
+        <div class="secthead">
+          <div>
+            <p class="label">{ui.character.theMan}</p>
+            <hr class="rule" />
+            <h2 class="big" id="profile-title">
+              {
+                epithet.map((line) => (
+                  <span>
+                    {emphasis(line).map((part) => (part.em ? <em>{part.text}</em> : part.text))}
+                  </span>
+                ))
+              }
+            </h2>
+          </div>
+        </div>
         <Prose text={person.whoIs} drop />
       </div>
-      <aside class="panel">
-        <h2 class="panel-title">{ui.character.inShort}</h2>
-        <dl class="meta">
-          <div><dt>{ui.character.fullName}</dt><dd>{short.fullName}</dd></div>
-          <div><dt>{ui.character.origin}</dt><dd>{short.origin}</dd></div>
-          <div><dt>{ui.character.occupation}</dt><dd>{short.occupation}</dd></div>
-          <div><dt>{ui.character.firstAppearance}</dt><dd>{short.firstAppearance}</dd></div>
-          <div>
+      <aside class="info" aria-label={ui.character.inShort}>
+        <div class="thumbs">
+          <MediaFrame media={portraitMedia} />
+        </div>
+        <h2 class="label">{ui.character.inShort}</h2>
+        <dl>
+          <div class="row">
+            <dt>{ui.character.fullName}</dt>
+            <dd>{short.fullName}</dd>
+          </div>
+          <div class="row">
+            <dt>{ui.character.origin}</dt>
+            <dd>{short.origin}</dd>
+          </div>
+          <div class="row">
             <dt>{ui.character.traits}</dt>
-            <dd>{short.traits.join(', ')}</dd>
+            <dd>
+              <span class="tags">
+                {short.traits.map((trait) => <span class="tag">{trait}</span>)}
+              </span>
+            </dd>
+          </div>
+          <div class="row">
+            <dt>{ui.character.occupation}</dt>
+            <dd>{short.occupation}</dd>
+          </div>
+          <div class="row">
+            <dt>{ui.character.firstAppearance}</dt>
+            <dd>{short.firstAppearance}</dd>
           </div>
         </dl>
       </aside>
     </div>
   </section>
 
-  <section class="section" aria-label={person.quote.speaker ?? person.banner.name}>
+  <section class="break b1" aria-label={person.quote.speaker ?? person.banner.name}>
+    <MediaFrame media={quoteMedia} />
     <div class="wrap">
-      <Quote text={person.quote.text} speaker={person.quote.speaker} cite={person.quote.ref} />
+      <blockquote class="quote">
+        <p>„{person.quote.text}”</p>
+        <cite>
+          {person.quote.speaker}
+          {person.quote.ref && <span class="ref">{person.quote.ref}</span>}
+        </cite>
+      </blockquote>
     </div>
   </section>
 
-  <section class="section" id="journey">
+  <section class="journey band" id="journey" aria-labelledby="journey-title">
     <div class="wrap">
-      <SectionHead medal="02" label={ui.character.road} title={ui.character.road} />
-      <div data-track="book">
-        <RoadList tomes={person.road} />
+      <div class="secthead">
+        <div>
+          <p class="label">{ui.character.road}</p>
+          <hr class="rule" />
+          <h2 class="years" id="journey-title">
+            {ui.character.spanStart} <i>—</i> {ui.character.spanEnd}
+          </h2>
+          <p class="lede">{ui.character.journeyLede}</p>
+        </div>
       </div>
     </div>
+
+    {
+      person.road.map((tome) => {
+        const book = bookByTome.get(tome.tome);
+        const arcId = `arc-${tome.tome}`;
+        const closed = tome.spoiler && tome.tome !== 'I' ? ui.character.expandSpoilers : ui.character.expand;
+        const title = book?.data.title ?? ui.character.tomeTitle[tome.tome];
+        const span = ui.character.tomeSpan[tome.tome];
+        const slot = tomeSlot[tome.tome];
+        const stripMedia = { key: characterMedia(entry.id, slot), alt: title };
+        const sceneMedia = { key: characterMedia(entry.id, `${slot}-scene`), alt: title };
+        return (
+          <section class="book" id={`book-${tome.tome}`} aria-labelledby={`book-title-${tome.tome}`}>
+            <div class="strip">
+              <MediaFrame media={stripMedia} />
+              <div class="strip-shade"></div>
+              <div class="strip-in wrap">
+                <span class="numeral" aria-hidden="true">{tome.tome}</span>
+                <div class="strip-txt">
+                  <p class="label">
+                    {ui.tome[tome.tome]}
+                    {span && ` · ${span}`}
+                    {tome.spoiler && tome.tome !== 'I' && <span class="spoil-tag">{ui.character.spoilers}</span>}
+                  </p>
+                  <h3 id={`book-title-${tome.tome}`}>{title}</h3>
+                  <p class="hook">{tome.panel}</p>
+                  <button
+                    type="button"
+                    class="btn expand"
+                    aria-expanded="false"
+                    aria-controls={arcId}
+                    data-expand
+                  >
+                    <span data-closed={closed} data-open={ui.character.collapse}>{closed}</span>
+                    <span class="chev" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="arc" id={arcId} inert>
+              <div class="arc-clip">
+                <div class="arc-in wrap">
+                  <div class="arc-body">
+                    <div class="arc-text">
+                      {tome.summary && <Prose text={tome.summary} />}
+                      {tome.spoiler && (
+                        <SpoilerLatch label={tome.spoiler.label} scope={tome.spoiler.scope} bookSection>
+                          <Prose text={tome.spoiler.text} />
+                        </SpoilerLatch>
+                      )}
+                    </div>
+                    <div class="scene">
+                      <MediaFrame media={sceneMedia} wide />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })
+    }
   </section>
 
-  <section class="section" id="sapkowski" data-track="book">
-    <div class="wrap">
-      <SectionHead medal="03" label={ui.character.sapkowski} title={ui.character.sapkowski} />
-      <Prose text={person.whatSapkowskiDoes} />
+  <section class="sapk band" id="sapkowski" aria-labelledby="sapkowski-title">
+    <div class="wrap sapk-grid">
+      <div>
+        <p class="label" id="sapkowski-title">{ui.character.sapkowski}</p>
+        <hr class="rule" />
+        <Prose text={person.whatSapkowskiDoes} />
+      </div>
+      <figure class="sapk-fig">
+        <MediaFrame media={fullBodyMedia} />
+      </figure>
     </div>
   </section>
 
   {
     person.history && (
-      <section class="section" id="historia" data-track="history">
+      <section class="section band" id="historia" data-track="history">
         <div class="wrap">
-          <SectionHead medal="04" label={ui.place.history} title={ui.place.history} />
+          <div class="secthead">
+            <div>
+              <p class="label">{ui.place.history}</p>
+              <hr class="rule" />
+              <h2 class="big">{ui.place.history}</h2>
+            </div>
+          </div>
           <Prose text={person.history} />
           {person.booksVsHistory && <Prose text={person.booksVsHistory} />}
         </div>
@@ -108,26 +302,144 @@ const sections = [
   }
 
   {
-    related.length > 0 && (
-      <section class="section" id="people">
-        <div class="wrap">
-          <SectionHead medal="05" label={ui.character.related} title={ui.character.related} />
-          <ul class="index-list">
-            {related.map((item) => (
-              <li>
-                <EntryLink entry={item} fallback={item.id} />
-              </li>
-            ))}
-          </ul>
+    people.length > 0 && (
+      <section class="people band" id="people" aria-labelledby="people-title">
+        <div class="wrap people-head">
+          <div class="secthead">
+            <div>
+              <p class="label">{ui.character.related}</p>
+              <hr class="rule" />
+              <h2 class="big" id="people-title">{ui.character.around}</h2>
+            </div>
+          </div>
+          <div class="arrows">
+            <button type="button" id="people-prev" aria-label={ui.character.previousPerson}>←</button>
+            <button type="button" id="people-next" aria-label={ui.character.nextPerson}>→</button>
+          </div>
         </div>
+        <ul class="strip-h" id="people-strip" tabindex="0" aria-label={ui.character.stripLabel}>
+          {
+            people.map((item) => (
+              <li class="pcard">
+                {item.href ? (
+                  <a href={item.href}>
+                    <MediaFrame media={item.media} />
+                    <div class="pc-t">
+                      <h3>{item.name}</h3>
+                      <p>{item.note}</p>
+                    </div>
+                  </a>
+                ) : (
+                  <div class="pc-nolink">
+                    <MediaFrame media={item.media} />
+                    <div class="pc-t">
+                      <h3>{item.name}</h3>
+                      <p>{item.note}</p>
+                    </div>
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ul>
       </section>
     )
   }
-</BaseLayout>
 
-<style>
-  .index-list {
-    display: grid;
-    gap: 0.6rem;
-  }
-</style>
+  <nav class="char-close" aria-label={ui.character.pager}>
+    <div class="wrap pn">
+      {
+        previous ? (
+          <a href={`/postacie/${previous.id}`}>
+            <span class="l">{ui.character.previous}</span>
+            <span class="n">{previous.data.banner.name}</span>
+          </a>
+        ) : (
+          <div class="none">
+            <span class="l">{ui.character.previous}</span>
+            <span class="n">{ui.character.noEarlier}</span>
+          </div>
+        )
+      }
+      {
+        following ? (
+          <a class="next" href={`/postacie/${following.id}`}>
+            <span class="l">{ui.character.nextCharacter}</span>
+            <span class="n">{following.data.banner.name}</span>
+          </a>
+        ) : (
+          <div class="none next">
+            <span class="l">{ui.character.nextCharacter}</span>
+            <span class="n">{ui.character.noLater}</span>
+          </div>
+        )
+      }
+    </div>
+  </nav>
+
+  <script is:inline>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('[data-expand]').forEach(function (button) {
+        var panel = document.getElementById(button.getAttribute('aria-controls'));
+        if (!panel) return;
+        function sync() {
+          var open = button.getAttribute('aria-expanded') === 'true';
+          button.querySelectorAll('[data-closed]').forEach(function (node) {
+            node.textContent = open ? node.getAttribute('data-open') : node.getAttribute('data-closed');
+          });
+        }
+        sync();
+        button.addEventListener('click', function () {
+          var open = button.getAttribute('aria-expanded') !== 'true';
+          button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          panel.classList.toggle('open', open);
+          if (open) panel.removeAttribute('inert');
+          else panel.setAttribute('inert', '');
+          sync();
+          if (!open || reduce) return;
+          var header = document.querySelector('header.site');
+          var top = header ? header.offsetHeight : 0;
+          var book = button.closest('.book');
+          if (!book) return;
+          var rect = book.getBoundingClientRect();
+          if (rect.top < top || rect.top > window.innerHeight * 0.5) {
+            window.scrollBy({ top: rect.top - top - 20, behavior: 'smooth' });
+          }
+        });
+      });
+
+      var strip = document.getElementById('people-strip');
+      var prev = document.getElementById('people-prev');
+      var next = document.getElementById('people-next');
+      if (!strip || !prev || !next) return;
+      function step() {
+        var card = strip.querySelector('.pcard');
+        return card ? card.getBoundingClientRect().width + 24 : 280;
+      }
+      function update() {
+        prev.disabled = strip.scrollLeft < 4;
+        next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+      }
+      prev.addEventListener('click', function () {
+        strip.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
+      });
+      next.addEventListener('click', function () {
+        strip.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
+      });
+      strip.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      strip.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight') {
+          next.click();
+          event.preventDefault();
+        }
+        if (event.key === 'ArrowLeft') {
+          prev.click();
+          event.preventDefault();
+        }
+      });
+      update();
+    })();
+  </script>
+</BaseLayout>

@@ -229,7 +229,9 @@ nav.primary a {
 :where(details.latch, details.spoiler-latch) > summary {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.6rem;
+  width: 100%;
   padding: 0.55rem 0.9rem;
   color: var(--accent-gold);
   cursor: pointer;
@@ -240,12 +242,42 @@ nav.primary a {
   text-transform: uppercase;
 }
 
+:where(details.latch, details.spoiler-latch) > summary .chev {
+  flex: none;
+}
+
+:where(details.latch, details.spoiler-latch)[open] > summary .chev {
+  transform: rotate(-135deg) translate(-2px, -1px);
+}
+
 :where(details.latch, details.spoiler-latch) > summary::-webkit-details-marker {
   display: none;
 }
 
 :where(details.latch, details.spoiler-latch) .body {
   padding: 0 0.95rem 0.9rem;
+}
+
+/* Tom II / III book-section spoilers: open, not a latch. */
+.spoiler-latch.is-revealed {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  border: 1px solid var(--border-hairline);
+  background: rgba(40, 14, 6, 0.45);
+}
+
+.spoiler-latch.is-revealed .spoil-kicker {
+  margin: 0;
+  padding: 0.55rem 0.9rem 0;
+  color: var(--accent-gold);
+  font-family: var(--font-heading);
+  font-size: var(--type-caption);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.spoiler-latch.is-revealed .body {
+  padding: 0.5rem 0.95rem 0.9rem;
 }
 
 /* Card frame */

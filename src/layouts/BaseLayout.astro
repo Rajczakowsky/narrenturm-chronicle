@@ -26,6 +26,10 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
 <html lang="pl" data-mode="book">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      try { if (localStorage.getItem('nc_spoiler_ack') === '1') document.documentElement.setAttribute('data-spoiler-ack', '1'); }
+      catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -39,11 +43,69 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
   <body>
     <a class="skip" href="#main">{ui.skip}</a>
     <SiteHeader />
-    <p class="disclaimer">{ui.disclaimer}</p>
+    <div class="spoiler-banner" role="note">
+      <p>{ui.disclaimer}</p>
+      <button type="button" data-spoiler-ack>{ui.disclaimerAck}</button>
+    </div>
+    <script is:inline>
+      (function () {
+        var banner = document.querySelector('.spoiler-banner');
+        var button = banner && banner.querySelector('[data-spoiler-ack]');
+        if (!button) return;
+        button.addEventListener('click', function () {
+          try { localStorage.setItem('nc_spoiler_ack', '1'); } catch (e) {}
+          document.documentElement.setAttribute('data-spoiler-ack', '1');
+        });
+      })();
+    </script>
     <main id="main">
       <slot />
     </main>
     <SiteFooter sources={sources} />
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) return;
+        var root = document.documentElement;
+        var nodes = Array.prototype.slice.call(
+          document.querySelectorAll(
+            '.hero .kicker, .hero .display, .hero .alias, .hero .role, .hero .lead, .hero .fine, .hero .chips, .hero .hero-actions, .hero .meta, .secthead, .card, .panel, .door, .prose, .info, .break .quote, .book, .pcard, .sapk-fig, blockquote.pull, .facts, .index-list > li, .road > li, .timeline > li',
+          ),
+        );
+        nodes = nodes.filter(function (node) {
+          return !nodes.some(function (other) {
+            return other !== node && other.contains(node);
+          });
+        });
+        var groups = new Map();
+        nodes.forEach(function (node) {
+          node.classList.add('reveal');
+          var siblings = groups.get(node.parentElement) || [];
+          siblings.push(node);
+          groups.set(node.parentElement, siblings);
+        });
+        groups.forEach(function (siblings) {
+          siblings.forEach(function (node, index) {
+            if (index > 0 && index < 4) node.classList.add('d' + index);
+          });
+        });
+        root.classList.add('js');
+        var reveal = document.querySelectorAll('.reveal');
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('in');
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        );
+        reveal.forEach(function (node) {
+          observer.observe(node);
+        });
+      })();
+    </script>
     <script>
       const root = document.documentElement;
       const setMode = (mode: string) => {

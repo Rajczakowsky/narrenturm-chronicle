@@ -39,7 +39,7 @@ Unofficial fan site for Andrzej Sapkowski's Hussite Trilogy (*Narrenturm*, *Boż
 
 ## Visual reference (`../narrenturm-prototype/`, read-only)
 - The `../narrenturm-prototype/` folder has been cleaned to contain only the canonical `*-panels.html` reference layouts.
-- Use those HTML files strictly for **section order, panel structure, and visual hierarchy** — never copy their inline CSS, dummy text, or hardcoded image paths into the Astro repo.
+- Use those HTML files strictly for **section order, panel structure, and visual hierarchy** — port layout and motion patterns from prototype CSS onto \`tokens.css` variables, never copy their inline CSS verbatim, dummy text, or hardcoded image paths into the Astro repo.
 - Do not modify anything inside `../narrenturm-prototype/`.
 
 ## Stack & project rules

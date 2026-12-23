@@ -5,6 +5,7 @@ import Prose from '../components/astro/Prose.astro';
 import SectionHead from '../components/astro/SectionHead.astro';
 import SpoilerLatch from '../components/astro/SpoilerLatch.astro';
 import { refId, resolveRef } from '../lib/content';
+import { characterMedia } from '../lib/media';
 import { ui } from '../i18n/pl';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -28,9 +29,9 @@ const companions = narrenturm
   : [];
 
 const portraits: Record<string, { key: string; alt: string }> = {
-  reynevan: { key: 'characters/reynevan/reynevan-portrait', alt: 'Reynevan' },
-  szarlej: { key: 'characters/szarlej/szarlej-portrait', alt: 'Szarlej' },
-  'samson-miodek': { key: 'characters/samson/samson-half-body', alt: 'Samson Miodek' },
+  reynevan: { key: characterMedia('reynevan', 'portrait'), alt: 'Reynevan' },
+  szarlej: { key: characterMedia('szarlej', 'portrait'), alt: 'Szarlej' },
+  'samson-miodek': { key: characterMedia('samson', 'half-body'), alt: 'Samson Miodek' },
 };
 
 const counts = [
@@ -43,7 +44,7 @@ const counts = [
 ---
 
 <BaseLayout title={ui.siteName} description={narrenturm?.data.tagline ?? ui.disclaimer}>
-  <section class="hero" id="top" aria-labelledby="home-title">
+  <section class="hero hhero" id="top" aria-labelledby="home-title">
     <div class="wrap hero-grid">
       <div>
         <p class="kicker">{ui.home.kicker}</p>

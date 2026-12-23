@@ -9,6 +9,10 @@ banner:
   role: "Medyk i zielarz; główny bohater trylogii."
   appearsIn: [I, II, III]
 
+profileEpithet:
+  - "Medyk."
+  - "Zbieg. *Świadek.*"
+
 whoIs: |
   Reynevan, właściwie Reinmar z Bielawy, to młody śląski szlachcic i wykształcony medyk, który staje się centralną postacią całej trylogii husyckiej. Kształcony we Wrocławiu, Świdnicy i Brzegu, a następnie na Uniwersytecie Karola w Pradze, zdobył gruntowną wiedzę medyczną oraz pierwsze szlify w sztukach tajemnych, co stawia go na pograniczu nauki akademickiej i praktyk budzących podejrzliwość Kościoła. Jest biegły w swoim fachu i oddany chorym, ale jednocześnie młody, porywczy i zbyt skory do zaufania. Leczenie pozostaje jego prawdziwym powołaniem: nie potrafi przejść obojętnie obok cierpiącego człowieka, kimkolwiek by on był, i woli nieść ulgę niż wydawać wyroki. Obok medycznej praktyki napędza go niespokojny głód ukrytej wiedzy — od zielarstwa po sztuki uznawane przez duchowieństwo za czary — którym oddaje się raczej z ciekawości niż z żądzy władzy.
 
@@ -57,5 +61,5 @@ whatSapkowskiDoes: |
   Andrzej Sapkowski nie czyni z Reynevana prostego, nieskazitelnego herosa. Jego lekarskie powołanie nakazuje nieść pomoc i chronić życie, lecz romantyczny idealizm, porywcze decyzje oraz głód odwetu nieustannie wpychają go w sam środek przemocy. Szarlej zderza jego wiarę w wielkie idee ze sceptycyzmem doświadczonego realisty, natomiast Samson Miodek wprowadza perspektywę wykraczającą poza ludzkie spory. Poprzez losy medyka autor poddaje rycerski romans próbie w świecie rządzonym przez rodowe wróżdy, inkwizycyjne śledztwa, siatki wywiadowcze i zmienne sojusze polityczne. Jego zaangażowanie po stronie husytów nie przynosi łatwych odpowiedzi moralnych, pokazując, że obóz reform potrafi być równie bezwzględny jak jego przeciwnicy, a śląskie pochodzenie bohatera osadza opowieść na pograniczu, gdzie język, wiara i polityczna lojalność rzadko idą w parze.
 
 heroMedia:
-  key: characters/reynevan-hero
+  key: characters/reynevan/hero
   alt: "Reynevan — młody śląski medyk"

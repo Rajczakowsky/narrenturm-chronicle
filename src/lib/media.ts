@@ -8,6 +8,11 @@ type MediaManifest = { keys?: string[] };
 
 const manifest = manifestJson as MediaManifest;
 
+/** Logical key for `images/characters/<slug>/<slot>`, without an extension. */
+export function characterMedia(slug: string, slot: string): string {
+  return `characters/${slug}/${slot}`;
+}
+
 /**
  * Resolve a logical media key to a URL.
  * An empty manifest in dev probes `public/dev-media/<key>.webp|.jpg|.png`.

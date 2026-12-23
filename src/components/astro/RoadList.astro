@@ -42,7 +42,7 @@ const { tomes } = Astro.props;
           <h3 class="panel-title">{tome.panel}</h3>
           {tome.summary && <Prose text={tome.summary} />}
           {tome.spoiler && (
-            <SpoilerLatch label={tome.spoiler.label} scope={tome.spoiler.scope}>
+            <SpoilerLatch label={tome.spoiler.label} scope={tome.spoiler.scope} bookSection>
               <Prose text={tome.spoiler.text} />
               {tome.sceneImage && <MediaFrame media={tome.sceneImage} wide />}
             </SpoilerLatch>

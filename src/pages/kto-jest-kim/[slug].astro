@@ -59,7 +59,7 @@ const sections = [
               {book.spoiler ? (
                 <>
                   <Prose text={book.spoiler.scope === book.tome && !book.text ? undefined : book.text} />
-                  <SpoilerLatch label={book.spoiler.label} scope={book.spoiler.scope}>
+                  <SpoilerLatch label={book.spoiler.label} scope={book.spoiler.scope} bookSection>
                     <Prose text={book.spoiler.text} />
                   </SpoilerLatch>
                 </>

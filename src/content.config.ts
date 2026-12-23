@@ -116,6 +116,8 @@ const characterSchema = z.object({
     appearsIn: z.array(tomeSchema),
   }),
   whoIs: z.string(), // narrative panel
+  /** Stacked profile title. Wrap a phrase in *asterisks* for the gold italic. */
+  profileEpithet: z.array(z.string()).max(3).optional(),
   inShort: z.object({
     fullName: z.string(),
     origin: z.string(),

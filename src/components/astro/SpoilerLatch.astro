@@ -4,17 +4,35 @@ import { ui } from '../../i18n/pl';
 interface Props {
   label: string;
   scope: 'I' | 'II' | 'III' | 'history';
+  /**
+   * Per-tome book block. Tom I stays a latch.
+   * Tom II and Tom III stay open: no chevron, no toggle.
+   */
+  bookSection?: boolean;
 }
 
-const { label, scope } = Astro.props;
+const { scope, bookSection = false } = Astro.props;
+const revealed = bookSection && (scope === 'II' || scope === 'III');
+const kicker = `${ui.spoiler.kicker} · ${ui.spoiler.scope[scope]}`;
 ---
 
-<details class="spoiler-latch">
-  <summary>
-    <span class="chip">{ui.spoiler.scope[scope]}</span>
-    {ui.spoiler.show}: {label}
-  </summary>
-  <div class="body">
-    <slot />
-  </div>
-</details>
+{
+  revealed ? (
+    <div class="spoiler-latch is-revealed">
+      <p class="spoil-kicker">{kicker}</p>
+      <div class="body">
+        <slot />
+      </div>
+    </div>
+  ) : (
+    <details class="spoiler-latch">
+      <summary>
+        <span>{kicker}</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <slot />
+      </div>
+    </details>
+  )
+}

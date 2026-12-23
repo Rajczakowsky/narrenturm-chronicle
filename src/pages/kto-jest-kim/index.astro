@@ -42,7 +42,7 @@ const cards = await getCollection('whos-who');
                   <p class="label">{ui.tome[book.tome]}</p>
                   <Prose text={book.text} />
                   {book.spoiler && (
-                    <SpoilerLatch label={book.spoiler.label} scope={book.spoiler.scope}>
+                    <SpoilerLatch label={book.spoiler.label} scope={book.spoiler.scope} bookSection>
                       <Prose text={book.spoiler.text} />
                     </SpoilerLatch>
                   )}

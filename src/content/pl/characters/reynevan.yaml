@@ -42,6 +42,10 @@ road:
       label: "Tom I"
       scope: I
       text: "Po tym, jak husyckie Sierotki z Hradca Králové wyzwalają go z Narrenturmu, Reynevan wiąże swój los z ruchem husyckim i rusza ku Czechom (N rozdz. 29)."
+    scene:
+      chapter: 8
+      caption: "Reynevan przybywa do Powojowic, by odwiedzić brata Peterlina w jego farbiarni."
+      alt: "Reynevan przy farbiarni brata w Powojowicach"
   - tome: II
     panel: "Medyk i emisariusz krąży między wojną, tajnymi misjami i sprawami serca."
     summary: "W drugim tomie Reynevan porusza się między Pragą, polowymi wojskami Taboru i Sierotek a tajnymi zadaniami wywiadowczymi, które ponownie sprowadzają go na Śląsk. Podejmuje się posług i misji na rzecz husytów, nie rezygnując jednak z celów prywatnych: szukania pomocy dla Samsona, tropienia winnych rodzinnej tragedii oraz podążania za nowym, głębokim uczuciem."
@@ -49,6 +53,10 @@ road:
       label: "Tom II"
       scope: II
       text: "Podczas bitwy pod Starym Wielisławiem dobija leżącego na polu księcia Jana Ziębickiego pchnięciem rohatyny, a następnie pędzi do Ziębic, by uwolnić Juttę de Apolda, lecz dowiaduje się, że dziewczyna została już wcześniej uprowadzona (BB rozdz. 25)."
+    scene:
+      chapter: 7
+      caption: "Reynevan używa magii, by wyleczyć cierpiącego pacjenta."
+      alt: "Reynevan leczy pacjenta za pomocą magii"
   - tome: III
     panel: "Ścigany wygnaniec szuka ukochanej w coraz mroczniejszej wojnie."
     summary: "W finałowej części trylogii ścigany na Śląsku Reynevan nadal wspiera sprawę husycką, próbując jednocześnie odnaleźć ukochaną kobietę. U jego boku trwają dawni towarzysze, lecz rola samego medyka staje się coraz ciemniejsza w miarę, jak wciągają go działania szpiegowskie, dywersja i pragnienie odwetu. Wojna wokół niego staje się coraz bardziej bezwzględna, osobiste straty narastają, a bieg wydarzeń niesie go ku kolejnym kampaniom, uwięzieniu oraz ostatnim wielkim bitwom ruchu husyckiego."
@@ -56,6 +64,10 @@ road:
       label: "Tom III"
       scope: III
       text: "Biskup Konrad publicznie obkłada go wieczystą anatemą w katedrze wrocławskiej, a po latach tułaczki, niewoli w Lelowie i klęsce pod Lipanami Reynevan wraca do Elenczy w Skałce i na pytanie, czy przyjechał na długo, odpowiada, że chyba zostanie (LP rozdz. 24)."
+    scene:
+      chapter: 1
+      caption: "Reynevan z przyjaciółmi szuka Jutty w zamieci."
+      alt: "Reynevan i jego towarzysze na zaśnieżonym trakcie w poszukiwaniu Jutty"
 
 whatSapkowskiDoes: |
   Andrzej Sapkowski nie czyni z Reynevana prostego, nieskazitelnego herosa. Jego lekarskie powołanie nakazuje nieść pomoc i chronić życie, lecz romantyczny idealizm, porywcze decyzje oraz głód odwetu nieustannie wpychają go w sam środek przemocy. Szarlej zderza jego wiarę w wielkie idee ze sceptycyzmem doświadczonego realisty, natomiast Samson Miodek wprowadza perspektywę wykraczającą poza ludzkie spory. Poprzez losy medyka autor poddaje rycerski romans próbie w świecie rządzonym przez rodowe wróżdy, inkwizycyjne śledztwa, siatki wywiadowcze i zmienne sojusze polityczne. Jego zaangażowanie po stronie husytów nie przynosi łatwych odpowiedzi moralnych, pokazując, że obóz reform potrafi być równie bezwzględny jak jego przeciwnicy, a śląskie pochodzenie bohatera osadza opowieść na pograniczu, gdzie język, wiara i polityczna lojalność rzadko idą w parze.

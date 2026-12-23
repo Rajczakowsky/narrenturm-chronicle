@@ -387,6 +387,14 @@ const factionSchema = z.object({
       /** Optional so Tom II/III panels can put the entire gated paragraph inside `spoiler.text`. */
       summary: z.string().optional(),
       spoiler: spoilerSchema.optional(),
+      /** Caption under the derived scene image. The image key stays derived; do not store a path here. */
+      scene: z
+        .object({
+          chapter: z.number().int().positive().optional(),
+          caption: z.string().optional(),
+          alt: z.string().optional(),
+        })
+        .optional(),
     })
   ),
   branches: z

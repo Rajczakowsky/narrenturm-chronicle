@@ -1,16 +1,15 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import EntryLink from '../../components/astro/EntryLink.astro';
-import HistoryList from '../../components/astro/HistoryList.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
-import Quote from '../../components/astro/Quote.astro';
-import RoadList from '../../components/astro/RoadList.astro';
 import SectionHead from '../../components/astro/SectionHead.astro';
 import SectionIndex from '../../components/astro/SectionIndex.astro';
-import { resolveRef } from '../../lib/content';
+import SlideRail from '../../components/astro/SlideRail.astro';
+import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { entryHref, entryTitle, resolveRef } from '../../lib/content';
+import { characterMedia, factionMedia } from '../../lib/media';
 
 export async function getStaticPaths() {
   const factions = await getCollection('factions');
@@ -23,159 +22,424 @@ interface Props {
 
 const { entry } = Astro.props;
 const faction = entry.data;
+const tomeOrder = ['I', 'II', 'III'] as const;
+const tomeSlot = { I: 'tom-1', II: 'tom-2', III: 'tom-3' } as const;
+
+const heroMedia = faction.heroMedia ?? {
+  key: factionMedia(entry.id, 'hero'),
+  alt: faction.banner.name,
+};
+const quoteMedia = faction.quote
+  ? {
+      key: factionMedia(entry.id, 'quote'),
+      alt: faction.quote.speaker ?? faction.banner.name,
+    }
+  : null;
+const goalsMedia = {
+  key: factionMedia(entry.id, 'goals'),
+  alt: faction.banner.name,
+};
+const armsMedia = {
+  key: factionMedia(entry.id, 'arms'),
+  alt: ui.faction.arms,
+};
+
 const people = await Promise.all(
-  (faction.whoYoullMeet ?? []).map(async (person) => ({
-    person,
-    entry: person.person ? await resolveRef(person.person, ['characters', 'whos-who']) : null,
-  })),
+  (faction.whoYoullMeet ?? []).map(async (person) => {
+    const linked = person.person ? await resolveRef(person.person, ['characters', 'whos-who']) : null;
+    const portrait =
+      linked?.collection === 'characters'
+        ? { key: characterMedia(linked.id, 'portrait'), alt: entryTitle(linked) }
+        : null;
+    return { person, linked, portrait };
+  }),
 );
 const relations = await Promise.all(
   (faction.relations ?? []).map(async (relation) => ({
     relation,
-    entry: relation.faction ? await resolveRef(relation.faction, 'factions') : null,
+    linked: relation.faction ? await resolveRef(relation.faction, 'factions') : null,
   })),
 );
+
+const books = (await getCollection('books')).sort(
+  (a, b) => a.data.firstPublished - b.data.firstPublished,
+);
+const bookByTome = new Map(
+  books.slice(0, tomeOrder.length).map((book, index) => [tomeOrder[index], book]),
+);
+const showBranches = (faction.branches?.length ?? 0) > 0 || Boolean(faction.schism);
 
 const sections = [
   { id: 'identity', label: ui.faction.identity },
   { id: 'trilogy', label: ui.faction.road },
-  ...(faction.branches ? [{ id: 'branches', label: ui.faction.branches }] : []),
+  ...(showBranches ? [{ id: 'branches', label: ui.faction.branches }] : []),
   { id: 'goals', label: ui.faction.goals },
   ...(people.length ? [{ id: 'people', label: ui.faction.people }] : []),
   ...(relations.length ? [{ id: 'relations', label: ui.faction.relations }] : []),
-  { id: 'sapkowski', label: ui.faction.sapkowski },
   { id: 'history', label: ui.faction.bookAndHistory },
 ];
 ---
 
 <BaseLayout title={faction.banner.name} description={faction.banner.role} sources={faction.history.sources}>
-  <section class="hero" aria-labelledby="faction-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">{faction.banner.overline}</p>
-        <h1 class="display" id="faction-title">{faction.banner.name}</h1>
-        {faction.banner.otherNames && <p class="fine">{faction.banner.otherNames.join(' · ')}</p>}
-        <p class="lead">{faction.banner.role}</p>
-        <p>{faction.banner.shortLine}</p>
-        <ul class="chips" aria-label={ui.faction.appearsIn}>
-          {
-            faction.banner.appearsIn.map((item) => (
-              <li>
-                {ui.tome[item.tome]} · {ui.presence[item.presence]}
-              </li>
-            ))
-          }
-        </ul>
+  <section class="hero chero" aria-labelledby="faction-title">
+    <MediaFrame media={heroMedia} />
+    <div class="wrap hero-in">
+      <p class="kicker">{faction.banner.overline}</p>
+      <h1 class="display" id="faction-title">{faction.banner.name}</h1>
+      {faction.banner.otherNames && faction.banner.otherNames.length > 0 && (
+        <p class="alias">{faction.banner.otherNames.join(' · ')}</p>
+      )}
+      <p class="role">{faction.banner.role}</p>
+      <div class="chips" aria-label={ui.character.appearsIn}>
+        <span class="lab">{ui.character.appearsIn}</span>
+        {faction.banner.appearsIn.map((item) => (
+          <span class="tag">
+            {ui.tome[item.tome]} · {ui.presence[item.presence]}
+          </span>
+        ))}
       </div>
-      {faction.heroMedia && <MediaFrame media={faction.heroMedia} wide />}
+      <p class="alias">{faction.banner.shortLine}</p>
     </div>
+    <a class="cue" href="#identity">
+      <span>{ui.character.scroll}</span>
+      <i></i>
+    </a>
   </section>
 
   <SectionIndex items={sections} />
 
-  <section class="section" id="identity">
-    <div class="wrap grid-2">
-      <div>
-        <SectionHead medal="01" label={ui.faction.identity} title={faction.whoTheyAre.heading} />
+  <section class="profile band" id="identity" aria-labelledby="identity-title">
+    <div class="wrap pgrid">
+      <div class="profile-copy">
+        <div class="secthead">
+          <div>
+            <p class="label">{ui.faction.identity}</p>
+            <hr class="rule" />
+            <h2 class="big" id="identity-title">{faction.whoTheyAre.heading}</h2>
+          </div>
+        </div>
         <Prose text={faction.whoTheyAre.body} drop />
       </div>
-      <aside class="panel">
-        <h2 class="panel-title">{ui.faction.inShort}</h2>
-        <dl class="meta">
-          <div><dt>{ui.faction.leaders}</dt><dd>{faction.inShort.leaders}</dd></div>
-          <div><dt>{ui.faction.bases}</dt><dd>{faction.inShort.bases}</dd></div>
-          <div><dt>{ui.faction.emblem}</dt><dd>{faction.inShort.emblem}</dd></div>
-          <div><dt>{ui.faction.goal}</dt><dd>{faction.inShort.goal}</dd></div>
-          <div><dt>{ui.faction.allies}</dt><dd>{faction.inShort.allies}</dd></div>
-          <div><dt>{ui.faction.enemies}</dt><dd>{faction.inShort.enemies}</dd></div>
-          <div><dt>{ui.faction.firstAppearance}</dt><dd>{faction.inShort.firstAppearance}</dd></div>
+      <aside class="info" aria-label={ui.faction.inShort}>
+        <h2 class="label">{ui.faction.inShort}</h2>
+        <dl>
+          <div class="row">
+            <dt>{ui.faction.leaders}</dt>
+            <dd>{faction.inShort.leaders}</dd>
+          </div>
+          <div class="row">
+            <dt>{ui.faction.bases}</dt>
+            <dd>{faction.inShort.bases}</dd>
+          </div>
+          <div class="row">
+            <dt>{ui.faction.emblem}</dt>
+            <dd>{faction.inShort.emblem}</dd>
+          </div>
+          <div class="row">
+            <dt>{ui.faction.goal}</dt>
+            <dd>{faction.inShort.goal}</dd>
+          </div>
+          <div class="row">
+            <dt>{ui.faction.allies}</dt>
+            <dd>{faction.inShort.allies}</dd>
+          </div>
+          <div class="row">
+            <dt>{ui.faction.enemies}</dt>
+            <dd>{faction.inShort.enemies}</dd>
+          </div>
+          <div class="row">
+            <dt>{ui.faction.firstAppearance}</dt>
+            <dd>{faction.inShort.firstAppearance}</dd>
+          </div>
         </dl>
       </aside>
     </div>
   </section>
 
   {
-    faction.quote && (
-      <section class="section" aria-label={faction.quote.speaker ?? faction.banner.name}>
+    faction.quote && quoteMedia && (
+      <section class="break b1" aria-label={faction.quote.speaker ?? faction.banner.name}>
+        <MediaFrame media={quoteMedia} />
         <div class="wrap">
-          <Quote text={faction.quote.text} speaker={faction.quote.speaker} cite={faction.quote.ref} />
+          <blockquote class="quote">
+            <p>„{faction.quote.text}”</p>
+            {(faction.quote.speaker || faction.quote.ref) && (
+              <cite>
+                {faction.quote.speaker}
+                {faction.quote.ref && <span class="ref">{faction.quote.ref}</span>}
+              </cite>
+            )}
+          </blockquote>
         </div>
       </section>
     )
   }
 
-  <section class="section" id="trilogy">
+  <section class="journey band" id="trilogy" aria-labelledby="trilogy-title">
     <div class="wrap">
-      <SectionHead medal="02" label={ui.faction.road} title={ui.faction.road} />
-      <RoadList tomes={faction.road} />
+      <div class="secthead">
+        <div>
+          <p class="label">{ui.faction.road}</p>
+          <hr class="rule" />
+          <h2 class="years" id="trilogy-title">
+            {ui.character.spanStart} <i>—</i> {ui.character.spanEnd}
+          </h2>
+        </div>
+      </div>
     </div>
+
+    {
+      faction.road.map((tome) => {
+        const book = bookByTome.get(tome.tome);
+        const arcId = `arc-${tome.tome}`;
+        const closed =
+          tome.spoiler && tome.tome !== 'I' ? ui.character.expandSpoilers : ui.character.expand;
+        const title = book?.data.title ?? ui.character.tomeTitle[tome.tome];
+        const span = ui.character.tomeSpan[tome.tome];
+        const slot = tomeSlot[tome.tome];
+        const stripMedia = { key: factionMedia(entry.id, slot), alt: title };
+        const sceneAlt = tome.scene?.alt?.trim() || faction.banner.name;
+        const sceneCaption = tome.scene?.caption?.trim() ? tome.scene.caption.trim() : undefined;
+        const sceneChapter = tome.scene?.chapter;
+        const sceneMedia = {
+          key: factionMedia(entry.id, `${slot}-scene`),
+          alt: sceneAlt,
+        };
+        return (
+          <section class="book" id={`book-${tome.tome}`} aria-labelledby={`book-title-${tome.tome}`}>
+            <div class="strip">
+              <MediaFrame media={stripMedia} />
+              <div class="strip-shade" />
+              <div class="strip-in wrap">
+                <span class="numeral" aria-hidden="true">
+                  {tome.tome}
+                </span>
+                <div class="strip-txt">
+                  <p class="label">
+                    {ui.tome[tome.tome]}
+                    {span && ` · ${span}`}
+                    {tome.spoiler && tome.tome !== 'I' && (
+                      <span class="spoil-tag">{ui.character.spoilers}</span>
+                    )}
+                  </p>
+                  <h3 id={`book-title-${tome.tome}`}>{title}</h3>
+                  <p class="hook">{tome.panel}</p>
+                  <button
+                    type="button"
+                    class="btn expand"
+                    aria-expanded="false"
+                    aria-controls={arcId}
+                    data-expand
+                  >
+                    <span data-closed={closed} data-open={ui.character.collapse}>
+                      {closed}
+                    </span>
+                    <span class="chev" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="arc" id={arcId} inert>
+              <div class="arc-clip">
+                <div class="arc-in wrap">
+                  <div class="arc-body">
+                    <div class="arc-text">
+                      {tome.summary && <Prose text={tome.summary} />}
+                      {tome.spoiler && (
+                        <SpoilerLatch label={tome.spoiler.label} scope={tome.spoiler.scope} bookSection>
+                          <Prose text={tome.spoiler.text} />
+                        </SpoilerLatch>
+                      )}
+                    </div>
+                    <div class="scene">
+                      <MediaFrame media={sceneMedia} wide>
+                        {(sceneChapter || sceneCaption) && (
+                          <figcaption slot="caption">
+                            {sceneChapter && (
+                              <span class="scene-chapter">
+                                {tome.tome} · {ui.character.chapter} {sceneChapter}
+                              </span>
+                            )}
+                            {sceneCaption}
+                          </figcaption>
+                        )}
+                      </MediaFrame>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })
+    }
   </section>
 
   {
-    faction.branches && (
-      <section class="section" id="branches">
+    showBranches && (
+      <section class="journey band" id="branches" aria-labelledby="branches-title">
         <div class="wrap">
-          <SectionHead medal="03" label={ui.faction.branches} title={ui.faction.branches} />
-          <div class="grid-2">
-            {faction.branches.map((branch) => (
-              <article class="panel">
-                <h3 class="panel-title">{branch.name}</h3>
-                <p>{branch.description}</p>
-                <p class="fine">{ui.faction.roleInPlot}: {branch.roleInPlot}</p>
-              </article>
-            ))}
-          </div>
+          <SectionHead plain id="branches-title" label={ui.faction.branches} title={ui.faction.branches} />
+          {faction.schism && <Prose text={faction.schism} />}
         </div>
+        {faction.branches?.map((branch, index) => {
+          const number = index + 1;
+          const arcId = `arc-branch-${number}`;
+          const stripMedia = {
+            key: factionMedia(entry.id, `branch-${number}`),
+            alt: branch.name,
+          };
+          const sceneMedia = {
+            key: factionMedia(entry.id, `branch-${number}-scene`),
+            alt: branch.name,
+          };
+          return (
+            <section class="book" id={`branch-${number}`} aria-labelledby={`branch-title-${number}`}>
+              <div class="strip">
+                <MediaFrame media={stripMedia} />
+                <div class="strip-shade" />
+                <div class="strip-in wrap">
+                  <span class="numeral" aria-hidden="true">
+                    {number}
+                  </span>
+                  <div class="strip-txt">
+                    <h3 id={`branch-title-${number}`}>{branch.name}</h3>
+                    <button
+                      type="button"
+                      class="btn expand"
+                      aria-expanded="false"
+                      aria-controls={arcId}
+                      data-expand
+                    >
+                      <span data-closed={ui.faction.expandBranch} data-open={ui.character.collapse}>
+                        {ui.faction.expandBranch}
+                      </span>
+                      <span class="chev" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="arc" id={arcId} inert>
+                <div class="arc-clip">
+                  <div class="arc-in wrap">
+                    <div class="arc-body">
+                      <div class="arc-text">
+                        <Prose text={branch.description} />
+                        <p class="label">{ui.faction.roleInPlot}</p>
+                        <Prose text={branch.roleInPlot} />
+                      </div>
+                      <div class="scene">
+                        <MediaFrame media={sceneMedia} wide />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })}
       </section>
     )
   }
 
-  <section class="section" id="goals">
-    <div class="wrap grid-2">
-      <SectionHead medal="04" label={ui.faction.goals} title={ui.faction.goals} />
-      <div>
-        <h3 class="panel-title">{ui.faction.goal}</h3>
-        <ul>
-          {faction.goalsAndMethods.goals.map((goal) => <li>{goal}</li>)}
-        </ul>
-        <h3 class="panel-title">{ui.faction.methods}</h3>
-        <ul>
-          {faction.goalsAndMethods.methods.map((method) => <li>{method}</li>)}
-        </ul>
-        {faction.goalsAndMethods.arms && <p>{faction.goalsAndMethods.arms}</p>}
+  <section class="goals-band" id="goals" aria-labelledby="goals-title">
+    <MediaFrame media={goalsMedia} />
+    <div class="wrap">
+      <SectionHead plain id="goals-title" label={ui.faction.goals} title={ui.faction.goals} />
+      <div class="goals-grid">
+        <div class="goals-lists">
+          <div>
+            <h3 class="label">{ui.faction.goal}</h3>
+            <ul>
+              {faction.goalsAndMethods.goals.map((goal) => (
+                <li>{goal}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="label">{ui.faction.methods}</h3>
+            <ul>
+              {faction.goalsAndMethods.methods.map((method) => (
+                <li>{method}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="scene">
+          <MediaFrame media={armsMedia} wide>
+            {faction.goalsAndMethods.arms && (
+              <figcaption slot="caption">
+                <span class="scene-chapter">{ui.faction.arms}</span>
+                {faction.goalsAndMethods.arms}
+              </figcaption>
+            )}
+          </MediaFrame>
+        </div>
       </div>
     </div>
   </section>
 
   {
     people.length > 0 && (
-      <section class="section" id="people">
-        <div class="wrap">
-          <SectionHead medal="05" label={ui.faction.people} title={ui.faction.people} />
-          <ul class="plain-list">
-            {people.map(({ person, entry: linked }) => (
-              <li class="panel">
-                <EntryLink entry={linked} fallback={person.name} />
-                <p>{person.role}</p>
-                <p class="fine">{person.tomes.map((tome) => ui.tome[tome]).join(' · ')}</p>
-              </li>
-            ))}
-          </ul>
+      <section class="people band" id="people" aria-labelledby="people-title">
+        <div class="wrap people-head">
+          <div class="secthead">
+            <div>
+              <p class="label">{ui.faction.people}</p>
+              <hr class="rule" />
+              <h2 class="big" id="people-title">{ui.faction.people}</h2>
+            </div>
+          </div>
+          <div class="arrows">
+            <button type="button" id="people-prev" aria-label={ui.character.previousPerson}>
+              ←
+            </button>
+            <button type="button" id="people-next" aria-label={ui.character.nextPerson}>
+              →
+            </button>
+          </div>
         </div>
+        <ul class="strip-h" id="people-strip" tabindex="0" aria-label={ui.character.stripLabel}>
+          {people.map(({ person, linked, portrait }) => {
+            const name = linked ? entryTitle(linked) : person.name;
+            const href = linked ? entryHref(linked) : undefined;
+            const card = (
+              <>
+                {portrait && <MediaFrame media={portrait} />}
+                <div class="pc-t">
+                  <div class="chips" aria-label={ui.faction.appearsIn}>
+                    {person.tomes.map((tome) => (
+                      <span class="chip">{ui.tome[tome]}</span>
+                    ))}
+                  </div>
+                  <h3>{name}</h3>
+                  <p>{person.role}</p>
+                </div>
+              </>
+            );
+            return (
+              <li class="pcard">
+                {href ? <a href={href}>{card}</a> : <div class="pc-nolink">{card}</div>}
+              </li>
+            );
+          })}
+        </ul>
       </section>
     )
   }
 
   {
     relations.length > 0 && (
-      <section class="section" id="relations">
+      <section class="profile band" id="relations" aria-labelledby="relations-title">
         <div class="wrap">
-          <SectionHead medal="06" label={ui.faction.relations} title={ui.faction.relations} />
-          <ul class="plain-list">
-            {relations.map(({ relation, entry: linked }) => (
-              <li class="panel">
+          <SectionHead plain id="relations-title" label={ui.faction.relations} title={ui.faction.relations} />
+          <ul class="relgrid">
+            {relations.map(({ relation, linked }) => (
+              <li class:list={['relcard', relation.type]}>
                 <p class="label">{ui.relation[relation.type]}</p>
-                <EntryLink entry={linked} fallback={relation.with} />
+                <h3>
+                  {linked ? <a href={entryHref(linked)}>{entryTitle(linked)}</a> : relation.with}
+                </h3>
                 <p>{relation.note}</p>
               </li>
             ))}
@@ -185,68 +449,289 @@ const sections = [
     )
   }
 
-  <section class="section" id="sapkowski">
+  <section class="section band" id="history" aria-labelledby="history-title">
     <div class="wrap">
-      <SectionHead medal="07" label={ui.faction.sapkowski} title={ui.faction.sapkowski} />
-      <Prose text={faction.whatSapkowskiDoes} />
-    </div>
-  </section>
-
-  <section class="section" id="history">
-    <div class="wrap">
-      <SectionHead medal="08" label={ui.faction.history} title={ui.faction.bookAndHistory} />
+      <SectionHead
+        plain
+        id="history-title"
+        label={ui.faction.history}
+        title={ui.faction.bookAndHistory}
+      />
       <div class="history-compare">
         <div>
           <p class="history-kicker">{ui.faction.circa}</p>
           <Prose text={faction.history.circa} />
-          <p class="history-kicker">{ui.faction.timeline}</p>
-          <HistoryList entries={faction.history.timeline} />
         </div>
         <div>
           <p class="history-kicker">{ui.faction.versus}</p>
           <Prose text={faction.booksVsHistory} />
-          {
-            faction.mythVsBook && (
-              <>
-                <p class="history-kicker">{ui.faction.myth}</p>
-                <Prose text={faction.mythVsBook} />
-              </>
-            )
-          }
+          {faction.mythVsBook && (
+            <>
+              <p class="history-kicker">{ui.faction.myth}</p>
+              <Prose text={faction.mythVsBook} />
+            </>
+          )}
+          <p class="history-kicker">{ui.faction.sapkowski}</p>
+          <Prose text={faction.whatSapkowskiDoes} />
         </div>
+      </div>
+      <div class="history-rail">
+        <SlideRail
+          title={`${faction.banner.name} ${ui.place.inHistory}`}
+          regionLabel={ui.faction.timeline}
+          level="h3"
+          tone="timeline"
+        >
+          {faction.history.timeline.map((item) => (
+            <li>
+              {item.spoilerScope ? (
+                <>
+                  <span class="ed">{item.year}</span>
+                  <SpoilerLatch label={item.year} scope={item.spoilerScope}>
+                    <p class="et">{item.text}</p>
+                  </SpoilerLatch>
+                </>
+              ) : (
+                <>
+                  <span class="ed">{item.year}</span>
+                  <span class="et">{item.text}</span>
+                </>
+              )}
+            </li>
+          ))}
+        </SlideRail>
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('[data-expand]').forEach(function (button) {
+        var panel = document.getElementById(button.getAttribute('aria-controls'));
+        if (!panel) return;
+        function sync() {
+          var open = button.getAttribute('aria-expanded') === 'true';
+          button.querySelectorAll('[data-closed]').forEach(function (node) {
+            node.textContent = open ? node.getAttribute('data-open') : node.getAttribute('data-closed');
+          });
+        }
+        sync();
+        button.addEventListener('click', function () {
+          var open = button.getAttribute('aria-expanded') !== 'true';
+          button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          panel.classList.toggle('open', open);
+          if (open) panel.removeAttribute('inert');
+          else panel.setAttribute('inert', '');
+          sync();
+          if (!open || reduce) return;
+          var header = document.querySelector('header.site');
+          var top = header ? header.offsetHeight : 0;
+          var book = button.closest('.book');
+          if (!book) return;
+          var rect = book.getBoundingClientRect();
+          if (rect.top < top || rect.top > window.innerHeight * 0.5) {
+            window.scrollBy({ top: rect.top - top - 20, behavior: 'smooth' });
+          }
+        });
+      });
+
+      var strip = document.getElementById('people-strip');
+      var prev = document.getElementById('people-prev');
+      var next = document.getElementById('people-next');
+      if (!strip || !prev || !next) return;
+      function step() {
+        var card = strip.querySelector('.pcard');
+        return card ? card.getBoundingClientRect().width + 24 : 280;
+      }
+      function update() {
+        prev.disabled = strip.scrollLeft < 4;
+        next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+      }
+      prev.addEventListener('click', function () {
+        strip.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
+      });
+      next.addEventListener('click', function () {
+        strip.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
+      });
+      strip.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      strip.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight') {
+          next.click();
+          event.preventDefault();
+        }
+        if (event.key === 'ArrowLeft') {
+          prev.click();
+          event.preventDefault();
+        }
+      });
+      update();
+    })();
+  </script>
 </BaseLayout>
 
 <style>
-  .plain-list {
-    display: grid;
-    gap: 0.8rem;
+  .hero.chero {
+    padding-bottom: 6rem;
   }
 
-  .history-compare {
+  @media (max-width: 1100px) {
+    .hero.chero {
+      align-items: flex-start;
+      padding-top: 1.75rem;
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  .goals-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--section-space) 0;
+  }
+
+  .goals-band > :global(.media-slot) {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .goals-band > :global(.media-slot) :global(.frame) {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .goals-band > :global(.media-slot) :global(.frame img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .goals-band > :global(.media-slot) :global(.media-fallback) {
+    display: none;
+  }
+
+  .goals-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--surface-deep) 88%, transparent),
+        color-mix(in srgb, var(--surface-deep) 72%, transparent) 58%,
+        color-mix(in srgb, var(--surface-deep) 50%, transparent)
+      ),
+      linear-gradient(to bottom, var(--surface-base), transparent 14%, transparent 86%, var(--surface-base));
+  }
+
+  .goals-band .wrap {
+    position: relative;
+    z-index: 2;
+  }
+
+  .goals-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: var(--section-head-gap);
     align-items: start;
   }
 
-  .history-kicker {
-    margin: 1.6rem 0 0.8rem;
-    color: var(--accent-gold);
-    font-family: var(--font-heading);
-    font-size: var(--type-caption);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+  .goals-lists {
+    display: grid;
+    gap: var(--panel-gap);
   }
 
-  .history-compare > div > .history-kicker:first-child {
-    margin-top: 0;
+  .goals-lists ul {
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .goals-lists li {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--border-hairline-soft);
+    color: var(--ink-cream);
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  .relgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--panel-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .relcard {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    margin: 0;
+    padding: var(--panel-pad);
+    border: 1px solid var(--border-hairline);
+    border-top: 3px solid var(--accent-gold-dim);
+    background: color-mix(in srgb, var(--surface-deep) 55%, transparent);
+  }
+
+  .relcard.enemy {
+    border-top-color: var(--accent-ember);
+  }
+
+  .relcard.ally {
+    border-top-color: var(--accent-gold);
+  }
+
+  .relcard.complex {
+    border-top-color: var(--ink-muted);
+  }
+
+  .relcard .label,
+  .relcard p {
+    margin: 0;
+  }
+
+  .relcard p {
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .relcard h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--type-title-sm);
+    line-height: 1.1;
+    color: var(--ink-cream);
+  }
+
+  .relcard a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .relcard a:hover {
+    color: var(--accent-gold-bright);
   }
 
   @media (max-width: 1100px) {
-    .history-compare {
+    .goals-grid,
+    .relgrid {
       grid-template-columns: 1fr;
     }
   }

@@ -301,6 +301,7 @@ export const ui = {
     firstAppearance: 'Pierwsze pojawienie',
     road: 'Droga przez trylogię',
     branches: 'Odgałęzienia',
+    expandBranch: 'Rozwiń odłam',
     roleInPlot: 'Rola w fabule',
     goals: 'Cele i metody',
     methods: 'Metody',

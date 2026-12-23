@@ -51,18 +51,10 @@ road:
       text: "W finale tomu Inkwizycja więzi Reynevana i Szarleja w Narrenturmie pod Frankensteinem, gdzie inkwizytor Hejncze próbuje zwerbować medyka na szpiega, nim wieża zostanie wysadzona w powietrze."
   - tome: II
     panel: "W tomie II Kościół staje się organizatorem zbrojnej obrony Śląska."
-    # No public summary — the whole paragraph is gated
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Biskup Konrad z Oleśnicy rywalizuje z papieskim inkwizytorem Grzegorzem Hejncze o kontrolę nad sądownictwem wyznaniowym i organizuje pokazy palenia skazańców na wrocławskim podwalu. W marcu 1428 r. biskup osobiście dowodzi armią feudalną w przegranej bitwie na Mnisiej Łące pod Nysą. Biskup wydaje też surowe tajne instrukcje dotyczące więźniów politycznych."
+    summary: "Biskup Konrad z Oleśnicy rywalizuje z papieskim inkwizytorem Grzegorzem Hejncze o kontrolę nad sądownictwem wyznaniowym i organizuje pokazy palenia skazańców na wrocławskim podwalu. W marcu 1428 r. biskup osobiście dowodzi armią feudalną w przegranej bitwie na Mnisiej Łące pod Nysą. Biskup wydaje też surowe tajne instrukcje dotyczące więźniów politycznych."
   - tome: III
     panel: "W tomie III Inkwizycja i kapituła rzucają klątwy i prowadzą tajną dyplomację."
-    # No public summary — the whole paragraph is gated
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Biskup Konrad uroczyście rzuca klątwę wieczystą na Reynevana w katedrze wrocławskiej oraz rozwiązuje konwent klarysek. Inkwizytor Grzegorz Hejncze łączy siły z Urbanem Hornem, by zniszczyć gniazdo rozbójników na zamku Sensenberg. Biskup Konrad prowadzi w tajemnicy rokowania z biskupem krakowskim Oleśnickim, a w finale mianuje Birkarta von Grellenort zarządcą Śląska."
+    summary: "Biskup Konrad uroczyście rzuca klątwę wieczystą na Reynevana w katedrze wrocławskiej oraz rozwiązuje konwent klarysek. Inkwizytor Grzegorz Hejncze łączy siły z Urbanem Hornem, by zniszczyć gniazdo rozbójników na zamku Sensenberg. Biskup Konrad prowadzi w tajemnicy rokowania z biskupem krakowskim Oleśnickim, a w finale mianuje Birkarta von Grellenort zarządcą Śląska."
 
 branches:
   - name: "Inkwizycja papieska (Święte Oficjum)"

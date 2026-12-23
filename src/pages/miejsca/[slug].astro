@@ -449,26 +449,6 @@ const sections = [
     margin-bottom: var(--panel-gap);
   }
 
-  .scene figcaption {
-    margin: var(--panel-stack-gap) 0 0;
-    color: var(--ink-muted);
-    font-size: calc(var(--type-body) * 0.9);
-    line-height: 1.5;
-    font-style: italic;
-  }
-
-  .scene figcaption .scene-chapter {
-    display: block;
-    margin-bottom: 0.4rem;
-    color: var(--accent-gold);
-    font-family: var(--font-heading);
-    font-style: normal;
-    font-weight: 400;
-    font-size: var(--type-caption);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
   .whop {
     position: relative;
     isolation: isolate;
@@ -610,27 +590,6 @@ const sections = [
     color: var(--ink-muted);
   }
 
-  .history-compare {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: var(--section-head-gap);
-    align-items: start;
-  }
-
-  .history-kicker {
-    margin: 1.6rem 0 0.8rem;
-    color: var(--accent-gold);
-    font-family: var(--font-heading);
-    font-size: var(--type-caption);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .history-compare > div > .history-kicker:first-child,
-  .today > .history-kicker {
-    margin-top: 0;
-  }
-
   .anachronisms {
     margin: 0;
     padding: 0;
@@ -652,12 +611,6 @@ const sections = [
     border-top: 1px solid var(--border-hairline);
   }
 
-  .history-rail {
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    padding-top: clamp(2.5rem, 5vw, 4rem);
-    border-top: 1px solid var(--border-hairline);
-  }
-
   .today {
     margin-top: var(--panel-gap);
   }
@@ -665,10 +618,6 @@ const sections = [
   @media (max-width: 1100px) {
     .who {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .history-compare {
-      grid-template-columns: 1fr;
     }
   }
 

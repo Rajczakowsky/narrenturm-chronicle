@@ -306,7 +306,7 @@ export const ui = {
     roleInPlot: 'Rola w fabule',
     goals: 'Cele i metody',
     methods: 'Metody',
-    arms: 'Znaki i oręż',
+    arms: 'Uzbrojenie i strój',
     people: 'Kogo spotkasz',
     peopleStrip: 'Kogo spotkasz, przewijane w bok',
     relations: 'Stosunki',

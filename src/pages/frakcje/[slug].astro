@@ -45,6 +45,36 @@ const armsMedia = {
   alt: ui.faction.arms,
 };
 
+type Aim = { title?: string; text: string; ref?: string };
+
+function asAim(item: string | Aim): Aim {
+  return typeof item === 'string' ? { text: item } : item;
+}
+
+function headingLines(value: string): { em: boolean; text: string }[][] {
+  return value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
+    .map((line) =>
+      line
+        .split(/(\*[^*]+\*)/g)
+        .filter((part) => part.length > 0)
+        .map((part) => {
+          const em = part.startsWith('*') && part.endsWith('*') && part.length > 2;
+          return { em, text: em ? part.slice(1, -1) : part };
+        }),
+    );
+}
+
+const aims = [
+  ...faction.goalsAndMethods.goals.map(asAim),
+  ...faction.goalsAndMethods.methods.map(asAim),
+];
+const goalsHeading = faction.goalsAndMethods.heading
+  ? headingLines(faction.goalsAndMethods.heading)
+  : null;
+
 const people = await Promise.all(
   (faction.whoYoullMeet ?? []).map(async (person) => {
     const linked = person.person ? await resolveRef(person.person, ['characters', 'whos-who']) : null;
@@ -350,27 +380,40 @@ const sections = [
 
   <section class="goals-band" id="goals" aria-labelledby="goals-title">
     <MediaFrame media={goalsMedia} />
-    <div class="wrap">
-      <SectionHead plain id="goals-title" label={ui.faction.goals} title={ui.faction.goals} />
-      <div class="goals-grid">
-        <div class="goals-lists">
-          <div>
-            <h3 class="label">{ui.faction.goal}</h3>
-            <ul>
-              {faction.goalsAndMethods.goals.map((goal) => (
-                <li>{goal}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 class="label">{ui.faction.methods}</h3>
-            <ul>
-              {faction.goalsAndMethods.methods.map((method) => (
-                <li>{method}</li>
-              ))}
-            </ul>
-          </div>
+    <div class="wrap goals-in">
+      <div class="secthead plain">
+        <div>
+          <p class="label">{ui.faction.goals}</p>
+          <hr class="rule" />
+          <h2 class="big" id="goals-title">
+            {
+              goalsHeading ? (
+                goalsHeading.map((line) => (
+                  <span>
+                    {line.map((part) => (part.em ? <em>{part.text}</em> : part.text))}
+                  </span>
+                ))
+              ) : (
+                ui.faction.goals
+              )
+            }
+          </h2>
         </div>
+      </div>
+      <div class="goals-grid">
+        <ol class="meth">
+          {aims.map((aim) => (
+            <li>
+              <div>
+                {aim.title && <h3>{aim.title}</h3>}
+                <p>
+                  {aim.text}
+                  {aim.ref && <span class="ref">{aim.ref}</span>}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
         <div class="scene">
           <MediaFrame media={armsMedia} wide>
             {faction.goalsAndMethods.arms && (
@@ -518,16 +561,83 @@ const sections = [
     }
   }
 
+  /* Lining digit at the prototype strip size. Road numerals stay old-style. */
+  #branches .strip-in {
+    align-items: flex-end;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  #branches .numeral {
+    min-width: 0.6em;
+    font-size: clamp(7rem, 17vw, 16rem);
+    line-height: 0.72;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: 'lnum' 1;
+  }
+
+  #branches .strip-txt {
+    max-width: 46rem;
+  }
+
+  #branches .strip-txt h3 {
+    margin: 0.7rem 0 1rem;
+    font-size: clamp(2.8rem, 6vw, 5.4rem);
+  }
+
+  @media (max-width: 1100px) {
+    #branches .strip-in {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    #branches .numeral {
+      font-size: 6rem;
+      line-height: 0.8;
+    }
+
+    #branches .strip-txt h3 {
+      margin-bottom: 1rem;
+    }
+  }
+
   .goals-band {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    border-top: 1px solid var(--border-hairline-soft);
+    border-bottom: 1px solid var(--border-hairline-soft);
+  }
+
+  .goals-in {
+    position: relative;
+    z-index: 2;
     padding: var(--section-space) 0;
+  }
+
+  .goals-band .secthead {
+    margin-bottom: 0;
+  }
+
+  .goals-band .label {
+    letter-spacing: 0.26em;
+  }
+
+  .goals-band .rule {
+    width: 100%;
+    height: 1px;
+    margin: 1.1rem 0 0;
+    border: 0;
+    background: linear-gradient(to right, var(--accent-gold-dim), var(--border-hairline-soft) 60%, transparent);
+  }
+
+  .goals-band .big {
+    margin: 1.6rem 0 0;
   }
 
   .goals-band > :global(.media-slot) {
     position: absolute;
-    inset: 0;
+    inset: -8% 0;
     z-index: 0;
     margin: 0;
     pointer-events: none;
@@ -549,7 +659,7 @@ const sections = [
     height: 100%;
     max-width: none;
     object-fit: cover;
-    object-position: center center;
+    object-position: 70% center;
   }
 
   .goals-band > :global(.media-slot) :global(.media-fallback) {
@@ -565,42 +675,65 @@ const sections = [
     background:
       linear-gradient(
         90deg,
-        color-mix(in srgb, var(--surface-deep) 88%, transparent),
-        color-mix(in srgb, var(--surface-deep) 72%, transparent) 58%,
-        color-mix(in srgb, var(--surface-deep) 50%, transparent)
+        color-mix(in srgb, var(--surface-deep) 94%, transparent) 0%,
+        color-mix(in srgb, var(--surface-deep) 80%, transparent) 45%,
+        color-mix(in srgb, var(--surface-deep) 50%, transparent) 100%
       ),
-      linear-gradient(to bottom, var(--surface-base), transparent 14%, transparent 86%, var(--surface-base));
-  }
-
-  .goals-band .wrap {
-    position: relative;
-    z-index: 2;
+      linear-gradient(to bottom, var(--surface-base), transparent 18%, transparent 82%, var(--surface-base));
   }
 
   .goals-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: var(--section-head-gap);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
     align-items: start;
+    margin-top: clamp(3rem, 7vh, 5rem);
   }
 
-  .goals-lists {
-    display: grid;
-    gap: var(--panel-gap);
-  }
-
-  .goals-lists ul {
-    margin: 0.8rem 0 0;
+  .meth {
+    margin: 0;
     padding: 0;
     list-style: none;
+    counter-reset: meth;
   }
 
-  .goals-lists li {
-    padding: 0.85rem 0;
-    border-top: 1px solid var(--border-hairline-soft);
-    color: var(--ink-cream);
-    font-size: var(--type-body);
-    line-height: 1.45;
+  .meth li {
+    display: grid;
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    gap: 1.4rem;
+    padding: 1.8rem 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .meth li:last-child {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .meth li::before {
+    content: counter(meth, decimal-leading-zero);
+    counter-increment: meth;
+    font-family: var(--font-body);
+    font-size: 3rem;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-gold);
+  }
+
+  .meth h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--type-label);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .meth p {
+    margin: 0;
+    font-size: var(--type-lead);
+    line-height: 1.55;
+    color: var(--ink-primary);
   }
 
   .relgrid {
@@ -667,6 +800,17 @@ const sections = [
     .goals-grid,
     .relgrid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .meth li {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .meth li::before {
+      font-size: 2.2rem;
     }
   }
 </style>

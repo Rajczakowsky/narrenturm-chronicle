@@ -351,6 +351,12 @@ const battleSchema = z.object({
 /* ------------------------------------------------------------------ */
 /* Factions                                                            */
 /* ------------------------------------------------------------------ */
+const aimSchema = z.object({
+  title: z.string().optional(),
+  text: z.string(),
+  ref: z.string().optional(),
+});
+
 const factionSchema = z.object({
   banner: z.object({
     overline: z.string(),
@@ -408,8 +414,10 @@ const factionSchema = z.object({
     .optional(),
   schism: z.string().optional(),
   goalsAndMethods: z.object({
-    goals: z.array(z.string()),
-    methods: z.array(z.string()),
+    /** Display title. A line break starts a new line; `*words*` are the gold italic. */
+    heading: z.string().optional(),
+    goals: z.array(z.union([z.string(), aimSchema])),
+    methods: z.array(z.union([z.string(), aimSchema])),
     arms: z.string().optional(),
   }),
   whoYoullMeet: z

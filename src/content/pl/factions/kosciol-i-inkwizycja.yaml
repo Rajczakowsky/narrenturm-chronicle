@@ -65,14 +65,23 @@ branches:
     roleInPlot: "Stanowi narzędzie polityczne i militarne biskupa w walce o władzę."
 
 goalsAndMethods:
+  heading: |
+    Dogmat. Majątek.
+    *Władza.*
   goals:
-    - "Utrzymanie jedności wyznaniowej oraz dóbr ziemskich Kościoła katolickiego."
-    - "Fizyczna likwidacja ruchu husyckiego i tłumienie wszelkich prądów reformatorskich."
-    - "Zapewnienie politycznej dominacji Episkopatu Śląskiego i namiestnika królewskiego."
+    - title: "Jedność wyznania"
+      text: "Utrzymanie jedności wyznaniowej oraz dóbr ziemskich Kościoła katolickiego."
+    - title: "Likwidacja husytyzmu"
+      text: "Fizyczna likwidacja ruchu husyckiego i tłumienie wszelkich prądów reformatorskich."
+    - title: "Dominacja episkopatu"
+      text: "Zapewnienie politycznej dominacji Episkopatu Śląskiego i namiestnika królewskiego."
   methods:
-    - "Przesłuchania procesowe, tortury oraz egzekucje na stosie skazanych za kontumację."
-    - "Wyklęcie z Kościoła, anatemowanie oraz edykty banicyjne."
-    - "Tajne operacje dywersyjne, prowokacje oraz zbrojne rejzy na włości husyckie."
+    - title: "Śledztwo i represja"
+      text: "Przesłuchania procesowe, tortury oraz egzekucje na stosie skazanych za kontumację."
+    - title: "Ekskomunika"
+      text: "Wyklęcie z Kościoła, anatemowanie oraz edykty banicyjne."
+    - title: "Tajna wojna"
+      text: "Tajne operacje dywersyjne, prowokacje oraz zbrojne rejzy na włości husyckie."
   arms: "Białe habity dominikańskie, komże kapitulne, szaty pontyfikalne oraz wojska pancerne i poczety biskupie."
 
 whoYoullMeet:

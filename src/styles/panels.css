@@ -1022,6 +1022,10 @@ html.js .reveal.d3 {
   margin-top: 1.6rem;
 }
 
+.slide-rail {
+  min-width: 0;
+}
+
 .slide-rail .secthead {
   margin-bottom: var(--panel-gap);
 }
@@ -1727,7 +1731,7 @@ html.js .reveal.d3 {
   cursor: pointer;
 }
 
-.arrows button:hover {
+.arrows button:hover:not(:disabled) {
   background: color-mix(in srgb, var(--accent-gold) 14%, transparent);
 }
 
@@ -2099,6 +2103,7 @@ html.js .reveal.d3 {
 }
 
 @media (min-width: 701px) and (max-width: 1100px) {
+
   #glance .facts.cols-4,
   #sides .facts.cols-4 {
     grid-template-columns: 1fr 1fr;
@@ -2312,10 +2317,10 @@ html.js .reveal.d3 {
   color: var(--ink-primary);
 }
 
-.act-slide .scene .frame,
+/* .act-slide .scene .frame,
 .act-slide .scene .frame.frame-wide {
   aspect-ratio: 4 / 3;
-}
+} */
 
 .act-slide .scene .frame:not(:has(img:not(.missing)))::after {
   content: "";
@@ -2713,6 +2718,7 @@ html.js .reveal.d3 {
    enough for the scroll cue to sit clear of the chips. */
 
 @media (min-width: 1101px) {
+
   .hero.battle-hero .kicker,
   .hero.battle-hero .label {
     margin-bottom: 0.35rem;
@@ -2753,6 +2759,43 @@ html.js .reveal.d3 {
 .dside.r h3,
 .dside.r .meta {
   text-align: right;
+}
+
+.dside .side-flag {
+  position: relative;
+  width: min(100%, 10rem);
+  aspect-ratio: 2 / 3;
+  margin: 0 0 1.6rem;
+  overflow: hidden;
+  border: 1px solid var(--accent-gold-dim);
+  background: radial-gradient(ellipse at 50% 40%, var(--surface-glow), var(--surface-deep) 75%);
+  box-shadow:
+    0 0 0 0.28rem var(--surface-base),
+    0 0 0 calc(0.30rem) var(--accent-gold-dim);
+}
+
+.dside .side-flag .media-slot,
+.dside .side-flag .frame {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  aspect-ratio: auto;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.dside .side-flag .frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.dside.r .side-flag {
+  margin-left: auto;
 }
 
 .dvs {
@@ -2901,6 +2944,10 @@ a.cchip:hover {
     text-align: left;
   }
 
+  .dside.r .side-flag {
+    margin-left: 0;
+  }
+
   .dside.r .cchip:has(.av) {
     grid-template-columns: 3.6rem minmax(0, 1fr);
     padding: 0.55rem 0.8rem 0.55rem 0.55rem;
@@ -2950,5 +2997,9 @@ a.cchip:hover {
 @media (max-width: 700px) {
   .act-step .act-label {
     display: none;
+  }
+
+  .dside .side-flag {
+    width: 8rem;
   }
 }

@@ -1,7 +1,8 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import EntryLink from '../../components/astro/EntryLink.astro';
-import HistoryList from '../../components/astro/HistoryList.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
 import Quote from '../../components/astro/Quote.astro';
@@ -12,7 +13,7 @@ import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { entryHref, resolveRef } from '../../lib/content';
-import { battleMedia, characterMedia } from '../../lib/media';
+import { battleMedia, characterMedia, resolveMediaSrc } from '../../lib/media';
 
 export async function getStaticPaths() {
   const battles = await getCollection('battles');
@@ -55,10 +56,22 @@ function commanderChip(name: string): CommanderChip {
   };
 }
 
-const sides = battle.whoFought.sides.map((side) => ({
-  ...side,
-  chips: side.commanders.map(commanderChip),
-}));
+/** An empty manifest makes production resolveMediaSrc return a URL for any key. */
+function battleFileReady(key: string): boolean {
+  if (!resolveMediaSrc(key)) return false;
+  return ['.webp', '.jpg', '.png'].some((ext) =>
+    existsSync(join(process.cwd(), 'public', 'dev-media', `${key}${ext}`)),
+  );
+}
+
+const sides = battle.whoFought.sides.map((side, index) => {
+  const flagKey = battleMedia(entry.id, `side-${index + 1}`);
+  return {
+    ...side,
+    chips: side.commanders.map(commanderChip),
+    flag: battleFileReady(flagKey) ? { key: flagKey, alt: side.name } : null,
+  };
+});
 const namedCommanders = new Set(battle.whoFought.sides.flatMap((side) => side.commanders));
 const extraFigures = battle.whoFought.keyFigures
   .filter((figure) => !namedCommanders.has(figure.name))
@@ -175,6 +188,13 @@ const sections = [
                 </div>
               )}
               <article class:list={['dside', index === 0 ? 'l' : 'r']}>
+                {
+                  side.flag && (
+                    <div class="side-flag">
+                      <MediaFrame media={side.flag} />
+                    </div>
+                  )
+                }
                 <h3>{side.name}</h3>
                 <dl class="meta">
                   <div>
@@ -347,7 +367,27 @@ const sections = [
     <div class="wrap stack">
       <SectionHead plain id="history-title" label={ui.battle.history} title={ui.battle.history} />
       <p>{battle.history.dateAndPlace}</p>
-      <HistoryList entries={battle.history.timeline} />
+      <SlideRail
+        title={ui.battle.timeline}
+        regionLabel={ui.battle.timeline}
+        level="h3"
+        tone="timeline"
+      >
+        {
+          battle.history.timeline.map((entry) => (
+            <li>
+              <span class="ed">{entry.year}</span>
+              {entry.spoilerScope ? (
+                <SpoilerLatch label={entry.year} scope={entry.spoilerScope}>
+                  <p class="et">{entry.text}</p>
+                </SpoilerLatch>
+              ) : (
+                <span class="et">{entry.text}</span>
+              )}
+            </li>
+          ))
+        }
+      </SlideRail>
       <div class="table-scroll keep-scroll">
         <table class="table">
           <thead>

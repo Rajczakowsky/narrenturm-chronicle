@@ -63,14 +63,26 @@ const Title = level === 'h3' ? 'h3' : 'h2';
     };
 
     const update = () => {
-      prev.disabled = scroller.scrollLeft < 4;
-      next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
+      const cards = scroller.querySelectorAll(':scope > li');
+      const first = cards[0];
+      const last = cards[cards.length - 1];
+      if (!first || !last) {
+        prev.disabled = true;
+        next.disabled = true;
+        return;
+      }
+      const view = scroller.getBoundingClientRect();
+      const slack = 2;
+      prev.disabled = first.getBoundingClientRect().left >= view.left - slack;
+      next.disabled = last.getBoundingClientRect().right <= view.right + slack;
     };
 
     prev.addEventListener('click', () => {
+      if (prev.disabled) return;
       scroller.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
     });
     next.addEventListener('click', () => {
+      if (next.disabled) return;
       scroller.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
     });
     scroller.addEventListener(

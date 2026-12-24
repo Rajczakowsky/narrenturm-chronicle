@@ -1,0 +1,197 @@
+title: "Boży bojownicy"
+tagline: "Szpieg Taboru, klasztorny azyl i pożoga husyckich rejz na Śląsku."
+firstPublished: 2004
+actionSpan: "1427–1428"
+setting: "Czechy (Praga, Podkarkonosze, Kolín) i Śląsk (Ziemia Kłodzka, księstwa śląskie)"
+
+summary:
+  polishEdition: "2004, po polsku — superNOWA, Polska. Pierwsze wydanie polskie."
+  placeAndTime: "Czechy (Praga, Podkarkonosze, Kolín) i Śląsk (Ziemia Kłodzka, księstwa śląskie) — 1427–1428"
+
+about:
+  heading: "Medyk, szpieg i wojna na dwa fronty."
+  body: |
+    Lato 1427 roku zastaje Reynevana w Pradze, mieście świętującym odparcie kolejnej krucjaty, ale rozdzieranym wewnętrznymi spiskami i terrorem kontrwywiadu. Reinmar z Bielawy leczy rannych i szuka sposobu, by pomóc Samsonowi Miodkowi, a jednocześnie trafia w tryby husyckiej służby wywiadowczej. Jako agent wraca na Śląsk, gdzie staje się świadkiem i uczestnikiem krwawej ofensywy Taborytów i Sierotek pod wodzą Prokopa Gołego. Pomiędzy dywersją, bitwami i bezlitosną grą wywiadów Reynevan próbuje ocalić własne człowieczeństwo oraz odnaleźć miłość w świecie rozdartym między wojną a tajną działalnością Inkwizycji.
+  inRealHistory: |
+    Wiosną 1427 roku papież Marcin V ogłosił bullą Saluatoris omnium kolejną krucjatę przeciw Czechom, powierzając funkcję legata kardynałowi Henrykowi Beaufortowi. Mimo tarć między umiarkowanymi kalikstynami a radykalnym Taborem i Sierotkami husyci zdołali odeprzeć krzyżowców pod Tachowem, a w samej Pradze doszło do próby rojalistycznego przewrotu.
+
+beforeYouStart:
+  - title: "Co się stało wcześniej"
+    body: "Po ucieczce z Wieży Błaznów (Narrenturm) w Ząbkowicach Śląskich oraz upadku i rzezi Barda Reynevan wraz z Szarlejem i Samsonem Miodkiem schronił się w husyckich Czechach. Choć uniknął śląskich pościgów i Czarnych Jeźdźców biskupa Konrada, nadal ciąży na nim wyrok banicji i osobista zemsta Birkarta von Grellenorta, zwanego Pomurnikiem."
+  - title: "Sytuacja historyczna u progu tomu"
+    body: "Wiosną 1427 roku papież Marcin V ogłosił bullą Saluatoris omnium kolejną krucjatę przeciw Czechom, powierzając funkcję legata kardynałowi Henrykowi Beaufortowi. Mimo tarć między umiarkowanymi kalikstynami a radykalnym Taborem i Sierotkami husyci zdołali odeprzeć krzyżowców pod Tachowem, a w samej Pradze doszło do próby rojalistycznego przewrotu."
+  - title: "Kim są Boży bojownicy?"
+    body: "To nie tylko taboryci spod znaku Kielicha, ale także Sierotki — oddziały z Hradca Králové osierocone po śmierci Jana Żiżki. W powieści ich szeregi to mieszanka fanatycznych kaznodziejów, zdyscyplinowanej piechoty z wozami bojowymi, polskich najemników oraz bezwzględnej siatki wywiadowczej."
+  - title: "Czego się spodziewać"
+    body: "Drugi tom jest mroczniejszy i bardziej wojenny niż Narrenturm. Miejsce łotrzykowskiej ucieczki zajmują oblężenia, bitwy w polu i moralnie dwuznaczna konspiracja, w której granica między ofiarą a oprawcą szybko się zaciera."
+
+plotActs:
+  - number: 1
+    title: "Praga, Kolín i pułapka pod Troskami"
+    route: "Praga → Kolín → zamek Troski"
+    chapters: "1–10"
+    summary: "Lato 1427 roku w Pradze upływa pod znakiem radości po zwycięstwie pod Tachowem, a Reynevan leczy rannych w hospicjum Bohuslavów oraz w kościele Panny Marii Przed Tynem po stłumieniu wrześniowego puczu Hynka z Kolsztejna (rozdz. 1–2). Za radą Wincentego Axlebena szuka na zamku Troski maga Rupiliusa Ślązaka zdolnego pomóc Samsonowi, wcześniej zaś jedzie pod oblegany przez Prokopa Gołego Kolín, gdzie odnajduje Szarleja i uzyskuje urlop przed misją na Śląsk (rozdz. 3–4). Na Białej Górze szef wywiadu Taboru, Bohuchval Neplach zwany Flutkiem, werbuje Reynevana i żąda, by przed Bożym Narodzeniem był na Śląsku (rozdz. 7). W drodze na Troski husycki hejtman Vojta Jelínek zdradza Reynevana i sprzedaje go martahuzom Hurkovca, którzy odstawiają go do lochu Ottona de Bergowa, skąd ucieka w Dzień Zaduszny dzięki Samsonowi i Rupiliusowi (rozdz. 9–10)."
+    historyNote: "Praski pucz z 6 września 1427 roku i śmierć Hynka z Kolsztejna są faktami historycznymi; wątek Rupiliusa oraz podziemia Trosk to fikcja literacka."
+  - number: 2
+    title: "Powrót na Śląsk i odnalezienie Jutty"
+    route: "Troski → Chojnik → zamek Stolz → Gdziemierz → Biały Kościół"
+    chapters: "11–16"
+    summary: "Po ucieczce z Trosk na Reynevana napada Pomurnik, którego odstrasza Samson, a potem Reynevan trafia w ręce Janka Schaffa z Chojnika, od którego zostaje porwany (rozdz. 11). Jako jeniec Mikołaja Dachsa i Ulryka von Bibersteina wraca na Śląsk i trafia na zamek Stolz, gdzie przesłuchuje go Jan von Biberstein, a Zielona Dama — Agnes de Apolda, matka Jutty — wypytuje go o córkę (rozdz. 12–14). W Gdziemierzu Reynevan odnajduje Vogelsang, dawną siatkę dywersyjną, która zmieniła się w szajkę złodziei (rozdz. 15). Tybald Raabe przyprowadza do Gdziemierza Szarleja i Samsona Miodka, a później przywozi wieści o kapitulacji Kolína po osiemdziesięciu czterech dniach oblężenia (rozdz. 16). W pobliskim klasztorze klarysek w Białym Kościele Reynevan odnajduje Juttę de Apolda — córkę cześnika, która z własnej woli przebywa wśród wolnomyślnych mniszek (rozdz. 15–16)."
+    historyNote: "Trzymiesięczne oblężenie i grudniowa kapitulacja Kolína pod dowództwem Diviša Bořka z Miletínka są prawdziwe; siatka dywersyjna Vogelsang w Gdziemierzu i postać Jutty należą do fabuły powieściowej."
+  - number: 3
+    title: "Wiosenna ofensywa na Śląsku"
+    route: "Gdziemierz → Głogówek → Nysa → Kłodzko → Kamieniec → Ząbkowice Śląskie → Chojnów"
+    chapters: "17–21"
+    summary: "W marcu 1428 roku armia Prokopa Gołego wkracza na Śląsk, a Reynevan i Urban Horn ruszają na jej spotkanie z zadaniami dywersyjnymi oraz poselstwem do księcia Bolka Wołoszka w Głogówku (rozdz. 17). Pod Nysą 18 marca dochodzi do walnej bitwy, w której husyci rozbijają wojska biskupa Konrada i Puty z Czastolovic (rozdz. 18). Następnie Tabor bezskutecznie szturmuje Kłodzko, łupi bogaty klasztor cystersów w Kamieńcu, zdobywa Ząbkowice Śląskie dzięki podstępowi w mnisich habitach i dokonuje rzezi w Chojnowie, podczas gdy Reynevan z bliska doświadcza okrucieństwa wojny oraz próbuje przekonać Prokopa do ataku na Ziębice (rozdz. 19–21)."
+    historyNote: "Wyprawa husycka z wiosny 1428 roku, bitwa pod Nysą, nieudany szturm Kłodzka i zniszczenie Chojnowa są historyczne; udział Reynevana i Szarleja w otwarciu bram oraz rola Reynevana w rozmowach z Bolkiem Wołoszkiem to licentia poetica."
+  - number: 4
+    title: "Biały Kościół i zdrada w Kłodzku"
+    route: "Leśnica → Biały Kościół → Przełęcz Jugowska → Biały Kościół"
+    chapters: "21–24"
+    summary: "W maju armia Prokopa podchodzi pod Wrocław, paląc Żerniki i Muchobór, po czym wycofuje się do Czech; ranny w ramię Reynevan spędza dziewięć dni w klasztornej infirmerii w Białym Kościele, a leczony tam z ciężkich ran Samson postanawia wrócić do Pragi do rudowłosej Markety (rozdz. 21–23). Reynevan zostaje na Śląsku, rozdany między miłością do Jutty a kolejną misją przerzutu grupy dywersantów przez Przełęcz Jugowską pod Kłodzko, zdradzoną jednak agentowi inkwizytora Grzegorza Hejnczego (rozdz. 24). W grudniu książę Jan Ziębicki wraz z Pomurnikiem wdzierają się do klauzury w Białym Kościele, chwytają Reynevana i wyprowadzają Juttę (rozdz. 24)."
+    historyNote: "Majowy pochód husytów pod Wrocław i układy śląskich książąt z Prokopem są udokumentowane źródłowo; klasztor w Białym Kościele jako ośrodek herezji Siostrzeństwa Wolnego Ducha oraz pojmanie tam Jutty i Reynevana są wymysłem autora."
+  - number: 5
+    title: "Stary Wielisław i szantaż pod Ziębicami"
+    route: "Kłodzko → Stary Wielisław → Ziębice"
+    chapters: "24–25"
+    summary: "Jan Ziębicki usiłuje zmusić Reynevana do zdrady, by zwabić Sierotki Jana Královca w zasadzkę podobną do listopadowej klęski pod Kratzau (rozdz. 24). Zamiast zdradzić, Reynevan ostrzega husytów i 27 grudnia 1428 roku pod Starym Wielisławiem walczy u boku Czechów przeciw śląskiej koalicji; w bitwie ginie sam książę Jan Ziębicki, co kończy linię Piastów ziębickich (rozdz. 25). Po zwycięstwie Reynevan pędzi pod Ziębice, gdzie w grudniowym słońcu zatrzymuje go wysłannik Inkwizycji Łukasz Bożyczko i oznajmia, że Jutta przebywa „pod ich opieką”, dając do zrozumienia, iż od posłuszeństwa medyka zależy jej los (rozdz. 25)."
+    historyNote: "Bitwa pod Starym Wielisławiem (27 grudnia 1428) i śmierć ostatniego Piasta ziębickiego są historyczne; ostrzeżenie husytów przez Reynevana oraz finałowa konfrontacja o Juttę to fikcja literacka."
+
+inThisBook:
+  characters:
+    - character: reynevan
+      oneLiner: "Zbieg i medyk, który w tym tomie zostaje zaprzysiężonym wywiadowcą Taboru i szuka równowagi między lojalnością wobec sprawy a miłością."
+      historical: fictional
+    - character: szarlej
+      oneLiner: "Cyniczny pragmatyk i dowódca dywersji, weteran o bogatej przeszłości, który odnajduje się zarówno w obozie Prokopa Gołego, jak i w tajnych akcjach."
+      historical: fictional
+    - character: samson-miodek
+      oneLiner: "Nadludzko silny olbrzym o niejasnym pochodzeniu duchowym, szukający w Czechach ratunku dla swej uwięzionej natury i osobistego szczęścia."
+      historical: fictional
+    - character: prokop-goly
+      oneLiner: "Naczelny wódz Taboru, były ksiądz i bezwzględny strateg, który prowadzi husycką ofensywę na Śląsk."
+      historical: historical
+    - character: bohuchval-neplach
+      oneLiner: "Szef wywiadu i kontrwywiadu Taboru na Białej Górze, który werbuje i szantażuje Reynevana."
+      historical: uncertain
+    - character: jutta-de-apolda
+      oneLiner: "Córka cześnika i ukochana Reynevana, przebywająca w klasztorze klarysek w Białym Kościele."
+      historical: fictional
+    - character: birkart-von-grellenort
+      oneLiner: "Czarownik i zausznik biskupa Konrada, bezwzględnie polujący na Reynevana i siatkę husyckich szpiegów."
+      historical: fictional
+    - character: rupilius-slazak
+      oneLiner: "Sędziwy mistrz magii uwięziony w ciele sługi na zamku Troski, który pomaga Reynevanowi w ucieczce."
+      historical: fictional
+    - character: jan-ziebicki
+      oneLiner: "Ambitny śląski książę, sojusznik Puty z Czastolovic i biskupa Konrada. Ginie pod Starym Wielisławiem, co kończy męską linię Piastów ziębickich (rozdz. 25)."
+      historical: historical
+    - character: jan-kralovec-z-hradku
+      oneLiner: "Hejtman Sierotek dowodzący krwawymi szturmami i zimową wyprawą w Kotlinę Kłodzką."
+      historical: historical
+  places:
+    - place: praga
+      role: "Stolica świętująca zwycięstwo pod Tachowem i świadek nieudanego przewrotu"
+      chapters: "1"
+    - place: kolin
+      role: "Miasto oblegane przez armię Prokopa Gołego i prażan"
+      chapters: "4"
+    - place: zamek-troski
+      role: "Bliźniacze wieże Baba i Panna oraz loch Ottona de Bergowa, do którego trafia Reynevan sprzedany przez Vojtę Jelínka"
+      chapters: "9–10"
+    - place: biala-gora
+      role: "Kwatera główna i szkoła wywiadu Flutka pod Pragą"
+      chapters: "7"
+    - place: gdziemierz
+      role: "Baza wypadowa i gniazdo dywersantów Vogelsangu na Śląsku"
+      chapters: "15"
+    - place: bialy-kosciol
+      role: "Klasztor klarysek i schronienie nieprawomyślnych mniszek"
+      chapters: "15"
+    - place: glogowek
+      role: "Siedziba księcia Bolka Wołoszka, cel tajnych rokowań"
+      chapters: "17"
+    - place: nysa
+      role: "Biskupie miasto i pole marcowej bitwy"
+      chapters: "18"
+    - place: klodzko
+      role: "Twierdza Puty z Czastolovic, cel nieudanego szturmu i spisku"
+      chapters: "19"
+    - place: kamieniec
+      role: "Bogaty klasztor cystersów złupiony przez Sierotki"
+      chapters: "20"
+    - place: frankenstein
+      role: "Miasto zdobyte przez husytów dzięki dywersji przy bramie"
+      chapters: "20"
+    - place: chojnow
+      role: "Gród opuszczony przez księcia Ruprechta i doszczętnie spalony"
+      chapters: "21"
+    - place: lesnica-zerniki-i-muchobor
+      role: "Przeprawa i spalone wsie na przedpolu Wrocławia"
+      chapters: "21"
+    - place: przelecz-jugowska
+      role: "Leśna polana spotkań śląskiej siatki z agentami z Czech"
+      chapters: "24"
+  battles:
+    - battle: bitwa-pod-tachowem-i-strzybrem
+      note: "Bitwa pod Tachowem i Strzybrem (sierpień 1427): Klęska i ucieczka krzyżowców przed armią Prokopa Gołego"
+      presence: "wspominane (rozdz. 1)"
+    - battle: proba-przewrotu-w-pradze
+      note: "Próba przewrotu w Pradze (6 września 1427): Nieudany zamach stanu Hynka z Kolsztejna i Jana Smiřickiego"
+      presence: "wspominane / na scenie (rozdz. 2)"
+    - battle: oblezenie-kolina
+      note: "Oblężenie Kolína (od połowy września do grudnia 1427): Trzymiesięczne oblężenie zakończone kapitulacją Diviša Bořka z Miletínka"
+      presence: "na scenie (rozdz. 4) i wspominane (rozdz. 16)"
+    - battle: bitwa-pod-nysa
+      note: "Bitwa pod Nysą (18 marca 1428, in crastino Sancte Gertrudis): Rozgromienie wojsk biskupa Konrada i Puty z Czastolovic przez Tabor"
+      presence: "na scenie (rozdz. 18)"
+    - battle: szturm-klodzka-zabkowic-slaskich-i-chojnowa
+      note: "Szturm Kłodzka, Ząbkowic Śląskich i Chojnowa (marzec–kwiecień 1428): Krwawy szlak wiosennej wyprawy husyckiej przez Śląsk"
+      presence: "na scenie (rozdz. 19–21)"
+    - battle: bitwa-pod-kratzau
+      note: "Bitwa pod Kratzau (listopad 1428): Zwycięstwo śląsko-łużyckiej koalicji nad Sierotkami Jana Královca"
+      presence: "wspominane (rozdz. 24)"
+    - battle: bitwa-pod-starym-wielislawiem
+      note: "Bitwa pod Starym Wielisławiem (27 grudnia 1428): Rozbicie śląskiego rycerstwa przez tabor Sierotek i śmierć księcia Jana Ziębickiego"
+      presence: "na scenie (rozdz. 25)"
+  factions:
+    - faction: tabor-i-sierotki
+      short: "Radykalne armie polne Bożych bojowników pod wodzą Prokopa Gołego i Jana Královca, łączące religijny zapał z bezwzględną taktyką wagenburga."
+    - faction: wywiad-taboru
+      short: "Tajna służba na Białej Górze oraz sieć dywersantów i szpiegów działająca na Śląsku."
+    - faction: kosciol-wroclawski-i-ksiazeta-slascy
+      short: "Biskup Konrad z Oleśnicy, Puta III z Czastolovic i Jan Ziębicki, próbujący odeprzeć najazdy mimo wewnętrznych podziałów i układów z wrogiem."
+    - faction: kosciol-i-inkwizycja
+      short: "Papieski inkwizytor Grzegorz Hejncze oraz zakonno-magiczna rota Pomurnika, zwalczające zarówno husytów, jak i śląskie herezje."
+
+historyInThisBook:
+  - topic: "Oblężenie Kolína (1427)"
+    inBook: "Po nieudanym puczu w Pradze Prokop Goły oblega Kolín od połowy września, a po 84 dniach oblężenia, we wtorek przed św. Tomaszem, Diviš Bořek z Miletínka poddaje miasto za cenę wolnego wyjścia załogi (rozdz. 4, 16)."
+    inHistory: "Opracowania i kroniki potwierdzają oblężenie od 14 września do 16 grudnia 1427 roku (faktycznie 93 dni) oraz honorową kapitulację Diviša Bořka pod naciskiem radykalnej biedoty miejskiej."
+    interpretation: "Sapkowski skraca rachubę dni, ale bardzo wiernie oddaje polityczne tło i realia oblężniczego obozu Bożych bojowników."
+  - topic: "Przygotowania do obrony Kłodzka (1428)"
+    inBook: "Wiosną 1428 roku Sierotki i Tabor bezskutecznie szturmują dobrze przygotowane do obrony Kłodzko (rozdz. 19), a na kartach powieści pojawia się motyw rozbiórki kamiennego klasztoru franciszkanów na przedmieściu."
+    inHistory: "Źródła historyczne i opracowania wojskowości podają, że starosta Puta III z Czastolovic nakazał rozebrać klasztor franciszkanów na Piasku już w 1427 roku, przed nadejściem husytów."
+    interpretation: "To drobne przesunięcie chronologiczne służy dramaturgii oblężenia i podkreśla determinację obrońców Kłodzka."
+  - topic: "Zdobycie Chojnowa i układ z Bolkiem Wołoszkiem (1428)"
+    inBook: "Wiosną 1428 roku Reynevan bierze udział w poselstwie do księcia opolsko-głogóweckiego Bolka Wołoszka (rozdz. 17), a pod Chojnowem wraz z Polakami i Szarlejem rusza do szturmu na miasto opuszczone przez księcia Ruprechta (rozdz. 21)."
+    inHistory: "Opracowania heraldyczne i historyczne potwierdzają ucieczkę Ruprechta z Chojnowa i masakrę mieszczan (z których ocalało ok. 15 osób) oraz przejście Bolka V Wołoszka na stronę husytów w 1428 roku — jednak bez udziału fikcyjnego Reynevana."
+    interpretation: "Autor wpisuje swoich bohaterów w autentyczne punkty zwrotne wojny śląskiej, nie zmieniając ich historycznego wyniku."
+  - topic: "Bitwa pod Starym Wielisławiem (27 grudnia 1428)"
+    inBook: "Reynevan odmawia zdrady, ostrzega husytów przed zasadzką i walczy w bitwie 27 grudnia 1428 roku, w której ginie książę Jan Ziębicki — ostatni męski przedstawiciel linii Piastów ziębickich (rozdz. 25)."
+    inHistory: "Kroniki i opracowania potwierdzają bitwę 27 grudnia 1428 roku pod Starym Wielisławiem, załamanie szarży śląskiego rycerstwa pod ogniem z wozów oraz śmierć księcia Jana, po której księstwo przeszło pod władzę Korony Czeskiej."
+    interpretation: "To przykład klasycznej licentia poetica, w której osobisty konflikt bohatera spina się bezpośrednio z historycznym wygaśnięciem dynastii."
+
+whatKindOfBook:
+  tone: "Zdecydowanie cięższy i bardziej gorzki niż w pierwszym tomie. Zamiast awanturniczej włóczęgi dostajemy opowieść o wojnie totalnej, rzeziach miast, zdradzie i propagandzie. Nawet zwycięstwa Bożych bojowników pozostawiają niesmak, gdy ideologia zmienia się w bezlitosną przemoc wobec bezbronnych."
+  humor: "Ironia, cięte riposty Szarleja i groteskowe epizody z udziałem czeskich i polskich towarzyszy nadal rozładowują napięcie, lecz śmiech coraz częściej więźnie w gardle. Komizm ustępuje miejsca czarnemu humorowi szpiegowskiemu i cierpkiej refleksji nad ludzką głupotą."
+  themes: "Cena fanatyzmu: Jak rewolucyjna idea braterstwa zamienia się w krwawą apokalipsę. Lojalność i zdrada: Wybór między posłuszeństwem wywiadowi a własnym sumieniem. Miłość w cieniu stosu: Związek z kobietą zagrożoną przez Inkwizycję równie mocno jak heretycy. Koniec rycerskiego mitu: Zderzenie ciężkozbrojnej szlachty z ogniem palnej broni taboru."
+  warnings: "Opisy tortur, egzekucji, masakr ludności cywilnej (w tym duchownych), przemocy seksualnej w tle wojny oraz wulgarny język."
+
+nextVolume:
+  book: lux-perpetua
+  note: "Ostatnia część trylogii, Lux perpetua, przenosi akcję w lata 1429–1434, kiedy husyckie wyprawy sięgają daleko w głąb Rzeszy, a wewnętrzne podziały w Czechach zbliżają się do krwawego finału. Reynevan stanie przed najtrudniejszą próbą — nie jako żołnierz czy szpieg, lecz człowiek gotowy zapłacić każdą cenę za ocalenie najbliższych."
+
+heroMedia:
+  key: books/bozy-bojownicy/hero
+  alt: "Boży bojownicy"

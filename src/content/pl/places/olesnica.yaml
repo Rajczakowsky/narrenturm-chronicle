@@ -1,0 +1,174 @@
+banner:
+  overline: "Dolny Śląsk · 1425–1430"
+  name: Oleśnica
+  role: Miejsce schadzki Reynevana i początku jego ucieczki.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: mentioned
+  label: Miejsce rzeczywiste
+  media:
+    key: places/olesnica/hero
+    alt: "Oleśnica latem 1425, południe po burzy: wieża ratuszowa, wieża św. Jana z czerwoną dachówką i okrągły stołb zamku nad dachami"
+    caption: "Tom I, rozdz. 1 — widać było trzy wieże - ratuszową, najbliższą, dalej smukłą, połyskującą w słońcu nowiutką czerwoną dachówką wieżę kościoła świętego Jana Ewangelisty, za nią zaś okrągły stołb książęcego zamku."
+
+summary:
+  type: Książęce miasto targowe na Dolnym Śląsku.
+  region: Dolny Śląsk (księstwo oleśnickie).
+  ruler: "Książę Konrad V Kącki (Kantner) z linii Piastów oleśnickich."
+  tomes: "I (rozdz. 1–3, 7, 19 — na scenie i wspomniane), II (rozdz. prolog, 5, 14 — wspomniane), III (rozdz. 1, 10 — wspomniane)."
+  firstAppearance: "Tom I, rozdz. 1"
+  coordinates:
+    lat: 51.2089
+    lon: 17.3856
+  atlas: "miasto · Stolica księstwa oleśnickiego i punkt wyjścia ucieczki Reynevana przed Sterczami oraz Inkwizycją."
+
+whereLies:
+  heading: "Książęcy gród targowy na początku ucieczki Reynevana"
+  profile: |
+    Oleśnica to książęce miasto targowe na Dolnym Śląsku, stolica domeny księcia Konrada Kantnera z linii Piastów oleśnickich. Nad zabudową górują trzy punkty orientacyjne: wieża ratuszowa, kościół św. Jana Ewangelisty oraz okrągły stołb zamkowy. W obrębie murów działają również kościoły Najświętszej Marii Panny i Bożego Ciała, a przy ulicy Klasztornej mieści się kompleks hospicjum i klasztoru augustianów.
+
+    To właśnie tutaj Reinmar z Bielawy prowadzi swoją pracownię medyczną przy szpitalu i potajemnie spotyka się z Adelą von Sterczą. W środowy dzień targowy ulica Świętojańska, dom burmistrza Bartłomieja Sachsa, ratusz oraz rozległy rynek prowadzą ku południowej pierzei i Bramie Oławskiej.
+
+    Wybuchający tu gwałtowny zatarg między medykiem a rodem Sterczów uruchamia ucieczkę otwierającą tom pierwszy, a wieczorna narada magistratu nadaje bieg dalszemu pościgowi. W kolejnych tomach Oleśnica wraca już wyłącznie we wzmiankach i tytulaturze.
+
+quote:
+  text: "Przez otwarte okno izdebki, na tle ciemnego jeszcze po niedawnej burzy nieba, widać było trzy wieże - ratuszową, najbliższą, dalej smukłą, połyskującą w słońcu nowiutką czerwoną dachówką wieżę kościoła świętego Jana Ewangelisty, za nią zaś okrągły stołb książęcego zamku."
+  ref: "N rozdz. 1"
+
+road:
+  - tome: I
+    panel: "Schadzka u augustianów przerywa się pościgiem przez rynek."
+    summary: "W środę targową Reynevan spotyka się z Adelą u augustianów, blisko swej pracowni przy szpitalu. Zasadzka Sterczów zmusza go do ucieczki Świętojańską przez rynek ku Bramie Oławskiej, a wieczorem obraduje magistrat."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "W pościgu ginie Nikłaś von Stercza, a przeor Steinkeller zostaje pobity; rada wini Sterczów, lecz Hofrichter wymusza donos do Inkwizycji (N rozdz. 1)."
+  - tome: II
+    panel: "Miasto pojawia się w wyliczance i donosie w Świdnicy."
+    summary: "Oleśnica wraca w wyliczance miast za Twardogórą oraz w donosie o dawnych czarach Reynevana (BB rozdz. 5)."
+  - tome: III
+    panel: "Oleśnica wraca wyłącznie w tytulaturze książąt i biskupa."
+    summary: "W tomie trzecim w mieście nie rozgrywają się żadne sceny; nazwa powraca wyłącznie w tytułach biskupa wrocławskiego Konrada oraz księcia Konrada Kantnera."
+
+whoYoullMeet:
+  - name: "Reynevan (Reinmar z Bielawy)"
+    character: reynevan
+    role: "prowadzi pracownię przy szpitalu, spotyka Adelę i ucieka przed Sterczami"
+    tomes: [I]
+    ref: "N rozdz. 1"
+  - name: "Adela von Stercza"
+    character: adela-von-stercza
+    role: "spotyka się potajemnie z Reynevanem w izdebce u augustianów"
+    tomes: [I]
+    ref: "N rozdz. 1"
+  - name: "Nikłaś von Stercza"
+    character: niklas-von-stercza
+    role: "najmłodszy z braci, bierze udział w zasadzce na Reynevana"
+    tomes: [I]
+    ref: "N rozdz. 1"
+  - name: "Wolfher, Morold i Wittich Sterczowie"
+    character: wolfher-morold-i-wittich-sterczowie
+    role: "biorą udział w zasadzce i pościgu przez miasto"
+    tomes: [I]
+    ref: "N rozdz. 1"
+  - name: "Jencz von Knobelsdorf (Puchacz) i Dieter Haxt"
+    character: jencz-von-knobelsdorf-puchacz-i-dieter-haxt
+    role: "towarzyszą braciom Sterczom w napaści pod klasztorem"
+    tomes: [I]
+    ref: "N rozdz. 1"
+  - name: "Przeor Steinkeller"
+    character: przeor-steinkeller
+    role: "przeor augustianów napadnięty podczas zajścia w klasztorze"
+    tomes: [I]
+    ref: "N rozdz. 1"
+  - name: "Bartłomiej Sachs"
+    character: bartlomiej-sachs
+    role: "burmistrz Oleśnicy przewodniczący wieczornej naradzie w ratuszu"
+    tomes: [I]
+    ref: "N rozdz. 2"
+  - name: "Jakub von Gall"
+    character: jakub-von-gall
+    role: "proboszcz kościoła św. Jana Ewangelisty doradzający na naradzie"
+    tomes: [I]
+    ref: "N rozdz. 2"
+  - name: "Jan Hofrichter"
+    character: jan-hofrichter
+    role: "bogaty kupiec oleśnicki uczestniczący w obradach rady"
+    tomes: [I]
+    ref: "N rozdz. 2"
+  - name: "Łukasz Frydman"
+    character: lukasz-frydman
+    role: "majętny złotnik biorący udział w naradzie magistratu w ratuszu"
+    tomes: [I]
+    ref: "N rozdz. 2"
+
+events:
+  - date: "Lato 1425, środa targowa (pora seksty)"
+    text: "Reynevan i Adela von Stercza spotykają się potajemnie w izdebce u augustianów"
+    ref: "N rozdz. 1"
+  - date: "Lato 1425, środa targowa"
+    text: "Sterczowie z kompanami wpadają na schadzkę i ciężko biją przeora Steinkellera"
+    ref: "N rozdz. 1"
+  - date: "Lato 1425, środa targowa"
+    text: "Reynevan ucieka konno ulicą Świętojańską przez rynek i Bramę Oławską; ginie Nikłaś"
+    ref: "N rozdz. 1"
+  - date: "Lato 1425, wieczór po tumulcie"
+    text: "Burmistrz Sachs, proboszcz Gall, Hofrichter i Frydman obradują w ratuszu i decydują o donosie"
+    ref: "N rozdz. 2"
+  - date: "Późne lato 1425"
+    text: "Kanonik Otto Beess wspomina o karze dziesięciu grzywien dla magistratu Oleśnicy"
+    ref: "N rozdz. 7"
+  - date: "Wrzesień 1425"
+    text: "Podczas turnieju w Ziębicach Tristram Rachenau oskarża Reynevana o zabicie Nikłasia w Oleśnicy"
+    ref: "N rozdz. 19"
+
+history:
+  circa: |
+    Około 1425: Oleśnica była lokowanym w 1255 roku miastem książęcym Piastów oleśnickich, otoczonym ceglanymi murami z XIV wieku z fosą i czterema bramami (m.in. Wrocławską i Oławską), o zwartym układzie wokół prostokątnego rynku z gotyckim ratuszem (ok. 1410), kościołem św. Jana Ewangelisty, klasztorami augustianów (św. Jerzy) i benedyktynów słowiańskich (1380) oraz ceglanym zamkiem książęcym z okrągłym stołbem.
+  anachronisms:
+    - "Renesansowej przebudowy zamku książęcego z krużgankami przez Podiebradów (1542–1616) oraz ganku łączącego zamek z kościołem (1616)."
+    - "Klasycystycznego ratusza w obecnym kształcie (odbudowanego w 1826 r. po pożarach z lat 1822–1823)."
+    - "Linii kolejowej oraz zburzenia trzech bram miejskich — ostała się tylko Brama Wrocławska (1868)."
+    - "Kolumny Zwycięstwa na placu Zwycięstwa (1873)."
+  timeline:
+    - year: "22 lutego 1255"
+      text: "Henryk III Biały nadaje Oleśnicy prawa miejskie na prawie średzkim"
+    - year: "1313 i 1329"
+      text: "Powstaje księstwo oleśnickie; Konrad I składa hołd Janowi Luksemburskiemu (1329), później rządzą Konrad IV i V"
+    - year: "XIV w.–1410"
+      text: "Powstają ceglane mury, stołb zamku (po 1294), klasztor benedyktynów (1380) i gotycki ratusz (ok. 1410)"
+    - year: "1492–1495"
+      text: "Wygasają Piastowie oleśniccy (1492); księstwo przejmuje Henryk I z Podiebradów (1495)"
+    - year: "1542–1616"
+      text: "Podiebradowie przebudowują zamek w rezydencję renesansową z krużgankami i gankiem do fary"
+    - year: "1826–1873"
+      text: "Powstają klasycystyczny ratusz (1826), kolej i rozbiórka trzech bram (1868) oraz Kolumna Zwycięstwa (1873)"
+    - year: "1945–1998"
+      text: "Zniszczenie starówki (1945), odbudowa zabytków i nadanie farze tytułu bazyliki (1998)"
+  today: "Miasto powiatowe na Dolnym Śląsku z zamkiem książęcym, bazyliką św. Jana Apostoła, Bramą Wrocławską, cerkwią Zaśnięcia NMP i ratuszem."
+  sources:
+    - name: "Urząd Miasta Oleśnicy — Historia Oleśnicy"
+      url: "https://www.olesnica.pl/turystyka/historia-olesnicy"
+      note: "wtórne (Urząd Miasta Oleśnicy: lokacja 1255, Piastowie 1313–1492, mury, ratusz 1410, Podiebradowie)"
+    - name: "Urząd Miasta Oleśnicy — Zamek książęcy"
+      url: "https://www.olesnica.pl/turystyka/zamek-ksiazecy"
+      note: "wtórne (Urząd Miasta Oleśnicy: gród z XIII w., stołb po 1294 r., przebudowa renesansowa 1542–1616)"
+    - name: "Urząd Miasta Oleśnicy — Cerkiew prawosławna"
+      url: "https://www.olesnica.pl/turystyka/cerkiew-prawoslawna"
+      note: "wtórne (Urząd Miasta Oleśnicy: kościół św. Jerzego augustianów i kościół Bożego Ciała benedyktynów z 1380 r.)"
+    - name: "Wikipedia (pl) — Oleśnica"
+      url: "https://pl.wikipedia.org/wiki/Ole%C5%9Bnica"
+      note: "wtórne (Wikipedia pl: współrzędne, bramy miejskie, ratusz 1826, kolej 1868, zniszczenia 1945)"
+    - name: "Wikipedia (pl) — Bazylika św. Jana Apostoła w Oleśnicy"
+      url: "https://pl.wikipedia.org/wiki/Bazylika_%C5%9Bw._Jana_Aposto%C5%82a_w_Ole%C5%9Bnicy"
+      note: "wtórne (Wikipedia pl: dzieje kościoła zamkowego i fary św. Jana, bazylika od 1998 r.)"
+
+booksVsHistory: |
+  Sapkowski osadza akcję pierwszego rozdziału w historycznej stolicy księstwa oleśnickiego, trafnie oddając pozycję rządzącego nią Konrada V Kąckiego (Kantnera), jego brata biskupa Konrada IV Starszego oraz topografię fary św. Jana, stołbu zamkowego, klasztorów i murów z bramami. Według opracowań historycznych wyliczenie posiadłości Kantnera w powieści — m.in. Oleśnicy, Trzebnicy, Milicza i współposiadania Koźla — jest w ogólnych zarysach prawidłowe, choć nieścisłe pod względem zasad współwłasności. Intryga u augustianów i tumult na rynku są fikcją literacką.
+
+whatSapkowskiDoes: |
+  Oleśnica służy jako scena otwarcia in medias res, w której trylogia od pierwszej chwili łączy dwa rejestry: komedię obyczajową i gwałtowną przemoc. Z perspektywy poddasza przy klasztorze augustianów czytelnik widzi spokojne, mieszczańskie miasto w dzień targowy, lecz w ciągu kilku minut ta sama przestrzeń — ulica Świętojańska, rynek, Brama Oławska — zamienia się w tor bezładnego pościgu. Zderzenie romansu, straganów z gęsim pierzem i nagłej śmierci oraz chłodnej kalkulacji rajców w ratuszu ustanawia ton całej sagi i wypycha Reynevana w drogę przez Śląsk.

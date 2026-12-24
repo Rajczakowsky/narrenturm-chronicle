@@ -1,0 +1,196 @@
+title: "Lux perpetua"
+tagline: "Finał trylogii: Wielka Rejza w głąb Rzeszy, wyścig o życie Jutty i zmierzch epoki."
+firstPublished: 2006
+actionSpan: "1429–1434 (epilog do 1437)"
+setting: "Śląsk, Morawy, Czechy, Łużyce, Saksonia, Turyngia, Frankonia i Małopolska"
+
+summary:
+  polishEdition: "2006, po polsku — superNOWA, Polska. Pierwsze wydanie polskie."
+  placeAndTime: "Śląsk, Morawy, Czechy, Łużyce, Saksonia, Turyngia, Frankonia i Małopolska — 1429–1434 (epilog do 1437)"
+
+about:
+  heading: "Ostatnia podróż przez ogień, ciemność i światło."
+  body: |
+    Zima 1429 roku przynosi Reynevanowi kościelną anatemę we Wrocławiu, szantaż Inkwizycji i rozpaczliwe poszukiwania uwięzionej Jutty de Apolda. Wyrwany z dawnych złudzeń medyk trafia z powrotem w szeregi husyckich armii polnych, by uczestniczyć w niszczycielskich wyprawach na Śląsk, Łużyce oraz w wielkiej rejzie przez Saksonię, Turyngię i Frankonię. Gdy wielka polityka Krakowa, Pragi, Wrocławia i Rzymu zaczyna dyktować warunki bezbronnym ludziom, a ruch husycki pęka od wewnątrz, Reynevan, Szarlej i Samson próbują ocalić resztki przyjaźni i własnego sumienia w świecie, który nie wybacza słabości ani wierności ideałom.
+  inRealHistory: |
+    W lutym 1429 roku, po klęsce śląskiego rycerstwa pod Starym Wielisławiem, Sierotki pod wodzą Jana Královca oblegają kolejne śląskie miasta, m.in. Strzegom. W Czechach Tabor i Sierotki szykują się do dalekich wypraw łupieżczych za granicę, a w samej Pradze narasta konflikt między umiarkowanymi kalikstynami a radykałami.
+
+beforeYouStart:
+  - title: "Co się stało wcześniej"
+    body: "Pod koniec Bożych bojowników książę Jan Ziębicki wraz z Pomurnikiem wtargnął do klasztoru klarysek w Białym Kościele i wyprowadził Juttę, a wkrótce potem zginął w bitwie pod Starym Wielisławiem. Reynevan dowiedział się, że jego ukochana znajduje się w rękach Świętej Inkwizycji, podczas gdy Samson Miodek wrócił do Pragi do Markety."
+  - title: "Sytuacja historyczna u progu tomu"
+    body: "W lutym 1429 roku, po klęsce śląskiego rycerstwa pod Starym Wielisławiem, Sierotki pod wodzą Jana Královca oblegają kolejne śląskie miasta, m.in. Strzegom. W Czechach Tabor i Sierotki szykują się do dalekich wypraw łupieżczych za granicę, a w samej Pradze narasta konflikt między umiarkowanymi kalikstynami a radykałami."
+  - title: "Wielka Rejza i cień klęski"
+    body: "Trzeci tom obejmuje szczyt militarnej potęgi husytów — od zimowej kampanii w głąb Niemiec na przełomie 1429 i 1430 roku aż po załamanie ruchu kilka lat później. Wojna przestaje przypominać rycerską przygodę, stając się machiną wyniszczenia i politycznego cynizmu."
+  - title: "Czego się spodziewać"
+    body: "To najpoważniejsza, najbardziej elegijna część trylogii. Obok historycznych bitew i szpiegowskich intryg ważną rolę odgrywa tu rozliczenie z winą, śmiercią i pytaniem o sens walki o lepszy świat."
+
+plotActs:
+  - number: 1
+    title: "Szantaż Inkwizycji i powrót do Taboru"
+    route: "Wrocław → Strzegom → Sowiniec → Odry → Głogówek"
+    chapters: "1–9"
+    summary: "Po dalekim interludium we Francji pod Rouvray Reynevan kryje się we Wrocławiu u kanonika Ottona Beessa, gdzie zostaje obłożony anatemą i odwiedza kantor Kompanii Fuggerów (rozdz. 1–2). Szantażowany przez Łukasza Bożyczkę losem Jutty, jedzie pod oblężony Strzegom do Jana Královca, a oskarżony o otrucie hejtmana Smila uchodzi sprzed sądu Sierotek dzięki wozom bojowym Elżbiety Donotek oraz szarży Szarleja i Samsona, po czym trafia z Urbanem Hornem na Sowiniec (rozdz. 1, 5). Gdy Szarlej obezwładnia Horna i zamyka go w celi, Reynevan zostaje lejbmedykiem Prokopa Gołego w Odrach i posłuje z Biedrzychem do Bolka Wołoszka w Głogówku (rozdz. 6–9)."
+    historyNote: "Epizod bitwy pod Rouvray (śledziowej) z Johnem Fastolfem, oblężenie Strzegomia w lutym 1429 roku oraz sojusz Bolka Wołoszka z Taborem są faktami historycznymi; rola Reynevana i intryga wokół Szarleja oraz Horna to fikcja literacka."
+  - number: 2
+    title: "Jawor, Bolesławiec i ślad na Łużycach"
+    route: "Strzegom → Jawor → Bolesławiec → Marienstern → Praga"
+    chapters: "12–14"
+    summary: "Pod synagogą w Strzegomiu Reynevan poznaje tajemniczą Rixę Cartafilę de Fonseca, przysłaną przez cadyka Chalaftę, a w Jaworze wspólnie z Tybaldem Raabe odkrywa kierunek czerwcowej wyprawy Taboru, podczas gdy Rixa potajemnie ostrzega Żagań (rozdz. 12–13). Pod Bolesławcem Reynevan jest świadkiem bezwzględnej rzezi mieszczan w kościele oraz ścięcia burmistrza Ottona Arnoldusa na dyszlu wozu przez taborytów Jakuba Kromieszyna (rozdz. 14). Od ocalałej wdowy, Wirydy Arnoldusowej, bohaterowie dowiadują się o klasztorze cysterek w Marienstern na Łużycach, ale docierają tam za późno — Jutta opuściła już konwent, a magiczne poszukiwania w Pradze nie przynoszą przełomu (rozdz. 14)."
+    historyNote: "Zdobycie Bolesławca w czerwcu 1429 roku, rzeź w kościele i śmierć burmistrza Ottona Arnoldusa na dyszlu są historyczne; śledztwo w sprawie Jutty oraz rola Rixy należą do fabuły powieści."
+  - number: 3
+    title: "Wielka Rejza i podwójna strata"
+    route: "Oschatz → przeprawa przez Muldę → Cronschwitz → Plauen → Kulmbach → Cheb"
+    chapters: "15–19"
+    summary: "Zimą 1429/1430 roku armia Prokopa Gołego rusza z Wielką Rejzą przez Saksonię, paląc Oschatz i przygotowując przeprawę przez wezbraną Muldę (rozdz. 15). Łukasz Bożyczko ponownie szantażuje Reynevana przed przeprawą, lecz elektor saski czeka pod Dornau, a husyci przechodzą pod Kössern; tymczasem Rixa przejmuje wiadomość o uwięzieniu Jutty w dominikańskim klasztorze w Cronschwitz (rozdz. 15). Pościg za zbiegłą z klasztoru Juttą wiedzie przez spalone Plauen, Kulmbach i okolice Bayreuth aż do szałasu, gdzie Reynevan odnajduje śmiertelnie chorą ukochaną i używa amuletu Spes proxima, a niedługo później pod Chebem ginie Samson Miodek, wynosząc dzieci z pożaru (rozdz. 17–19)."
+    historyNote: "Wielka Rejza na przełomie 1429 i 1430 roku, starcie nad Muldą z Hanuszem Polenzem, zdobycie Plauen, spalenie Kulmbachu i oblężenie Chebu są udokumentowane źródłowo; losy Jutty oraz śmierć Samsona to wątki powieściowe."
+  - number: 4
+    title: "Pustka, Częstochowa i lelowskie lochy"
+    route: "Koźle → Bytom i Rudki → Jasna Góra → Lelów → Niemcza"
+    chapters: "20–22"
+    summary: "Złamany stratą Reynevan wraca na Górny Śląsk, gdzie w obozie Biedrzycha pod Koźlem spotyka urzędnika Fuggerów, a potem towarzyszy Podpalaczom Szarleja w dywersji w bytomskiej kopalni oraz hucie w Rudkach nad Kłodnicą, odpierając zasadzkę Krzyżaków (rozdz. 20). Samotnie ruszając w głąb Polski, wpada w ręce bandy Fedora z Ostroga i Jana Kuropatwy, a podczas napadu na Jasną Górę broni rozłupanej ikony i zostaje ciężko pobity (rozdz. 21). Więziony w Lelowie przez równe trzy lata, odzyskuje wolność dzięki staraniom Rixy i pomocy Szarleja, po czym odmawia mu wspólnej ucieczki do Konstantynopola i dociera do Biedrzycha w Niemczy (rozdz. 22)."
+    historyNote: "Napad na klasztor jasnogórski z udziałem Fedora z Ostroga i Jana Kuropatwy wydarzył się w 1430 roku i został opisany m.in. przez Jana Długosza; włączenie w te wydarzenia Reynevana i spisek biskupów są literacką interpretacją autora."
+  - number: 5
+    title: "Lipany, Wrocław i początek"
+    route: "Lipany → Praga → Wrocław → Skałka"
+    chapters: "22–24"
+    summary: "Z Niemczy Reynevan jedzie z Biedrzychem do Czech i 30 maja 1434 roku bierze udział w bratobójczej klęsce Taborytów i Sierotek pod Lipanami, uchodząc z pola z Janem Czapkiem z San (rozdz. 22). W Pradze zdobywa od sędziwego mistrza Jana Bezdiechovskiego truciznę na Pomurnika, który jako Oberlandeshauptmann rządzi Wrocławiem, lecz na Moście Piaskowym uprzedza go córka Peterlina — Sybilla z Bielawy, strzelając zbrodniarzowi w pierś niezwykłą kulą z samopału (rozdz. 23). W ostatnim rozdziale odmieniony Reynevan wraca do rodzinnej Skałki, gdzie na podwórcu w promieniach słońca wita go Elencza (rozdz. 24)."
+    historyNote: "Bitwa pod Lipanami (30 maja 1434) i klęska radykałów pod wodzą Prokopa Gołego są faktami historycznymi (choć rolę Jana Czapka z San w pościgu historycy oceniają inaczej niż powieść); śmierć Pomurnika z ręki Sybilli i epilog w Skałce to fikcja literacka."
+
+inThisBook:
+  characters:
+    - character: reynevan
+      oneLiner: "Zbieg, medyk i wyklęty heretyk, który przez lata wojny, zdrad i strat szuka ratunku dla Jutty, a na końcu odnajduje własną drogę."
+      historical: fictional
+    - character: szarlej
+      oneLiner: "Cyniczny pragmatyk i dowódca Podpalaczy, który mimo różnic światopoglądowych ratuje Reynevana z opresji i ostatecznie odchodzi ku własnemu życiu."
+      historical: fictional
+    - character: samson-miodek
+      oneLiner: "Nadludzko silny olbrzym rozdarty między lojalnością wobec Markety a przyjaźnią. Ginie pod Chebem, wynosząc dzieci z płonącego domu (rozdz. 19)."
+      historical: fictional
+    - character: rixa-cartafila-de-fonseca
+      oneLiner: "Tajemnicza agentka o kocich oczach, powiązana ze środowiskiem wywiadu i żydowskimi kontaktami, która pomaga Reynevanowi szukać Jutty."
+      historical: fictional
+    - character: birkart-von-grellenort
+      oneLiner: "Czarownik i bezwzględny Oberlandeshauptmann Wrocławia. Ginie na Moście Piaskowym od niezwykłej kuli wystrzelonej przez Sybillę z Bielawy, wpadając do Odry (rozdz. 23)."
+      historical: fictional
+    - character: jutta-de-apolda
+      oneLiner: "Ukochana Reynevana przerzucana między kolejnymi klasztorami i ścigana przez Pomurnika. Umiera wyczerpana ucieczką, wsparta przez Reynevana zaklęciem Spes proxima (rozdz. 18)."
+      historical: fictional
+    - character: prokop-goly
+      oneLiner: "Wódz naczelny Taboru prowadzący Wielką Rejzę w głąb Rzeszy. Ginie w klęsce pod Lipanami w maju 1434 roku (rozdz. 22)."
+      historical: historical
+    - character: biedrzych-ze-straznicy
+      oneLiner: "Orebicki kaznodzieja i director śląskich placówek Taboru, który nie uznaje ugody z cesarzem Zygmuntem."
+      historical: historical
+    - character: jakub-kromieszyn
+      oneLiner: "Bezwzględny hejtman taborycki, który w odwecie za Kratzau urządza rzeź w Bolesławcu."
+      historical: historical
+    - character: sybilla-z-bielawy
+      oneLiner: "Córka zamordowanego Peterlina. Na Moście Piaskowym we Wrocławiu wykonuje wyrok na Pomurniku (rozdz. 23)."
+      historical: fictional
+  places:
+    - place: wroclaw
+      role: "Miasto biskupa Konrada, w którym Reynevan zostaje obłożony anatemą i odwiedza kantor Fuggerów"
+      chapters: "1–2"
+    - place: strzegom
+      role: "Miasto oblegane zimą 1429 roku przez Sierotki Jana Královca"
+      chapters: "1"
+    - place: zamek-sowiniec
+      role: "Morawska warownia obsadzona przez ludzi Urbana Horna"
+      chapters: "6"
+    - place: odry
+      role: "Siedziba sztabu Prokopa Gołego i polskich najemników przed wyprawą"
+      chapters: "8"
+    - place: glogowek
+      role: "Dwór Bolka Wołoszka, gdzie w Wielkanoc książę zawiera przymierze z Taborem"
+      chapters: "9"
+    - place: jawor
+      role: "Miasto na szlaku poszukiwań Jutty, gdzie bohaterowie szukają wsparcia u miejscowego finansisty"
+      chapters: "12"
+    - place: boleslawiec
+      role: "Miasto zdobyte przez Jakuba Kromieszyna w odwecie za Kratzau"
+      chapters: "14"
+    - place: marienstern
+      role: "Klasztor cysterek na Łużycach, pierwszy trop w poszukiwaniach Jutty"
+      chapters: "14"
+    - place: oschatz
+      role: "Saksońskie miasto spalone na początku Wielkiej Rejzy"
+      chapters: "15"
+    - place: przeprawa-przez-mulde-kossern
+      role: "Miejsce sforsowania rzeki przez Tabor i starcia z Łużyczanami"
+      chapters: "15"
+    - place: cronschwitz
+      role: "Klasztor dominikanek w Turyngii, z którego ucieka Jutta"
+      chapters: "16"
+    - place: plauen
+      role: "Zdobyty i spalony gród Henryka von Plauena"
+      chapters: "17"
+    - place: kulmbach-i-zamek-plassenburg
+      role: "Miasta we Frankonii ogarnięte ogniem podczas zimowej wyprawy"
+      chapters: "18"
+    - place: cheb
+      role: "Ostatni duży cel oblężniczy przed powrotem armii do Pragi"
+      chapters: "19"
+    - place: raciborz-i-ziemie-nad-klodnica
+      role: "Teren działań Podpalaczy Szarleja i dywersji przeciw Fuggerom"
+      chapters: "20"
+  battles:
+    - battle: bitwa-pod-rouvray
+      note: "Bitwa pod Rouvray (śledziowa) (luty 1429): Starcie konwoju Johna Fastolfa z Francuzami z użyciem szańca z wozów"
+      presence: "na scenie (rozdz. 1)"
+    - battle: oblezenie-strzegomia
+      note: "Oblężenie Strzegomia (luty 1429): Ostrzał miasta przez Sierotki Jana Královca"
+      presence: "na scenie (rozdz. 1)"
+    - battle: oblezenie-boleslawca
+      note: "Zdobycie Bolesławca (czerwiec 1429): Odwetowa rzeź mieszczan i ścięcie burmistrza Ottona Arnoldusa"
+      presence: "na scenie (rozdz. 14)"
+    - battle: wielka-rejza
+      note: "Wielka Rejza i bitwa nad Muldą (grudzień 1429 – luty 1430): Zimowa kampania Taboru przez Saksonię, Turyngię i Frankonię (Oschatz, Plauen, Kulmbach, Beheimstein, Cheb)"
+      presence: "na scenie (rozdz. 15–19)"
+    - battle: napad-na-jasna-gore
+      note: "Napad na Jasną Górę (Wielkanoc 1430): Zbrojne wtargnięcie grupy Fedora z Ostroga i Jana Kuropatwy oraz uszkodzenie ikony"
+      presence: "na scenie (rozdz. 21)"
+    - battle: bitwa-pod-domazlicami-i-wyprawa-sierotek-na-prusy
+      note: "Bitwa pod Domažlicami (1431) i wyprawa Sierotek na Prusy (1433): Późniejsze triumfy husyckie i sojusz Polski z Janem Czapkiem"
+      presence: "wspominane (rozdz. 22)"
+    - battle: bitwa-pod-lipanami
+      note: "Bitwa pod Lipanami (30 maja 1434): Rozbicie Taborytów i Sierotek przez koalicję kalikstynów i katolików"
+      presence: "na scenie (rozdz. 22)"
+  factions:
+    - faction: tabor-i-sierotki
+      short: "Armie polne Prokopa Gołego i Jana Czapka z San, prowadzące dalekie rejzy, lecz z czasem tracące dawny moralny rygor i jedność."
+    - faction: kalikstyni-i-ugodowcy-czescy
+      short: "Umiarkowane stronnictwo praskie i szlacheckie, gotowe na kompromis z Rzymem i cesarzem Zygmuntem Luksemburskim."
+    - faction: kosciol-i-inkwizycja
+      short: "Biskup Konrad, Grzegorz Hejncze oraz namiestnik Pomurnik, prowadzący bezwzględną wojnę policyjno-magiczną z heretykami."
+    - faction: kompania-fuggerow-i-sieci-wywiadowcze
+      short: "Ponadnarodowy kapitał i agenci pokroju Rixy, wykorzystujący wojnę do własnych rozgrywek gospodarczych i politycznych."
+
+historyInThisBook:
+  - topic: "Zdobycie Bolesławca (18 czerwca 1429)"
+    inBook: "Jakub Kromieszyn w odwecie za Kratzau zdobywa Bolesławiec przez spaloną Bramę Górną, nakazuje rzeź w kościele i ścina burmistrza Ottona Arnoldusa na dyszlu wozu (rozdz. 14)."
+    inHistory: "Opracowania i XIX-wieczna kronika Bolesławca (Chronik der Stadt Bunzlau) potwierdzają zdobycie miasta 18 czerwca 1429 roku, rzeź mieszkańców oraz ścięcie burmistrza Arnolda na dyszlu wozu (inne relacje mówią o rozbiciu głowy dyszlem)."
+    interpretation: "Sapkowski wiernie sięga po drastyczne szczegóły lokalnej tradycji bolesławieckiej, by pokazać eskalację odwetu na cywilach."
+  - topic: "Wielka Rejza i przeprawa przez Muldę (1429–1430)"
+    inBook: "Pod koniec grudnia 1429 roku Tabor pali Oschatz, w styczniu forsuje Muldę pod Kössern dzięki dezinformacji saskiego elektora, a w lutym zdobywa Plauen, pali Kulmbach i oblega Cheb (rozdz. 15–19)."
+    inHistory: "Regesty z Táborskiego archivu i opracowania niemieckie potwierdzają starcie z Hanuszem von Polenzem nad Muldą (ok. 400 koni straży przedniej), zdobycie Plauen i Kulmbachu pod koniec stycznia oraz układ na zamku Beheimstein (10–11 lutego 1430) i rozejm Chebu."
+    interpretation: "Powieść bardzo wiernie odtwarza logistykę i skalę spustoszeń Wielkiej Rejzy, wpisując w nią osobistą tragedię Reynevana i Samsona."
+  - topic: "Napad na klasztor jasnogórski (1430)"
+    inBook: "Kniaź Fedor z Ostroga i Jan Kuropatwa wraz z Jakubem Nadobnym napadają w Wielkanoc na klasztor, gdzie ranny Reynevan broni rozłupanej ikony (rozdz. 21)."
+    inHistory: "Jan Długosz w Rocznikach opisał napad z udziałem tych samych rycerzy i zapewniał o rychłej śmierci sprawców, choć przypisy Sapkowskiego i źródła wskazują, że Ostrogski i Kuropatwa żyli jeszcze wiele lat."
+    interpretation: "Autor wykorzystuje autentyczny, politycznie motywowany rabunek jako moralny punkt zwrotny w biografii bohatera."
+  - topic: "Bitwa pod Lipanami (30 maja 1434)"
+    inBook: "W niedzielę 30 maja 1434 roku niespełna jedenaście tysięcy Taborytów i Sierotek staje naprzeciw trzynastu tysięcy wojsk koalicji na stoku Lipskiej Góry, a Jan Czapek z San daremnie próbuje powstrzymać piechotę przed pościgiem za pozornym odwrotem wroga (rozdz. 22)."
+    inHistory: "Kroniki i historiografia czeska potwierdzają datę, skład dowództwa i masakrę jeńców w stodołach pod Czeskim Brodem, lecz część historyków przypisuje samemu Janowi Czapkowi wydanie rozkazu pogoni."
+    interpretation: "Sapkowski rehabilituje Czapka na scenie, przedstawiając klęskę pod Lipanami jako efekt ślepego pędu tłumu, a nie celowej zdrady dowódcy jazdy."
+
+whatKindOfBook:
+  tone: "Elegijny, mroczny i wyzbyty złudzeń. W miarę zbliżania się finału opowieść porzuca młodzieńczy idealizm na rzecz zadumy nad przemijaniem, ceną wojny i bezradnością jednostki wobec historii. Nawet momenty ulgi podszyte są świadomością nieodwracalnych strat."
+  humor: "Stłumiony i gorzki. Choć Szarlej wciąż sypie celnymi maksymami, a Samson potrafi rozładować napięcie groteskową miną, komizm wyraźnie ustępuje miejsca filozoficznej ironii i czarnemu dowcipowi ludzi zmęczonych pięcioletnią wojną."
+  themes: "Światłość w ciemności: Poszukiwanie sensu życia po utracie wszystkiego, co dawało oparcie. Zdrada ideałów: Jak rewolucja zjada własne dzieci i zamienia się w polityczny handel. Osobista odpowiedzialność: Granica między posłuszeństwem rozkazom a wiernością własnemu sumieniu. Kres epoki: Upadek radykalnego husytyzmu i powrót dawnego porządku."
+  warnings: "Brutalne opisy rzezi całych miast (palenie kościołów z ludźmi, egzekucje), gwałty wojenne w tle, tortury i wieloletnie uwięzienie."
+
+heroMedia:
+  key: books/lux-perpetua/hero
+  alt: "Lux perpetua"

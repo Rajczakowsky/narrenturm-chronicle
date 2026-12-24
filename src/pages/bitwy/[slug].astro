@@ -7,10 +7,12 @@ import Prose from '../../components/astro/Prose.astro';
 import Quote from '../../components/astro/Quote.astro';
 import SectionHead from '../../components/astro/SectionHead.astro';
 import SectionIndex from '../../components/astro/SectionIndex.astro';
+import SlideRail from '../../components/astro/SlideRail.astro';
 import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
-import { resolveRef } from '../../lib/content';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { entryHref, resolveRef } from '../../lib/content';
+import { battleMedia, characterMedia } from '../../lib/media';
 
 export async function getStaticPaths() {
   const battles = await getCollection('battles');
@@ -21,10 +23,63 @@ interface Props {
   entry: CollectionEntry<'battles'>;
 }
 
+interface CommanderChip {
+  name: string;
+  role?: string;
+  origin?: string;
+  href?: string;
+  portrait?: { key: string; alt: string };
+}
+
 const { entry } = Astro.props;
 const battle = entry.data;
+const roman = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const tabTitleLimit = 18;
+
 const place = battle.banner.place ? await resolveRef(battle.banner.place, 'places') : null;
-const gate = battle.summary.spoiler;
+const characters = await getCollection('characters');
+const characterByName = new Map(characters.map((person) => [person.data.banner.name, person]));
+const figureByName = new Map(battle.whoFought.keyFigures.map((figure) => [figure.name, figure]));
+
+function commanderChip(name: string): CommanderChip {
+  const figure = figureByName.get(name);
+  const person = characterByName.get(name);
+  return {
+    name,
+    role: figure?.role,
+    origin: figure ? (figure.historical ? ui.battle.historical : ui.battle.fictional) : undefined,
+    href: person ? entryHref(person) : undefined,
+    portrait: person
+      ? { key: characterMedia(person.id, 'portrait'), alt: person.data.banner.name }
+      : undefined,
+  };
+}
+
+const sides = battle.whoFought.sides.map((side) => ({
+  ...side,
+  chips: side.commanders.map(commanderChip),
+}));
+const namedCommanders = new Set(battle.whoFought.sides.flatMap((side) => side.commanders));
+const extraFigures = battle.whoFought.keyFigures
+  .filter((figure) => !namedCommanders.has(figure.name))
+  .map((figure) => commanderChip(figure.name));
+
+const heroMedia = battle.heroMedia ?? {
+  key: battleMedia(entry.id, 'hero'),
+  alt: battle.banner.name,
+};
+const heroSpoiler = battle.summary.spoiler;
+
+const battles = await getCollection('battles');
+const nextText = battle.nextBattle?.trim();
+const nextBattle = nextText
+  ? battles.find(
+      (item) => item.id !== entry.id && (item.id === nextText || item.data.banner.name === nextText),
+    )
+  : undefined;
+const nextHero = nextBattle
+  ? { key: battleMedia(nextBattle.id, 'hero'), alt: nextBattle.data.banner.name }
+  : null;
 
 const sections = [
   { id: 'sides', label: ui.battle.whoFought },
@@ -38,264 +93,438 @@ const sections = [
 ---
 
 <BaseLayout title={battle.banner.name} description={battle.banner.role} sources={battle.history.sources}>
-  <section class="hero" aria-labelledby="battle-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">{battle.banner.overline}</p>
-        <h1 class="display" id="battle-title">{battle.banner.name}</h1>
-        {battle.banner.otherNames && <p class="fine">{battle.banner.otherNames.join(' · ')}</p>}
-        <p class="lead">{battle.banner.role}</p>
-        <p class="label">{battle.banner.date}</p>
-        <p>
-          <EntryLink entry={place} fallback={battle.summary.place} />
-        </p>
-        <p class="fine">{battle.banner.label}</p>
-        <ul class="chips" aria-label={ui.battle.appearsIn}>
-          {
-            battle.banner.appearsIn.map((item) => (
-              <li>
-                {ui.tome[item.tome]} · {ui.presence[item.presence]}
-              </li>
-            ))
-          }
-        </ul>
+  <section class="hero chero battle-hero" aria-labelledby="battle-title">
+    <MediaFrame media={heroMedia} />
+    <div class="wrap hero-in">
+      <p class="kicker">
+        <a href="/bitwy">← {ui.battle.back}</a>
+      </p>
+      <p class="label">{battle.banner.date}</p>
+      <p class="kicker">{battle.banner.overline}</p>
+      <h1 class="display" id="battle-title">{battle.banner.name}</h1>
+      {battle.banner.otherNames && battle.banner.otherNames.length > 0 && (
+        <p class="alias">{battle.banner.otherNames.join(' · ')}</p>
+      )}
+      <p class="role">{battle.banner.role}</p>
+      {
+        place && (
+          <p>
+            <EntryLink entry={place} fallback={battle.summary.place} />
+          </p>
+        )
+      }
+      <div class="chips" aria-label={ui.character.appearsIn}>
+        <span class="lab">{ui.character.appearsIn}</span>
+        {
+          battle.banner.appearsIn.map((item) => (
+            <span
+              class:list={['chip', { dim: item.presence === 'mentioned' }]}
+              title={`${ui.tome[item.tome]} · ${ui.presence[item.presence]}`}
+            >
+              {item.tome}
+            </span>
+          ))
+        }
+        <span class="realtag">{battle.banner.label}</span>
       </div>
-      {battle.heroMedia && <MediaFrame media={battle.heroMedia} wide />}
     </div>
+    <a class="cue" href="#sides">
+      <span>{ui.place.scroll}</span>
+      <i></i>
+    </a>
   </section>
 
   <SectionIndex items={sections} />
 
-  <section class="section" id="summary">
+  <section class="section band" id="sides" aria-labelledby="sides-title">
     <div class="wrap">
-      <h2 class="h2">{ui.battle.summary}</h2>
+      <SectionHead plain id="sides-title" label={ui.battle.whoFought} title={battle.whoFought.heading} />
       <dl class="facts cols-4">
-        <div><dt>{ui.battle.datePlace}</dt><dd>{battle.summary.date}</dd></div>
-        <div><dt>{ui.place.indexTitle}</dt><dd>{battle.summary.place}</dd></div>
-        <div><dt>{ui.book.indexTitle}</dt><dd>{battle.summary.tome}</dd></div>
+        <div>
+          <dt>{ui.battle.date}</dt>
+          <dd>{battle.summary.date}</dd>
+        </div>
+        <div>
+          <dt>{ui.battle.place}</dt>
+          <dd>{battle.summary.place}</dd>
+        </div>
+        <div>
+          <dt>{ui.battle.tome}</dt>
+          <dd>{battle.summary.tome}</dd>
+        </div>
+        <div>
+          <dt>{ui.battle.result}</dt>
+          <dd>{battle.summary.result}</dd>
+        </div>
       </dl>
       {
-        gate && (
-          <SpoilerLatch label={gate.label} scope={gate.scope}>
-            <p>{battle.summary.result}</p>
-            {battle.summary.heroPresence && (
-              <p>
-                {ui.battle.hero}: {battle.summary.heroPresence}
-              </p>
-            )}
+        battle.summary.heroPresence && heroSpoiler && (
+          <SpoilerLatch label={heroSpoiler.label} scope={heroSpoiler.scope}>
+            <p>{battle.summary.heroPresence}</p>
           </SpoilerLatch>
         )
       }
-    </div>
-  </section>
-
-  <section class="section" id="sides">
-    <div class="wrap">
-      <SectionHead medal="01" label={ui.battle.whoFought} title={battle.whoFought.heading} />
-      <div class="grid-2">
+      {battle.summary.heroPresence && !heroSpoiler && <p>{battle.summary.heroPresence}</p>}
+      <div class="duel">
         {
-          battle.whoFought.sides.map((side) => (
-            <article class="panel">
-              <h3 class="panel-title">{side.name}</h3>
-              <dl class="meta">
-                <div>
-                  <dt>{ui.battle.commanders}</dt>
-                  <dd>{side.commanders.join(', ')}</dd>
+          sides.map((side, index) => (
+            <>
+              {index === 1 && (
+                <div class="dvs" aria-hidden="true">
+                  <span>vs</span>
                 </div>
-                <div>
-                  <dt>{ui.battle.strength}</dt>
-                  <dd>{side.strength}</dd>
-                </div>
-                <div>
-                  <dt>{ui.battle.goal}</dt>
-                  <dd>{side.goal}</dd>
-                </div>
-              </dl>
-            </article>
+              )}
+              <article class:list={['dside', index === 0 ? 'l' : 'r']}>
+                <h3>{side.name}</h3>
+                <dl class="meta">
+                  <div>
+                    <dt>{ui.battle.strength}</dt>
+                    <dd>{side.strength}</dd>
+                  </div>
+                  <div>
+                    <dt>{ui.battle.goal}</dt>
+                    <dd>{side.goal}</dd>
+                  </div>
+                </dl>
+                <p class="label">{ui.battle.commanders}</p>
+                <ul class="cchips">
+                  {
+                    side.chips.map((chip) => {
+                      const Chip = chip.href ? 'a' : 'div';
+                      return (
+                        <li>
+                          <Chip class="cchip" href={chip.href}>
+                            {chip.portrait && (
+                              <span class="av">
+                                <MediaFrame media={chip.portrait} />
+                              </span>
+                            )}
+                            <span>
+                              <span class="n">{chip.name}</span>
+                              {chip.role && <span class="r">{chip.role}</span>}
+                              {chip.origin && <span class="chip">{chip.origin}</span>}
+                            </span>
+                          </Chip>
+                        </li>
+                      );
+                    })
+                  }
+                </ul>
+              </article>
+            </>
           ))
         }
       </div>
-      <h3 class="panel-title">{ui.battle.figures}</h3>
-      <div class="table-scroll">
-      <table class="table">
-        <thead>
-          <tr>
-            <th>{ui.character.indexTitle}</th>
-            <th>{ui.battle.sides}</th>
-            <th>{ui.place.role}</th>
-            <th>{ui.battle.historical}</th>
-          </tr>
-        </thead>
-        <tbody>
+      {
+        extraFigures.length > 0 && (
+          <div class="battle-extras">
+            <p class="label">{ui.battle.figures}</p>
+            <ul class="cchips">
+              {
+                extraFigures.map((chip) => {
+                  const Chip = chip.href ? 'a' : 'div';
+                  return (
+                    <li>
+                      <Chip class="cchip" href={chip.href}>
+                        {chip.portrait && (
+                          <span class="av">
+                            <MediaFrame media={chip.portrait} />
+                          </span>
+                        )}
+                        <span>
+                          <span class="n">{chip.name}</span>
+                          {chip.role && <span class="r">{chip.role}</span>}
+                          {chip.origin && <span class="chip">{chip.origin}</span>}
+                        </span>
+                      </Chip>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section band" id="phases" data-act-rail aria-labelledby="phases-title">
+    <div class="wrap">
+      <SectionHead plain id="phases-title" label={ui.battle.phases} title={ui.battle.phases} />
+      <div class="act-bar">
+        <div class="act-step" role="tablist" aria-label={ui.battle.phases} style={`--n:${battle.phases.length}`}>
           {
-            battle.whoFought.keyFigures.map((figure) => (
-              <tr>
-                <th>{figure.name}</th>
-                <td>{figure.side}</td>
-                <td>
-                  {figure.role}
-                  {figure.ref ? ` · ${figure.ref}` : ''}
-                </td>
-                <td>{figure.historical ? ui.battle.historical : ui.battle.fictional}</td>
-              </tr>
+            battle.phases.map((phase, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`phase-tab-${index + 1}`}
+                data-act-tab
+                aria-controls={`phase-panel-${index + 1}`}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                tabindex={index === 0 ? 0 : -1}
+              >
+                <span class="act-num">{index + 1}</span>
+                {phase.title.length <= tabTitleLimit && <span class="act-label">{phase.title}</span>}
+              </button>
             ))
           }
-        </tbody>
-      </table>
+          <span class="act-prog" aria-hidden="true">
+            <i data-act-prog></i>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="act-track" data-act-scroller tabindex="0" aria-label={ui.battle.phasesRegion}>
+      {
+        battle.phases.map((phase, index) => (
+          <article
+            class="act-slide"
+            id={`phase-panel-${index + 1}`}
+            data-act-slide
+            role="tabpanel"
+            aria-labelledby={`phase-tab-${index + 1}`}
+            inert={index > 0}
+          >
+            <div class="wrap arc-body">
+              <div class="arc-text">
+                <span class="book-ghost" aria-hidden="true">{roman[index + 1] ?? String(index + 1)}</span>
+                <h3 class="panel-title">{phase.title}</h3>
+                <Prose text={phase.description} />
+              </div>
+              <div class="scene">
+                <MediaFrame
+                  wide
+                  media={{
+                    key: battleMedia(entry.id, `phase-${index + 1}`),
+                    alt: phase.title,
+                  }}
+                >
+                  {
+                    phase.diagramNote && (
+                      <figcaption slot="caption">{phase.diagramNote}</figcaption>
+                    )
+                  }
+                </MediaFrame>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <div class="wrap act-foot">
+      <div class="arrows">
+        <button type="button" data-act-prev aria-label={ui.battle.previousPhase} disabled>←</button>
+        <button type="button" data-act-next aria-label={ui.battle.nextPhase}>→</button>
       </div>
     </div>
   </section>
 
-  <section class="section" id="phases">
+  <section class="section band" id="books" aria-labelledby="books-title">
     <div class="wrap">
-      <SectionHead medal="02" label={ui.battle.phases} title={ui.battle.phases} />
-      {
-        gate ? (
-          <SpoilerLatch label={gate.label} scope={gate.scope}>
-            <ol class="stack">
-              {battle.phases.map((phase, index) => (
-                <li class="panel">
-                  <p class="num">{String(index + 1).padStart(2, '0')}</p>
-                  <h3 class="panel-title">{phase.title}</h3>
-                  <p>{phase.description}</p>
-                  {phase.diagramNote && <p class="fine">{phase.diagramNote}</p>}
-                </li>
-              ))}
-            </ol>
-          </SpoilerLatch>
-        ) : (
-          <ol class="stack">
-            {battle.phases.map((phase) => (
-              <li class="panel">
-                <h3 class="panel-title">{phase.title}</h3>
-                <p>{phase.description}</p>
-              </li>
-            ))}
-          </ol>
-        )
-      }
-    </div>
-  </section>
-
-  <section class="section" id="books">
-    <div class="wrap">
-      <SectionHead medal="03" label={ui.battle.inBooks} title={ui.battle.inBooks} />
-      {
-        gate ? (
-          <SpoilerLatch label={gate.label} scope={gate.scope}>
-            <Prose text={battle.inBooks} />
-            <h3 class="panel-title">{ui.battle.result}</h3>
-            <Prose text={battle.result} />
-          </SpoilerLatch>
-        ) : (
+      <SectionHead plain id="books-title" label={ui.battle.inBooks} title={ui.battle.inBooks} />
+      <div class="arc-body">
+        <div class="stack">
           <Prose text={battle.inBooks} />
-        )
-      }
+          <div>
+            <p class="label">{ui.battle.result}</p>
+            <Prose text={battle.result} />
+          </div>
+        </div>
+        <Quote text={battle.quote.text} speaker={battle.quote.speaker} cite={battle.quote.ref} />
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-label={battle.banner.name}>
+  <section class="section band" id="meaning" aria-labelledby="meaning-title">
     <div class="wrap">
-      {
-        gate ? (
-          <SpoilerLatch label={gate.label} scope={gate.scope}>
-            <Quote text={battle.quote.text} speaker={battle.quote.speaker} cite={battle.quote.ref} />
-          </SpoilerLatch>
-        ) : (
-          <Quote text={battle.quote.text} speaker={battle.quote.speaker} cite={battle.quote.ref} />
-        )
-      }
+      <SectionHead plain id="meaning-title" label={ui.battle.changes} title={ui.battle.changes} />
+      <Prose text={battle.whatItChanges} />
     </div>
   </section>
 
-  <section class="section" id="meaning">
-    <div class="wrap">
-      <SectionHead medal="04" label={ui.battle.changes} title={ui.battle.changes} />
-      {
-        gate ? (
-          <SpoilerLatch label={gate.label} scope={gate.scope}>
-            <Prose text={battle.whatItChanges} />
-          </SpoilerLatch>
-        ) : (
-          <Prose text={battle.whatItChanges} />
-        )
-      }
-    </div>
-  </section>
-
-  <section class="section" id="history">
+  <section class="section band" id="history" aria-labelledby="history-title">
     <div class="wrap stack">
-      <SectionHead medal="05" label={ui.battle.history} title={ui.battle.history} />
+      <SectionHead plain id="history-title" label={ui.battle.history} title={ui.battle.history} />
       <p>{battle.history.dateAndPlace}</p>
       <HistoryList entries={battle.history.timeline} />
-      <div class="table-scroll">
-      <table class="table">
-        <thead>
-          <tr>
-            <th>{ui.battle.aspect}</th>
-            <th>{ui.battle.inBook}</th>
-            <th>{ui.battle.inHistory}</th>
-            <th>{ui.battle.verdict}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            battle.booksVsHistory.map((row) => (
-              <tr>
-                <th>{row.aspect}</th>
-                <td>{row.inBooks}</td>
-                <td>{row.inHistory}</td>
-                <td>{row.verdict}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+      <div class="table-scroll keep-scroll">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{ui.battle.aspect}</th>
+              <th>{ui.battle.inBook}</th>
+              <th>{ui.battle.inHistory}</th>
+              <th>{ui.battle.verdict}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              battle.booksVsHistory.map((row) => (
+                <tr>
+                  <th scope="row">{row.aspect}</th>
+                  <td>{row.inBooks}</td>
+                  <td>{row.inHistory}</td>
+                  <td>
+                    <span class="chip book-verdict">{row.verdict}</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="section" id="after">
+  <section class="section" id="after" aria-labelledby="after-title">
     <div class="wrap">
-      <SectionHead medal="06" label={ui.battle.aftermath} title={ui.battle.aftermath} />
-      {
-        gate ? (
-          <SpoilerLatch label={gate.label} scope={gate.scope}>
-            <ol class="timeline">
-              {battle.aftermath.map((item) => (
-                <li>
-                  <p class="label">{item.when}</p>
-                  <p>{item.text}</p>
-                  {item.ref && <p class="fine">{item.ref}</p>}
-                </li>
-              ))}
-            </ol>
-          </SpoilerLatch>
-        ) : (
-          <ol class="timeline">
-            {battle.aftermath.map((item) => (
-              <li>
-                <p class="label">{item.when}</p>
-                <p>{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        )
-      }
+      <SlideRail
+        label={ui.battle.aftermath}
+        title={ui.battle.aftermath}
+        titleId="after-title"
+        regionLabel={ui.battle.aftermath}
+        tone="timeline"
+      >
+        {
+          battle.aftermath.map((item) => (
+            <li>
+              <span class="ed">{item.when}</span>
+              <span class="et">{item.text}</span>
+              {item.ref && <span class="ref">{item.ref}</span>}
+            </li>
+          ))
+        }
+      </SlideRail>
     </div>
   </section>
 
-  <section class="section" id="next">
-    <div class="wrap">
-      <SectionHead medal="07" label={ui.battle.next} title={ui.battle.next} />
-      <p>{battle.nextBattle ?? ui.soon}</p>
+  <section
+    class:list={['nextb', { 'nextb-plain': !nextBattle }]}
+    id="next"
+    aria-labelledby={nextBattle ? 'next-title' : undefined}
+    aria-label={nextBattle ? undefined : ui.battle.next}
+  >
+    {
+      nextHero && (
+        <div class="nextb-media">
+          <MediaFrame media={nextHero} />
+        </div>
+      )
+    }
+    <div class="wrap nextb-copy">
+      <p class="label nextb-kicker">
+        <span>{ui.battle.next}</span>
+        {nextBattle && <a href={entryHref(nextBattle)}>{ui.openPage}</a>}
+      </p>
+      <hr class="rule" />
+      {
+        nextBattle ? (
+          <h2 class="nextb-title" id="next-title">{nextBattle.data.banner.name}</h2>
+        ) : (
+          <p class="lead">{battle.nextBattle ?? ui.soon}</p>
+        )
+      }
     </div>
   </section>
 </BaseLayout>
 
-<style>
-  ol.stack {
-    list-style: none;
-    padding: 0;
-  }
-</style>
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-act-rail]').forEach((root) => {
+    if (root.dataset.actReady === 'true') return;
+    root.dataset.actReady = 'true';
+
+    const scroller = root.querySelector<HTMLElement>('[data-act-scroller]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-act-tab]')];
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-act-slide]')];
+    const prev = root.querySelector<HTMLButtonElement>('[data-act-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-act-next]');
+    const prog = root.querySelector<HTMLElement>('[data-act-prog]');
+    const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+    if (!scroller || slides.length === 0) return;
+
+    let current = 0;
+    let settle: number | undefined;
+
+    const paint = (index: number) => {
+      current = index;
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      });
+      slides.forEach((slide, i) => {
+        if (i === index) slide.removeAttribute('inert');
+        else slide.setAttribute('inert', '');
+      });
+      if (prog) {
+        const width = slides.length > 1 ? (index / (slides.length - 1)) * 100 : 0;
+        prog.style.width = `${width}%`;
+      }
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === slides.length - 1;
+    };
+
+    const go = (index: number, focusTab = false) => {
+      const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+      paint(nextIndex);
+      scroller.scrollTo({
+        left: nextIndex * scroller.clientWidth,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+      if (focusTab) tabs[nextIndex]?.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => go(index));
+    });
+
+    tablist?.addEventListener('keydown', (event) => {
+      const index = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (index < 0) return;
+      let target: number | null = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = index + 1;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = index - 1;
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = slides.length - 1;
+      if (target === null) return;
+      event.preventDefault();
+      go(target, true);
+    });
+
+    prev?.addEventListener('click', () => go(current - 1));
+    next?.addEventListener('click', () => go(current + 1));
+
+    scroller.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        go(current + 1);
+        event.preventDefault();
+      } else if (event.key === 'ArrowLeft') {
+        go(current - 1);
+        event.preventDefault();
+      }
+    });
+
+    scroller.addEventListener(
+      'scroll',
+      () => {
+        window.clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          const index = Math.round(scroller.scrollLeft / Math.max(scroller.clientWidth, 1));
+          if (index !== current) paint(Math.max(0, Math.min(slides.length - 1, index)));
+        }, 90);
+      },
+      { passive: true },
+    );
+
+    window.addEventListener('resize', () => {
+      scroller.style.scrollBehavior = 'auto';
+      scroller.scrollLeft = current * scroller.clientWidth;
+      scroller.style.scrollBehavior = '';
+    });
+
+    paint(0);
+  });
+</script>

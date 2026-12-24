@@ -934,6 +934,28 @@ html.js .reveal.d3 {
   background: color-mix(in srgb, var(--surface-base) 50%, transparent);
 }
 
+.hero.chero .chip.dim {
+  opacity: 0.45;
+}
+
+.hero.chero .realtag {
+  margin-left: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: var(--type-caption);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+}
+
+.hero .kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero .kicker a:hover {
+  color: var(--accent-gold-bright);
+}
+
 .cue {
   position: absolute;
   left: 50%;
@@ -2038,25 +2060,29 @@ html.js .reveal.d3 {
   background: linear-gradient(var(--bg2), var(--bg));
 }
 
-#glance .facts {
+#glance .facts,
+#sides .facts {
   gap: 0;
   border-top: 1px solid var(--border-hairline);
   border-left: 1px solid var(--border-hairline);
 }
 
-#glance .facts>div {
+#glance .facts>div,
+#sides .facts>div {
   padding: 1.3rem 1.4rem;
   border-right: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
 }
 
-#glance .facts dd {
+#glance .facts dd,
+#sides .facts dd {
   color: var(--ink-cream);
   font-size: var(--type-lead);
   line-height: 1.25;
 }
 
-#glance .facts small {
+#glance .facts small,
+#sides .facts small {
   display: block;
   margin-top: 0.45rem;
   color: var(--ink-muted);
@@ -2073,7 +2099,8 @@ html.js .reveal.d3 {
 }
 
 @media (min-width: 701px) and (max-width: 1100px) {
-  #glance .facts.cols-4 {
+  #glance .facts.cols-4,
+  #sides .facts.cols-4 {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -2333,11 +2360,13 @@ html.js .reveal.d3 {
   margin-top: 1.4rem;
 }
 
-#acts .arrows {
+#acts .arrows,
+#phases .arrows {
   gap: 0.8rem;
 }
 
-#acts .arrows button {
+#acts .arrows button,
+#phases .arrows button {
   font-size: 1.3rem;
 }
 
@@ -2676,5 +2705,250 @@ html.js .reveal.d3 {
   .act-prog i,
   .act-slide {
     transition: none;
+  }
+}
+
+/* Battle page: two sides, a text-only next band, and a table that keeps scrolling.
+   The battle hero adds a back link and a date, so its text block is tightened
+   enough for the scroll cue to sit clear of the chips. */
+
+@media (min-width: 1101px) {
+  .hero.battle-hero .kicker,
+  .hero.battle-hero .label {
+    margin-bottom: 0.35rem;
+  }
+
+  .hero.battle-hero .display {
+    margin-block: 0;
+  }
+
+  .hero.battle-hero .alias {
+    margin-bottom: 0.45rem;
+  }
+
+  .hero.battle-hero .role {
+    margin-bottom: 1rem;
+  }
+}
+
+.duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  align-items: start;
+  margin-top: var(--section-head-gap);
+}
+
+.dside h3 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-cream);
+}
+
+.dside.r h3,
+.dside.r .meta {
+  text-align: right;
+}
+
+.dvs {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  border: 1px solid var(--accent-gold-dim);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface-base) 80%, transparent);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--accent-gold-bright);
+}
+
+.cchips {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.cchip {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.55rem 0.8rem 0.55rem 0.55rem;
+  border: 1px solid var(--border-hairline);
+  background: color-mix(in srgb, var(--surface-base) 50%, transparent);
+  text-decoration: none;
+  color: inherit;
+}
+
+.cchip:not(:has(.av)) {
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: 0.9rem;
+}
+
+.dside.r .cchip {
+  text-align: right;
+}
+
+.dside.r .cchip:has(.av) {
+  grid-template-columns: minmax(0, 1fr) 3.6rem;
+  padding: 0.55rem 0.55rem 0.55rem 0.8rem;
+}
+
+.dside.r .cchip:has(.av) .av {
+  order: 2;
+}
+
+a.cchip:hover {
+  border-color: var(--accent-gold);
+}
+
+.cchip .av {
+  position: relative;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--accent-gold-dim);
+}
+
+.cchip .av .media-slot,
+.cchip .av .frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  background: var(--surface-frame);
+}
+
+.cchip .av .frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.cchip .n {
+  display: block;
+  font-size: var(--type-body);
+  line-height: 1.2;
+  color: var(--ink-cream);
+}
+
+.cchip .r {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: calc(var(--type-body) * 0.9);
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+
+.cchip .chip {
+  display: inline-block;
+  margin-top: 0.35rem;
+}
+
+.battle-extras {
+  margin-top: var(--panel-gap);
+}
+
+.act-step .act-label {
+  font-family: var(--font-heading);
+  font-size: var(--type-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.nextb.nextb-plain {
+  min-height: 0;
+  align-items: stretch;
+}
+
+.nextb.nextb-plain::before {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .duel {
+    grid-template-columns: 1fr;
+  }
+
+  .dvs {
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-inline: auto;
+  }
+
+  .dside.r h3,
+  .dside.r .meta,
+  .dside.r .cchip {
+    text-align: left;
+  }
+
+  .dside.r .cchip:has(.av) {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    padding: 0.55rem 0.8rem 0.55rem 0.55rem;
+  }
+
+  .dside.r .cchip:has(.av) .av {
+    order: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  #history .table-scroll.keep-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-hairline-soft);
+  }
+
+  #history .table-scroll.keep-scroll .table {
+    display: table;
+    min-width: 42rem;
+  }
+
+  #history .table-scroll.keep-scroll .table thead {
+    display: table-header-group;
+  }
+
+  #history .table-scroll.keep-scroll .table tbody {
+    display: table-row-group;
+  }
+
+  #history .table-scroll.keep-scroll .table tr {
+    display: table-row;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  #history .table-scroll.keep-scroll .table th,
+  #history .table-scroll.keep-scroll .table td {
+    display: table-cell;
+    width: auto;
+    padding: 0.75rem 0.6rem;
+    border: 0;
+    border-bottom: 1px solid var(--border-hairline-soft);
+  }
+}
+
+@media (max-width: 700px) {
+  .act-step .act-label {
+    display: none;
   }
 }

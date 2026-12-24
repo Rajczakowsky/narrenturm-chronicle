@@ -28,6 +28,11 @@ export function bookMedia(slug: string, slot: string): string {
   return `books/${slug}/${slot}`;
 }
 
+/** Logical key for `images/battles/<slug>/<slot>`, without an extension. */
+export function battleMedia(slug: string, slot: string): string {
+  return `battles/${slug}/${slot}`;
+}
+
 /**
  * Resolve a logical media key to a URL.
  * An empty manifest in dev probes `public/dev-media/<key>.webp|.jpg|.png`.

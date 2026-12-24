@@ -295,6 +295,13 @@ export const ui = {
     appearsIn: 'Występuje',
     hero: 'Bohater',
     summary: 'W skrócie',
+    back: 'Wojny i bitwy',
+    date: 'Data',
+    place: 'Miejsce',
+    tome: 'Tom',
+    previousPhase: 'Poprzednia faza',
+    nextPhase: 'Następna faza',
+    phasesRegion: 'Fazy bitwy, przewijane w bok',
   },
   faction: {
     indexTitle: 'Frakcje',

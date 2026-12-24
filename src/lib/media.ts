@@ -23,6 +23,11 @@ export function factionMedia(slug: string, slot: string): string {
   return `factions/${slug}/${slot}`;
 }
 
+/** Logical key for `images/books/<slug>/<slot>`, without an extension. */
+export function bookMedia(slug: string, slot: string): string {
+  return `books/${slug}/${slot}`;
+}
+
 /**
  * Resolve a logical media key to a URL.
  * An empty manifest in dev probes `public/dev-media/<key>.webp|.jpg|.png`.

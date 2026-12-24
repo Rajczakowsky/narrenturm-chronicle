@@ -5,6 +5,8 @@ import { resolveMediaSrc } from '../../lib/media';
 interface Card {
   name: string;
   role: string;
+  /** Short gold label, such as a historical mark. Omitted when empty. */
+  mark?: string;
   tomes?: readonly ('I' | 'II' | 'III')[];
   href?: string;
   media?: { key: string; alt: string } | null;
@@ -17,9 +19,11 @@ interface Props {
   titleId?: string;
   regionLabel: string;
   cards: Card[];
+  /** Inside another headed panel: keep the scroller and arrows, skip the section head. */
+  embed?: boolean;
 }
 
-const { id, label, title, regionLabel, cards } = Astro.props;
+const { id, label, title, regionLabel, cards, embed = false } = Astro.props;
 const titleId = Astro.props.titleId ?? `${id}-title`;
 const tomes = ['I', 'II', 'III'] as const;
 
@@ -36,17 +40,27 @@ function tomeLife(values?: readonly string[]): string {
 
 {
   cards.length > 0 && (
-    <section class="people cast band" id={id} data-cast aria-labelledby={titleId}>
+    <section
+      class:list={['people', 'cast', 'band', { 'is-embed': embed }]}
+      id={id}
+      data-cast
+      aria-labelledby={embed ? undefined : titleId}
+      aria-label={embed ? regionLabel : undefined}
+    >
       <div class="wrap people-head">
-        <div class="secthead">
-          <div>
-            <p class="label">{label}</p>
-            <hr class="rule" />
-            <h2 class="big" id={titleId}>
-              {title}
-            </h2>
-          </div>
-        </div>
+        {
+          !embed && (
+            <div class="secthead">
+              <div>
+                <p class="label">{label}</p>
+                <hr class="rule" />
+                <h2 class="big" id={titleId}>
+                  {title}
+                </h2>
+              </div>
+            </div>
+          )
+        }
         <div class="arrows">
           <button type="button" data-cast-prev aria-label={ui.character.previousPerson}>
             ←
@@ -78,7 +92,8 @@ function tomeLife(values?: readonly string[]): string {
               <div class="cc-t">
                 {life && <p class="life">{life}</p>}
                 <h3>{card.name}</h3>
-                <p class="role">{card.role}</p>
+                {card.role && <p class="role">{card.role}</p>}
+                {card.mark && <p class="chip">{card.mark}</p>}
                 {card.href && (
                   <span class="whotag">
                     {ui.character.openPerson} <span aria-hidden="true">→</span>

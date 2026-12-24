@@ -66,19 +66,19 @@ inThisBook:
       oneLiner: "Cyniczny pragmatyk i dowódca Podpalaczy, który mimo różnic światopoglądowych ratuje Reynevana z opresji i ostatecznie odchodzi ku własnemu życiu."
       historical: fictional
     - character: samson-miodek
-      oneLiner: "Nadludzko silny olbrzym rozdarty między lojalnością wobec Markety a przyjaźnią. Ginie pod Chebem, wynosząc dzieci z płonącego domu (rozdz. 19)."
+      oneLiner: "Nadludzko silny olbrzym rozdarty między lojalnością wobec Markety a przyjaźnią."
       historical: fictional
     - character: rixa-cartafila-de-fonseca
       oneLiner: "Tajemnicza agentka o kocich oczach, powiązana ze środowiskiem wywiadu i żydowskimi kontaktami, która pomaga Reynevanowi szukać Jutty."
       historical: fictional
     - character: birkart-von-grellenort
-      oneLiner: "Czarownik i bezwzględny Oberlandeshauptmann Wrocławia. Ginie na Moście Piaskowym od niezwykłej kuli wystrzelonej przez Sybillę z Bielawy, wpadając do Odry (rozdz. 23)."
+      oneLiner: "Czarownik i bezwzględny Oberlandeshauptmann Wrocławia."
       historical: fictional
     - character: jutta-de-apolda
-      oneLiner: "Ukochana Reynevana przerzucana między kolejnymi klasztorami i ścigana przez Pomurnika. Umiera wyczerpana ucieczką, wsparta przez Reynevana zaklęciem Spes proxima (rozdz. 18)."
+      oneLiner: "Ukochana Reynevana przerzucana między kolejnymi klasztorami i ścigana przez Pomurnika."
       historical: fictional
     - character: prokop-goly
-      oneLiner: "Wódz naczelny Taboru prowadzący Wielką Rejzę w głąb Rzeszy. Ginie w klęsce pod Lipanami w maju 1434 roku (rozdz. 22)."
+      oneLiner: "Wódz naczelny Taboru prowadzący Wielką Rejzę w głąb Rzeszy."
       historical: historical
     - character: biedrzych-ze-straznicy
       oneLiner: "Orebicki kaznodzieja i director śląskich placówek Taboru, który nie uznaje ugody z cesarzem Zygmuntem."
@@ -87,7 +87,7 @@ inThisBook:
       oneLiner: "Bezwzględny hejtman taborycki, który w odwecie za Kratzau urządza rzeź w Bolesławcu."
       historical: historical
     - character: sybilla-z-bielawy
-      oneLiner: "Córka zamordowanego Peterlina. Na Moście Piaskowym we Wrocławiu wykonuje wyrok na Pomurniku (rozdz. 23)."
+      oneLiner: "Córka zamordowanego Peterlina."
       historical: fictional
   places:
     - place: wroclaw

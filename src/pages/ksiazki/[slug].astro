@@ -5,7 +5,6 @@ import MediaFrame from "../../components/astro/MediaFrame.astro";
 import Prose from "../../components/astro/Prose.astro";
 import SectionHead from "../../components/astro/SectionHead.astro";
 import SectionIndex from "../../components/astro/SectionIndex.astro";
-import SpoilerLatch from "../../components/astro/SpoilerLatch.astro";
 import { ui } from "../../i18n/pl";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { entryHref, entryTitle, refId, resolveRef } from "../../lib/content";
@@ -26,6 +25,16 @@ interface Props {
 const { entry } = Astro.props;
 const book = entry.data;
 const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+const volumeBySlug = {
+  narrenturm: "I",
+  "bozy-bojownicy": "II",
+  "lux-perpetua": "III",
+} as const;
+const volume = volumeBySlug[entry.id as keyof typeof volumeBySlug];
+
+if (!volume) {
+  throw new Error(`Brak numeru tomu dla książki: ${entry.id}`);
+}
 
 const [characters, places, battles, factions, nextBook] = await Promise.all([
   Promise.all(
@@ -266,106 +275,119 @@ const tabs = [
   <section class="section" id="acts" data-act-rail aria-labelledby="acts-title">
     <div class="wrap">
       <SectionHead id="acts-title" label={ui.book.acts} title={ui.book.acts} />
-      <div class="act-bar">
-        <div
-          class="act-step"
-          role="tablist"
-          aria-label={ui.book.acts}
-          style={`--n:${book.plotActs.length}`}
-        >
-          {book.plotActs.map((act, index) => (
-            <button
-              type="button"
-              role="tab"
-              id={`act-tab-${act.number}`}
-              data-act-tab
-              aria-controls={`act-panel-${act.number}`}
-              aria-selected={index === 0 ? "true" : "false"}
-              tabindex={index === 0 ? 0 : -1}
-            >
-              <span class="act-num">{act.number}</span>
-            </button>
-          ))}
-          <span class="act-prog" aria-hidden="true">
-            <i data-act-prog></i>
-          </span>
+    </div>
+    <div class="gate" data-act-gate>
+      <p class="gate-t">{`${ui.book.actsGateTitle} ${volume}.`}</p>
+      <p class="gate-s">{ui.book.actsGateBody}</p>
+      <button
+        type="button"
+        class="btn ghost"
+        data-act-reveal
+        aria-controls="acts-content"
+        aria-expanded="false"
+      >
+        {`${ui.book.actsGateReveal} ${volume}`}
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div id="acts-content" data-act-content hidden>
+      <div class="wrap">
+        <div class="act-bar">
+          <div
+            class="act-step"
+            role="tablist"
+            aria-label={ui.book.acts}
+            style={`--n:${book.plotActs.length}`}
+          >
+            {book.plotActs.map((act, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`act-tab-${act.number}`}
+                data-act-tab
+                aria-controls={`act-panel-${act.number}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                tabindex={index === 0 ? 0 : -1}
+              >
+                <span class="act-num">{act.number}</span>
+              </button>
+            ))}
+            <span class="act-prog" aria-hidden="true">
+              <i data-act-prog></i>
+            </span>
+          </div>
         </div>
       </div>
-    </div>
-    <div
-      class="act-track"
-      data-act-scroller
-      tabindex="0"
-      aria-label={ui.book.actsRegion}
-    >
-      {book.plotActs.map((act, index) => (
-        <article
-          class="act-slide"
-          id={`act-panel-${act.number}`}
-          data-act-slide
-          role="tabpanel"
-          aria-labelledby={`act-tab-${act.number}`}
-          inert={index > 0}
-        >
-          <div class="wrap arc-body">
-            <div class="arc-text">
-              <span class="book-ghost" aria-hidden="true">
-                {roman[act.number] ?? act.number}
-              </span>
-              <h3 class="panel-title">
-                {act.title}
-                <span class="chip">
-                  {ui.book.chapters} {act.chapters}
+      <div
+        class="act-track"
+        data-act-scroller
+        tabindex="0"
+        aria-label={ui.book.actsRegion}
+      >
+        {book.plotActs.map((act, index) => (
+          <article
+            class="act-slide"
+            id={`act-panel-${act.number}`}
+            data-act-slide
+            role="tabpanel"
+            aria-labelledby={`act-tab-${act.number}`}
+            inert={index > 0}
+          >
+            <div class="wrap arc-body">
+              <div class="arc-text">
+                <span class="book-ghost" aria-hidden="true">
+                  {roman[act.number] ?? act.number}
                 </span>
-              </h3>
-              <Prose text={act.summary} />
-              {act.spoiler && (
-                <SpoilerLatch
-                  label={act.spoiler.label}
-                  scope={act.spoiler.scope}
-                >
-                  <Prose text={act.spoiler.text} />
-                </SpoilerLatch>
-              )}
-              {act.historyNote && (
-                <aside class="info" aria-label={ui.book.historyAside}>
-                  <p class="label">{ui.book.historyAside}</p>
-                  <Prose text={act.historyNote} />
-                </aside>
-              )}
-            </div>
-            <div class="scene">
-              <MediaFrame
-                wide
-                media={{
-                  key: bookMedia(entry.id, `act-${act.number}`),
-                  alt: act.title,
-                }}
-              >
-                <figcaption slot="caption">
-                  <span class="scene-chapter">
-                    {ui.book.act} {act.number} · {act.route}
+                <h3 class="panel-title">
+                  {act.title}
+                  <span class="chip">
+                    {ui.book.chapters} {act.chapters}
                   </span>
-                </figcaption>
-              </MediaFrame>
+                </h3>
+                <Prose text={act.summary} />
+                {act.historyNote && (
+                  <aside class="info" aria-label={ui.book.historyAside}>
+                    <p class="label">{ui.book.historyAside}</p>
+                    <Prose text={act.historyNote} />
+                  </aside>
+                )}
+              </div>
+              <div class="scene">
+                <MediaFrame
+                  wide
+                  media={{
+                    key: bookMedia(entry.id, `act-${act.number}`),
+                    alt: act.title,
+                  }}
+                >
+                  <figcaption slot="caption">
+                    <span class="scene-chapter">
+                      {ui.book.act} {act.number} · {act.route}
+                    </span>
+                  </figcaption>
+                </MediaFrame>
+              </div>
             </div>
-          </div>
-        </article>
-      ))}
-    </div>
-    <div class="wrap act-foot">
-      <div class="arrows">
-        <button
-          type="button"
-          data-act-prev
-          aria-label={ui.book.previousAct}
-          disabled
-        >
-          ←
+          </article>
+        ))}
+      </div>
+      <div class="wrap act-foot">
+        <button type="button" class="btn ghost" data-act-hide>
+          {`${ui.book.actsGateHide} ${volume} ${ui.book.actsGateAgain}`}
         </button>
-        <button type="button" data-act-next aria-label={ui.book.nextAct}>
-          →
-        </button>
+        <div class="arrows">
+          <button
+            type="button"
+            data-act-prev
+            aria-label={ui.book.previousAct}
+            disabled
+          >
+            ←
+          </button>
+          <button type="button" data-act-next aria-label={ui.book.nextAct}>
+            →
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -614,7 +636,11 @@ const tabs = [
     const next = root.querySelector<HTMLButtonElement>("[data-act-next]");
     const prog = root.querySelector<HTMLElement>("[data-act-prog]");
     const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
-    if (!scroller || slides.length === 0) return;
+    const gate = root.querySelector<HTMLElement>("[data-act-gate]");
+    const content = root.querySelector<HTMLElement>("[data-act-content]");
+    const reveal = root.querySelector<HTMLButtonElement>("[data-act-reveal]");
+    const hide = root.querySelector<HTMLButtonElement>("[data-act-hide]");
+    if (!scroller || slides.length === 0 || !gate || !content || !reveal) return;
 
     let current = 0;
     let settle: number | undefined;
@@ -700,6 +726,25 @@ const tabs = [
       scroller.style.scrollBehavior = "auto";
       scroller.scrollLeft = current * scroller.clientWidth;
       scroller.style.scrollBehavior = "";
+    });
+
+    reveal.addEventListener("click", () => {
+      gate.hidden = true;
+      content.hidden = false;
+      reveal.setAttribute("aria-expanded", "true");
+      window.requestAnimationFrame(() => go(0));
+    });
+
+    hide?.addEventListener("click", () => {
+      content.hidden = true;
+      gate.hidden = false;
+      reveal.setAttribute("aria-expanded", "false");
+      paint(0);
+      scroller.scrollLeft = 0;
+      root.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+      reveal.focus({ preventScroll: true });
     });
 
     paint(0);

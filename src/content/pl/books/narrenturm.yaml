@@ -65,10 +65,6 @@ plotActs:
     chapters: "29"
     summary: "Husycka armia z Hradca Králové przekracza Nysę i obiera Bardo za cel. Podczas rajdu więźniowie wychodzą z Wieży. Radków pada 1 grudnia, a Bardo dwa dni później. Reynevan darowuje życie rannemu Sterczowi. Książka kończy się obietnicą powrotu."
     historyNote: "Husyci Ambrożego zdobyli Radków 1 grudnia 1425 i 3 grudnia spalili oba kościoły w Bardzie."
-    spoiler:
-      label: "Tom I"
-      scope: I
-      text: "Końcowy rajd i uwolnienie."
 
 inThisBook:
   characters:

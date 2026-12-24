@@ -529,6 +529,18 @@ blockquote.pull cite {
   background: linear-gradient(var(--accent-ember), var(--accent-ember-deep));
 }
 
+.btn.ghost {
+  background: transparent;
+  border-color: var(--accent-gold-dim);
+  color: var(--accent-gold-bright);
+  cursor: pointer;
+}
+
+.btn.ghost:hover {
+  border-color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 8%, transparent);
+}
+
 .cta-row,
 .hero-actions {
   display: flex;
@@ -2361,8 +2373,13 @@ html.js .reveal.d3 {
 
 .act-foot {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   margin-top: 1.4rem;
+}
+
+#acts .act-foot {
+  justify-content: space-between;
 }
 
 #acts .arrows,

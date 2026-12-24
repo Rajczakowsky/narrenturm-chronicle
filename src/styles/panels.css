@@ -981,12 +981,23 @@ html.js .reveal.d3 {
 }
 
 .band .rule,
-.slide-rail .rule {
+.slide-rail .rule,
+:is(#about, #before, #acts, #inthis, #history, #why) .secthead .rule,
+.nextb .rule {
   width: 100%;
   height: 1px;
   margin: 1.1rem 0 0;
   border: 0;
   background: linear-gradient(to right, var(--accent-gold-dim), var(--border-hairline-soft) 60%, transparent);
+}
+
+:is(#about, #before, #acts, #inthis, #history, #why) .secthead>div {
+  flex: 1;
+  min-width: 0;
+}
+
+:is(#about, #before, #acts, #inthis, #history, #why) .secthead .h2 {
+  margin-top: 1.6rem;
 }
 
 .slide-rail .secthead {
@@ -1900,8 +1911,8 @@ html.js .reveal.d3 {
   text-transform: uppercase;
 }
 
-.history-compare > div > .history-kicker:first-child,
-.today > .history-kicker {
+.history-compare>div>.history-kicker:first-child,
+.today>.history-kicker {
   margin-top: 0;
 }
 
@@ -1988,34 +1999,6 @@ html.js .reveal.d3 {
 }
 
 /* Book page. These classes are only used by ksiazki/[slug].astro. */
-.hero.bhero,
-.hero.bhero:has(.frame) {
-  align-items: center;
-  min-height: 0;
-  padding: calc(var(--header-height) + 4.6rem) 0 clamp(3rem, 6vh, 5rem);
-}
-
-.hero.bhero::before {
-  content: none;
-}
-
-.hero.bhero .hero-grid,
-.hero.bhero:has(.frame) .hero-grid {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
-  align-items: center;
-  width: min(var(--content-width), calc(100% - var(--page-gutter)));
-  padding: 0;
-}
-
-.hero.bhero .display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--type-title-lg);
-  line-height: 0.95;
-  letter-spacing: 0;
-  text-shadow: none;
-}
-
 .book-en {
   margin: 0 0 1.2rem;
   font-family: var(--font-body);
@@ -2025,7 +2008,7 @@ html.js .reveal.d3 {
   color: var(--accent-gold-bright);
 }
 
-.hero.bhero .meta {
+.hero .hero-in .meta {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 2.4rem;
@@ -2034,48 +2017,10 @@ html.js .reveal.d3 {
   border-block: 1px solid var(--border-hairline);
 }
 
-.hero.bhero .meta dd {
+.hero .hero-in .meta dd {
+  margin: 0;
   color: var(--ink-cream);
   font-size: var(--type-body);
-}
-
-.book-cover {
-  position: relative;
-  justify-self: end;
-  width: min(100%, 25rem);
-}
-
-.hero.bhero .book-cover .media-slot {
-  position: relative;
-  inset: auto;
-  z-index: auto;
-  margin: 0;
-  pointer-events: auto;
-}
-
-.hero.bhero .book-cover .frame {
-  position: relative;
-  inset: auto;
-  aspect-ratio: 3 / 4;
-  max-height: 76vh;
-  border: 1px solid var(--accent-gold-dim);
-  background: radial-gradient(ellipse at 50% 35%, var(--surface-glow), var(--surface-deep) 75%);
-  box-shadow:
-    inset 0 0 0 4px color-mix(in srgb, var(--surface-deep) 92%, transparent),
-    inset 0 0 0 5px var(--border-hairline-soft),
-    0 30px 70px color-mix(in srgb, var(--surface-deep) 65%, transparent);
-  overflow: hidden;
-}
-
-.hero.bhero .book-cover .frame img {
-  position: relative;
-  inset: auto;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: 50% 40%;
-  filter: none;
 }
 
 .book-ghost {
@@ -2088,14 +2033,9 @@ html.js .reveal.d3 {
   opacity: 0.55;
 }
 
-.hero.bhero .book-cover .book-ghost {
-  position: absolute;
-  top: 0.8rem;
-  left: 1.3rem;
-  z-index: 2;
-  line-height: 1;
-  opacity: 0.8;
-  pointer-events: none;
+#glance {
+  padding: clamp(2.5rem, 6vh, 4rem) 0 0;
+  background: linear-gradient(var(--bg2), var(--bg));
 }
 
 #glance .facts {
@@ -2104,7 +2044,7 @@ html.js .reveal.d3 {
   border-left: 1px solid var(--border-hairline);
 }
 
-#glance .facts > div {
+#glance .facts>div {
   padding: 1.3rem 1.4rem;
   border-right: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
@@ -2126,7 +2066,7 @@ html.js .reveal.d3 {
 }
 
 @media (min-width: 701px) {
-  #about .arc-body > :first-child {
+  #about .arc-body> :first-child {
     position: sticky;
     top: calc(var(--header-height) + 2rem);
   }
@@ -2144,18 +2084,20 @@ html.js .reveal.d3 {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--panel-gap);
+  gap: clamp(1.2rem, 2.4vw, 2rem);
 }
 
 .book-note {
   position: relative;
   overflow: hidden;
+  padding: clamp(1.6rem, 2.6vw, 2.4rem);
 }
 
 .book-note .book-ghost {
   position: absolute;
   top: -0.4rem;
   right: 1rem;
+  font-size: clamp(5rem, 8vw, 7.5rem);
   line-height: 1;
   opacity: 0.3;
   pointer-events: none;
@@ -2163,7 +2105,20 @@ html.js .reveal.d3 {
 
 .book-note .panel-title {
   max-width: 80%;
-  margin-bottom: 0.9rem;
+  margin: 0 0 0.9rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.book-note .prose p {
+  margin: 0 0 0.9rem;
+  font-size: 1.16rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
 }
 
 .book-src {
@@ -2176,17 +2131,26 @@ html.js .reveal.d3 {
   color: var(--ink-faint);
 }
 
+#acts .secthead {
+  margin-bottom: clamp(1.4rem, 3vh, 2.2rem);
+}
+
+#acts .h2 {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
 .act-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--panel-stack-gap);
+  display: block;
 }
 
 .act-step {
   position: relative;
   display: grid;
-  flex: 1 1 16rem;
+  width: 100%;
   grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
   border: 1px solid var(--border-hairline);
 }
@@ -2195,8 +2159,9 @@ html.js .reveal.d3 {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.9rem;
   min-height: 4.4rem;
-  padding: 1rem 0.4rem;
+  padding: 1.1rem 1.2rem;
   border: 0;
   border-right: 1px solid var(--border-hairline);
   background: transparent;
@@ -2222,12 +2187,13 @@ html.js .reveal.d3 {
 .act-num {
   display: grid;
   place-items: center;
+  flex: none;
   width: 2.2rem;
   height: 2.2rem;
   border: 1px solid var(--accent-gold-dim);
   border-radius: 50%;
   font-family: var(--font-heading);
-  font-size: var(--type-label);
+  font-size: 0.8rem;
   color: var(--accent-gold);
 }
 
@@ -2255,7 +2221,7 @@ html.js .reveal.d3 {
 
 .act-track {
   display: flex;
-  margin-top: var(--panel-gap);
+  margin-top: clamp(1.6rem, 4vh, 3rem);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -2276,28 +2242,103 @@ html.js .reveal.d3 {
   opacity: 0.35;
 }
 
+.act-slide .arc-body {
+  grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
+  gap: clamp(1.6rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: 0.5rem;
+}
+
 .act-slide .book-ghost {
   display: block;
   margin-bottom: 0.4rem;
+  font-size: clamp(5rem, 9vw, 8rem);
+  line-height: 0.8;
+  opacity: 0.55;
+}
+
+.act-slide .panel-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .act-slide .panel-title .chip {
   margin-left: 0.5rem;
-  vertical-align: 0.35em;
+  padding: 0.15rem 0.5rem;
+  border-color: var(--border-hairline-soft);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  vertical-align: 0.4em;
+  color: var(--accent-gold);
+}
+
+.act-slide .arc-text .prose p {
+  max-width: none;
+  margin: 0 0 1rem;
+  font-size: 1.14rem;
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+.act-slide .scene .frame,
+.act-slide .scene .frame.frame-wide {
+  aspect-ratio: 4 / 3;
+}
+
+.act-slide .scene .frame:not(:has(img:not(.missing)))::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed color-mix(in srgb, var(--accent-gold) 32%, transparent);
+  pointer-events: none;
 }
 
 .act-slide .scene figcaption {
+  margin: 0.8rem 0 0;
   text-align: center;
 }
 
+.act-slide .scene figcaption .scene-chapter {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold-bright);
+}
+
 .act-slide .info {
-  margin-top: 1.2rem;
+  margin-top: 0;
+  padding: 0 0 0 1rem;
+  border: 0;
+  border-left: 2px solid var(--accent-gold-dim);
+  background: none;
 }
 
 .act-slide .info .prose p {
   max-width: none;
-  font-size: var(--type-body);
+  margin: 0;
+  font-size: 1.02rem;
+  font-style: italic;
   line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.act-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.4rem;
+}
+
+#acts .arrows {
+  gap: 0.8rem;
+}
+
+#acts .arrows button {
+  font-size: 1.3rem;
 }
 
 .act-step button:focus-visible,
@@ -2540,24 +2581,6 @@ html.js .reveal.d3 {
 }
 
 @media (max-width: 1100px) {
-  .hero.bhero,
-  .hero.bhero:has(.frame) {
-    align-items: flex-start;
-  }
-
-  .hero.bhero .hero-grid,
-  .hero.bhero:has(.frame) .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .book-cover {
-    justify-self: start;
-    width: min(100%, 19rem);
-  }
-
-  .hero.bhero .book-cover .frame {
-    max-height: none;
-  }
 
   .book-notes,
   .book-kind {
@@ -2567,6 +2590,14 @@ html.js .reveal.d3 {
   .act-slide .arc-body {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .act-slide .book-ghost {
+    font-size: 4.6rem;
+  }
+
+  .act-slide .arc-text .prose p {
+    font-size: 1.08rem;
   }
 
   .act-step button {
@@ -2641,6 +2672,7 @@ html.js .reveal.d3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .act-prog i,
   .act-slide {
     transition: none;

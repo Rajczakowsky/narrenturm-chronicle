@@ -1,46 +1,70 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
-import CastStrip from '../../components/astro/CastStrip.astro';
-import MediaFrame from '../../components/astro/MediaFrame.astro';
-import Prose from '../../components/astro/Prose.astro';
-import SectionHead from '../../components/astro/SectionHead.astro';
-import SectionIndex from '../../components/astro/SectionIndex.astro';
-import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
-import { entryHref, entryTitle, refId, resolveRef } from '../../lib/content';
-import { bookMedia, characterMedia } from '../../lib/media';
-import { ui } from '../../i18n/pl';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, type CollectionEntry } from "astro:content";
+import CastStrip from "../../components/astro/CastStrip.astro";
+import MediaFrame from "../../components/astro/MediaFrame.astro";
+import Prose from "../../components/astro/Prose.astro";
+import SectionHead from "../../components/astro/SectionHead.astro";
+import SectionIndex from "../../components/astro/SectionIndex.astro";
+import SpoilerLatch from "../../components/astro/SpoilerLatch.astro";
+import { ui } from "../../i18n/pl";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { entryHref, entryTitle, refId, resolveRef } from "../../lib/content";
+import { bookMedia, characterMedia } from "../../lib/media";
 
 export async function getStaticPaths() {
-  const books = await getCollection('books');
-  return books.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const books = await getCollection("books");
+  return books.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
 }
 
 interface Props {
-  entry: CollectionEntry<'books'>;
+  entry: CollectionEntry<"books">;
 }
 
 const { entry } = Astro.props;
 const book = entry.data;
-const tomeOrder = ['I', 'II', 'III'] as const;
-const roman = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
 const [characters, places, battles, factions, nextBook] = await Promise.all([
-  Promise.all(book.inThisBook.characters.map(async (item) => ({ item, entry: await resolveRef(item.character, 'characters') }))),
-  Promise.all(book.inThisBook.places.map(async (item) => ({ item, entry: await resolveRef(item.place, 'places') }))),
-  Promise.all(book.inThisBook.battles.map(async (item) => ({ item, entry: await resolveRef(item.battle, 'battles') }))),
-  Promise.all(book.inThisBook.factions.map(async (item) => ({ item, entry: await resolveRef(item.faction, 'factions') }))),
-  book.nextVolume ? resolveRef(book.nextVolume.book, 'books') : Promise.resolve(null),
+  Promise.all(
+    book.inThisBook.characters.map(async (item) => ({
+      item,
+      entry: await resolveRef(item.character, "characters"),
+    })),
+  ),
+  Promise.all(
+    book.inThisBook.places.map(async (item) => ({
+      item,
+      entry: await resolveRef(item.place, "places"),
+    })),
+  ),
+  Promise.all(
+    book.inThisBook.battles.map(async (item) => ({
+      item,
+      entry: await resolveRef(item.battle, "battles"),
+    })),
+  ),
+  Promise.all(
+    book.inThisBook.factions.map(async (item) => ({
+      item,
+      entry: await resolveRef(item.faction, "factions"),
+    })),
+  ),
+  book.nextVolume
+    ? resolveRef(book.nextVolume.book, "books")
+    : Promise.resolve(null),
 ]);
 
 const sections = [
-  { id: 'about', label: ui.book.about },
-  { id: 'before', label: ui.book.before },
-  { id: 'acts', label: ui.book.acts },
-  { id: 'inthis', label: ui.book.inThis },
-  { id: 'history', label: ui.book.history },
-  { id: 'why', label: ui.book.kind },
-  { id: 'next', label: ui.book.next },
+  { id: "about", label: ui.book.about },
+  { id: "before", label: ui.book.before },
+  { id: "acts", label: ui.book.acts },
+  { id: "inthis", label: ui.book.inThis },
+  { id: "history", label: ui.book.history },
+  { id: "why", label: ui.book.kind },
+  { id: "next", label: ui.book.next },
 ];
 
 const kind = [
@@ -50,84 +74,136 @@ const kind = [
   { label: ui.book.warnings, text: book.whatKindOfBook.warnings },
 ];
 
-const heroMedia = book.heroMedia ?? { key: bookMedia(entry.id, 'hero'), alt: book.title };
-const tomeNumeral = tomeOrder.find((tome) => ui.character.tomeTitle[tome] === book.title) ?? '';
+const heroMedia = book.heroMedia ?? {
+  key: bookMedia(entry.id, "hero"),
+  alt: book.title,
+};
 
 function factParts(text: string): { lead: string; rest: string } {
-  const mark = ' — ';
+  const mark = " — ";
   const index = text.indexOf(mark);
-  if (index === -1) return { lead: text, rest: '' };
+  if (index === -1) return { lead: text, rest: "" };
   return { lead: text.slice(0, index), rest: text.slice(index + mark.length) };
 }
 
 const glance = [
   { label: ui.book.published, ...factParts(book.summary.polishEdition) },
   book.summary.englishEdition
-    ? { label: ui.book.englishEdition, ...factParts(book.summary.englishEdition) }
+    ? {
+        label: ui.book.englishEdition,
+        ...factParts(book.summary.englishEdition),
+      }
     : null,
   { label: ui.book.setting, ...factParts(book.summary.placeAndTime) },
-  book.summary.length ? { label: ui.book.length, ...factParts(book.summary.length) } : null,
+  book.summary.length
+    ? { label: ui.book.length, ...factParts(book.summary.length) }
+    : null,
 ].filter((item) => item !== null);
 
 const characterCards = characters.map(({ item, entry: person }) => {
-  const linked = person?.collection === 'characters' ? person : null;
+  const linked = person?.collection === "characters" ? person : null;
   const name = linked ? entryTitle(linked) : item.oneLiner;
   return {
     name,
-    role: linked ? item.oneLiner : '',
+    role: linked ? item.oneLiner : "",
     mark: ui.book[item.historical],
     href: linked ? entryHref(linked) : undefined,
     tomes: item.alsoIn,
-    media: linked ? { key: characterMedia(linked.id, 'portrait'), alt: name } : null,
+    media: linked
+      ? { key: characterMedia(linked.id, "portrait"), alt: name }
+      : null,
   };
 });
 
 const nextSlug = book.nextVolume ? refId(book.nextVolume.book) : null;
-const nextKey = nextSlug ? bookMedia(nextSlug, 'hero') : null;
-const listedNext = nextKey ? ui.home.forthcoming.find((item) => item.mediaKey === nextKey) : undefined;
-const nextTitle = nextBook ? entryTitle(nextBook) : listedNext?.title ?? null;
-const nextHero = nextKey ? { key: nextKey, alt: nextTitle || nextSlug || book.title } : null;
+const nextKey = nextSlug ? bookMedia(nextSlug, "hero") : null;
+const listedNext = nextKey
+  ? ui.home.forthcoming.find((item) => item.mediaKey === nextKey)
+  : undefined;
+const nextTitle = nextBook ? entryTitle(nextBook) : (listedNext?.title ?? null);
+const nextHero = nextKey
+  ? { key: nextKey, alt: nextTitle || nextSlug || book.title }
+  : null;
 
 const tabs = [
-  { id: 'characters', label: ui.book.characters, count: characters.length, more: '/postacie', moreLabel: ui.book.moreCharacters },
-  { id: 'places', label: ui.book.places, count: places.length, more: '/miejsca', moreLabel: ui.book.morePlaces },
-  { id: 'battles', label: ui.book.battles, count: battles.length, more: '/bitwy', moreLabel: ui.book.moreBattles },
-  { id: 'factions', label: ui.book.factions, count: factions.length, more: '/frakcje', moreLabel: ui.book.moreFactions },
+  {
+    id: "characters",
+    label: ui.book.characters,
+    count: characters.length,
+    more: "/postacie",
+    moreLabel: ui.book.moreCharacters,
+  },
+  {
+    id: "places",
+    label: ui.book.places,
+    count: places.length,
+    more: "/miejsca",
+    moreLabel: ui.book.morePlaces,
+  },
+  {
+    id: "battles",
+    label: ui.book.battles,
+    count: battles.length,
+    more: "/bitwy",
+    moreLabel: ui.book.moreBattles,
+  },
+  {
+    id: "factions",
+    label: ui.book.factions,
+    count: factions.length,
+    more: "/frakcje",
+    moreLabel: ui.book.moreFactions,
+  },
 ];
 ---
 
 <BaseLayout title={book.title} description={book.tagline}>
-  <section class="hero bhero" aria-labelledby="book-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">{ui.book.kicker}</p>
-        <h1 class="display" id="book-title">{book.title}</h1>
-        {book.englishTitle && (
-          <p class="book-en">{ui.home.englishPrefix}: <em>{book.englishTitle}</em></p>
-        )}
-        <p class="lead">{book.tagline}</p>
-        <dl class="meta">
-          <div><dt>{ui.book.published}</dt><dd>{book.firstPublished}</dd></div>
-          <div><dt>{ui.book.span}</dt><dd>{book.actionSpan}</dd></div>
-          <div><dt>{ui.book.where}</dt><dd>{book.setting}</dd></div>
-        </dl>
-        <div class="hero-actions">
-          <a class="btn primary" href="#before">{ui.book.newHere}</a>
-          <a class="btn" href="#acts">{ui.book.toActs}</a>
+  <section class="hero chero" aria-labelledby="book-title">
+    <MediaFrame media={heroMedia} />
+    <div class="wrap hero-in">
+      <p class="kicker">{ui.book.kicker}</p>
+      <h1 class="display" id="book-title">
+        {book.title}
+      </h1>
+      {book.englishTitle && (
+        <p class="book-en">
+          {ui.home.englishPrefix}: <em>{book.englishTitle}</em>
+        </p>
+      )}
+      <p class="lead">{book.tagline}</p>
+      <dl class="meta">
+        <div>
+          <dt>{ui.book.published}</dt>
+          <dd>{book.firstPublished}</dd>
         </div>
-      </div>
-      <div class="book-cover">
-        <MediaFrame media={heroMedia} />
-        {tomeNumeral && <span class="book-ghost" aria-hidden="true">{tomeNumeral}</span>}
+        <div>
+          <dt>{ui.book.span}</dt>
+          <dd>{book.actionSpan}</dd>
+        </div>
+        <div>
+          <dt>{ui.book.where}</dt>
+          <dd>{book.setting}</dd>
+        </div>
+      </dl>
+      <div class="hero-actions">
+        <a class="btn primary" href="#before">
+          {ui.book.newHere}
+        </a>
+        <a class="btn" href="#acts">
+          {ui.book.toActs}
+        </a>
       </div>
     </div>
+    <a class="cue" href="#glance">
+      <span>{ui.book.scroll}</span>
+      <i></i>
+    </a>
   </section>
 
   <SectionIndex items={sections} />
 
   <section class="section" id="glance" aria-labelledby="glance-title">
     <div class="wrap">
-      <h2 class="h2" id="glance-title">{ui.book.glance}</h2>
       <dl class="facts cols-4">
         {glance.map((item) => (
           <div>
@@ -145,7 +221,11 @@ const tabs = [
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap arc-body">
       <div>
-        <SectionHead id="about-title" label={ui.book.about} title={book.about.heading} />
+        <SectionHead
+          id="about-title"
+          label={ui.book.about}
+          title={book.about.heading}
+        />
         <aside class="info" aria-label={ui.book.historyAside}>
           <p class="label">{ui.book.historyAside}</p>
           <Prose text={book.about.inRealHistory} />
@@ -159,15 +239,23 @@ const tabs = [
 
   <section class="section" id="before" aria-labelledby="before-title">
     <div class="wrap">
-      <SectionHead id="before-title" label={ui.book.before} title={ui.book.before} />
+      <SectionHead
+        id="before-title"
+        label={ui.book.before}
+        title={ui.book.before}
+      />
       <ol class="book-notes">
         {book.beforeYouStart.map((note, index) => (
           <li class="info book-note">
-            <span class="book-ghost" aria-hidden="true">{index + 1}</span>
+            <span class="book-ghost" aria-hidden="true">
+              {index + 1}
+            </span>
             <h3 class="panel-title">{note.title}</h3>
             <Prose text={note.body} />
             {note.sources && note.sources.length > 0 && (
-              <p class="book-src">{ui.footer.sources}: {note.sources.join(' · ')}</p>
+              <p class="book-src">
+                {ui.footer.sources}: {note.sources.join(" · ")}
+              </p>
             )}
           </li>
         ))}
@@ -179,7 +267,12 @@ const tabs = [
     <div class="wrap">
       <SectionHead id="acts-title" label={ui.book.acts} title={ui.book.acts} />
       <div class="act-bar">
-        <div class="act-step" role="tablist" aria-label={ui.book.acts} style={`--n:${book.plotActs.length}`}>
+        <div
+          class="act-step"
+          role="tablist"
+          aria-label={ui.book.acts}
+          style={`--n:${book.plotActs.length}`}
+        >
           {book.plotActs.map((act, index) => (
             <button
               type="button"
@@ -187,21 +280,24 @@ const tabs = [
               id={`act-tab-${act.number}`}
               data-act-tab
               aria-controls={`act-panel-${act.number}`}
-              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-selected={index === 0 ? "true" : "false"}
               tabindex={index === 0 ? 0 : -1}
             >
               <span class="act-num">{act.number}</span>
             </button>
           ))}
-          <span class="act-prog" aria-hidden="true"><i data-act-prog></i></span>
-        </div>
-        <div class="arrows">
-          <button type="button" data-act-prev aria-label={ui.book.previousAct} disabled>←</button>
-          <button type="button" data-act-next aria-label={ui.book.nextAct}>→</button>
+          <span class="act-prog" aria-hidden="true">
+            <i data-act-prog></i>
+          </span>
         </div>
       </div>
     </div>
-    <div class="act-track" data-act-scroller tabindex="0" aria-label={ui.book.actsRegion}>
+    <div
+      class="act-track"
+      data-act-scroller
+      tabindex="0"
+      aria-label={ui.book.actsRegion}
+    >
       {book.plotActs.map((act, index) => (
         <article
           class="act-slide"
@@ -213,14 +309,21 @@ const tabs = [
         >
           <div class="wrap arc-body">
             <div class="arc-text">
-              <span class="book-ghost" aria-hidden="true">{roman[act.number] ?? act.number}</span>
+              <span class="book-ghost" aria-hidden="true">
+                {roman[act.number] ?? act.number}
+              </span>
               <h3 class="panel-title">
                 {act.title}
-                <span class="chip">{ui.book.chapters} {act.chapters}</span>
+                <span class="chip">
+                  {ui.book.chapters} {act.chapters}
+                </span>
               </h3>
               <Prose text={act.summary} />
               {act.spoiler && (
-                <SpoilerLatch label={act.spoiler.label} scope={act.spoiler.scope}>
+                <SpoilerLatch
+                  label={act.spoiler.label}
+                  scope={act.spoiler.scope}
+                >
                   <Prose text={act.spoiler.text} />
                 </SpoilerLatch>
               )}
@@ -232,9 +335,17 @@ const tabs = [
               )}
             </div>
             <div class="scene">
-              <MediaFrame wide media={{ key: bookMedia(entry.id, `act-${act.number}`), alt: act.title }}>
+              <MediaFrame
+                wide
+                media={{
+                  key: bookMedia(entry.id, `act-${act.number}`),
+                  alt: act.title,
+                }}
+              >
                 <figcaption slot="caption">
-                  <span class="scene-chapter">{ui.book.act} {act.number} · {act.route}</span>
+                  <span class="scene-chapter">
+                    {ui.book.act} {act.number} · {act.route}
+                  </span>
                 </figcaption>
               </MediaFrame>
             </div>
@@ -242,11 +353,35 @@ const tabs = [
         </article>
       ))}
     </div>
+    <div class="wrap act-foot">
+      <div class="arrows">
+        <button
+          type="button"
+          data-act-prev
+          aria-label={ui.book.previousAct}
+          disabled
+        >
+          ←
+        </button>
+        <button type="button" data-act-next aria-label={ui.book.nextAct}>
+          →
+        </button>
+      </div>
+    </div>
   </section>
 
-  <section class="section" id="inthis" data-book-tabs aria-labelledby="inthis-title">
+  <section
+    class="section"
+    id="inthis"
+    data-book-tabs
+    aria-labelledby="inthis-title"
+  >
     <div class="wrap">
-      <SectionHead id="inthis-title" label={ui.book.inThis} title={ui.book.inThis} />
+      <SectionHead
+        id="inthis-title"
+        label={ui.book.inThis}
+        title={ui.book.inThis}
+      />
       <div class="book-tabs" role="tablist" aria-label={ui.book.inThis}>
         {tabs.map((tab, index) => (
           <button
@@ -254,7 +389,7 @@ const tabs = [
             role="tab"
             id={`in-tab-${tab.id}`}
             aria-controls={`in-panel-${tab.id}`}
-            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-selected={index === 0 ? "true" : "false"}
             tabindex={index === 0 ? 0 : -1}
           >
             {tab.label} <span class="ct">{tab.count}</span>
@@ -262,7 +397,11 @@ const tabs = [
         ))}
       </div>
     </div>
-    <div role="tabpanel" id="in-panel-characters" aria-labelledby="in-tab-characters">
+    <div
+      role="tabpanel"
+      id="in-panel-characters"
+      aria-labelledby="in-tab-characters"
+    >
       <CastStrip
         embed
         id="inthis-people"
@@ -272,61 +411,112 @@ const tabs = [
         cards={characterCards}
       />
       <div class="wrap">
-        <p class="book-more"><a href="/postacie">{ui.book.moreCharacters} <span aria-hidden="true">→</span></a></p>
+        <p class="book-more">
+          <a href="/postacie">
+            {ui.book.moreCharacters} <span aria-hidden="true">→</span>
+          </a>
+        </p>
       </div>
     </div>
-    <div role="tabpanel" id="in-panel-places" aria-labelledby="in-tab-places" hidden>
+    <div
+      role="tabpanel"
+      id="in-panel-places"
+      aria-labelledby="in-tab-places"
+      hidden
+    >
       <div class="wrap">
         <ul class="book-rows">
           {places.map(({ item, entry: place }) => (
             <li>
               <h3>
-                {place ? <a href={entryHref(place)}>{entryTitle(place)}</a> : item.role}
+                {place ? (
+                  <a href={entryHref(place)}>{entryTitle(place)}</a>
+                ) : (
+                  item.role
+                )}
               </h3>
               {place && <p>{item.role}</p>}
-              {item.chapters && <p class="fine">{ui.book.chapters}: {item.chapters}</p>}
+              {item.chapters && (
+                <p class="fine">
+                  {ui.book.chapters}: {item.chapters}
+                </p>
+              )}
             </li>
           ))}
         </ul>
-        <p class="book-more"><a href="/miejsca">{ui.book.morePlaces} <span aria-hidden="true">→</span></a></p>
+        <p class="book-more">
+          <a href="/miejsca">
+            {ui.book.morePlaces} <span aria-hidden="true">→</span>
+          </a>
+        </p>
       </div>
     </div>
-    <div role="tabpanel" id="in-panel-battles" aria-labelledby="in-tab-battles" hidden>
+    <div
+      role="tabpanel"
+      id="in-panel-battles"
+      aria-labelledby="in-tab-battles"
+      hidden
+    >
       <div class="wrap">
         <ul class="book-rows">
           {battles.map(({ item, entry: battle }) => (
             <li>
               <h3>
-                {battle ? <a href={entryHref(battle)}>{entryTitle(battle)}</a> : item.note}
+                {battle ? (
+                  <a href={entryHref(battle)}>{entryTitle(battle)}</a>
+                ) : (
+                  item.note
+                )}
               </h3>
               {battle && <p>{item.note}</p>}
               {item.presence && <p class="fine">{item.presence}</p>}
             </li>
           ))}
         </ul>
-        <p class="book-more"><a href="/bitwy">{ui.book.moreBattles} <span aria-hidden="true">→</span></a></p>
+        <p class="book-more">
+          <a href="/bitwy">
+            {ui.book.moreBattles} <span aria-hidden="true">→</span>
+          </a>
+        </p>
       </div>
     </div>
-    <div role="tabpanel" id="in-panel-factions" aria-labelledby="in-tab-factions" hidden>
+    <div
+      role="tabpanel"
+      id="in-panel-factions"
+      aria-labelledby="in-tab-factions"
+      hidden
+    >
       <div class="wrap">
         <ul class="book-fcards">
           {factions.map(({ item, entry: faction }) => (
             <li class="panel">
               <h3>
-                {faction ? <a href={entryHref(faction)}>{entryTitle(faction)}</a> : item.short}
+                {faction ? (
+                  <a href={entryHref(faction)}>{entryTitle(faction)}</a>
+                ) : (
+                  item.short
+                )}
               </h3>
               {faction && <p>{item.short}</p>}
             </li>
           ))}
         </ul>
-        <p class="book-more"><a href="/frakcje">{ui.book.moreFactions} <span aria-hidden="true">→</span></a></p>
+        <p class="book-more">
+          <a href="/frakcje">
+            {ui.book.moreFactions} <span aria-hidden="true">→</span>
+          </a>
+        </p>
       </div>
     </div>
   </section>
 
   <section class="section" id="history" aria-labelledby="history-title">
     <div class="wrap">
-      <SectionHead id="history-title" label={ui.book.history} title={ui.book.history} />
+      <SectionHead
+        id="history-title"
+        label={ui.book.history}
+        title={ui.book.history}
+      />
       <div class="table-scroll">
         <table class="table">
           <thead>
@@ -375,7 +565,12 @@ const tabs = [
     </div>
   </section>
 
-  <section class="nextb" id="next" aria-labelledby={nextTitle ? 'next-title' : undefined} aria-label={nextTitle ? undefined : ui.book.next}>
+  <section
+    class="nextb"
+    id="next"
+    aria-labelledby={nextTitle ? "next-title" : undefined}
+    aria-label={nextTitle ? undefined : ui.book.next}
+  >
     {nextHero && (
       <div class="nextb-media">
         <MediaFrame media={nextHero} />
@@ -391,25 +586,33 @@ const tabs = [
         )}
       </p>
       <hr class="rule" />
-      {nextTitle && <h2 class="nextb-title" id="next-title">{nextTitle}</h2>}
+      {nextTitle && (
+        <h2 class="nextb-title" id="next-title">
+          {nextTitle}
+        </h2>
+      )}
       {book.nextVolume && <p class="lead">{book.nextVolume.note}</p>}
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
-  document.querySelectorAll<HTMLElement>('[data-act-rail]').forEach((root) => {
-    if (root.dataset.actReady === 'true') return;
-    root.dataset.actReady = 'true';
+  document.querySelectorAll<HTMLElement>("[data-act-rail]").forEach((root) => {
+    if (root.dataset.actReady === "true") return;
+    root.dataset.actReady = "true";
 
-    const scroller = root.querySelector<HTMLElement>('[data-act-scroller]');
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-act-tab]')];
-    const slides = [...root.querySelectorAll<HTMLElement>('[data-act-slide]')];
-    const prev = root.querySelector<HTMLButtonElement>('[data-act-prev]');
-    const next = root.querySelector<HTMLButtonElement>('[data-act-next]');
-    const prog = root.querySelector<HTMLElement>('[data-act-prog]');
+    const scroller = root.querySelector<HTMLElement>("[data-act-scroller]");
+    const tabs = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-act-tab]"),
+    ];
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-act-slide]")];
+    const prev = root.querySelector<HTMLButtonElement>("[data-act-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-act-next]");
+    const prog = root.querySelector<HTMLElement>("[data-act-prog]");
     const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
     if (!scroller || slides.length === 0) return;
 
@@ -420,15 +623,16 @@ const tabs = [
       current = index;
       tabs.forEach((tab, i) => {
         const on = i === index;
-        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.setAttribute("aria-selected", on ? "true" : "false");
         tab.tabIndex = on ? 0 : -1;
       });
       slides.forEach((slide, i) => {
-        if (i === index) slide.removeAttribute('inert');
-        else slide.setAttribute('inert', '');
+        if (i === index) slide.removeAttribute("inert");
+        else slide.setAttribute("inert", "");
       });
       if (prog) {
-        const width = slides.length > 1 ? (index / (slides.length - 1)) * 100 : 0;
+        const width =
+          slides.length > 1 ? (index / (slides.length - 1)) * 100 : 0;
         prog.style.width = `${width}%`;
       }
       if (prev) prev.disabled = index === 0;
@@ -440,68 +644,75 @@ const tabs = [
       paint(nextIndex);
       scroller.scrollTo({
         left: nextIndex * scroller.clientWidth,
-        behavior: reduceMotion ? 'auto' : 'smooth',
+        behavior: reduceMotion ? "auto" : "smooth",
       });
       if (focusTab) tabs[nextIndex]?.focus();
     };
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => go(index));
+      tab.addEventListener("click", () => go(index));
     });
 
-    tablist?.addEventListener('keydown', (event) => {
+    tablist?.addEventListener("keydown", (event) => {
       const index = tabs.indexOf(document.activeElement as HTMLButtonElement);
       if (index < 0) return;
       let target: number | null = null;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = index + 1;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = index - 1;
-      else if (event.key === 'Home') target = 0;
-      else if (event.key === 'End') target = slides.length - 1;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown")
+        target = index + 1;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
+        target = index - 1;
+      else if (event.key === "Home") target = 0;
+      else if (event.key === "End") target = slides.length - 1;
       if (target === null) return;
       event.preventDefault();
       go(target, true);
     });
 
-    prev?.addEventListener('click', () => go(current - 1));
-    next?.addEventListener('click', () => go(current + 1));
+    prev?.addEventListener("click", () => go(current - 1));
+    next?.addEventListener("click", () => go(current + 1));
 
-    scroller.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') {
+    scroller.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
         go(current + 1);
         event.preventDefault();
-      } else if (event.key === 'ArrowLeft') {
+      } else if (event.key === "ArrowLeft") {
         go(current - 1);
         event.preventDefault();
       }
     });
 
     scroller.addEventListener(
-      'scroll',
+      "scroll",
       () => {
         window.clearTimeout(settle);
         settle = window.setTimeout(() => {
-          const index = Math.round(scroller.scrollLeft / Math.max(scroller.clientWidth, 1));
-          if (index !== current) paint(Math.max(0, Math.min(slides.length - 1, index)));
+          const index = Math.round(
+            scroller.scrollLeft / Math.max(scroller.clientWidth, 1),
+          );
+          if (index !== current)
+            paint(Math.max(0, Math.min(slides.length - 1, index)));
         }, 90);
       },
       { passive: true },
     );
 
-    window.addEventListener('resize', () => {
-      scroller.style.scrollBehavior = 'auto';
+    window.addEventListener("resize", () => {
+      scroller.style.scrollBehavior = "auto";
       scroller.scrollLeft = current * scroller.clientWidth;
-      scroller.style.scrollBehavior = '';
+      scroller.style.scrollBehavior = "";
     });
 
     paint(0);
   });
 
-  document.querySelectorAll<HTMLElement>('[data-book-tabs]').forEach((root) => {
-    if (root.dataset.tabsReady === 'true') return;
-    root.dataset.tabsReady = 'true';
+  document.querySelectorAll<HTMLElement>("[data-book-tabs]").forEach((root) => {
+    if (root.dataset.tabsReady === "true") return;
+    root.dataset.tabsReady = "true";
 
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
+    const panels = tabs.map((tab) =>
+      document.getElementById(tab.getAttribute("aria-controls") ?? ""),
+    );
     const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
     if (tabs.length === 0) return;
 
@@ -509,7 +720,7 @@ const tabs = [
       const nextIndex = (index + tabs.length) % tabs.length;
       tabs.forEach((tab, i) => {
         const on = i === nextIndex;
-        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.setAttribute("aria-selected", on ? "true" : "false");
         tab.tabIndex = on ? 0 : -1;
         const panel = panels[i];
         if (panel) panel.hidden = !on;
@@ -518,17 +729,19 @@ const tabs = [
     };
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => select(index));
+      tab.addEventListener("click", () => select(index));
     });
 
-    tablist?.addEventListener('keydown', (event) => {
+    tablist?.addEventListener("keydown", (event) => {
       const index = tabs.indexOf(document.activeElement as HTMLButtonElement);
       if (index < 0) return;
       let target: number | null = null;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = index + 1;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = index - 1;
-      else if (event.key === 'Home') target = 0;
-      else if (event.key === 'End') target = tabs.length - 1;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown")
+        target = index + 1;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
+        target = index - 1;
+      else if (event.key === "Home") target = 0;
+      else if (event.key === "End") target = tabs.length - 1;
       if (target === null) return;
       event.preventDefault();
       select(target, true);

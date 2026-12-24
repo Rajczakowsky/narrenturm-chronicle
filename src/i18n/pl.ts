@@ -129,7 +129,6 @@ export const ui = {
     indexTitle: 'Trylogia',
     indexLead: 'Tom, który już ma stronę, i dwa, które dopiero powstają.',
     kicker: 'Tom Trylogii husyckiej',
-    glance: 'W skrócie',
     published: 'Pierwsze wydanie',
     englishEdition: 'Wydanie angielskie',
     setting: 'Miejsce i czas',
@@ -171,6 +170,7 @@ export const ui = {
     morePlaces: 'Więcej: wszystkie miejsca',
     moreBattles: 'Więcej: wszystkie bitwy',
     moreFactions: 'Więcej: wszystkie frakcje',
+    scroll: 'Przewiń',
   },
   character: {
     indexTitle: 'Postaci',

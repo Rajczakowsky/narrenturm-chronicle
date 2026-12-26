@@ -32,7 +32,9 @@ const volumes = sortBooksByTome(await getCollection("books"));
 const volumeIndex = volumes.findIndex((item) => item.id === entry.id);
 const previousVolume = volumeIndex > 0 ? volumes[volumeIndex - 1] : undefined;
 const followingVolume =
-  volumeIndex >= 0 && volumeIndex < volumes.length - 1 ? volumes[volumeIndex + 1] : undefined;
+  volumeIndex >= 0 && volumeIndex < volumes.length - 1
+    ? volumes[volumeIndex + 1]
+    : undefined;
 
 const [characters, places, battles, factions, nextBook] = await Promise.all([
   Promise.all(
@@ -114,8 +116,7 @@ const glance = [
 const characterCards = characters.map(({ item, entry: person }) => {
   const linked = person?.collection === "characters" ? person : null;
   const slug = refId(item.character);
-  const name =
-    item.name ?? (linked ? entryTitle(linked) : (slug ?? ""));
+  const name = item.name ?? (linked ? entryTitle(linked) : (slug ?? ""));
   return {
     name,
     role: item.oneLiner,
@@ -180,7 +181,11 @@ const tabs = [
           title: `← ${previousVolume.data.title}`,
           href: `/ksiazki/${previousVolume.id}`,
         }
-      : { label: ui.book.indexTitle, title: `← ${ui.footer.threeVolumes}`, href: "/#books" },
+      : {
+          label: ui.book.indexTitle,
+          title: `← ${ui.footer.threeVolumes}`,
+          href: "/#books",
+        },
     next: followingVolume
       ? {
           label: ui.footer.nextVolume,
@@ -297,15 +302,13 @@ const tabs = [
     </div>
   </section>
 
-  {
-    book.quote && (
-      <QuoteBreak
-        quote={book.quote}
-        media={quoteMedia}
-        label={book.quote.speaker ?? book.title}
-      />
-    )
-  }
+  {book.quote && (
+    <QuoteBreak
+      quote={book.quote}
+      media={quoteMedia}
+      label={book.quote.speaker ?? book.title}
+    />
+  )}
 
   <section class="section" id="acts" data-act-rail aria-labelledby="acts-title">
     <div class="wrap">
@@ -491,7 +494,7 @@ const tabs = [
                     {item.name ?? entryTitle(place)}
                   </a>
                 ) : (
-                  item.name ?? refId(item.place) ?? ""
+                  (item.name ?? refId(item.place) ?? "")
                 )}
               </h3>
               <p>{item.role}</p>
@@ -526,7 +529,7 @@ const tabs = [
                     {item.name ?? entryTitle(battle)}
                   </a>
                 ) : (
-                  item.name ?? refId(item.battle) ?? ""
+                  (item.name ?? refId(item.battle) ?? "")
                 )}
               </h3>
               <p>{item.note}</p>
@@ -557,7 +560,7 @@ const tabs = [
                     {item.name ?? entryTitle(faction)}
                   </a>
                 ) : (
-                  item.name ?? refId(item.faction) ?? ""
+                  (item.name ?? refId(item.faction) ?? "")
                 )}
               </h3>
               <p>{item.short}</p>
@@ -662,7 +665,7 @@ const tabs = [
 </BaseLayout>
 
 <script>
-  import { initActRails } from '../../lib/actRail';
+  import { initActRails } from "../../lib/actRail";
 
   initActRails();
 

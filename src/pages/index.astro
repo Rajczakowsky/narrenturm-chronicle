@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { characterMedia, resolveMediaSrc } from '../lib/media';
 import { ui } from '../i18n/pl';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaFrame from '../components/astro/MediaFrame.astro';
 import { bookTome, sortBooksByTome } from '../lib/books';
 
 const [bookEntries, characters, whosWho, places, battles, factions] = await Promise.all([
@@ -30,7 +31,10 @@ function firstSrc(...keys: (string | undefined)[]): string | null {
 const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
 
 // Home-specific art keys, with collection art as a fallback where it fits.
-const heroSrc = firstSrc('site/home-hero', narrenturm?.data.heroMedia?.key, 'books/narrenturm-hero');
+const heroKey =
+  ['site/home-hero', narrenturm?.data.heroMedia?.key, 'books/narrenturm-hero'].find(
+    (key): key is string => Boolean(key && resolveMediaSrc(key)),
+  ) ?? 'site/home-hero';
 const whySrc = firstSrc('site/home-why', 'places/sensenberg/hero');
 
 const bookPanels = ui.home.bookPanels as Record<string, { years: string; mood: string; blurb: string }>;
@@ -113,8 +117,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <BaseLayout title={ui.siteName} description={narrenturm?.data.tagline ?? ui.disclaimer}>
   <!-- 1 HERO -->
-  <section class="hero hhero home-hero" id="top" aria-labelledby="home-title">
-    <div class="hero-bg" aria-hidden="true" data-px="0.12" style={bg(heroSrc)}></div>
+  <section class="hero hhero" id="top" aria-labelledby="home-title">
+    <MediaFrame media={{ key: heroKey, alt: '' }} />
+    <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <p class="kicker">{ui.home.kicker}</p>
       <h1 class="display" id="home-title">
@@ -130,6 +135,75 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
     <a class="cue" href="#why"><span>{ui.home.scrollCue}</span><i></i></a>
   </section>
+  <script is:inline>
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var homeHero = document.querySelector('.hero.hhero');
+      if (!homeHero) return;
+      var wordmark = homeHero.querySelector('h1');
+      if (!reduce && wordmark) {
+        var lines = [].slice.call(wordmark.children);
+        wordmark.setAttribute(
+          'aria-label',
+          lines
+            .map(function (line) {
+              return line.textContent.trim();
+            })
+            .join(' '),
+        );
+        var glyphIndex = 0;
+        lines.forEach(function (line) {
+          var text = line.textContent;
+          line.textContent = '';
+          Array.from(text).forEach(function (letter) {
+            var glyph = document.createElement('span');
+            glyph.className = 'glyph';
+            glyph.setAttribute('aria-hidden', 'true');
+            glyph.style.setProperty('--glyph-index', glyphIndex++);
+            glyph.textContent = letter === ' ' ? '\u00a0' : letter;
+            line.appendChild(glyph);
+          });
+        });
+        var pointerFrame = 0;
+        var pointerX = 0;
+        var pointerY = 0;
+        homeHero.addEventListener('pointermove', function (event) {
+          var box = homeHero.getBoundingClientRect();
+          pointerX = ((event.clientX - box.left) / box.width - 0.5) * 12;
+          pointerY = ((event.clientY - box.top) / box.height - 0.5) * 8;
+          if (pointerFrame) return;
+          pointerFrame = requestAnimationFrame(function () {
+            homeHero.style.setProperty('--hero-pointer-x', pointerX.toFixed(2) + 'px');
+            homeHero.style.setProperty('--hero-pointer-y', pointerY.toFixed(2) + 'px');
+            pointerFrame = 0;
+          });
+        });
+        homeHero.addEventListener('pointerleave', function () {
+          homeHero.style.setProperty('--hero-pointer-x', '0px');
+          homeHero.style.setProperty('--hero-pointer-y', '0px');
+        });
+      }
+      if (reduce) return;
+      var heroFrame = 0;
+      function updateHomeHero() {
+        var distance = Math.min(Math.max(window.scrollY - homeHero.offsetTop, 0), homeHero.offsetHeight);
+        var progress = distance / homeHero.offsetHeight;
+        homeHero.style.setProperty('--hero-parallax', (distance * 0.28).toFixed(1) + 'px');
+        homeHero.style.setProperty('--hero-content-y', (distance * 0.1).toFixed(1) + 'px');
+        homeHero.style.setProperty('--hero-content-opacity', Math.max(0.18, 1 - progress * 0.82).toFixed(3));
+        heroFrame = 0;
+      }
+      updateHomeHero();
+      addEventListener(
+        'scroll',
+        function () {
+          if (!heroFrame) heroFrame = requestAnimationFrame(updateHomeHero);
+        },
+        { passive: true },
+      );
+      addEventListener('resize', updateHomeHero);
+    })();
+  </script>
 
   <!-- 2 WHAT THIS SITE IS AND WHY -->
   <section class="sec why" id="why" aria-labelledby="why-title">
@@ -144,7 +218,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
       </div>
       <div class="wgrid">
-        <article class="wtile">
+        <article class="wtile reveal">
           <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM6 28v-3a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v3M4 12l4-3 4 3v6M28 12l-4-3-4 3v6"/></svg>
           <h3>{ui.home.tiles.cast}</h3>
           <p>{ui.home.tiles.castBody}</p>
@@ -154,7 +228,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             </p>
           </div>
         </article>
-        <article class="wtile">
+        <article class="wtile reveal d1">
           <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16zM16 12.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM6 26L26 6"/></svg>
           <h3>{ui.home.tiles.choice}</h3>
           <p>{ui.home.tiles.choiceBody}</p>
@@ -167,7 +241,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             </button>
           </div>
         </article>
-        <article class="wtile">
+        <article class="wtile reveal">
           <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 6h9a2 2 0 0 1 2 2v18a3 3 0 0 0-3-3H5zM27 6h-9a2 2 0 0 0-2 2v18a3 3 0 0 1 3-3h8z"/></svg>
           <h3>{ui.home.tiles.beside}</h3>
           <p>{ui.home.tiles.besideBody}</p>
@@ -179,7 +253,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <span class="sdemo">{ui.home.tiles.besideTry}</span>
           </div>
         </article>
-        <article class="wtile">
+        <article class="wtile reveal d1">
           <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8h14M11 5v3M7 8c1 5 4 8 8 10M15 8c-1 5-4 8-8 10M17 27l5-12 5 12M18.7 23h6.6"/></svg>
           <h3>{ui.home.tiles.languages}</h3>
           <p>{ui.home.tiles.languagesBody}</p>
@@ -213,7 +287,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             const panel = bookPanels[book.id];
             const src = firstSrc(book.data.heroMedia?.key, `books/${book.id}/hero`);
             return (
-              <article class="bpanel" aria-labelledby={`book-${index}`} style={bg(src)}>
+              <article class:list={["bpanel", "reveal", index === 1 && "d1", index === 2 && "d2"]} aria-labelledby={`book-${index}`} style={bg(src)}>
                 <span class="bnum" aria-hidden="true">{tome}</span>
                 <div class="bin">
                   <p class="byears">
@@ -247,7 +321,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- 4 THE STORY IN A MINUTE -->
   <section class="sec story" id="story" aria-labelledby="story-title">
     <div class="wrap sgrid">
-      <div>
+      <div class="reveal">
         <p class="label">{ui.home.storyLabel}</p>
         <hr class="rule" />
         <h2 class="h2" id="story-title">{ui.home.storyTitleLead} <em>{ui.home.storyTitleEm}</em></h2>
@@ -263,7 +337,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <p>{ui.home.historyText}</p>
         </aside>
       </div>
-      <div>
+      <div class="reveal d1">
         <div class="sprose">
           {ui.home.story.map((paragraph, index) => <p class:list={[{ dropcap: index === 0 }]}>{paragraph}</p>)}
         </div>
@@ -288,7 +362,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- 5 WHO YOU TRAVEL WITH -->
   <section class="trio" id="trio" aria-labelledby="trio-title">
     <div class="wrap">
-      <div class="thead">
+      <div class="thead reveal">
         <div>
           <p class="label">{ui.home.trioLabel}</p>
           <hr class="rule" />
@@ -298,8 +372,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
       <ul class="tgrid">
         {
-          trio.map((person) => (
-            <li class="tcard">
+          trio.map((person, index) => (
+            <li class:list={["tcard", "reveal", index === 1 && "d1", index === 2 && "d2"]}>
               <a href={`/postacie/${person.slug}`}>
                 <div class="tph">
                   {person.src && (
@@ -322,7 +396,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- 6 AUTHOR -->
   <section class="sec author" id="author" aria-labelledby="author-title">
     <div class="wrap agrid">
-      <figure class="aport">
+      <figure class="aport reveal">
         <div class="aframe" role={authorSrc ? undefined : 'img'} aria-label={authorSrc ? undefined : ui.home.authorPortrait}>
           {
             authorSrc ? (
@@ -333,7 +407,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           }
         </div>
       </figure>
-      <div class="atext">
+      <div class="atext reveal d1">
         <p class="label">{ui.home.authorLabel}</p>
         <hr class="rule" />
         <h2 class="h2" id="author-title">{ui.home.authorTitle}</h2>
@@ -489,64 +563,49 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-color: var(--accent-gold-bright);
   }
 
-  /* 1 hero */
-  .hero.home-hero {
-    min-height: min(94vh, 1200px);
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 0 0 4.2rem;
-    background:
-      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent-ember-deep) 35%, var(--surface-deep)), var(--surface-deep) 75%);
+  /* Full-width fading gold rule under every home section heading, as in home-panels.html. */
+  :is(#why, #books, #story, #trio, #author, #explore) .rule {
+    width: 100%;
+    height: 1px;
+    margin: 1.1rem 0 0;
+    border: 0;
+    background: linear-gradient(to right, var(--accent-gold-dim), var(--border-hairline-soft) 60%, transparent);
   }
 
-  .hero.home-hero::before {
-    content: none;
-  }
-
-  .home-hero .hero-bg {
-    position: absolute;
-    inset: -8% 0;
-    z-index: -2;
-    will-change: transform;
-    background-position: center 28%;
-    background-size: cover;
-    background-repeat: no-repeat;
-    filter: brightness(0.88) saturate(0.95);
-  }
-
-  .home-hero .hero-bg::before,
-  .home-hero .hero-bg::after {
-    content: "";
+  /* 1 hero — shared MediaFrame, home-only motion from home-panels.html */
+  .hero.hhero .hero-veil {
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat,
+      radial-gradient(ellipse at 20% 10%, color-mix(in srgb, var(--accent-ember) 8%, transparent), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, color-mix(in srgb, var(--accent-ember-deep) 20%, transparent), transparent 55%);
+    mix-blend-mode: overlay;
+    opacity: 0.34;
+    animation: hhero-smoke 28s ease-in-out infinite alternate;
   }
 
-  .home-hero .hero-bg::before {
-    background: radial-gradient(ellipse at 50% 57%, var(--surface-deep) 8%, transparent 33%);
+  /* Decorative painting: no "Obraz w przygotowaniu" placeholder over the hero. */
+  .hero.hhero :global(.media-fallback) {
+    display: none;
   }
 
-  .home-hero .hero-bg::after {
-    box-shadow: inset 0 0 120px 24px color-mix(in srgb, var(--surface-deep) 65%, transparent);
-  }
-
-  .hero.home-hero::after {
-    box-shadow: inset 0 0 120px 24px color-mix(in srgb, var(--surface-deep) 65%, transparent);
-  }
-
-  .home-hero .hero-in {
+  .hero.hhero .hero-in {
     position: relative;
     z-index: 2;
     margin-inline: auto;
-    padding: calc(var(--header-height) + 2rem) 0 6rem;
+    padding: calc(var(--header-height) + 2rem) 0 clamp(3.5rem, 8vh, 6rem);
     display: flex;
     flex-direction: column;
     align-items: center;
+    opacity: var(--hero-content-opacity);
+    transform: translate3d(0, var(--hero-content-y), 0);
+    will-change: transform, opacity;
   }
 
-  .hero.home-hero .display {
+  .hero.hhero .display {
     font-family: var(--font-display);
     font-weight: 400;
     font-size: clamp(3.6rem, 9.4vw, 9rem);
@@ -555,13 +614,70 @@ const pad = (n: number) => String(n).padStart(2, '0');
     margin: 0 0 1.4rem;
     color: var(--ink-cream);
     text-shadow:
-      0 2px 0 #3a1208,
-      0 0 28px rgba(0, 0, 0, 0.95),
-      0 14px 36px rgba(0, 0, 0, 0.8),
+      0 2px 0 color-mix(in srgb, var(--accent-ember-deep) 42%, black),
+      0 0 28px color-mix(in srgb, black 95%, transparent),
+      0 14px 36px color-mix(in srgb, black 80%, transparent),
       0 0 42px color-mix(in srgb, var(--accent-ember) 28%, transparent);
+    transform: translate3d(var(--hero-pointer-x), var(--hero-pointer-y), 0) rotateX(0.01deg);
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out;
   }
 
-  .hero.home-hero .kicker {
+  .hero.hhero .display > span {
+    display: block;
+  }
+
+  .hero.hhero :is(.kicker, .hero-actions).reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero.hhero .display.reveal {
+    opacity: 1;
+  }
+
+  html.js .hero.hhero .kicker {
+    animation: hhero-rise 0.85s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.js .hero.hhero .hook {
+    animation: hhero-rise 0.9s 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.js .hero.hhero .hsub {
+    animation: hhero-rise 0.9s 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.js .hero.hhero .hcta {
+    animation: hhero-rise 0.9s 1.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes hhero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hhero-smoke {
+    from {
+      transform: translateY(0) scale(1);
+      opacity: 0.28;
+    }
+
+    to {
+      transform: translateY(-18px) scale(1.04);
+      opacity: 0.38;
+    }
+  }
+
+  .hero.hhero .kicker {
     display: inline-flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -571,10 +687,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     background: color-mix(in srgb, var(--surface-deep) 78%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent);
     box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.55),
-      0 8px 24px rgba(0, 0, 0, 0.45);
+      0 0 0 1px color-mix(in srgb, black 55%, transparent),
+      0 8px 24px color-mix(in srgb, black 45%, transparent);
     color: var(--accent-gold-bright);
-    text-shadow: 0 1px 2px #000;
+    text-shadow: 0 1px 2px black;
   }
 
   .hook {
@@ -586,8 +702,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--ink-cream);
     margin: 0 auto 1rem;
     text-shadow:
-      0 2px 12px #000,
-      0 0 24px rgba(0, 0, 0, 0.8);
+      0 2px 12px black,
+      0 0 24px color-mix(in srgb, black 80%, transparent);
   }
 
   .hsub {
@@ -596,7 +712,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-style: italic;
     margin: 0 auto 1.8rem;
     max-width: 36em;
-    text-shadow: 0 2px 10px #000;
+    text-shadow: 0 2px 10px black;
     text-wrap: balance;
   }
 
@@ -605,7 +721,29 @@ const pad = (n: number) => String(n).padStart(2, '0');
     justify-content: center;
   }
 
-  .home-hero .btn {
+  .hcta .btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hcta .btn::before {
+    content: "";
+    position: absolute;
+    top: -80%;
+    bottom: -80%;
+    left: -45%;
+    width: 28%;
+    background: linear-gradient(90deg, transparent, rgba(255, 239, 196, 0.42), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  .hcta .btn:hover::before {
+    left: 125%;
+  }
+
+  .hero.hhero .btn {
     font-size: 0.74rem;
     letter-spacing: 0.22em;
     color: var(--accent-gold-bright);
@@ -617,19 +755,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
       border-color 0.3s;
   }
 
-  .home-hero .btn:hover {
+  .hero.hhero .btn:hover {
     background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
     border-color: var(--accent-gold);
   }
 
-  .home-hero .btn.primary {
-    background: linear-gradient(#b8651f, var(--accent-ember-deep));
+  .hero.hhero .btn.primary {
+    background: linear-gradient(
+      color-mix(in srgb, var(--accent-ember) 82%, transparent),
+      color-mix(in srgb, var(--accent-ember-deep) 90%, black)
+    );
     border-color: #c9772b;
     color: var(--ink-cream);
+    box-shadow:
+      0 0 24px color-mix(in srgb, var(--accent-ember) 22%, transparent),
+      0 18px 42px color-mix(in srgb, black 45%, transparent);
   }
 
-  .home-hero .btn.primary:hover {
+  .hero.hhero .btn.primary:hover {
     background: linear-gradient(#cf7424, #a02410);
+    box-shadow:
+      0 0 32px color-mix(in srgb, var(--accent-ember) 42%, transparent),
+      0 18px 42px color-mix(in srgb, black 45%, transparent);
   }
 
   /* 2 why */
@@ -825,7 +972,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(160deg, color-mix(in srgb, var(--accent-ember-deep) 30%, transparent), transparent 55%),
       linear-gradient(
         to top,
         rgba(8, 4, 2, 0.97) 0%,
@@ -1399,13 +1545,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       min-height: 300px;
     }
 
-    .hero.home-hero {
-      min-height: min(88vh, 720px);
-      padding-bottom: 2.6rem;
-    }
-
-    .home-hero .hero-in {
-      padding: calc(var(--header-height) + 1.6rem) 0 4rem;
+    .hero.hhero .hero-in {
+      padding: calc(var(--header-height) + 1.6rem) 0 5.5rem;
     }
 
     .afacts div {
@@ -1430,8 +1571,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
       transition: none;
     }
 
-    .hero.home-hero::after {
+    .hero.hhero .hero-veil,
+    .hero.hhero .kicker,
+    .hero.hhero .hook,
+    .hero.hhero .hsub,
+    .hero.hhero .hcta {
       animation: none !important;
+    }
+
+    .hero.hhero .hero-in,
+    .hero.hhero .display {
+      transform: none !important;
+      opacity: 1 !important;
     }
   }
 </style>

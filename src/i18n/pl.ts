@@ -30,7 +30,32 @@ export const ui = {
   tome: { I: 'Tom I', II: 'Tom II', III: 'Tom III' },
   presence: { 'on-scene': 'na scenie', mentioned: 'wspomniane' },
   relation: { enemy: 'Wróg', ally: 'Sojusznik', complex: 'Złożone' },
-  footer: { sources: 'Źródła', onThisPage: 'Na tej stronie' },
+  footer: {
+    sources: 'Źródła',
+    onThisPage: 'Na tej stronie',
+    pager: 'Poprzednia i następna strona',
+    soon: 'Strona wkrótce',
+    bookBasedPage:
+      'Strona oparta na powieściach; zewnętrzne źródła nie są potrzebne. Numery rozdziałów odnoszą się do wydań polskich.',
+    bookModeNote:
+      'Tryb książki: numery rozdziałów według wydań polskich (N, BB) i niemieckiego (LP).',
+    noLater: 'Brak następnej strony',
+    previousPlace: 'Poprzednie miejsce',
+    nextPlace: 'Następne miejsce',
+    allPlaces: 'Wszystkie miejsca',
+    placePager: 'Poprzednie i następne miejsce',
+    previousFaction: 'Poprzednia frakcja',
+    nextFaction: 'Następna frakcja',
+    allFactions: 'Wszystkie frakcje',
+    factionPager: 'Poprzednia i następna frakcja',
+    previousBattle: 'Poprzednia bitwa',
+    battlePager: 'Poprzednia i następna bitwa',
+    previousVolume: 'Poprzedni tom',
+    nextVolume: 'Następny tom',
+    threeVolumes: 'Trzy tomy',
+    lastVolume: 'To ostatni tom',
+    volumePager: 'Poprzedni i następny tom',
+  },
   home: {
     kicker: 'Przewodnik po Trylogii husyckiej Andrzeja Sapkowskiego',
     titleLead: 'Narrenturm',
@@ -374,3 +399,100 @@ export const ui = {
     with: 'Wobec',
   },
 } as const;
+
+/** One side of the footer prev/next pager. Without `href` (or with `soon`) it renders dimmed. */
+export interface FooterLink {
+  label: string;
+  title: string;
+  href?: string;
+  soon?: boolean;
+}
+
+export interface FooterSource {
+  name: string;
+  url?: string;
+  note?: string;
+}
+
+export interface FooterDefaults {
+  prev?: FooterLink;
+  next?: FooterLink;
+  sourcesLabel?: string;
+  note?: string;
+  pagerLabel?: string;
+}
+
+const sectionsPager = 'Działy serwisu';
+
+/**
+ * Footer prev/next links and index notes for the home page and section indexes,
+ * keyed by pathname. Detail pages pass their own `footer` prop to BaseLayout.
+ */
+export const footerRoutes: Record<string, FooterDefaults> = {
+  '/': {
+    prev: { label: 'Na początek', title: '↑ Początek', href: '#main' },
+    next: { label: 'Zacznij zwiedzanie', title: 'Postaci →', href: '/postacie' },
+    pagerLabel: 'Dokąd dalej',
+    note:
+      'Streszczenie opowieści pochodzi z samych książek (Narrenturm, rozdz. 1–2), jak zapisano na stronach postaci i miejsc. Fakty o autorze i wydaniach pochodzą ze źródeł wskazanych na stronach.',
+  },
+  '/ksiazki': {
+    prev: { label: 'Zobacz też', title: '← Strona główna', href: '/' },
+    next: { label: 'Następny dział', title: 'Postaci →', href: '/postacie' },
+    pagerLabel: sectionsPager,
+    sourcesLabel: 'O trylogii',
+    note:
+      'Trzy tomy Trylogii husyckiej, każdy z własną stroną. Streszczenia pochodzą z samych książek; numery rozdziałów odnoszą się do wydań polskich.',
+  },
+  '/postacie': {
+    prev: { label: 'Zobacz też', title: 'Frakcje', href: '/frakcje' },
+    next: { label: 'Następny dział', title: 'Miejsca →', href: '/miejsca' },
+    pagerLabel: sectionsPager,
+    sourcesLabel: 'O tym indeksie',
+    note:
+      'Indeks oparty na powieściach. Role i występy pochodzą z danych stron postaci; I, II i III to tomy, przygaszona cyfra oznacza samą wzmiankę. Numery rozdziałów odnoszą się do wydań polskich.',
+  },
+  '/kto-jest-kim': {
+    prev: { label: 'Wróć do', title: '← Postaci', href: '/postacie' },
+    next: { label: 'Następny dział', title: 'Miejsca →', href: '/miejsca' },
+    pagerLabel: sectionsPager,
+    sourcesLabel: 'O tej stronie',
+    note:
+      'Krótkie hasła o postaciach, które nie mają własnej strony. Każdy akapit to streszczenie napisane na potrzeby serwisu, nie cytat; numery rozdziałów N, BB i LP odnoszą się do polskich wydań „Narrenturmu”, „Bożych bojowników” i „Lux perpetua” (dla tomu trzeciego użyto tekstu niemieckiego tam, gdzie polskiego nie było pod ręką).',
+  },
+  '/frakcje': {
+    prev: { label: 'Zobacz też', title: '← Postaci', href: '/postacie' },
+    next: { label: 'Następny dział', title: 'Miejsca →', href: '/miejsca' },
+    pagerLabel: sectionsPager,
+    sourcesLabel: 'O tym indeksie',
+    note:
+      'Indeks oparty na powieściach. Nazwy, hasła, przywódcy i powiązania pochodzą z plików danych frakcji; sojuszników i wrogów bierzemy z tabeli relacji. Krótkie nazwy w sieci to skróty. Odniesienia do rozdziałów są na stronach frakcji.',
+  },
+  '/miejsca': {
+    prev: { label: 'Zobacz też', title: '← Frakcje', href: '/frakcje' },
+    next: { label: 'Następny dział', title: 'Wojny i bitwy →', href: '/bitwy' },
+    pagerLabel: sectionsPager,
+    sourcesLabel: 'O tym atlasie',
+    note:
+      'Indeks oparty na powieściach. Nazwy, typy, tomy i rozdziały pochodzą z plików danych miejsc. Numery rozdziałów odnoszą się do wydań polskich.',
+  },
+  '/bitwy': {
+    prev: { label: 'Zobacz też', title: '← Miejsca', href: '/miejsca' },
+    next: { label: 'Zobacz też', title: 'Kto jest kim →', href: '/kto-jest-kim' },
+    pagerLabel: sectionsPager,
+    note:
+      'Tryb książki: numery rozdziałów według wydań polskich (N, BB) i niemieckiego (LP). Fakty historyczne pochodzą ze źródeł wskazanych na stronach bitew.',
+  },
+};
+
+/** Fallback for pages without their own footer links (e.g. detail pages that pass none). */
+export const footerFallback: FooterDefaults = {
+  prev: { label: 'Zobacz też', title: '← Strona główna', href: '/' },
+  next: { label: 'Zacznij zwiedzanie', title: 'Postaci →', href: '/postacie' },
+  pagerLabel: sectionsPager,
+};
+
+export function footerForPath(pathname: string): FooterDefaults {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return footerRoutes[path] ?? footerFallback;
+}

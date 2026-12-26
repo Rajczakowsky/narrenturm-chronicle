@@ -131,7 +131,28 @@ const following =
     : undefined;
 ---
 
-<BaseLayout title={person.banner.name} description={person.banner.role}>
+<BaseLayout
+  title={person.banner.name}
+  description={person.banner.role}
+  footer={{
+    prev: previous
+      ? {
+          label: ui.character.previous,
+          title: `← ${previous.data.banner.name}`,
+          href: `/postacie/${previous.id}`,
+        }
+      : { label: ui.character.previous, title: ui.character.noEarlier },
+    next: following
+      ? {
+          label: ui.character.nextCharacter,
+          title: `${following.data.banner.name} →`,
+          href: `/postacie/${following.id}`,
+        }
+      : { label: ui.character.nextCharacter, title: ui.character.noLater },
+    pagerLabel: ui.character.pager,
+    note: ui.footer.bookBasedPage,
+  }}
+>
   <section class="hero chero" aria-labelledby="person-title">
     <MediaFrame media={heroMedia} />
     <div class="wrap hero-in">
@@ -394,33 +415,6 @@ const following =
       media: item.media,
     }))}
   />
-
-  <nav class="char-close" aria-label={ui.character.pager}>
-    <div class="wrap pn">
-      {previous ? (
-        <a href={`/postacie/${previous.id}`}>
-          <span class="l">{ui.character.previous}</span>
-          <span class="n">{previous.data.banner.name}</span>
-        </a>
-      ) : (
-        <div class="none">
-          <span class="l">{ui.character.previous}</span>
-          <span class="n">{ui.character.noEarlier}</span>
-        </div>
-      )}
-      {following ? (
-        <a class="next" href={`/postacie/${following.id}`}>
-          <span class="l">{ui.character.nextCharacter}</span>
-          <span class="n">{following.data.banner.name}</span>
-        </a>
-      ) : (
-        <div class="none next">
-          <span class="l">{ui.character.nextCharacter}</span>
-          <span class="n">{ui.character.noLater}</span>
-        </div>
-      )}
-    </div>
-  </nav>
 
   <script is:inline>
     (function () {

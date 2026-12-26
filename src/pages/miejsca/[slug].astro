@@ -62,6 +62,14 @@ const bookByTome = new Map(
   books.slice(0, tomeOrder.length).map((book, index) => [tomeOrder[index], book]),
 );
 
+const atlas = (await getCollection('places')).sort((a, b) =>
+  a.data.banner.name.localeCompare(b.data.banner.name, 'pl'),
+);
+const placeIndex = atlas.findIndex((item) => item.id === entry.id);
+const previousPlace = placeIndex > 0 ? atlas[placeIndex - 1] : undefined;
+const nextPlace =
+  placeIndex >= 0 && placeIndex < atlas.length - 1 ? atlas[placeIndex + 1] : undefined;
+
 const sections = [
   { id: 'where', label: ui.place.where },
   { id: 'books', label: ui.place.inBooks },
@@ -71,7 +79,29 @@ const sections = [
 ];
 ---
 
-<BaseLayout title={place.banner.name} description={place.banner.role} sources={place.history.sources}>
+<BaseLayout
+  title={place.banner.name}
+  description={place.banner.role}
+  sources={place.history.sources}
+  footer={{
+    prev: previousPlace
+      ? {
+          label: ui.footer.previousPlace,
+          title: `← ${previousPlace.data.banner.name}`,
+          href: `/miejsca/${previousPlace.id}`,
+        }
+      : { label: ui.place.indexTitle, title: `← ${ui.footer.allPlaces}`, href: '/miejsca' },
+    next: nextPlace
+      ? {
+          label: ui.footer.nextPlace,
+          title: `${nextPlace.data.banner.name} →`,
+          href: `/miejsca/${nextPlace.id}`,
+        }
+      : { label: ui.footer.nextPlace, title: ui.footer.noLater },
+    pagerLabel: ui.footer.placePager,
+    note: ui.footer.bookModeNote,
+  }}
+>
   <section class="hero chero" aria-labelledby="place-title">
     <MediaFrame media={heroMedia} />
     <div class="wrap hero-in">

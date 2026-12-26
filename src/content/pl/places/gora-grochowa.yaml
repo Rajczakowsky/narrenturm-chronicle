@@ -1,0 +1,186 @@
+banner:
+  overline: "Śląsk · Okolice Frankensteinu · 1425–1429"
+  name: Góra Grochowa
+  otherNames:
+    - Grochowa Góra
+    - Grochowa
+  role: Zalesione wzgórze pod Frankensteinem i miejsce nocnego sabatu.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: mentioned
+  label: Miejsce częściowo rzeczywiste
+  media:
+    key: places/gora-grochowa/hero
+    alt: "Zalesione wzgórze Góry Grochowej nocą, z łuną wielkiej watry na szczycie oraz dymem i mgłą snującymi się nad lasem"
+    caption: "Tom I, rozdz. 25 — Na szczycie Góry Grochowej huczała i zamiatała płomieniami ogromna watra."
+
+summary:
+  type: Zalesione wzgórze z polaną obrzędową pod Frankensteinem.
+  region: Śląsk, Księstwo Ziębickie, milę od Frankensteinu.
+  ruler: "Księstwo Ziębickie i Korona Czeska; wieś Grochowa w rękach Reichenbachów."
+  tomes: "I (rozdz. 10, 25, 28 — na scenie i wspomniane), II (rozdz. 5, 15 — wspomniane), III (rozdz. 1 — wspomniane)."
+  firstAppearance: "Tom I, rozdz. 25"
+  coordinates:
+    lat: 50.5649
+    lon: 16.7611
+  atlas: "dzikie miejsce · Osamotnione, zalesione wzgórze milę od Frankensteinu, miejsce nocnego sabatu w noc równonocy."
+
+whereLies:
+  heading: "Zalesione wzgórze milę od Frankensteinu"
+  profile: |
+    Góra Grochowa to osamotnione, porośnięte lasem wzgórze na Śląsku, położone około mili od warownego Frankensteinu, przy gościńcu prowadzącym w stronę miasta. Z oddali przypomina górę wynurzającą się z lasu, lecz jest wyraźnie mniejsze od Ślęży, z którą początkowo mylą je nocni przybysze. Na jednym ze zboczy znajduje się niewielka grota, a wyżej rozciąga się taras i szczytowa polana.
+
+    W świecie trylogii na polanie zwanej Kręgiem w noc jesiennej równonocy (Mabon) gromadzą się wiedźmy, guślarze, zamaskowane szlachcianki oraz istoty ze Starszego Plemienia — alpy i hamadriady. Przy ogniskach i wielkiej watrze warzy się tam ziołowe odwary, wróży i odprawia dawne obrzędy ku czci Wielkiej Matki.
+
+    W pierwszym tomie Góra Grochowa jest celem podniebnego lotu Reynevana i Nikoletty, w drugim zaś i trzecim powraca jako punkt odniesienia dla wydarzeń z września 1425 roku.
+
+quote:
+  text: "Jesteśmy, jeśli do cię jeszcze nie dotarło, na Śląsku, u podnóża Góry Grochowej, milę od Frankensteinu."
+  ref: "N rozdz. 25"
+
+road:
+  - tome: I
+    panel: "Nocny lot na ławce i zgromadzenie w noc równonocy."
+    summary: "Reynevan i Nikoletta lądują na zalesionym wzgórzu pod Frankensteinem, biorąc je początkowo za Ślężę. Na szczycie trwa nocny sabat Mabon czarownic, guślarza, dominy i Starszego Plemienia."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Po zniknięciu Nikoletty Reynevan budzi się o świcie, natyka na asasyna i uchodzi z nią pod Frankenstein, o co wypytuje go Hejncze (N rozdz. 25)."
+  - tome: II
+    panel: "Wspomnienia dawnego lotu i wydarzeń pod wzgórzem."
+    summary: "Wzgórze powraca w rozmowach o wydarzeniach z 1425 roku."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Starsze Plemię rozpoznaje Reynevana z Mabon, a Szpaczek opowiada o wiedźmach i starciu u Grochowej Góry (BB rozdz. 5)."
+  - tome: III
+    panel: "Dawny lęk kupiecki i wyrzut dawnych sprzymierzeńców."
+    summary: "Nazwa wzgórza wraca w wyrzutach z września 1425 roku."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Dzierżka wspomina lęk u Grochowej Góry, a włóczęga wypomina Reynevanowi udział w zlocie (LP rozdz. 1)."
+
+whoYoullMeet:
+  - name: "Reynevan z Bielawy"
+    character: reynevan-z-bielawy
+    role: "ląduje tu na ławce i schodzi ze stoków o świcie"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Nikoletta"
+    character: nikoletta
+    role: "przylatuje z Reynevanem na nocny sabat Mabon"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Domina"
+    character: domina
+    role: "przewodniczy obrzędowi na szczycie, wzywając Wielką Matkę"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Guślarz z jelenimi rogami"
+    character: guslarz-z-jelenimi-rogami
+    role: "kapłan prowadzący zgromadzenie na Kręgu"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Jagna i rudowłosa wiedźma"
+    character: jagna-i-rudowlosa-wiedzma
+    role: "lecą na sabat i uczestniczą w obrzędach na polanie"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Alp i hamadriada"
+    character: alp-i-hamadriada
+    role: "prowadzą Reynevana o świcie w dół zbocza"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Istota ze Starszego Plemienia"
+    character: istota-ze-starszego-plemienia
+    role: "zielonoskóra, o oczach świecących jak fosfor, rozmawia o przemianach"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Ksiądz z tonsurą"
+    character: ksiadz-z-tonsura
+    role: "dyskutuje na sabacie o reformie płynącej z Czech"
+    tomes: [I]
+    ref: "N rozdz. 25"
+
+events:
+  - date: "Noc jesiennej równonocy 1425"
+    text: "Reynevan i Nikoletta lądują na latającej ławce na zalesionej Górze Grochowej"
+    ref: "N rozdz. 25"
+  - date: "Przed nocą równonocy 1425"
+    text: "Na uroczysku wiedźm młoda wieszczka po wypiciu odwaru zapowiada śmierć papieża za sześć lat"
+    ref: "N rozdz. 10"
+  - date: "Noc jesiennej równonocy 1425"
+    text: "Na Górze Grochowej tekst przypomina dzierlatkę, „która wieszczyła na uroczysku”"
+    ref: "N rozdz. 25"
+  - date: "Noc jesiennej równonocy 1425"
+    text: "Alp, ksiądz i zielonoskóra istota spierają się o nadchodzące zmiany z Czech"
+    ref: "N rozdz. 25"
+  - date: "Świt po równonocy 1425"
+    text: "Reynevan budzi się sam i z pomocą alpa schodzi ku podnóżu góry"
+    ref: "N rozdz. 25"
+  - date: "Świt po równonocy 1425"
+    text: "U podnóża góry Nikoletta ratuje Reynevana przed asasynem i uciekają pod Frankenstein"
+    ref: "N rozdz. 25"
+  - date: "Listopad 1425"
+    text: "Inkwizytor Grzegorz Hejncze w Narrenturmie żąda wyjaśnień o nocy na Górze Grochowej"
+    ref: "N rozdz. 28"
+  - date: "1427–1428"
+    text: ""
+    ref: "BB rozdz. 5"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Szpaczek opowiada ojcu Schlossknechtowi (Vlkowi) o sabacie i starciu ludzi Dzierżki u Grochowej Góry"
+  - date: "1429"
+    text: ""
+    ref: "LP rozdz. 1"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Dzierżka i włóczęga przypominają Reynevanowi wydarzenia z września 1425 r. na Grochowej"
+
+history:
+  circa: |
+    Około 1425: Wzniesienie Grochowiec (425 m n.p.m.) we wschodniej części Masywu Brzeźnicy (Masywu Grochowej) na Przedgórzu Sudeckim, około trzech kilometrów na południowy zachód od Ząbkowic Śląskich, było zalesionym wzgórzem serpentynitowym na pograniczu dóbr rycerskiej rodziny Reichenbachów ze Stoszowic w księstwie ziębickim, gdzie w średniowieczu prowadzono jedynie drobne poszukiwania rud metali i kamieni szlachetnych.
+  anachronisms:
+    - "Zespół fortów ziemnych Szwedzkie Szańce na wschodnich zboczach masywu (XVII w. – 1813)."
+    - "Wyrobiska chryzoprazu, węgla brunatnego i rud niklu (1819–1823 oraz XIX w.)."
+    - "Przemysłowe kopalnie magnezytu („Grochów 1–3”, „Stara”, „Szczęść Boże”) oraz piece prażalnicze (od 1862–1885 do 1956 r.; odkrywka „Konstanty” od 1959 r.)."
+  timeline:
+    - year: "1210"
+      text: "Biskup wrocławski Wawrzyniec nadaje dziesięcinę ze wsi Grochowa u podnóża masywu nowo powstałemu klasztorowi w Kamieńcu"
+    - year: "poł. XIV – koniec XVI w."
+      text: "Wieś Grochowa należy do rycerskiego rodu Reichenbachów ze Stoszowic, a w okolicznych wzgórzach trwają poszukiwania kruszców i kamieni szlachetnych"
+    - year: "XVII w. – 1813"
+      text: "Na wschodnich stokach powstają ziemne Szwedzkie Szańce, modernizowane w latach 1810–1813 według projektu generała Gneisenaua"
+    - year: "1819–1827"
+      text: "Na stokach Grochowca i Stróżnika wydobywa się chryzoprazy (1819–1823), a w rejonie Braszowic chromit (1824–1827)"
+    - year: "1862–1956"
+      text: "Rozwija się przemysłowe wydobycie magnezytu z kopalniami podziemnymi i piecami prażalniczymi; w 1956 r. zamknięto kopalnię „Szczęść Boże”"
+    - year: "od 1959"
+      text: "Czynna pozostaje odkrywka magnezytu „Konstanty” na Bukowczyku, a dawne sztolnie na Grochowcu służą jako zimowiska nietoperzy"
+  today: "Zalesione wzgórze Grochowiec (425 m n.p.m.) w Masywie Brzeźnicy ze szlakami turystycznymi, reliktami Szwedzkich Szańców i nieczynnych sztolni magnezytowych."
+  sources:
+    - name: "Wikipedia (pl) — Grochowiec (góra)"
+      url: "https://pl.wikipedia.org/wiki/Grochowiec_(g%C3%B3ra)"
+      note: "wtórne (Wikipedia pl: położenie, wysokość 425 m n.p.m., geologia serpentynitowa, dawne górnictwo i forty)"
+    - name: "Wikipedia (pl) — Grochowa"
+      url: "https://pl.wikipedia.org/wiki/Grochowa_(powiat_z%C4%85bkowicki)"
+      note: "wtórne (Wikipedia pl: wzmianka z 1210 r., własność Reichenbachów, Szwedzkie Szańce, wydobycie magnezytu)"
+    - name: "Wikipedia (pl) — Masyw Brzeźnicy"
+      url: "https://pl.wikipedia.org/wiki/Masyw_Brze%C5%BAnicy"
+      note: "wtórne (Wikipedia pl: Masyw Grochowej/Brzeźnicy, szczyty, hydrografia i szlaki)"
+    - name: "Furmankiewicz i Wójcik (2009) — Relikty"
+      url: "https://geopark.org.pl/Badania/Historia/Furmankiewicz_Relikty.pdf"
+      note: "wtórne (Furmankiewicz, Wójcik 2009: średniowieczne poszukiwania, XIX–XX-wieczne kopalnie magnezytu)"
+
+booksVsHistory: |
+  Sapkowski osadza akcję na rzeczywistym zalesionym wzgórzu Grochowiec (425 m n.p.m.) w Masywie Grochowej, położonym około trzech kilometrów na południowy zachód od Ząbkowic Śląskich (Frankensteinu). Historycznie w rejonie tym istniały jedynie średniowieczne poszukiwania rud metali i kamieni szlachetnych oraz sąsiednia wieś Reichenbachów. Powieść czyni ze wzgórza miejsce tajemnego sabatu Mabon, na którym obok wiejskich czarownic i guślarzy spotykają się istoty ze Starszego Plemienia, a wieszczka zapowiada śmierć papieża Marcina V; fikcyjna jest też poranna zasadzka asasyna.
+
+whatSapkowskiDoes: |
+  Góra Grochowa służy Sapkowskiemu jako punkt styku świata magicznego z nadciągającą historią. Na leśnej polanie podczas pogańskiego święta Mabon istoty ze Starszego Plemienia — alp i zielonoskóra nieśmiertelna — spierają się z katolickim księdzem o czeską reformę i nadchodzący „czas nienawiści”, zapowiadając husycką burzę nie gorzej niż teologowie z Wrocławia czy Pragi. Gdy opada nocna mgła, baśniowy sabat ustępuje miejsca śmiertelnemu pościgowi pod Frankensteinem.

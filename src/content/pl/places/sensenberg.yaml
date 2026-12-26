@@ -1,0 +1,165 @@
+banner:
+  overline: "Śląsk · Góry Kaczawskie · 1425–1429"
+  name: Sensenberg
+  role: "Ukryta warownia Pomurnika i Czarnych Jeźdźców w Górach Kaczawskich."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+  label: Miejsce wymyślone
+  media:
+    key: places/sensenberg/hero
+    alt: "Poszarpany skalisty szczyt w Górach Kaczawskich z zamkiem templariuszy, świecącymi oknami i dalekimi błyskawicami burzy"
+    caption: "Tom I, rozdz. 2 — „A czarny na tle rozbłyskującego nieba blok zamku zapłonął nagle jaskrawymi ślepiami okien.”"
+
+summary:
+  type: "Ukryta warownia górska, pozorna ruina zamku templariuszy."
+  region: "Śląsk (Góry Kaczawskie, pas ziemi niczyjej)."
+  ruler: "Birkart von Grellenort (Pomurnik) z ramienia biskupa Konrada (obraz z książki)."
+  tomes: "I (rozdz. 2 — na scenie), II (rozdz. 12, 24, 25 — na scenie), III (rozdz. 6, 10, 13, 17 — na scenie)."
+  firstAppearance: "Tom I, rozdz. 2."
+  coordinates:
+    lat: 50.98
+    lon: 15.85
+  atlas: "zamek · Ukryta w Górach Kaczawskich siedziba Czarnych Jeźdźców, łącząca pogańskie uroczysko z alchemicznym laboratorium."
+
+whereLies:
+  heading: "Złowroga ruina templariuszy w Górach Kaczawskich"
+  profile: |
+    Sensenberg to odosobniona warownia wzniesiona na szczycie góry nad poszarpanym urwiskiem w Górach Kaczawskich. Według podań postawili ją templariusze na wzór syryjskich kraków w miejscu dawnej pogańskiej kąciny Trzebowian i Bobrzan, gdzie zostały kręgi omszałych głazów, a mimo kar biskupów Żyrosława i Wawrzyńca wciąż palono sobótkowe ognie. Po kasacie zakonu zamek uchodził za opuszczoną ruinę otoczoną pasem ziemi niczyjej, którą omijano z powodu opowieści o widmowych ptakach, światłach, skarbie i upiornej muzyce organów.
+
+    Za murami pozornej ruiny kryje się jednak wysoko sklepiona sala rycerska z bizantyńskimi freskami i okrągłym stołem, gdzie rezyduje Birkart von Grellenort, zwany Pomurnikiem, wraz ze swoimi Czarnymi Jeźdźcami.
+
+    W kolejnych tomach trylogii warownia służy jako zaplecze operacyjne oraz pracownia alchemiczna Roty Śmierci, stając się w *Lux perpetua* celem odwetowej wyprawy.
+
+quote:
+  text: "A czarny na tle rozbłyskującego nieba blok zamku zapłonął nagle jaskrawymi ślepiami okien. Była bowiem wewnątrz pozornej ruiny wielka, wysoko sklepiona sala rycerska."
+  ref: "N rozdz. 2"
+
+road:
+  - tome: I
+    panel: "Tajna narada Pomurnika i zakapturzonych rycerzy w pozornej ruinie."
+    summary: "W burzową noc 1425 roku zamek Sensenberg rozbłyska światłem w oknach, odkrywając za murami pozornie opuszczonej warowni templariuszy wielką salę rycerską z freskami i okrągłym stołem. Do zebranych w pełnych zbrojach i kapturach rycerzy dolatuje wielki pomurnik, przemienia się w rycerza i nakazuje zapamiętać imię Reinmara z Bielawy."
+  - tome: II
+    panel: "Zamek jako tajna baza Czarnych Jeźdźców w gotowości."
+    summary: "Pod koniec 1428 roku Sensenberg pozostaje bazą ludzi Pomurnika na rozkaz biskupa Konrada."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "W grudniu 1428 roku na wezwanie Pomurnika z Raduni okna Sensenbergu płoną czerwienią, wrota pękają i dziesięciu Czarnych Jeźdźców rusza pod Stary Wielisław (BB rozdz. 24)."
+  - tome: III
+    panel: "Zdradzone sekrety laboratorium i wspólny szturm wrogów Pomurnika."
+    summary: "Zeznania dezertera Bruna Schillinga na Sowińcu ujawniają tajemnice zamku: alchemika Skirfira, wyrób trucizny Perferro i narkotyków Roty Śmierci. W maju 1429 roku ruszają tam Urban Horn, inkwizytor Hejncze i Egbert de Kassel."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Mimo łuku z kości w wąwozie i ognia greckiego w bramie napastnicy wybijają załogę w sali rycerskiej, zabijają karła w laboratorium i palą zamek (LP rozdz. 13)."
+
+whoYoullMeet:
+  - name: "Birkart von Grellenort (Pomurnik)"
+    character: birkart-von-grellenort-pomurnik
+    role: "przywódca Czarnych Jeźdźców zwołujący narady w sali rycerskiej"
+    tomes: [I, II, III]
+    ref: "N rozdz. 2"
+  - name: "Czarni Jeźdźcy (Rota Śmierci)"
+    character: czarni-jezdzcy-rota-smierci
+    role: "zakapturzeni rycerze-asasyni stacjonujący w warowni"
+    tomes: [I, II, III]
+    ref: "N rozdz. 2"
+  - name: "Bruno Schilling"
+    character: bruno-schilling
+    role: "były Czarny Jeździec, dezerter zdradzający sekrety twierdzy"
+    tomes: [III]
+    ref: "LP rozdz. 6, 13"
+  - name: Skirfir
+    character: skirfir
+    role: "stuletni alchemik z rodu Longaevi warzący eliksiry i Perferro"
+    tomes: [III]
+    ref: "LP rozdz. 6"
+  - name: "Karzeł z laboratorium"
+    character: karzel-z-laboratorium
+    role: "potworny strażnik pracowni alchemicznej broniący jej kwasem"
+    tomes: [III]
+    ref: "LP rozdz. 13"
+  - name: "Urban Horn"
+    character: urban-horn
+    role: "dowodzi najemnikami podczas majowego szturmu na zamek"
+    tomes: [III]
+    ref: "LP rozdz. 13"
+  - name: "Grzegorz Hejncze"
+    character: grzegorz-hejncze
+    role: "inkwizytor papieski współprowadzący wyprawę na Sensenberg"
+    tomes: [III]
+    ref: "LP rozdz. 13"
+  - name: "Egbert de Kassel"
+    character: egbert-de-kassel
+    role: "pan na Kopańcu szturmujący salę rycerską"
+    tomes: [III]
+    ref: "LP rozdz. 13"
+  - name: "Parsifal von Rachenau"
+    character: parsifal-von-rachenau
+    role: "młody armiger pilnujący koni w wąwozie podczas szturmu"
+    tomes: [III]
+    ref: "LP rozdz. 13"
+
+events:
+  - date: "1189 i XIII w."
+    text: "Biskup Żyrosław zakazuje pogańskich świąt, a biskup Wawrzyniec więzi czcicieli."
+    ref: "N rozdz. 2"
+  - date: "Po kasacie zakonu"
+    text: "Warownię templariuszy przejmują nowi panowie; zamek pustoszeje i obrasta legendami."
+    ref: "N rozdz. 2"
+  - date: "Po Gromnicznej–Wielkanoc 1425"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 6"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Czarni Jeźdźcy porywają ludzi do prób z trucizną Perferro."
+  - date: "Lato 1425"
+    text: "W burzową noc Pomurnik zwołuje Jeźdźców i wskazuje Reynevana."
+    ref: "N rozdz. 2"
+  - date: "Grudzień 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 24"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Na wezwanie z Raduni dziesięciu Jeźdźców rusza pod Wielisław."
+  - date: "Wiosna 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 6"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Bruno Schilling ujawnia Hornowi i Reynevanowi alchemiczne sekrety zamku."
+  - date: "Maj 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 13"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Oddział Horna, Hejnczego i de Kassela zdobywa i pali Sensenberg."
+  - date: "Styczeń 1430"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 6, 17"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Rixa potwierdza zniszczenie warowni i utratę bazy Grellenorta."
+
+history:
+  circa: "Sensenberg jest miejscem wymyślonym."
+  anachronisms: []
+  timeline: []
+  today: "Miejsce fikcyjne w świecie trylogii husyckiej."
+  sources: []
+
+booksVsHistory: |
+  Sensenberg jest miejscem wymyślonym, przedstawionym jako odosobniona warownia templariuszy w Górach Kaczawskich.
+
+whatSapkowskiDoes: |
+  Sensenberg łączy w trylogii motyw gotyckiej ruiny z mechaniką tajnych służb i terroru. Z zewnątrz straszy pogańską kąciną, skarbem templariuszy i upiornymi organami, ale w środku działa jak sprawna kryjówka: za freskami krucjat i Graala kryją się pracownie trucizny Perferro, destylacja haszyszu i skradziony alchemik. Jego upadek nie jest rycerskim cudem, lecz cyniczną transakcją między husyckim szpiegiem a papieskim inkwizytorem.

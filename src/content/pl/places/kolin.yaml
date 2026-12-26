@@ -1,0 +1,213 @@
+banner:
+  overline: "Królestwo Czech · 1427"
+  name: Kolín
+  otherNames:
+    - Kolin
+  role: "Ufortyfikowane czeskie miasto nad Łabą, cel długiego oblężenia."
+  appearsIn:
+    - tome: I
+      presence: mentioned
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: Miejsce rzeczywiste
+  media:
+    key: places/kolin/hero
+    alt: "Kolín jesienią 1427, obóz husycki na podgrodziu i ufortyfikowane miasto nad Łabą z wieżami krytymi czerwoną dachówką"
+    caption: "Tom II, rozdz. 4 — „Prokop Goły spojrzał na mury i wieże Kolina.”"
+
+summary:
+  type: "Królewskie miasto ufortyfikowane nad rzeką Łabą."
+  region: "Czechy (nad Łabą)."
+  ruler: "Królestwo Czech; załoga Dziwisza Borzka z Miletinka (w 1427 r., obraz z książki)."
+  tomes: "I (rozdz. 3 — wspomniane), II (rozdz. 2, 4, 7, 8, 16 — na scenie i wspomniane), III (rozdz. 15, 19, 22 — wspomniane)."
+  firstAppearance: "Tom I, rozdz. 3"
+  coordinates:
+    lat: 50.0288
+    lon: 15.201
+  atlas: "miasto · Ważny czeski gród nad Łabą, jesienią 1427 roku oblegany przez połączone wojska husyckie."
+
+whereLies:
+  heading: "Czeski gród nad Łabą. Cel jesiennego oblężenia."
+  profile: |
+    Kolín to ufortyfikowane czeskie miasto położone nad rzeką Łabą, otoczone pierścieniem murów i wież krytych czerwoną dachówką, z rozległym podgrodziem poza obwarowaniami. W realiach wojen husyckich gród stanowi ważny punkt oparcia dla sił katolickich i umiarkowanych, powierzony obronie pana Dziwisza Borzka z Miletinka.
+
+    W pierwszym tomie trylogii Kolín pojawia się jedynie w tle opowieści o spustoszeniach rewolucji w Czechach. Główną sceną staje się w drugim tomie, kiedy połączone wojska Taboru, Sierotek i prażan pod wodzą Prokopa Gołego zakładają na opuszczonym podgrodziu warowny obóz z wozów i rozpoczynają blokadę miasta bez burzenia jego murów.
+
+    W trzecim tomie miasto wraca już tylko we wspomnieniach bohaterów oraz jako daleki cel odwrotu po przegranej bitwie. Dla losów Reynevana i jego towarzyszy Kolín jest miejscem krótkiego postoju w obozie, uzyskania urlopu i narodzin decyzji o dalszej drodze.
+
+quote:
+  text: "Prokop Goły spojrzał na mury i wieże Kolina, ładnie komponujące się czerwienią dachówek z jesienną kolorystyką liści okolicznych lasów i zarośli. — A co wam tak — odpowiedział pytaniem — do tego kropienia pilno? Do burzenia? To czeskie miasto, na Boga!"
+  ref: "BB rozdz. 4"
+
+road:
+  - tome: I
+    panel: "Czeskie miasto wymieniane wśród przykładów zniszczeń wojennych."
+    summary: "Podczas dysputy na leśnym popasie pod Oleśnicą dominikanin Jan Nejedly przytacza ograbienie i spalenie klasztorów w Kolinie jako dowód okrucieństw popełnianych przez husytów w Czechach."
+  - tome: II
+    panel: "Warowny obóz husycki pod murami i długie oblężenie grodu."
+    summary: "Jesienią 1427 roku Prokop Goły oblega Kolín z Taborem, Sierotkami i prażanami. Zakazuje burzenia czeskiego miasta bombardami, stawiając na blokadę żywnościową jazdy Koldy i nocne nękanie Stentorów. Z Pragi przybywają Reynevan i Samson, spotykają Szarleja i dostają urlop."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Po osiemdziesięciu czterech dniach Dziwisz Borzek poddaje Kolín za wolne wyjście załogi, a hejtmanem zostaje Jan Hertvik z Ruszinova (BB rozdz. 16)."
+  - tome: III
+    panel: "Wspomnienia z obozu i niedoszły cel odwrotu."
+    summary: "Szarlej i Samson wspominają dawny urlop i podkolińską szulernię pod Kolínem, a miasto wraca jako cel planowanego odwrotu wojsk czeskich."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Reynevan odmawia dalszej ucieczki z Czapkiem i zostaje sam (LP rozdz. 22)."
+
+whoYoullMeet:
+  - name: "Dziwisz Borzek z Miletinka"
+    character: dziwisz-borzek-z-miletinka
+    role: "broni oblężonego Kolina przed wojskami Prokopa Gołego"
+    tomes: [II]
+    ref: "BB rozdz. 16"
+  - name: "Prokop Goły"
+    character: prokop-goly
+    role: "dowodzi oblężeniem, oszczędzając miasto przed zniszczeniem"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+  - name: "Jan Hertvik z Ruszinova"
+    character: jan-hertvik-z-ruszinova
+    role: "kandydat na przyszłego hejtmana w sztabie oblężniczym"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+  - name: "Jan Kolda z Żampachu"
+    character: jan-kolda-z-zampachu
+    role: "dowodzi jazdą blokującą dostawy żywności po obu stronach Łaby"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+  - name: "Jarosław z Bukoviny"
+    character: jaroslaw-z-bukoviny
+    role: "dowódca Taboru obecny przy Prokopie pod murami Kolina"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+  - name: "Jakub Kromieszyn"
+    character: jakub-kromieszyn
+    role: "dowódca Taboru obecny w sztabie oblężniczym pod Kolinem"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+  - name: "Jan Královec z Hradku"
+    character: jan-kralovec-z-hradku
+    role: "dowódca Sierotek uczestniczący w oblężeniu miasta"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+  - name: Reynevan
+    character: reynevan
+    role: "przybywa z Pragi do obozu i dostaje od Prokopa urlop"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+  - name: Szarlej
+    character: szarlej
+    role: "służy w armii Prokopa w obozie na podgrodziu Kolina"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+  - name: "Samson Miodek"
+    character: samson-miodek
+    role: "towarzyszy Reynevanowi w obozie oblężniczym pod Kolinem"
+    tomes: [II]
+    ref: "BB rozdz. 4"
+
+events:
+  - date: "Przed 1425"
+    text: "Husyci grabią i palą klasztory w Kolinie, co wylicza dominikanin Jan Nejedly."
+    ref: "N rozdz. 3"
+  - date: "6 września 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 16"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Kolińska drużyna Dziwisza Borzka jedzie z Kolina do Pragi wesprzeć nieudany przewrót."
+  - date: "Połowa września 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 4"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Prokop Goły na czele Taboru, Sierotek i prażan rozpoczyna oblężenie Kolina."
+  - date: "Październik 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 4"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan i Samson docierają pod Kolin; Prokop udziela im i Szarlejowi urlopu."
+  - date: "Jesień 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 4"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Prokop oszczędza miasto przed bombardami, stosując blokadę żywnościową i nękanie Stentorów."
+  - date: "Grudzień 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 16"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Po osiemdziesięciu czterech dniach Dziwisz Borzek kapituluje za cenę wolnego wyjścia załogi."
+  - date: "Maj 1434"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 22"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Po klęsce pod Lipanami Jan Czapek ucieka traktem ku Kolinowi, Reynevan odmawia."
+
+history:
+  circa: |
+    Około 1425 roku Kolín był królewskim miastem na skale nad Łabą z regularną siecią ulic i kamiennymi murami, drewnianym mostem mytnym oraz dominującym kościołem św. Bartłomieja (wczesnogotyckim korpusem z dwiema ośmiobocznymi wieżami i chórem Piotra Parléřa z lat 1360–1378), natomiast spalonego w 1421 roku klasztoru dominikanów nie zastąpił jeszcze późniejszy zamek.
+  anachronisms:
+    - "Zamek *Lapis refugii* wzniesiony przez Bedřicha ze Strážnice na miejscu spalonego klasztoru (1437) oraz jego renesansowa przebudowa (2. poł. XVI w.)."
+    - "Wolnostojąca dzwonnica przy kościele św. Bartłomieja (początek XVI w.) i neorenesansowa przebudowa ratusza (1887–1889)."
+    - "Linia kolejowa Praga–Ołomuniec (połowa XIX w.)."
+    - "Żelazny most na Łabie (1878–1879) oraz żelbetowy Most Masaryka (1925–1927)."
+  timeline:
+    - year: "przed 8 IX 1261"
+      text: "Przemysł Otokar II lokuje na skale nad Łabą królewskie miasto Kolín (*Colonia Nova ad Albim*) z regularną siecią ulic i murami obronnymi."
+    - year: "1360–1378"
+      text: "Po pożarze kościoła św. Bartłomieja (1349) mistrz Piotr Parléř wznosi na zlecenie Karola IV monumentalny chór katedrowy z obejściem i kaplicami."
+    - year: "22 kwietnia 1421"
+      text: "Miasto poddaje się husytom, którzy palą klasztor dominikanów i przed Bramą Kouřimską mordują zakonników z dziekanem Hynkiem z Ronova."
+    - year: "14 września – 16 grudnia 1427"
+      text: "Prokop Holý z Taborem, Sierotkami i prażanami oblega Kolín; po kapitulacji Dziwisza Borzka władzę obejmuje hejtman Jan Hertvík z Rušinova."
+    - year: "1434–1437"
+      text: "Po Lipanach do Kolína dociera Jan Czapek; w 1437 r. Bedřich ze Strážnice buduje na miejscu klasztoru zamek *Lapis refugii*."
+    - year: "1878–1889"
+      text: "Drewniany most z 1410 r. zastępuje konstrukcja żelazna (1878), a ratusz otrzymuje neorenesansową fasadę Jana Vejrycha z freskami z 1427 r. (1887–1889)."
+    - year: "1904–1927"
+      text: "Josef Mocker regotyzuje kościół św. Bartłomieja (1904–1910), a nad Łabą powstaje żelbetowy Most Masaryka (1925–1927)."
+  today: "Miasto w kraju środkowoczeskim nad Łabą z gotyckim kościołem św. Bartłomieja, rynkiem z neorenesansowym ratuszem oraz dawnym zamkiem (browarem)."
+  sources:
+    - name: "Wikipedia (cs) — Dějiny Kolína"
+      url: "https://cs.wikipedia.org/wiki/D%C4%9Bjiny_Kol%C3%ADna"
+      note: "wtórne (Wikipedia cs: lokacja przed 8 IX 1261, husyci w 1421 r., lipański odwrót 1434, dzieje po wojnach husyckich)"
+    - name: "Bartolomějské návrší Kolín — Chrám sv. Bartoloměje"
+      url: "https://www.bartolomejskenavrsi.cz/pamatky/chram-sv-bartolomeje"
+      note: "wtórne (Bartolomějské návrší Kolín: wczesnogotycki kościół z XIII w., chór Piotra Parléřa 1360–1378, regotyzacja Josefa Mockera)"
+    - name: "Wikipedia (cs) — Kolín (zamek)"
+      url: "https://cs.wikipedia.org/wiki/Kol%C3%ADn_(z%C3%A1mek)"
+      note: "wtórne (Wikipedia cs: spalenie klasztoru 22 IV 1421, zamek Lapis refugii 1437, linia kolejowa)"
+    - name: "Wikipedia (cs) — Kolínská radnice"
+      url: "https://cs.wikipedia.org/wiki/Kol%C3%ADnsk%C3%A1_radnice"
+      note: "wtórne (Wikipedia cs: neorenesansowy ratusz 1887–1889 i freski Adolfa Liebschera z oblężenia 1427 r.)"
+    - name: "Wikipedia (cs) — Masarykův most (Kolín)"
+      url: "https://cs.wikipedia.org/wiki/Masaryk%C5%AFv_most_(Kol%C3%ADn)"
+      note: "wtórne (Wikipedia cs: drewniany most mytny z 1410 r., most żelazny z 1878 r., Most Masaryka 1925–1927)"
+    - name: "Wikipedia (cs) — Pokus o převrat v Praze (1427)"
+      url: "https://cs.wikipedia.org/wiki/Pokus_o_p%C5%99evrat_v_Praze_(1427)"
+      note: "wtórne (Wikipedia cs: przewrót praski 6 IX 1427)"
+    - name: "E-středověk — Diviš Bořek z Miletínka"
+      url: "https://www.e-stredovek.cz/post/divis-borek-z-miletinka/"
+      note: "wtórne (e-stredovek.cz: oblężenie Kolína 14 IX – 16 XII 1427)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje polityczne tło i przebieg oblężenia Kolína jesienią 1427 roku: udział drużyny Dziwisza Borzka w praskim przewrocie z 6 września, dowództwo Prokopa Gołego, honorową kapitulację z prawem wolnego wyjścia załogi oraz objęcie hejtmaństwa przez Jana Hertvíka z Rušinova, a także wzmiankę o spalonych w 1421 roku klasztorach i lipański odwrót Jana Czapka w 1434 roku. Drobna różnica dotyczy czasu oblężenia: powieść podaje osiemdziesiąt cztery dni, gdy historycznie od 14 września do 16 grudnia minęły dziewięćdziesiąt trzy dni. Postać Reynevana oraz wątek jego urlopu są literackim dodatkiem.
+
+whatSapkowskiDoes: |
+  Kolín służy w trylogii jako wyraźny kontrast wobec bezwzględnych wypraw husyckich na ziemie ościenne. Pod murami czeskiego grodu Prokop Goły powstrzymuje puszkarzy przed burzeniem miasta i dąży do przejęcia go bez rzezi, pokazując polityczną kalkulację wodza dbającego o własne zaplecze i przyszłych poddanych. Miasto wraca jeszcze na końcu trylogii jako planowany kierunek odwrotu wojsk czeskich.

@@ -1,0 +1,161 @@
+banner:
+  overline: "Frankonia · zima 1430"
+  name: Kulmbach i zamek Plassenburg
+  role: Frankońskie miasto i warowny zamek na szlaku wielkiej rejzy.
+  appearsIn:
+    - tome: III
+      presence: on-scene
+  label: Miejsce rzeczywiste
+  media:
+    key: places/kulmbach-i-zamek-plassenburg/hero
+    alt: "Płonący Kulmbach zimą 1430 roku, a nad miastem górujący w nocy zamek Plassenburg"
+    caption: "Tom III, rozdz. 18 — Miasto Kulmbach płonęło. Górujący nad nim zamek Plassenburg, którego Sierotkom zdobyć się nie udało."
+
+summary:
+  type: Warowne miasto i górski zamek we Frankonii.
+  region: Górna Frankonia (Rzesza Niemiecka).
+  ruler: "Fryderyk I Hohenzollern, elektor brandenburski i margrabia (historycznie; w powieści brak wskazania)."
+  tomes: "I (nie występuje), II (nie występuje), III (rozdz. 18 — na scenie i wspomniane)."
+  firstAppearance: "Tom III, rozdz. 18"
+  coordinates:
+    lat: 50.1082
+    lon: 11.4638
+  atlas: "miasto · Frankońskie miasto u stóp zamku Plassenburg na trasie zimowej rejzy 1430 roku."
+
+whereLies:
+  heading: "Frankońskie miasto u stóp zamku Plassenburg"
+  profile: |
+    Kulmbach to miasto w Górnej Frankonii, nad którym na wyniosłym wzgórzu góruje warowny zamek Plassenburg. Położone na szlaku prowadzącym z Hof i Münchbergu ku Bayreuth, stanowi w Rzeszy Niemieckiej ważny punkt na drodze zimowej wyprawy wojsk husyckich w głąb ziem frankońskich.
+
+    W dwóch pierwszych tomach trylogii miejsce to w ogóle się nie pojawia. Dopiero w *Lux perpetua*, w styczniu 1430 roku, okolice Kulmbachu stają się areną działań jednej z kolumn wielkiej rejzy — oddziałów Sierotek dowodzonych przez hejtmanów Jana Koldę z Żampachu i Brazdę Ronovica z Klinsztejna.
+
+    Dla losów Reynevana, Szarleja, Samsona i Rixy obóz pod miastem staje się nieoczekiwanym przystankiem w drodze do Bayreuth. Wątek Kulmbachu łączy w trzecim tomie panoramę wojny w Niemczech z osobistymi poszukiwaniami bohaterów oraz zapowiedzią śmiertelnego zagrożenia czyhającego na pobliskich traktach.
+
+quote:
+  text: "Miasto Kulmbach płonęło. Górujący nad nim zamek Plassenburg, którego Sierotkom zdobyć się nie udało, był teraz niczym korab, żeglujący wśród morza płomieni, unoszony na wzburzonych falach ognia."
+  ref: "LP rozdz. 18"
+
+road:
+  - tome: III
+    panel: "Obozowisko Sierotek pod miastem i trakt na Bayreuth."
+    summary: "W styczniu 1430 roku Reynevan, Szarlej, Samson i Rixa zamierzają ominąć Kulmbach łukiem w drodze do Bayreuth z obawy przed oskarżeniami ze strony kaznodziejów Sierotek. Wpadają jednak na konny podjazd, który prowadzi ich przed sztab hejtmanów."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Sierotki zdobywają, łupią i palą Kulmbach, lecz Plassenburg pozostaje niezdobyty; Jan Kolda i Brazda Ronovic zwalniają Reynevana i pokazują mu ciała pięciu Czarnych Jeźdźców (LP rozdz. 18)."
+
+whoYoullMeet:
+  - name: Reynevan z Bielawy
+    character: reynevan
+    role: "próbuje ominąć miasto, trafia przed sztab Sierotek"
+    tomes: [III]
+    ref: "LP rozdz. 18"
+  - name: Szarlej
+    character: szarlej
+    role: "towarzyszy Reynevanowi w areszcie i obozie Sierotek"
+    tomes: [III]
+    ref: "LP rozdz. 18"
+  - name: Samson Miodek
+    character: samson
+    role: "jedzie z kompanią ku Bayreuth przez obóz"
+    tomes: [III]
+    ref: "LP rozdz. 18"
+  - name: Rixa Cartafila de Fonseca
+    character: riksa
+    role: "zatrzymana wraz z kompanią przez podjazd Sierotek"
+    tomes: [III]
+    ref: "LP rozdz. 18"
+  - name: Jan Kolda z Żampachu
+    character: jan-kolda-z-zampachu
+    role: "hejtman Sierotek w obozie pod Kulmbachem"
+    tomes: [III]
+    ref: "LP rozdz. 18"
+  - name: Brazda Ronovic z Klinsztejna
+    character: brazda-ronovic-z-klinsztejna
+    role: "dowódca Sierotek witający Reynevana w obozie"
+    tomes: [III]
+    ref: "LP rozdz. 18"
+  - name: Sierotki
+    character: sierotki
+    role: "wojsko polne obozujące pod miastem podczas zimowej rejzy"
+    tomes: [III]
+    ref: "LP rozdz. 18"
+
+events:
+  - date: "Styczeń 1430"
+    text: "Sierotki zdobywają, łupią i palą miasto Kulmbach; zamek Plassenburg odpiera szturmy"
+    ref: "LP rozdz. 18"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Sierotki zdobywają, łupią i palą miasto Kulmbach; zamek Plassenburg odpiera szturmy."
+  - date: "Styczeń 1430"
+    text: "Reynevan z towarzyszami próbuje ominąć Kulmbach, lecz wpada na podjazd Sierotek"
+    ref: "LP rozdz. 18"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan z towarzyszami próbuje ominąć Kulmbach, lecz wpada na podjazd Sierotek."
+  - date: "Styczeń 1430"
+    text: "Jan Kolda i Brazda Ronovic witają Reynevana i pokazują trupy Czarnych Jeźdźców"
+    ref: "LP rozdz. 18"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Jan Kolda i Brazda Ronovic witają Reynevana i pokazują trupy Czarnych Jeźdźców."
+  - date: "Styczeń 1430"
+    text: "Wysłany z Bayreuth Jakub Dancel rusza traktem na Kulmbach i ginie z rąk Pomurnika"
+    ref: "LP rozdz. 18"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Wysłany z Bayreuth Jakub Dancel rusza traktem na Kulmbach i ginie z rąk Pomurnika."
+
+history:
+  circa: "Około 1425: Kulmbach był należącym od 1340 roku do Hohenzollernów miastem w Górnej Frankonii (ok. 1500–2000 mieszkańców), otoczonym kamiennymi murami z XIV wieku i wieżami (Roter Turm, Weißer Turm, Heilingschwertturm), z obronnym kościołem św. Piotra i klasztorem augustianów, nad którym na wyniosłym cyplu górskim górował średniowieczny zamek Plassenburg."
+  anachronisms:
+    - "Późnogotycka odbudowa kościoła św. Piotra (*Petrikirche*, po 1439 r.)."
+    - "Basteja artyleryjska *Hohe Bastei* i dzieła obronne zamku Plassenburg (1528–1553)."
+    - "Renesansowy zamek Plassenburg ze „Wspaniałym Dziedzińcem” (*Schöner Hof*) projektu Caspara Vischera (1559–1569, po zniszczeniu w 1554 r.)."
+    - "Rokokowy ratusz miejski (1752) oraz linia kolejowa (1846)."
+  timeline:
+    - year: "1027–1040"
+      text: "Pierwsza wzmianka o Kulmbachu (*kulma*) w zapisie donacyjnym w Biblii Alkuina na rzecz Kościoła w Bambergu"
+    - year: "1135 i ok. 1240"
+      text: "Pierwsza wzmianka o Plassenburgu (1135); około 1231 r. Kulmbach otrzymuje prawa miejskie, a Otto VIII przenosi zamek na obecny cypel górski"
+    - year: "1340"
+      text: "Po śmierci ostatniego hrabiego Orlamünde Kulmbach i Plassenburg przejmują burgrabiowie norymberscy z rodu Hohenzollernów"
+    - year: "31 stycznia – 3 lutego 1430"
+      text: "Husyci zdobywają i palą Kulmbach (31 I), lecz zamek Plassenburg odpiera oblężenie; 3 lutego w obozie pod miastem Jíra z Řečice wystawia glejt dla elektora Fryderyka"
+    - year: "1553–1554"
+      text: "W wojnie margrabiów w dzień św. Konrada (26 XI 1553) płonie miasto, a 21 października 1554 r. po kapitulacji zburzono stary zamek Plassenburg"
+    - year: "1558–1569"
+      text: "Margrabia Jerzy Fryderyk odbudowuje miasto, a architekt Caspar Vischer wznosi Plassenburg na nowo jako okazałą twierdzę renesansową"
+    - year: "1791–1929"
+      text: "Prusy przejmują marchię (1791), w 1806 r. burzone są fortyfikacje, w 1810 r. miasto przypada Bawarii, a od 1929 r. zamek mieści muzea"
+  today: "Miasto powiatowe w Bawarii (Górna Frankonia) z renesansową twierdzą Plassenburg (cztery muzea) i średniowiecznymi basztami miejskimi."
+  sources:
+    - name: "Haus der Bayerischen Geschichte"
+      url: "https://hdbg.eu/burgen/detail/burgschloss-plassenburg/90"
+      note: "wtórne (dzieje i architektura zamku Plassenburg 1135–1929)"
+    - name: "Stadt Kulmbach"
+      url: "https://www.kulmbach.de/seite/818785/geschichte-der-stadt-kulmbach"
+      note: "wtórne (kronika miasta 1027–1976)"
+    - name: "Museen auf der Plassenburg"
+      url: "https://plassenburg.de/de/plassenburg"
+      note: "wtórne (historia zamku i odbudowa Caspara Vischera)"
+    - name: "Wikipedia (de) — Kulmbach"
+      url: "https://de.wikipedia.org/wiki/Kulmbach"
+      note: "wtórne (mury z XIV w., najazd 31 I 1430, Konraditag 1553–1554)"
+    - name: "Uniwersytet w Pasawie"
+      url: "https://www.begegnungsraum-geschichte.uni-passau.de/fileadmin/dokumente/projekte/region/Dokumente/Online-Publikation/Online-Version_DE.pdf"
+      note: "wtórne (kampania frankońska w styczniu 1430 r.)"
+    - name: "Táborský archiv"
+      url: "https://rukovet.cms.flu.cas.cz/static/Odkazy_upload/TA_01_1987.pdf"
+      note: "wtórne / regesty (dokumenty z 1427, 3 II 1430 i 1432 r.)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje chronologię i przebieg zimowej kampanii w Górnej Frankonii: 31 stycznia 1430 roku wojska husyckie zdobyły i spaliły miasto Kulmbach (wraz z kościołem św. Piotra i klasztorem augustianów), lecz nie zdołały zdobyć zamku Plassenburg. Zgodny ze źródłami jest także postój husyckiego obozu pod miastem na początku lutego 1430 roku. Literackim dodatkiem powieści są przygody Reynevana, Szarleja, Samsona i Rixy w sztabie Sierotek oraz odnalezienie ciał Czarnych Jeźdźców.
+
+whatSapkowskiDoes: |
+  Kulmbach tworzy w *Lux perpetua* sugestywny kontrast między kruchością otwartego miasta a wyniosłą, niezdobytą twierdzą na skale. W tej wojennej scenerii nawet spotkanie ze sprzymierzeńcami z Sierotek nie przynosi bohaterom wytchnienia: zza dymów płonących dachów wyłaniają się ciała poległych Czarnych Jeźdźców, przypominając Reynevanowi, że bezlitosny pościg Inkwizycji i Pomurnika dotarł za nim aż w głąb Niemiec.

@@ -1,0 +1,194 @@
+banner:
+  overline: "Morawy · Brama Morawska · 1425–1429"
+  name: Odry
+  role: "Warowne miasto nad Odrą, husycka baza w Bramie Morawskiej."
+  appearsIn:
+    - tome: I
+      presence: mentioned
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: on-scene
+  label: Miejsce rzeczywiste
+  media:
+    key: places/odry/hero
+    alt: "Mglisty widok na Odry na prawym brzegu rzeki, z zamkiem na stromej skale, murami miejskimi i wozami bojowymi"
+    caption: "Tom III, rozdz. 8 — „Gdy nadjeżdżało się od północy, z biegiem Odry, położone na prawym brzegu miasto widoczne było już z daleka.”"
+
+summary:
+  type: "Warowne miasto i zamek w Bramie Morawskiej nad Odrą."
+  region: "Morawy (Brama Morawska, prawy brzeg Odry)."
+  ruler: "Dobiesław Puchała z Węgrowa (od 1428 r., obraz z książki)."
+  tomes: "I (rozdz. 22 — wspomniane), II (rozdz. 21 — wspomniane), III (rozdz. 4, 8, 11, 21 — na scenie i wspomniane)."
+  firstAppearance: "Tom I, rozdz. 22."
+  coordinates:
+    lat: 49.6625
+    lon: 17.8308
+  atlas: "miasto · Warowne miasto i zamek w Bramie Morawskiej, główna baza polskich ochotników i przerzutu broni dla Taboru."
+
+whereLies:
+  heading: "Warowny gród w Bramie Morawskiej nad górną Odrą"
+  profile: |
+    Odry to ufortyfikowane miasto położone na prawym brzegu Odry, w Bramie Morawskiej — szczerbie między Sudetami a Karpatami na dawnym szlaku handlowym z dorzecza Dunaju nad Odrę i Wisłę. Ponad czworobokiem kamiennych murów miejskich z przysadzistymi basztami wznosi się tu na stromej skale zamek, łączony przez legendę z templariuszami, a nad dachami połyskuje pokryta złotą blachą dzwonnica kościoła farnego.
+
+    W *Narrenturm* oraz *Bożych bojownikach* Odry pojawiają się jedynie w relacjach politycznych i wojskowych jako jedna z morawskich twierdz obsadzonych przez Dobiesława Puchałę i Piotra Polaka. Właściwą sceną stają się dopiero w *Lux perpetua*, gdy zamarły przez wojnę szlak ustępuje miejsca zbrojnemu obozowi pełnemu wozów i bombard.
+
+    Dzięki przymierzu z Janem z Kravarz Puchała kontroluje stąd gościniec cieszyński, przekształcając miasto w centrum werbunku polskich ochotników, główny ośrodek handlu przemycaną bronią oraz miejsce tajnych narad dowódców Taboru.
+
+quote:
+  text: "Gdy nadjeżdżało się od północy, z biegiem Odry, położone na prawym brzegu miasto widoczne było już z daleka. Nad wieńczącym stromą skałę zamczyskiem wznosiła się okrągła wieża ze szpiczastym dachem."
+  ref: "LP rozdz. 8"
+
+road:
+  - tome: I
+    panel: "Twierdza na Morawach wymieniana podczas narady w Dębowcu."
+    summary: "W stodole w Dębowcu Kaspar Schlick wskazuje, że Dobko Puchała i Piotr Polak trzymają Odry i blokują Ołomuniec."
+  - tome: II
+    panel: "Słuchy o marszu wojsk husyckich na Morawę."
+    summary: "W marcu 1428 roku w maszerującym pod Nysę wojsku krążą pogłoski o ruszeniu na Odry."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Dobko Puchała potwierdza te słuchy, licząc, że na Zielone Świątki jego oddział będzie z powrotem na Odrach (BB rozdz. 21)."
+  - tome: III
+    panel: "Obóz wojenny Taboru, tajne narady i zaciąg najemników."
+    summary: "W Wielkim Poście 1429 roku Reynevan przybywa tu z Prokopem Gołym, leczy go w nadrzecznej łaźni i rozmawia z Zygmuntem Korybutowiczem. W kwietniu wraca z Urbanem Hornem na spotkanie z polskimi zagonnikami."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Korybutowicz żąda wywołania ducha wieszczka Budrysa; w kwietniu Reynevan odmawia Fedkowi z Ostroga udziału w rabunku i ucieka z Hornem po krwawej bójce w karczmie (LP rozdz. 8)."
+
+whoYoullMeet:
+  - name: "Dobiesław Puchała z Węgrowa"
+    character: dobieslaw-puchala-z-wegrowa
+    role: "dowódca polskiego hufca i pan na Odrach"
+    tomes: [III]
+    ref: "LP rozdz. 4, 8"
+  - name: "Prokop Goły"
+    character: prokop-goly
+    role: "naczelny sprawca Taboru odbywający narady w łaźni i na zamku"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Zygmunt Korybutowicz"
+    character: zygmunt-korybutowicz
+    role: "książę litewski szukający u Reynevana usług magicznych"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Reynevan z Bielawy"
+    character: reynevan-z-bielawy
+    role: "lejbmedyk Prokopa biorący udział w naradach i zaciągu"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: Szarlej
+    character: szarlej
+    role: "obserwuje zbrojnych i donosicieli na oderskim rynku"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Samson Miodek"
+    character: samson-miodek
+    role: "towarzyszy Szarlejowi na rynku i przestrzega przed Korybutem"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Biedrzych ze Strażnicy"
+    character: biedrzych-ze-straznicy
+    role: "kaznodzieja prowadzący Reynevana z Odr na Śląsk"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Jan Pardus"
+    character: jan-pardus
+    role: "młody hejtman zajmujący się kwaterunkiem i naradami"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Urban Horn"
+    character: urban-horn
+    role: "przybywa w kwietniu z Reynevanem na rozmowy z najemnikami"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Fedko z Ostroga, Kuropatwa i Nadobny"
+    character: fedko-z-ostroga-kuropatwa-i-nadobny
+    role: "polscy zagonnicy rozmawiający w karczmie o wspólnej wyprawie"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+
+events:
+  - date: "Wrzesień 1425"
+    text: "Według relacji w Dębowcu Dobko Puchała i Piotr Polak trzymają Odry, blokując Ołomuniec."
+    ref: "N rozdz. 22"
+  - date: "Marzec 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 21"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "W armii pod Nysą krążą wieści o powrocie wojsk na Odry."
+  - date: "Wielki Post 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 8"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Prokop Goły, Reynevan, Biedrzych i Pardus wjeżdżają do Odr; narada w łaźni."
+  - date: "Wielki Post 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 8"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan wywołuje dla Korybutowicza widmo Budrysa; Prokop wysyła go na Śląsk."
+  - date: "5 kwietnia 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 8"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan i Urban Horn wracają do Odr na rozmowy z ludźmi Fedka."
+  - date: "Kwiecień 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 8"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Po odmowie udziału w rabunku wybucha bójka z bojarami; Reynevan i Horn uciekają."
+
+history:
+  circa: "Około 1425 roku Odry były lokowanym w 1350 roku przez panów ze Šternberka miastem na prawym brzegu Odry, otoczonym kamiennymi murami z dwiema bramami (Dolną i Górną) oraz wodną fosą, z gotyckim kościołem św. Bartłomieja (1373) i wzniesionym po 1380 roku trójkątnym zamkiem z wysoką okrągłą wieżą i trzema stawami w północno-wschodnim narożu obwarowań."
+  anachronisms:
+    - "Renesansowej przebudowy zamku przez panów ze Zvole (1535–1612)."
+    - "Barokowej przebudowy kościoła św. Bartłomieja (1691–1692; wieża zachodnia z lat 90. XVIII w.) oraz barokowego pałacu Lichnovskich (1730–1736)."
+    - "Linii kolejowej Suchdol nad Odrou – Budišov nad Budišovkou (1891)."
+    - "Brutalistycznego domu towarowego ODRA na miejscu wyburzonego w 1966 roku zamku (1978)."
+  timeline:
+    - year: "1234 i 1350"
+      text: "Pierwsza wzmianka o osadzie Vyhnanov (1234); panowie ze Šternberka lokują miasto Odry (1350) z przywilejami (1362, 1374, 1406)"
+    - year: "1373–po 1380"
+      text: "Powstaje gotycki kościół św. Bartłomieja (1373), a po 1380 r. Petr ze Šternberka buduje zamek"
+    - year: "1427–1428"
+      text: "Miasto zdobywa Jan Tovačovský z Cimburka (1427); od 1428 r. bazą dowodzi Dobiesław Puchała"
+    - year: "1429–1435"
+      text: "Puchała przekazuje Odry Zygmuntowi Korybutowiczowi (1429); husycka załoga utrzymuje gród do lat 1433–1435"
+    - year: "1481–1643"
+      text: "Wpis Odr do opawskich ksiąg ziemskich (1481), renesansowy zamek (1535–1612) i najazd szwedzki (1642–1643)"
+    - year: "1730–1891"
+      text: "Lichnovscy wznoszą barokowy pałac (1730–1736), a w 1891 r. miasto zyskuje kolej"
+    - year: "1964–1978"
+      text: "Po pożarze pałacu (1964) i rozbiórce (1966) na jego miejscu staje dom towarowy ODRA (1978)"
+  today: "Miasto w kraju morawsko-śląskim w Czechach (powiat Nový Jičín) z miejską strefą zabytkową, kościołem św. Bartłomieja, półkolistą basztą i fragmentami murów obronnych."
+  sources:
+    - name: "Odry – Wikipedie"
+      url: "https://cs.wikipedia.org/wiki/Odry"
+      note: "wtórne (Wikipedie cs: lokacja 1350, kościół 1373, okres husycki 1427–1435, zabytki, współrzędne)"
+    - name: "Odry (zámek) – Wikipedie"
+      url: "https://cs.wikipedia.org/wiki/Odry_(z%C3%A1mek)"
+      note: "wtórne (Wikipedie cs: zamek po 1380 r., przebudowy 1535–1612 i 1730–1736, wyburzenie 1966, ODRA 1978)"
+    - name: "Mikroregion Odersko"
+      url: "https://www.odersko.cz/clenske-obce/odry/"
+      note: "wtórne (Mikroregion Odersko: bramy miejskie, okres husycki, wyprawy na Fulnek, Nový Jičín i Hranice)"
+    - name: "Hrady-zříceniny.cz"
+      url: "https://www.hrady-zriceniny.cz/hrad_odry.htm"
+      note: "wtórne (Hrady-zříceniny.cz: trójkątny zamek, 1642–1643, zachowane mury i baszta)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje historyczną rolę Odr jako husyckiej twierdzy zdobytej w 1427 roku i obsadzonej od 1428 roku przez Dobiesława Puchałę z Węgrowa oraz Zygmunta Korybutowicza (który przejął gród w 1429 roku). Zgodne z realiami epoki jest także położenie miasta w Bramie Morawskiej między Opawą a Ołomuńcem. Literackim dodatkiem są natomiast narada przywódców Taboru w drewnianej łaźni, seans nekromantyczny z palcem wieszczka Budrysa oraz kwietniowa bójka z ludźmi Fedka z Ostroga.
+
+whatSapkowskiDoes: |
+  Odry działają w *Lux perpetua* jak polityczny i narodowy tygiel rewolucji. Za murami morawskiego grodu stacjonują setki polskich ochotników, litewski książę snuje dynastyczne ambicje, a czeski wódz Taboru chłoszcze się brzozową witką w parnej drewnianej łaźni, planując wielką szachową grę przeciw Jagielle i Witoldowi. Jednocześnie w tamtejszej karczmie wojenny idealizm zderza się z pospolitym rozbojem, ujawniając całą kruchość polsko-husyckiego sojuszu.

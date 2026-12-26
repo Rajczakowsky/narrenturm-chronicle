@@ -1,0 +1,189 @@
+banner:
+  overline: "Dolny Śląsk · 1428–1429"
+  name: Jawor
+  otherNames:
+    - "Jaua (wymowa Helweta w tekście)"
+  role: "Miasto śląskie, w którym Reynevan i Rixa szukają informacji."
+  appearsIn:
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: on-scene
+  label: Miejsce rzeczywiste
+  media:
+    key: places/jawor/hero
+    alt: "Jawor w czerwcu 1429, niemal pusty rynek i zaułek z wielkim barwnym szyldem traktierni „Pod Słońcem i Księżycem”"
+    caption: "Tom III, rozdz. 12 — „Ulice Jawora wydawały się dziwnie wyludnione. I ciche.”"
+
+summary:
+  type: "Królewskie miasto śląskie z rynkiem, bóżnicą i traktiernią."
+  region: "Dolny Śląsk (księstwo świdnicko-jaworskie)."
+  ruler: "Korona Czeska (królewscy starostowie w zamku)."
+  tomes: "II (rozdz. 21 — wspomniane), III (rozdz. 5, 7, 12, 13 — na scenie i wspomniane)."
+  firstAppearance: "Tom II, rozdz. 21"
+  coordinates:
+    lat: 51.0508
+    lon: 16.1931
+  atlas: "miasto · Dolnośląskie miasto na szlaku między Świdnicą a Bolesławcem, miejsce kluczowego śledztwa w trzecim tomie."
+
+whereLies:
+  heading: "Miasto na przedpolu Sudetów, między Rogoźnicą a Bolesławcem"
+  profile: |
+    Jawor to śląskie miasto położone przy gościńcu jaworskim, na szlaku wiodącym od Świdnicy w stronę Łużyc i Bolesławca. W mieście znajduje się rynek, odchodzące odeń zaułki z gospodami — w tym traktiernia „Pod Słońcem i Księżycem” o wielkim barwnym szyldzie — oraz okolica przy Świętym Marcinie, gdzie bije miejska studnia. Przy uliczce Rzecznej stoi okazały, surowy dom żydowskiego finansisty Maizla Nachmana ben Gamaliela, otoczony murem z arkadowym podsieniem i kutą furtą; w mieście istnieje też bóżnica.
+
+    W *Narrenturm* Jawor w ogóle nie występuje. W *Bożych bojownikach* pojawia się jedynie w relacji karczmarza z Górki jako punkt na trasie husyckich rajdów po Śląsku. Dopiero w *Lux perpetua* staje się ważnym przystankiem w śledztwie Reynevana i Rixy oraz areną napięć między mieszkańcami, obcymi agitatorami a miejscową społecznością żydowską.
+
+quote:
+  text: "Ulice Jawora wydawały się dziwnie wyludnione. I ciche. W powietrzu, oprócz zwykłego smrodu gnoju i padliny, wisiało coś nieokreślenie złego, coś, co stawiało sztorcem włosy na karku i pełzało ciarkami po plecach."
+  ref: "LP rozdz. 12"
+
+road:
+  - tome: II
+    panel: "Krótka wzmianka o mieście na trasie czeskiego pochodu."
+    summary: "W 1428 roku wieści o husyckim pochodzie docierają do okolicznych karczm."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Karczmarz z Górki mówi, że husyci spod Strzegomia ominęli Jawor bez napaści (BB rozdz. 21)."
+  - tome: III
+    panel: "Prowokacja w karczmie i wizyta u żydowskiego finansisty."
+    summary: "Reynevan i Rixa Cartafila de Fonseca jadą gościńcem jaworskim, nocując w Rogoźnicy, by rankiem dotrzeć do Jawora po informacje od miejscowego finansisty. W mieście panuje złowroga cisza, a w traktierni „Pod Słońcem i Księżycem” obcy przybysze podburzają tłum przeciwko Żydom."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Po odparciu napaści tłumu golemem przywołanym przez Maizla Nachmana ben Gamaliela finansista udziela schronienia Tybaldowi Raabe i po pięciu dniach wskazuje Reynevanowi trop do Bolesławca (LP rozdz. 12)."
+
+whoYoullMeet:
+  - name: "Reinmar z Bielawy (Reynevan)"
+    character: reinmar-z-bielawy-reynevan
+    role: "szuka z Rixą informacji i odwiedza Rzeczną oraz traktiernię"
+    tomes: [III]
+    ref: "LP rozdz. 12"
+  - name: "Rixa Cartafila de Fonseca"
+    character: rixa-cartafila-de-fonseca
+    role: "prowadzi na Rzeczną i do traktierni „Pod Słońcem i Księżycem”"
+    tomes: [III]
+    ref: "LP rozdz. 12"
+  - name: "Maizl Nachman ben Gamaliel"
+    character: maizl-nachman-ben-gamaliel
+    role: "żydowski finansista z Rzecznej, przyjmuje gości"
+    tomes: [III]
+    ref: "LP rozdz. 12"
+  - name: "Schlegelholz"
+    character: schlegelholz
+    role: "siwowłosy znajomy Rixy z karczmy „Pod Słońcem i Księżycem”"
+    tomes: [III]
+    ref: "LP rozdz. 12"
+  - name: "Tybald Raabe"
+    character: tybald-raabe
+    role: "przebywa na Rzecznej u Maizla Nachmana"
+    tomes: [III]
+    ref: "LP rozdz. 12"
+  - name: "Zbiegły cysters z Dobryługu"
+    character: zbiegly-cysters-z-dobrylugu
+    role: "ogolony agent magdeburskiej Inkwizycji podburzający tłum w traktierni"
+    tomes: [III]
+    ref: "LP rozdz. 12"
+  - name: "Dwaj obcy agitatorzy"
+    character: dwaj-obcy-agitatorzy
+    role: "mężczyzna w łatanym kubraku i kręcony podżegają przeciw Żydom"
+    tomes: [III]
+    ref: "LP rozdz. 12"
+
+events:
+  - date: "ok. 1425–1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 7"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Według helweckiego *Amicus Dei* Grellenort prześladował tu czarną magią katarów i beginki."
+  - date: "1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 21"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Husyci ruszający spod Strzegomia na zachód omijają Jawor bez napaści."
+  - date: "początek czerwca 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 12"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Ze studni przy Świętym Marcinie wyłowiono obdarty ze skóry świński łeb."
+  - date: "ok. 7 czerwca 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 12"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan i Rixa odwiedzają Rzeczną, a w traktierni słyszą antyżydowskich agitatorów."
+  - date: "ok. 7 czerwca 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 12"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Tłum atakuje dom Maizla Nachmana, lecz zostaje odparty; Rixa łamie trzy palce."
+  - date: "12 czerwca 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 12"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Maizl Nachman wskazuje Reynevanowi i Rixie trop prowadzący do Bolesławca."
+  - date: "lato 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 13"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Pomurnik rusza z Wrocławia do Jawora na wieść o pojawieniu się Reynevana."
+
+history:
+  circa: |
+    Około 1425: Otoczony od około 1300 roku kamiennymi murami Jawor (niem. Jauer) był królewskim miastem Korony Czeskiej nad Nysą Szaloną i stolicą księstwa świdnicko-jaworskiego, z gotyckim zamkiem piastowskim (siedzibą starostów i sejmików), trójnawowym halowym kościołem św. Marcina z XIV wieku, ratuszem o wysokiej wieży oraz dzielnicą żydowską z XIV-wieczną synagogą w pobliżu rynku.
+  anachronisms:
+    - "Klasztor i kościół bernardynów (poświęcony w 1488 r.)."
+    - "Drugi pierścień murów miejskich, basteja zamkowa (1510–1559) oraz kamienny most na Nysie (1546)."
+    - "Północna i zachodnia wieża kościoła św. Marcina (1534–1536, 1573) oraz jego manierystyczny portal (1615–1617)."
+    - "Szachulcowy Kościół Pokoju (1654–1656) i neorenesansowy gmach ratusza (1895–1897)."
+  timeline:
+    - year: "1242–1275"
+      text: "Pierwsza wzmianka o Jaworze (1242) oraz lokacja miejska; około 1300 r. miasto otrzymuje kamienne mury obronne."
+    - year: "1364–1370"
+      text: "Pierwsza wzmianka o gminie żydowskiej i synagodze (1364); księżna Agnieszka nadaje Żydom przywileje ochronne (1368, 1370)."
+    - year: "1392"
+      text: "Po śmierci księżnej Agnieszki księstwo świdnicko-jaworskie przechodzi pod bezpośrednie rządy Korony Czeskiej, a zamek zajmują królewscy starostowie."
+    - year: "1420 i 1453"
+      text: "Zakaz przebywania Żydów w mieście (1420), a po kazaniach Jana Kapistrana ostateczne wypędzenie i zamiana synagogi na kaplicę (1453)."
+    - year: "1488–1546"
+      text: "Powstaje klasztor bernardynów (1488), drugi pierścień murów i basteja zamkowa (1510–1559) oraz kamienny most na Nysie (1546)."
+    - year: "1654–1656"
+      text: "Ewangelicy wznoszą poza murami szachulcowy Kościół Pokoju (dziś zabytek UNESCO)."
+    - year: "1895–1897"
+      text: "Po pożarze powstaje neorenesansowy ratusz ze starszą, 61-metrową wieżą średniowieczną."
+  today: "Miasto powiatowe w województwie dolnośląskim z wpisanym na listę UNESCO Kościołem Pokoju, kościołem św. Marcina, zamkiem piastowskim i rynkiem."
+  sources:
+    - name: "Wikipedia (pl) — Jawor (miasto)"
+      url: "https://pl.wikipedia.org/wiki/Jawor_(miasto)"
+      note: "wtórne (Wikipedia pl: lokacja, mury ok. 1300, 1392, 1420, Kościół Pokoju, ratusz)"
+    - name: "Wikipedia (pl) — Zamek Piastowski w Jaworze"
+      url: "https://pl.wikipedia.org/wiki/Zamek_Piastowski_w_Jaworze"
+      note: "wtórne (Wikipedia pl: zamek piastowski, starostowie czescy po 1392, basteja i przebudowy)"
+    - name: "Wikipedia (pl) — Kościół św. Marcina w Jaworze"
+      url: "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Marcina_w_Jaworze"
+      note: "wtórne (Wikipedia pl: gotycki kościół z XIV w., wieże z lat 1534–1573)"
+    - name: "Gmina Jawor — Historia"
+      url: "https://jawor.pl/miasto/historia/"
+      note: "wtórne (Gmina Jawor: kalendarium miasta, przywileje 1326/1329, 1420, bernardyni 1488)"
+    - name: "Żydowski Dolny Śląsk — Jawor"
+      url: "https://zydowskidolnyslask.pl/miejscowosci/jawor/"
+      note: "wtórne (Żydowski Dolny Śląsk: gmina żydowska 1364–1453 i synagoga)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje układ średniowiecznego Jawora na szlaku ku Łużycom i Bolesławcowi oraz fakt, że w 1428 roku husyci ominęli miasto. W samym *Lux perpetua* przypomina pogrom z 1420 roku, lecz w przypisie autorskim przyznaje, że nagiął fakty: historycznie jaworskich Żydów objęto wówczas zakazem pobytu (ostatecznie wypędzono ich zaś w 1453 roku). Fikcyjne są natomiast postać finansisty Maizla Nachmana ben Gamaliela, atak tłumu na dom przy Rzecznej oraz wezwanie golema.
+
+whatSapkowskiDoes: |
+  Jawor nie jest u Sapkowskiego polem bitwy, lecz miastem dusznej, prowokowanej odgórnie nienawiści. Opustoszałe ulice kontrastują z przepełnioną traktiernią „Pod Słońcem i Księżycem”, gdzie obcy przybysze — w tym agent magdeburskiej Inkwizycji — próbują wykorzystać lokalny przypadek zarazy i świński łeb w studni do wywołania pogromu. W samym środku tego zgiełku żydowski dom na Rzecznej staje się paradoksalnym azylem i źródłem wiedzy, łączącym prześladowanych różnych wyznań i prowadzącym fabułę dalej, ku Bolesławcowi.

@@ -1,0 +1,193 @@
+banner:
+  overline: "Śląsk · Księstwo Ziębickie · 1425–1429"
+  name: Zamek Stolec
+  otherNames:
+    - Stolz
+    - zamek Stolz
+  role: Rodowa twierdza Bibersteinów i miejsce sądu nad Reynevanem.
+  appearsIn:
+    - tome: I
+      presence: mentioned
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: Miejsce rzeczywiste
+  media:
+    key: places/stolz/hero
+    alt: "Kamienny zamek Stolz na wzgórzu pod Frankensteinem, z dwiema wieżami, grubym murem obronnym, fosą i jesiennym krajobrazem"
+    caption: "Tom II, rozdz. 14 — Jan von Biberstein czekał na nich w zamkowej zbrojowni."
+
+summary:
+  type: Rodowa warownia rycerska Bibersteinów pod Frankensteinem.
+  region: Śląsk (księstwo ziębickie, niecałą milę od Frankensteinu).
+  ruler: "Jan von Biberstein (obraz z książki)."
+  tomes: "I (rozdz. 19–21, 23, 26, 28 wspomn.), II (rozdz. 5, 7, 12–15 na scenie i wspomniane), III (rozdz. 3, 22 wspomn.)."
+  firstAppearance: "Tom I, rozdz. 19."
+  coordinates:
+    lat: 50.5901
+    lon: 16.8848
+  atlas: "zamek · Niedostępna siedziba Bibersteinów pod Ząbkowicami, arena sądu w tomie II."
+
+whereLies:
+  heading: "Niedostępna warownia Bibersteinów niecałą milę od Frankensteinu"
+  profile: |
+    Zamek Stolec, w powieści nazywany wyłącznie zamkiem Stolz, leży na Śląsku w księstwie ziębickim, niespełna milę od Frankensteinu, przy uczęszczanym szlaku prowadzącym ku Ziębicom i Opolu. Jest gniazdową siedzibą potężnego śląsko-łużyckiego rodu von Bibersteinów, trzymaną przez Jana von Bibersteina, brata Ulryka z Frydlandu i Żar. Dzięki sile rodu i grubym murom twierdza uchodzi za miejsce wyjęte spod władzy miast, biskupa i Inkwizycji.
+
+    W *Narrenturm* zamek pozostaje w tle jako groźne miejsce zesłania z wieżą oraz domniemanej zemsty za porwanie i zhańbienie córki gospodarza, Katarzyny. Na scenę wkracza w *Bożych bojownikach*, gdy schwytany na Łużycach Reynevan zostaje tu przywieziony do surowej zbrojowni na sąd przed pana na Stolzu, a w *Lux perpetua* powraca już tylko w rozmowach o dalszych losach Katarzyny.
+
+    Dla całej trylogii Stolz pozostaje punktem, gdzie zderzają się rycerski honor, rodowa zemsta oraz rodzinne tajemnice ciążące nad bohaterem od pierwszego tomu.
+
+quote:
+  text: "Zamiast na szafot czy do katowni, jedziesz na zamek Stolz. Bo tam o miłosnych przewagach w Adelinej łożnicy możesz opowiadać tylko murom, a mury tamój grube. Cóż, posiedzieć trochę posiedzisz, ale ocalisz głowę i inne członki. Na Stolzu nikt cię nie dostanie."
+  ref: "N rozdz. 20"
+
+road:
+  - tome: I
+    panel: "Groźba zesłania do grubych murów Bibersteina po skandalu w Ziębicach."
+    summary: "Książę Jan Ziębicki skazuje Reynevana na odosobnienie w wieży na Stolzu, lecz eskortę rozbija na gościńcu Bolko Wołoszek; później zamek bywa celem powrotu porwanej Katarzyny."
+  - tome: II
+    panel: "Eskorta z Łużyc prowadzi Reynevana przed sąd pana na Stolzu."
+    summary: "Flutek wyjawia w Pradze narodziny Wita, a w listopadzie 1428 roku ludzie Ulryka Bibersteina i orszak Rozamundy von Borschnitz doprowadzają schwytanego Reynevana do zamkowej zbrojowni, gdzie Jan von Biberstein zapowiada mu śmierć od prochu."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Na prośbę Rozamundy wchodzi Katarzyna z synem i okazuje się, że ojcem jest Wolfram Pannewitz; Biberstein puszcza Reynevana wolno (BB rozdz. 14)."
+  - tome: III
+    panel: "Echa małżeństwa Katarzyny i Wolframa Pannewitza w rozmowach bohaterów."
+    summary: "Zamek pojawia się już tylko we wzmiankach, gdy Reynevan odsyła Wolframa na Stolz, a Ofka wspomina dalsze losy Katarzyny."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Reynevan odsyła Wolframa Pannewitza na Stolz, by spojrzał na chłopca, a później Ofka wyjawia, że Wolfram wbrew zakazowi ojca poślubił Katarzynę von Biberstein (LP rozdz. 3, 22)."
+
+whoYoullMeet:
+  - name: Jan von Biberstein
+    character: jan-von-biberstein
+    role: "pan na zamku Stolz sądzący Reynevana w zbrojowni"
+    tomes: [II]
+    ref: "BB rozdz. 14"
+  - name: Jejmość Bibersteinowa
+    character: jejmosc-bibersteinowa
+    role: "żona pana na Stolzu obecna podczas sądu w zbrojowni"
+    tomes: [II]
+    ref: "BB rozdz. 14"
+  - name: Katarzyna von Biberstein
+    character: katarzyna-biberstein
+    role: "córka Jana wprowadzona do zbrojowni z małym dzieckiem"
+    tomes: [II]
+    ref: "BB rozdz. 14"
+  - name: Wit
+    character: wit
+    role: "mały syn Katarzyny przybywający z matką do zbrojowni"
+    tomes: [II]
+    ref: "BB rozdz. 14"
+  - name: Rozamunda von Borschnitz (Zielona Dama)
+    character: rozamunda-von-borschnitz-zielona-dama
+    role: "zamożna matrona wstawiająca się za Reynevanem w zbrojowni"
+    tomes: [II]
+    ref: "BB rozdz. 12, 14"
+  - name: Reynevan z Bielawy
+    character: reynevan
+    role: "jeniec doprowadzony pod eskortą przed oblicze Bibersteina"
+    tomes: [II]
+    ref: "BB rozdz. 14"
+  - name: Wilrych von Liebenthal
+    character: wilrych-von-liebenthal
+    role: "dowódca eskorty przyprowadzającej Reynevana z Łużyc na Stolz"
+    tomes: [II]
+    ref: "BB rozdz. 14"
+  - name: Bartosz Stroczil, Stosz von Priedlanz i Otto Kuhn
+    character: bartosz-stroczil-stosz-von-priedlanz-i-otto-kuhn
+    role: "zbrojni z eskorty wprowadzający jeńca na zamek"
+    tomes: [II]
+    ref: "BB rozdz. 12–14"
+
+events:
+  - date: "Wrzesień 1425"
+    text: "Książę Jan Ziębicki wysyła Reynevana na Stolz; Bolko Wołoszek uwalnia go po drodze"
+    ref: "N rozdz. 20"
+  - date: "14–15 września 1425"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 13"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Po napadzie w Lasach Goleniowskich Katarzyna i Jutta wracają na Stolz z kupcem ormiańskim"
+  - date: "Luty–czerwiec 1426"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 12"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Ciąża i narodziny Wita (15 VI); Biberstein wyznacza nagrodę i poznaje zeznanie Weyracha"
+  - date: "Listopad 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 14"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Eskorta Liebenthala i orszak Rozamundy docierają z Reynevanem na Stolz; w zbrojowni wychodzi na jaw ojcostwo Wolframa Pannewitza"
+  - date: "Listopad 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 14"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan zostaje oczyszczony z zarzutu gwałtu i wolno opuszcza zamek Stolz"
+  - date: "1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 3"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan odsyła Wolframa na Stolz; Ofka potwierdza ślub Wolframa i Katarzyny"
+
+history:
+  circa: |
+    Około 1425: Na wzgórzu nad dużą wsią rycerską Stolec (wspominaną od XIII wieku, z gotyckim kościołem NMP i świętej Zuzanny z końca XIII stulecia) wznosił się średniowieczny murowany zamek z dwiema wieżami, otoczony kamiennym murem obronnym i fosą, zbudowany za rządów rodu von Biberstein na starszym założeniu i stojący aż do zniszczenia podczas wojen husyckich.
+  anachronisms:
+    - "Późnorenesansowego dworu rodziny Burghausów (poł. XVI w. / ok. 1607–1608)."
+    - "Barokowego pałacu hr. Heinricha von Churschwandta (1729) oraz jego klasycystycznej przebudowy przez Schlabrendorfów (1773–1779)."
+    - "Neobarokowej rozbudowy pałacu z narożnymi wieżami, 5-hektarowego parku krajobrazowego z wieżą belwederu oraz neogotyckiego kościoła św. Jana Nepomucena (II poł. XIX w.)."
+  timeline:
+    - year: "1240–1257"
+      text: "Wzmianki o sołtysie (1240) i wsi (1241), prawo niemieckie (1248), kościół (1251) i zależność od Sadlna (1257)"
+    - year: "XIII w.–po 1354"
+      text: "Bibersteinowie (Gunter, Henryk zm. po 1354) wznoszą zamek z dwiema wieżami, murem i fosą"
+    - year: "ok. 1430"
+      text: "Zamek ulega zniszczeniu w wojnach husyckich; jego resztki rozebrano później pod nową zabudowę"
+    - year: "1558–1656"
+      text: "Wieś kupuje Siegmund von Burghaus (1558); powstaje renesansowy dwór (ok. 1607–1608), spalony w 1656 r."
+    - year: "1729–1795"
+      text: "Pałac Churschwandta (1729), klasycystyczna przebudowa Schlabrendorfa (1773–1779) i państwo stanowe (1795)"
+    - year: "Koniec XIX w."
+      text: "Neobarokowa rozbudowa pałacu i neogotycki kościół św. Jana Nepomucena"
+    - year: "1945–1978"
+      text: "Składnica muzealna (1945), zniszczenia powojenne i rozbiórka fasady pałacu pod drogę (1978)"
+  today: "Rozległe ruiny pałacu z parkiem i ruiną wieży belwederu, dawny dwór renesansowy oraz gotycki kościół NMP i św. Zuzanny."
+  sources:
+    - name: "Wikipedia (pl) — Pałac w Stolcu (województwo dolnośląskie)"
+      url: "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Stolcu_(wojew%C3%B3dztwo_dolno%C5%9Bl%C4%85skie)"
+      note: "wtórne (Wikipedia pl: współrzędne 50.5901, 16.8848, zamek XIV w., pałac 1729–1779, 1945–1978)"
+    - name: "Pałace Śląska — Stolec"
+      url: "https://www.palaceslaska.pl/index.php/component/content/article?id=1426:sarbygorne"
+      note: "wtórne (Pałace Śląska: 1241, Bibersteinowie do 1354 r., Burghausowie 1558/1607, Churschwandt, Schlabrendorf, 1978)"
+    - name: "Polskie Zabytki — Stolec"
+      url: "http://www.polskiezabytki.pl/m/obiekt/362/Stolec/"
+      note: "wtórne (Polskie Zabytki: zamek z dwiema wieżami, murem i fosą zniszczony ok. 1430 r., 1656, 1729–1773)"
+    - name: "Wikipedia (pl) — Stolec (województwo dolnośląskie)"
+      url: "https://pl.wikipedia.org/wiki/Stolec_(wojew%C3%B3dztwo_dolno%C5%9Bl%C4%85skie)"
+      note: "wtórne (Wikipedia pl: dzieje wsi 1240–1273, kościół NMP i św. Zuzanny, kościół św. Jana Nepomucena)"
+    - name: "Gmina Ząbkowice Śląskie — Stolec"
+      url: "https://www.zabkowiceslaskie.pl/stolec"
+      note: "wtórne (Gmina Ząbkowice Śląskie: kościół z XIII w., ruiny pałacu, dawny dwór, Skałki Stoleckie)"
+    - name: "Atlas Historyczny Miast Polskich — Ząbkowice"
+      url: "https://atlasmiast.umk.pl/pliki/zabkowice/AHMP_Zabkowice_intro.pdf"
+      note: "wtórne (Atlas Historyczny Miast Polskich: 1248, 1257, 1544, 1795)"
+
+booksVsHistory: |
+  Sapkowski trafnie łączy zamek Stolz z możnowładczym rodem Bibersteinów, który w średniowieczu posiadał tu swoje dobra obok posiadłości na Łużycach (Żary) i w północnych Czechach (Frydlant), a także z położeniem niecałą milę od Ząbkowic Śląskich. W zapisie historycznym dobra stolckie przeszły w inne ręce po śmierci Henryka von Bibersteina (po 1354), a sam zamek uległ zniszczeniu około 1430 roku, podczas gdy w powieści w listopadzie 1428 roku wciąż stanowi rodową siedzibę Jana von Bibersteina i tło fikcyjnego procesu Reynevana.
+
+whatSapkowskiDoes: |
+  Zamek Stolz działa w trylogii na zasadzie przewrotnego odwrócenia oczekiwań. Przez całą pierwszą księgę i początek drugiej bohaterowie mówią o nim z respektem lub grozą — raz jako o bezpiecznej kryjówce o grubych murach, raz jako o katowni, z której „żywy stamtąd nie wyjdzie”. Gdy Reynevan wreszcie przekracza bramę w *Bożych bojownikach*, makabryczna groźba egzekucji prochem rozładowuje się w niemal farsowej scenie rodzinnej konfrontacji w zbrojowni.

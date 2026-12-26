@@ -1,0 +1,201 @@
+banner:
+  overline: "Czechy środkowe · maj 1434"
+  name: Lipany
+  otherNames:
+    - Lipska Góra
+    - lipański conflictus
+  role: Wieś i wzgórze w Czechach, arena finałowej bitwy epilogu.
+  appearsIn:
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: on-scene
+  label: Miejsce rzeczywiste
+  media:
+    key: places/lipany/hero
+    alt: "Wagenburg Taboru i Sierotek na stoku Lipskiej Góry, we wsi Lipany zasnuty dymem dział"
+    caption: "Tom III, rozdz. 22 — Po przeciwnej stronie, u wsi Lipany, na stoku Lipskiej Góry czekał uszykowany huf taborsko-sierocy."
+
+summary:
+  type: Wieś i pole bitwy na stoku Lipskiej Góry.
+  region: Czechy środkowe (między Kurzymiem a Czeskim Brodem).
+  ruler: "Okres bezkrólewia w Czechach; pole starcia stronnictw czeskich (1434)."
+  tomes: "I (nie występuje), II (przypis do rozdz. 18 — wspomniane), III (rozdz. 22, 23 — na scenie i wspomniane)."
+  firstAppearance: "Tom II, przypis do rozdz. 18"
+  coordinates:
+    lat: 50.0286
+    lon: 14.9369
+  atlas: "dzikie miejsce · Wieś i stok Lipskiej Góry w środkowych Czechach, miejsce decydującej bitwy epilogu trylogii."
+
+whereLies:
+  heading: "Wieś i stok Lipskiej Góry między Kurzymiem a Czeskim Brodem"
+  profile: |
+    Lipany to wieś w środkowych Czechach, położona między Kurzymiem a Czeskim Brodem, naprzeciw wsi Hrziby, u stóp wyniesienia zwanego Lipską Górą. Łagodny stok wzgórza oraz schodzący zeń wąwóz tworzą otwartą przestrzeń, na której pod koniec maja 1434 roku stają naprzeciw siebie główne siły zwaśnionych obozów czeskiej rewolucji.
+
+    W *Narrenturm* miejsce to nie pojawia się wcale, a w *Bożych bojownikach* pada jedynie w przypisie autorskim przy zestawieniu strat wielkich bitew husyckich. Właściwą sceną staje się dopiero w epilogu *Lux perpetua*, gdzie na stoku Lipskiej Góry staje potężny wagenburg Taboru i Sierotek złożony z czterystu osiemdziesięciu wozów bojowych chronionych przez czterdzieści hufnic, naprzeciw hufów panów katolickich i kalikstyńskich.
+
+    Później miejsce wraca już tylko w praskich rozmowach oraz historycznym epilogu jako punkt zwrotny zamykający epokę wojen husyckich i wojenną drogę Reynevana.
+
+quote:
+  text: "Po przeciwnej stronie, u wsi Lipany, na stoku Lipskiej Góry czekał uszykowany huf taborsko-sierocy, pieszych dziesięć tysięcy i siedem setek konnych, skrytych we wagenburgu ze czterystu ośmdziesięciu wozów zbudowanym, lufami czterdziestu hufnic chronionym."
+  ref: "LP rozdz. 22"
+
+road:
+  - tome: II
+    panel: "Krótka wzmianka o stratach w przypisie autora."
+    summary: "W przypisie o stratach bitew husyckich autor przywołuje dane spod Lipan."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Przypis odnotowuje, że pod tragicznymi Lipanami poległo 1300 pokonanych (BB przypis do rozdz. 18)."
+  - tome: III
+    panel: "Starcie armii polowych na stoku Lipskiej Góry."
+    summary: "30 maja 1434 roku na stoku Lipskiej Góry koło Lipan Tabor i Sierotki stają w wagenburgu naprzeciw koalicji panów spod Hrzibów. Po zerwaniu rokowań i ostrzale jazda rożmberska pozoruje odwrót, wyciągając piechotę zza wozów."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Koalicja rozrywa wagenburg łańcuchami i wybija blisko dwa tysiące husytów wraz z Prokopem Gołym i Prokupkiem; Reynevan ucieka z Janem Czapkiem ku Kolinowi (LP rozdz. 22)."
+
+whoYoullMeet:
+  - name: Reynevan z Bielawy
+    character: reynevan
+    role: "staje w wagenburgu u boku Jana Czapka z San"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Prokop Goły
+    character: prokop-goly
+    role: "naczelny sprawca i wódz Taboru dowodzący w wagenburgu"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Prokupek
+    character: prokupek
+    role: "kaznodzieja i duchowy przywódca Sierotek w taborze"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Jan Czapek z San
+    character: jan-capek
+    role: "hejtman Sierotek próbujący utrzymać szyk wozów"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Ondrzej Kerzsky z Rzimovic
+    character: ondrzej-kerzsky-z-rzimovic
+    role: "hejtman Taboru prowadzący konny kontratak"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Zygmunt z Vranova
+    character: zygmunt-z-vranova
+    role: "jeden z wodzów polowych Taboru i Sierotek"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Biedrzych ze Strażnicy
+    character: biedrzych-ze-straznicy
+    role: "przybywa ze Śląska, wzywa do zgody i odchodzi"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Dziwisz Borzek z Miletinka
+    character: dziwisz-borzek-z-miletinka
+    role: "wódz koalicji panów katolickich i kalikstyńskich"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Menhart z Hradca
+    character: menhart-z-hradca
+    role: "jeden z głównych baronów w szyku koalicji pod Hrzibami"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+  - name: Jan Kolda z Żampachu i Jan Rohacz z Dube
+    character: jan-kolda-z-zampachu-i-jan-rohacz-z-dube
+    role: "hejtmani obozu taborsko-sierocego na stoku Lipskiej Góry"
+    tomes: [III]
+    ref: "LP rozdz. 22"
+
+events:
+  - date: "30 maja 1434"
+    text: "Armia Taboru i Sierotek zajmuje wagenburg na stoku Lipskiej Góry naprzeciw wojsk koalicji"
+    ref: "LP rozdz. 22"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Armia Taboru i Sierotek zajmuje wagenburg na stoku Lipskiej Góry naprzeciw wojsk koalicji."
+  - date: "30 maja 1434"
+    text: "Biedrzych ze Strażnicy wzywa do ugody, lecz zostaje zelżony i zmuszony do odejścia z pola"
+    ref: "LP rozdz. 22"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Biedrzych ze Strażnicy wzywa do ugody, lecz zostaje zelżony i zmuszony do odejścia z pola."
+  - date: "30 maja 1434"
+    text: "Po wymianie ognia jazda rożmberska pozoruje odwrót, wyciągając piechotę zza osłony wozów"
+    ref: "LP rozdz. 22"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Po wymianie ognia jazda rożmberska pozoruje odwrót, wyciągając piechotę zza osłony wozów."
+  - date: "30 maja 1434"
+    text: "Rożmberscy rozrywają wagenburg łańcuchami; giną Zygmunt z Vranova, Prokop Goły i Prokupek"
+    ref: "LP rozdz. 22"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Rożmberscy rozrywają wagenburg łańcuchami; giną Zygmunt z Vranova, Prokop Goły i Prokupek."
+  - date: "30 maja 1434"
+    text: "Reynevan uchodzi z pola konno u boku Jana Czapka z San w stronę traktu kolińskiego"
+    ref: "LP rozdz. 22"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan uchodzi z pola konno u boku Jana Czapka z San w stronę traktu kolińskiego."
+  - date: "Po 30 maja 1434"
+    text: "Zwycięzcy pędzą ponad siedemset jeńców do stodół pod Czeskim Brodem i palą ich żywcem"
+    ref: "LP rozdz. 22"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Zwycięzcy pędzą ponad siedemset jeńców do stodół pod Czeskim Brodem i palą ich żywcem."
+
+history:
+  circa: "Około 1425: Lipany były niewielką wsią w środkowych Czechach między Českým Brodem a Kouřimiem (wzmiankowaną od 1357 roku jako darowizna dla klasztoru w Klášterní Skalici), położoną około kilometra na północ od otwartego pola bitwy poniżej łagodnego północnego stoku wzniesienia Lipská hora (367 m n.p.m.), przez które biegł pradawny trakt Čertova brázda, w sąsiedztwie stawu Jordán i doliny potoku Bylanka."
+  anachronisms:
+    - "Kamiennego pomnika *Prokopova mohyla* na szczycie Lipskiej Góry (odsłoniętego 4 września 1881 r.)."
+    - "Późniejszego pałacyku (*zámek*) w centrum wsi Lipany (mieścił archiwum patentowe do 1990 r.)."
+    - "Współczesnej zabudowy murowanej wsi Lipany (część gminy Vitice) i utwardzonych dróg."
+  timeline:
+    - year: "1357"
+      text: "Pierwsza pisemna wzmianka o wsi Lipany, nadanej wraz z innymi dobrami nowo założonemu klasztorowi w Klášterní Skalici"
+    - year: "30 maja 1434"
+      text: "Między Hřibami a Lipską Górą koalicja utrakwistów i katolików pod wodzą Diviša Bořka z Miletínka rozbija Tabor i Sierotki; giną Prokop Wielki i Prokůpek"
+    - year: "1434–1437"
+      text: "Klęska otwiera drogę do kompaktatów i uznania króla Zygmunta w Pradze (1436); resztki oporu radykałów gasną po zdobyciu Sionu (1437)"
+    - year: "21 lipca 1775"
+      text: "Na Lipskiej Górze odbywa się pierwszy znany wielki *tábor* chłopski wywołany wieściami o ulżeniu pańszczyzny"
+    - year: "1868–1881"
+      text: "Stowarzyszenie „Prokop” organizuje na wzgórzu narodowe manifestacje (*tábory*), a 4 września 1881 r. odsłania 11-metrowy pomnik *Prokopova mohyla*"
+    - year: "1918 i 1939"
+      text: "Na Lipskiej Górze odbywa się manifestacja niepodległościowa (30 V 1918), a w lutym 1939 r. przysięgę składają czechosłowaccy generałowie"
+    - year: "od 1972"
+      text: "Lipany są częścią gminy Vitice (powiat Kolín); pole bitwy z *Prokopovą mohylą* (zabytek nr 31696/2–818) pozostaje ogólnodostępne"
+  today: "Wieś w gminie Vitice (powiat Kolín, kraj środkowoczeski) z ogólnodostępnym polem bitwy i pomnikiem *Prokopova mohyla* (367 m n.p.m.) na Lipskiej Górze."
+  sources:
+    - name: "Wikipedie — Lipany (Vitice)"
+      url: "https://cs.wikipedia.org/wiki/Lipany_(Vitice)"
+      note: "wtórne (pierwsza wzmianka 1357, gmina Vitice, pałacyk z archiwum do 1990 r.)"
+    - name: "Wikipedie — Lipská hora"
+      url: "https://cs.wikipedia.org/wiki/Lipsk%C3%A1_hora"
+      note: "wtórne (wysokość 367 m n.p.m., pradawna Čertova brázda, pomnik z 1881 r.)"
+    - name: "Cesty a památky — Bitva u Lipan"
+      url: "https://www.cestyapamatky.cz/kolinsko/lipany/bitva-u-lipan"
+      note: "wtórne (pole bitwy, tábory 1775–1939, odsłonięcie Prokopovy mohyly 4 IX 1881, zabytek nr 31696/2–818)"
+    - name: "Wikipedie — Bitva u Lipan"
+      url: "https://cs.wikipedia.org/wiki/Bitva_u_Lipan"
+      note: "wtórne (kroniki, topografia Jordán–Bylanka–Čertova brázda, przebieg i skutki bitwy)"
+    - name: "Wikipedie — Prokop Holý"
+      url: "https://cs.wikipedia.org/wiki/Prokop_Hol%C3%BD"
+      note: "wtórne (manifestacje z 1868 r. i Prokopova mohyla z 1881 r.)"
+    - name: "e-stredovek.cz — Diviš Bořek z Miletínka"
+      url: "https://www.e-stredovek.cz/post/divis-borek-z-miletinka/"
+      note: "wtórne (dowództwo Diviša Bořka i przebieg bitwy 30 V 1434)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje datę (niedziela 30 maja 1434), topografię pola między Hrzibami a Lipanami na stoku Lipskiej Góry, skład obu armii, taktykę pozorowanego odwrotu oraz śmierć Prokopa Gołego i Prokupka. Podczas gdy część historiografii obarczała Jana Czapka z San winą za rozkaz pościgu i zdradę, w *Lux perpetua* Czapek ostrzega przed podstępem i próbuje powstrzymać piechotę. Fikcyjny jest udział Reynevana u boku Czapka w wagenburgu oraz jego ucieczka na trakt koliński.
+
+whatSapkowskiDoes: |
+  Lipany pełnią w trylogii funkcję gorzkiego epilogu, w którym opada cały urok rycerskich przygód i rewolucyjnych haseł. Na stoku Lipskiej Góry dawni towarzysze broni stają przeciw sobie w bratobójczej rzezi, a zderzenie fanatyzmu z chłodną taktyką kończy epokę wojen husyckich. Wybór Reynevana — paniczna ucieczka zamiast bohaterskiej śmierci u boku poległych dowódców w wagenburgu — ostatecznie zamyka jego drogę jako żołnierza, medyka i idealisty.

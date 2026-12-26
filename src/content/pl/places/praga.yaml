@@ -1,0 +1,219 @@
+banner:
+  overline: "Czechy środkowe · 1425–1437"
+  name: Praga
+  otherNames:
+    - "Złota Praga"
+    - "caput regni"
+  role: "Stolica Królestwa Czech i centrum husyckiej polityki oraz magii."
+  appearsIn:
+    - tome: I
+      presence: mentioned
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+  label: Miejsce rzeczywiste
+  media:
+    key: places/praga/hero
+    alt: "Letni widok znad Wełtawy na Kamienny Most, spaloną Małą Stranę, Hradczany i zwartą zabudowę Starego Miasta"
+    caption: "Tom II, rozdz. 3 — „Przepłynęli obok mocno poszkodowanego pałacu arcybiskupiego i ruin klasztoru augustianów.”"
+
+summary:
+  type: "Stołeczne trójmiasto (Stare Miasto, Nowe Miasto, Mała Strana) z Hradem."
+  region: "Czechy środkowe, nad rzeką Wełtawą."
+  ruler: "Związek Praski i rady miejskie; od 1436 r. król Zygmunt."
+  tomes: "I (rozdz. prolog, 3, 29 — wspomniane), II (rozdz. prolog, 1–4, 16, 19 — na scenie i wspomniane), III (rozdz. 5, 6, 13, 14, 19, 20, 22, 23 — na scenie i wspomniane)."
+  firstAppearance: "Tom I, rozdz. prolog."
+  coordinates:
+    lat: 50.0878
+    lon: 14.4211
+  atlas: "miasto · Stolica Królestwa Czech, główna arena polityki husyckiej w tomie II i konspiracji magów."
+
+whereLies:
+  heading: "Stolica Królestwa Czech rozdarta między frakcjami"
+  profile: |
+    Praga to historyczna stolica Królestwa Czech po obu brzegach Wełtawy, złożona ze zwartego Starego Miasta z Chramem Tyńskim, Karolinum i Ratuszem Staromiejskim, rozległego Nowego Miasta z Końskim Targiem oraz leżącej za Kamiennym Mostem spalonej Małej Strany, nad którą wznosi się Hrad z katedrą św. Wita. To tutaj bije polityczne i religijne serce Czech doby wojen husyckich.
+
+    W *Narrenturm* miasto pojawia się jedynie we wspomnieniach studenckich lat Reynevana oraz w relacjach o rewolucyjnych przewrotach. Główną sceną staje się w *Bożych bojownikach*, gdy Reynevan pracuje w staromiejskich szpitalach, obraca się w środowisku tajnej kongregacji magów przy aptece „Pod Archaniołem” i zostaje wciągnięty w walkę wywiadów oraz spór między umiarkowanymi a radykałami.
+
+    W *Lux perpetua* stolica wraca jako arena zbrojnego rozłamu między Starym a Nowym Miastem oraz sceną późniejszych powrotów Reynevana.
+
+quote:
+  text: "Przepłynęli obok mocno poszkodowanego pałacu arcybiskupiego i ruin klasztoru augustianów. A dalej, nad małostrańskim pogorzeliskiem i nad rzeką, imponująco wznosiła się skała Hradczan, dumnie zwieńczona Hradem i strzelistymi wieżami katedry Świętego Wita."
+  ref: "BB rozdz. 3"
+
+road:
+  - tome: I
+    panel: "Wspomnienia ze studiów w Karolinum i wybuch czeskiej rewolucji."
+    summary: "Reynevan wspomina naukę w Karolinum przerwaną w 1419 roku po defenestracji, a rozmówcy przywołują wjazdy Korybutowicza i podział Pragi."
+  - tome: II
+    panel: "Szpitale, szpicle Flutka, spisek na Rynku i kongregacja magów."
+    summary: "Latem 1427 roku Reynevan leczy w hospicjum Bohuslavów, gubi szpicli Neplacha na Kamiennym Moście i świętuje wiktorię pod Tachowem, a jesienią wprowadza Szarleja do tajnej apteki „Pod Archaniołem”."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Po zgnieceniu wrześniowego puczu Hynka z Kolsztejna Reynevan przesłuchuje Jana Smiřickiego, a dziesiątego października wyjeżdża z Samsonem przez Bramę Porzyczską pod Kolín (BB rozdz. 2–4)."
+  - tome: III
+    panel: "Walki Starego i Nowego Miasta oraz powrót po klęsce."
+    summary: "Praga wraca we wspomnieniach walk frakcyjnych na zabarykadowanych bramach, choroby Reynevana po wielkiej rejzie i bezskutecznych poszukiwań Jutty w aptece „Pod Archaniołem”."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Po Lipanach załamany Reynevan odbiera od Jana Bezdiechovskiego truciznę złożoną, a w latach 1436–1437 stolica wita cesarza Zygmunta i ogląda egzekucję Jana Rohacza z Dube (LP rozdz. 22, 23)."
+
+whoYoullMeet:
+  - name: "Reynevan z Bielawy"
+    character: reynevan-z-bielawy
+    role: "medyk w hospicjum Bohuslavów, uczestnik narad i bywalec apteki „Pod Archaniołem”"
+    tomes: [II, III]
+    ref: "BB rozdz. 1–4"
+  - name: Szarlej
+    character: szarlej
+    role: "odwiedza aptekę „Pod Archaniołem” i wyrusza z Pragi pod Kolín"
+    tomes: [II]
+    ref: "BB rozdz. 3"
+  - name: "Samson Miodek"
+    character: samson-miodek
+    role: "tropi spiskowców i zaprzyjaźnia się z magami „Archanioła”"
+    tomes: [II]
+    ref: "BB rozdz. 2–4"
+  - name: "Bohuchval Neplach (Flutek)"
+    character: bohuchval-neplach-flutek
+    role: "szef wywiadu Taboru przesłuchujący Reynevana na Staromiejskim Rynku"
+    tomes: [II]
+    ref: "BB rozdz. 1"
+  - name: "Jan Rokycana"
+    character: jan-rokycana
+    role: "kaznodzieja od Marii Przed Tynem i przywódca prażan"
+    tomes: [II]
+    ref: "BB rozdz. 1"
+  - name: "Hynek z Kolsztejna i Jan Smiřický"
+    character: hynek-z-kolsztejna-i-jan-smiricky
+    role: "dowódcy zbrojnego zamachu na Staromiejski Rynek"
+    tomes: [II]
+    ref: "BB rozdz. 2"
+  - name: "Jan Bezdiechovsky i Edlinger Brehm"
+    character: jan-bezdiechovsky-i-edlinger-brehm
+    role: "mistrzowie tajnej kongregacji w aptece „Pod Archaniołem”"
+    tomes: [II, III]
+    ref: "BB rozdz. 3"
+  - name: "Benesz Kejval i Szczepan z Drahotusz"
+    character: benesz-kejval-i-szczepan-z-drahotusz
+    role: "aptekarz i bibliotekarz kongregacji przy Sukiennickiej"
+    tomes: [II, III]
+    ref: "BB rozdz. 3"
+  - name: "Svatopluk Fraundinst i Radim Tvrdik"
+    character: svatopluk-fraundinst-i-radim-tvrdik
+    role: "lekarz szpitala przy Kamiennym Moście oraz mag kongregacji"
+    tomes: [II]
+    ref: "BB rozdz. 3"
+  - name: "Joszt Dun (Telesma) i Walter von Teggendorf"
+    character: joszt-dun-telesma-i-walter-von-teggendorf
+    role: "twórcy talizmanów i bomb z „Archanioła”"
+    tomes: [II]
+    ref: "BB rozdz. 3"
+
+events:
+  - date: "30 lipca 1419"
+    text: "Wybuch powstania po defenestracji; Reynevan przerywa studia w Karolinum i wraca na Śląsk."
+    ref: "N rozdz. 3"
+  - date: "1422 i 1424"
+    text: "Zygmunt Korybutowicz dwukrotnie wjeżdża do Złotej Pragi jako namiestnik i wywołaniec."
+    ref: "N rozdz. prolog, 3"
+  - date: "29 sierpnia 1426"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 3"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Fraundinst przyprowadza Reynevana ze szpitala przy Kamiennym Moście do apteki „Pod Archaniołem”."
+  - date: "Wielki Czwartek 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 8"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Wykrycie spisku Zygmunta Korybutowicza przez Jana Rokycanę i uwięzienie księcia."
+  - date: "4 sierpnia 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 1"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Dzwony i festyn na wieść o zwycięstwie pod Tachowem; mowa Rokycany na Rynku."
+  - date: "6 września 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 2"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Pucz Hynka z Kolsztejna i Jana Smiřickiego na Staromiejskim Rynku zostaje rozbity."
+  - date: "10 października 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 4"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan i Samson wyjeżdżają z Pragi przez Bramę Porzyczską w stronę Kolína."
+  - date: "1434 i 1436–1437"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 22, 23"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan odbiera truciznę „Pod Archaniołem”; później cesarz Zygmunt wjeżdża do Pragi i wiesza Rohacza."
+
+history:
+  circa: "Około 1425 roku Praga stanowiła zespół czterech miast (Starego Miasta, Nowego Miasta z 1348 roku, spalonej Małej Strany i Hradczan) wraz z Wyszehradem i dzielnicą żydowską (ok. 40 tys. mieszkańców), spięty Kamiennym Mostem ze Staromiejską Wieżą Mostową, z Ratuszem Staromiejskim i Orlojem (1410), bezwieżowym korpusem Chramu Tyńskiego oraz nieukończonym chórem i wieżą katedry św. Wita."
+  anachronisms:
+    - "Dachu i obu 80-metrowych wież kościoła NMP przed Tynem (1457–1511)."
+    - "Złotej Uliczki na Hradczanach (koniec XVI w.) oraz barokowych rzeźb na Moście Karola (1707–1714)."
+    - "Barokowego kościoła św. Mikołaja na Małej Stranie (XVIII w.) i barokowego hełmu wieży katedry św. Wita (1770)."
+    - "Neogotyckiej nawy głównej i dwóch zachodnich wież katedry św. Wita (1873–1929)."
+  timeline:
+    - year: "1344–1348"
+      text: "Początek budowy katedry św. Wita (1344); Karol IV zakłada Nowe Miasto i Uniwersytet (1348)"
+    - year: "1357–1410"
+      text: "Powstaje Kamienny Most (1357–1402), Ratusz Staromiejski (1338) z Orlojem (1410) i kościół Tyński"
+    - year: "1419–1422"
+      text: "Defenestracja nowomiejska (30 VII 1419), obrona Wítkova (1420) i ścięcie Jana Želivskiego (1422)"
+    - year: "1427"
+      text: "Obalenie Korybutowicza (17 IV) i rozbicie puczu Hynka z Kolštejna (6 IX)"
+    - year: "1434–1437"
+      text: "Upadek Nowego Miasta (1434), wjazd cesarza Zygmunta (1436) i stracenie Roháča (1437)"
+    - year: "1457–1784"
+      text: "Wieże Chramu Tyńskiego (1466–1511), rzeźby Mostu Karola (1707–1714) i zjednoczenie miast Pragi (1784)"
+    - year: "1873–1992"
+      text: "Ukończenie katedry św. Wita (1873–1929) i wpis centrum na listę UNESCO (1992)"
+  today: "Stolica Republiki Czeskiej z zabytkowym centrum (UNESCO od 1992 r.): Hradem, katedrą św. Wita, Mostem Karola, Ratuszem Staromiejskim i Chramem Tyńskim."
+  sources:
+    - name: "Dějiny Prahy (1348–1523)"
+      url: "https://cs.wikipedia.org/wiki/D%C4%9Bjiny_Prahy_(1348%E2%80%931523)"
+      note: "wtórne (Wikipedie cs: 1348–1523, Nowe Miasto, Uniwersytet, okres husycki 1419–1436)"
+    - name: "Karlův most"
+      url: "https://cs.wikipedia.org/wiki/Karl%C5%AFv_most"
+      note: "wtórne (Wikipedie cs: Kamienny Most 1357–1402, rzeźby 1707–1714)"
+    - name: "Katedrála svatého Víta"
+      url: "https://cs.wikipedia.org/wiki/Katedr%C3%A1la_svat%C3%A9ho_V%C3%ADta,_V%C3%A1clava_a_Vojt%C4%9Bcha"
+      note: "wtórne (Wikipedie cs: budowa od 1344 r., stan ok. 1425 r., ukończenie 1873–1929)"
+    - name: "Kostel Panny Marie před Týnem"
+      url: "https://cs.wikipedia.org/wiki/Kostel_Panny_Marie_p%C5%99ed_T%C3%BDnem"
+      note: "wtórne (Wikipedie cs: Chram Tyński, wieże 1466–1511, Jan Rokycana)"
+    - name: "Staroměstská radnice"
+      url: "https://cs.wikipedia.org/wiki/Starom%C4%9Bstsk%C3%A1_radnice"
+      note: "wtórne (Wikipedie cs: Ratusz Staromiejski 1338, Orloj 1410, 1422)"
+    - name: "Praga – Wikipedia"
+      url: "https://pl.wikipedia.org/wiki/Praga"
+      note: "wtórne (Wikipedia pl: współrzędne 50.0878, 14.4211, zjednoczenie 1784, UNESCO 1992)"
+    - name: "Pokus o převrat v Praze (1427)"
+      url: "https://cs.wikipedia.org/wiki/Pokus_o_p%C5%99evrat_v_Praze_(1427)"
+      note: "wtórne (Wikipedie cs: pucz w Pradze 1427, Korybutowicz, Rokycana, Hynek z Kolštejna)"
+    - name: "Prokop Holý"
+      url: "https://cs.wikipedia.org/wiki/Prokop_Hol%C3%BD"
+      note: "wtórne (Wikipedie cs: walki Starego i Nowego Miasta w maju 1434 r.)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje topografię husyckiej Pragi z lat 1426–1427 (spaloną Małą Stranę, Kamienny Most, Ratusz Staromiejski, Chram Tyński, kościoły i Bramę Porzyczską) oraz przebieg wydarzeń politycznych: od kwietniowego uwięzienia Korybutowicza i radości po Tachowie (4 sierpnia 1427) po rozbicie puczu Hynka z Kolsztejna w domu „Pod Słoniem” (6 września 1427). Literacką kreacją jest tajna kongregacja czarnoksiężników w aptece „Pod Archaniołem” przy ulicy Sukiennickiej oraz praskie śledztwa Reynevana.
+
+whatSapkowskiDoes: |
+  Praga w trylogii to przeciwieństwo jednobarwnego mitu rewolucji: miasto jest zarazem stolicą uczonych teologów i brudnym, przeludnionym labiryntem, w którym „śmierdzi krwią”. Obok płomiennych kazań Jana Rokycany i pijackiego świętowania wiktorii pod Tachowem działają bezwzględni szpicle Flutka, a ulica zamienia się w pole bratobójczej zasadzki. W tym samym cieniu tajna apteka „Pod Archaniołem” staje się jedynym azylem niezależnej myśli i wiedzy tajemnej.

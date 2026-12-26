@@ -1,0 +1,161 @@
+banner:
+  overline: "Dolny Śląsk · Księstwo Świdnicko-Jaworskie · 1425–1429"
+  name: Strzegom
+  role: Warowne miasto sukienników, punkt startu wspólnej drogi i cel oblężenia.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: on-scene
+  label: Miejsce rzeczywiste
+  media:
+    key: places/strzegom/hero
+    alt: "Warowny Strzegom w mroźny dzień podczas oblężenia, z murami, Wieżą Dziobową, Bramą Świdnicką, farą i spalonymi ruinami podmiejskiego karmelu"
+    caption: "Tom III, rozdz. 1 — Ostrzałowi poddawano Wieżę Dziobową i basztę nad Bramą Świdnicką."
+
+summary:
+  type: Warowne miasto królewskie z komandorią joannitów i podmiejskim karmelem.
+  region: Dolny Śląsk (księstwo świdnicko-jaworskie, Przedgórze Sudeckie).
+  ruler: "Guncelin von Laasan (obraz z książki; historycznie Korona Czeska)."
+  tomes: "I (rozdz. 7, 9 na scenie), II (rozdz. 17, 21 wspomniane), III (rozdz. 1, 12, 13 na scenie)."
+  firstAppearance: "Tom I, rozdz. 7."
+  coordinates:
+    lat: 50.9603
+    lon: 16.3467
+  atlas: "miasto · Ponad dwutysięczne miasto murów, sukienników i granitu na skrzyżowaniu śląskich szlaków."
+
+whereLies:
+  heading: "Warowne miasto sukienników, joannitów i białego piwa"
+  profile: |
+    Strzegom leży na Dolnym Śląsku w księstwie świdnicko-jaworskim, na północ od Świdnicy. To ludny, ponad dwutysięczny ośrodek sukiennictwa i rzemiosła, słynący z białego piwa i otoczony murami z Bramą Świdnicką, Jaworską oraz Nową, wzmocnionymi Wieżą Dziobową. Nad ciasnymi uliczkami, takimi jak Tkacka lub Sukiennicza, górują kościół farny i komandoria joannitów. Poza murami, na drodze do Bramy Świdnickiej, stoją joannicki szpital św. Mikołaja oraz klasztor karmelitów służący jako dom demerytów.
+
+    W *Narrenturm* tutaj zaczyna się wspólna droga Reynevana i Szarleja. W *Bożych bojownikach* miasto pojawia się w relacjach wojennych, a w *Lux perpetua* staje się ważną areną trzeciego tomu — najpierw jako cel zimowego oblężenia, później jako miejsce tajnych spotkań.
+
+quote:
+  text: "Za nią zaś, za gromadą kucających w cieniu brudnych pątników i pokrytych wrzodami żebraków był już Strzegom, jego wąskie, błotniste, cuchnące i pełne ludzi uliczki."
+  ref: "N rozdz. 9"
+
+road:
+  - tome: I
+    panel: "Uwolnienie Szarleja z karmelu, bójka w mieście i ucieczka przed pościgiem."
+    summary: "Latem 1425 roku kanonik Otto Beess wysyła Reynevana do podmiejskiego karmelu przed Bramą Świdnicką, skąd bohater odbiera Szarleja. W mieście piją białe piwo i wywołują burdę z trzema bogatymi gośćmi Guncelina von Laasan, po czym uciekają Bramą Jaworską i gubią dwunastu zbrojnych w lesie."
+  - tome: II
+    panel: "Komandoria joannitów i szlak odejścia wojsk czeskich spod Środy."
+    summary: "Miasto pojawia się wyłącznie w doniesieniach wojennych z pola bitwy i obozu uchodźców."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Joannici ze Strzegomia walczą pod Nysą, a później wojska czeskie odchodzą spod Środy traktem w kierunku na Strzegom (BB rozdz. 17, 21)."
+  - tome: III
+    panel: "Zimowe oblężenie Sierotek Královca i potajemne spotkanie przy synagodze."
+    summary: "W lutym 1429 roku Reynevan zawozi rannego Wilkosza Lindenaua pod miasto oblegane przez armię Jana Královca z Hradku, obserwując ostrzał z bombard i moździerzy, a w czerwcu spotyka tu Rixę przy synagodze koło Bramy Nowej."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Mimo ciężkiego ostrzału Strzegom nie ulega i 12 lutego Sierotki odchodzą na południe; przy synagodze Rixa wyjawia Reynevanowi historię strzegomskiego pogromu z 1410 roku (LP rozdz. 1)."
+
+whoYoullMeet:
+  - name: Reynevan z Bielawy
+    character: reynevan
+    role: "odbiera Szarleja z karmelu i powraca pod miasto w 1429 r."
+    tomes: [I, III]
+    ref: "N rozdz. 7, LP rozdz. 1"
+  - name: Szarlej
+    character: szarlej
+    role: "opuszcza dom demerytów i bije gości von Laasana"
+    tomes: [I]
+    ref: "N rozdz. 7"
+  - name: Guncelin von Laasan
+    character: guncelin-von-laasan
+    role: "pan na zamku i faktyczny władca grodu ścigający zbiegów"
+    tomes: [I]
+    ref: "N rozdz. 7"
+  - name: Wilkosz Lindenau
+    character: wilkosz-lindenau
+    role: "ranny giermek przewieziony przez Reynevana pod oblężone miasto"
+    tomes: [III]
+    ref: "LP rozdz. 1"
+  - name: Jan Královec z Hradku
+    character: jan-kralovec-z-hradku
+    role: "hejtman Sierotek oblegający Strzegom w lutym 1429 roku"
+    tomes: [III]
+    ref: "LP rozdz. 1"
+  - name: Rixa Cartafila de Fonseca
+    character: riksa
+    role: "spotyka się z Reynevanem za schodami *Ezrat Naszim* przy synagodze"
+    tomes: [III]
+    ref: "LP rozdz. 12"
+
+events:
+  - date: "1410"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 13"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "W strzegomskim pogromie giną siedemdziesiąt trzy osoby, w tym ojciec Rixy, Samuel ben Gerszom"
+  - date: "Lato 1425"
+    text: "Reynevan odbiera Szarleja z karmelu; po bójce uciekają Bramą Jaworską"
+    ref: "N rozdz. 7"
+  - date: "1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 17, 21"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Joannici ze Strzegomia walczą pod Nysą; Czesi odchodzą spod Środy na Strzegom"
+  - date: "Luty–12 II 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 1"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Armia Královca ostrzeliwuje mury i farę, po czym zwija oblężenie"
+  - date: "Czerwiec 1429"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 12"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan i Rixa rozmawiają potajemnie przy synagodze niedaleko Bramy Nowej"
+
+history:
+  circa: |
+    Około 1425 roku Strzegom był ufortyfikowanym miastem Korony Czeskiej otoczonym kamiennymi murami z czasów Bolka I (1291–1299) z pięcioma bramami i XIV-wieczną Basztą Dziobową, z ukończonym około 1425 roku gotyckim korpusem, transeptem i prezbiterium fary śś. Piotra i Pawła, XIV-wieczną synagogą oraz wieżą ratuszową z 1365 roku.
+  anachronisms:
+    - "Zewnętrznego pasa murów obronnych z fosą (połowa XV w.) oraz półkolistych bastei i kaplicy św. Antoniego przy Bramie Nowej (XV/XVI w.)."
+    - "Kościoła i klasztoru karmelitów wewnątrz murów przy Bramie Jaworskiej (budowanego od 1430 r.) oraz empor i przebudowy fary z ok. 1520–1522 r."
+    - "Hełmu Wieży Targowej (1618) oraz kamiennego wiaduktu i linii kolejowej (od 1856 r.)."
+  timeline:
+    - year: "1155–1202"
+      text: "Gród kasztelański (*gradice Ztrigom*) w bulli Hadriana IV (1155); kasztelan Imbram przekazuje kościół joannitom, obecnym od 1180 r. (1202)"
+    - year: "1242–1299"
+      text: "Lokacja na prawie niemieckim za księżnej Anny (1242) oraz budowa pierwszego pierścienia kamiennych murów za Bolka I (1291–1299)"
+    - year: "1335–1425"
+      text: "Budowa gotyckiej fary śś. Piotra i Pawła (korpus 1335–1370, transept i prezbiterium ok. 1370–1425) oraz wieża ratuszowa z dzwonem z 1365 r."
+    - year: "Poł. XV w.–1522"
+      text: "Rozbudowa o zewnętrzny pas murów z fosą, budowa nowego klasztoru karmelitów (1430) oraz przebudowa fary (ok. 1520–1522)"
+    - year: "1626–1945"
+      text: "Zniszczenia wojny trzydziestoletniej i zaraza (625 ofiar), bitwa pod Dobromierzem (1745), kolej (1856) oraz zniszczenia wojenne w 1945 r."
+  today: "Miasto w województwie dolnośląskim z bazyliką śś. Piotra i Pawła (Pomnik Historii od 2012 r.), Basztą Dziobową (Ptasią), odcinkami murów i dawną synagogą (kościołem św. Barbary)."
+  sources:
+    - name: "Wikipedia (pl) — Strzegom"
+      url: "https://pl.wikipedia.org/wiki/Strzegom"
+      note: "wtórne (Wikipedia pl: 1155, 1180–1202, lokacja 1242, Bolko I, XVII–XX w.)"
+    - name: "Wikipedia (pl) — Mury obronne w Strzegomiu"
+      url: "https://pl.wikipedia.org/wiki/Mury_obronne_w_Strzegomiu"
+      note: "wtórne (Wikipedia pl: mury 1291–1299, bramy, zewnętrzny pierścień poł. XV w., basteje, Baszta Dziobowa)"
+    - name: "Wikipedia (pl) — Zabytki w Strzegomiu"
+      url: "https://pl.wikipedia.org/wiki/Zabytki_w_Strzegomiu"
+      note: "wtórne (Wikipedia pl: kościół św. Barbary z XIV w., karmelici 1430, kaplica św. Antoniego, wieża targowa z dzwonem z 1365 r.)"
+    - name: "Zabytek.pl — Kościół śś. Piotra i Pawła w Strzegomiu"
+      url: "https://zabytek.pl/pl/obiekty/strzegom-kosciol-pw-sw-sw-apostolow-piotra-i-pawla"
+      note: "wtórne (Zabytek.pl: fazy budowy bazyliki 1335–1425, ok. 1520–1522, Pomnik Historii)"
+
+booksVsHistory: |
+  Sapkowski wiernie odtwarza układ bram (Świdnicka, Jaworska, Nowa), komandorię joannitów, obecność gminy żydowskiej w północno-wschodniej części miasta, istnienie fary i Baszty Dziobowej oraz nieudane oblężenie z lutego 1429 roku. Postać Guncelina von Laasan jako faktycznego władcy grodu oraz same spotkania bohaterów w mieście są elementami powieściowymi (historycznie Strzegom należał do Korony Czeskiej).
+
+whatSapkowskiDoes: |
+  Strzegom wyznacza rytm całej trylogii jako miasto powrotów. W pierwszym tomie staje się punktem startu — miejscem, gdzie Reynevan uwalnia Szarleja i wchodzi na drogę ucieczki przed pościgiem. W trzecim tomie bohater wraca tu dwukrotnie w ciągu kilku miesięcy, by na własne oczy zobaczyć, jak spokojne niegdyś miasto rzemieślników zamienia się w ostrzeliwaną twierdzę i scenę bolesnych wyznań o przeszłości.

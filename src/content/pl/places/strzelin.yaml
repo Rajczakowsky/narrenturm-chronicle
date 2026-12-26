@@ -1,0 +1,185 @@
+banner:
+  overline: "Dolny Śląsk · księstwo brzeskie · 1425–1434"
+  name: Strzelin
+  role: Miasto na trakcie ku Kłodzku, miejsce sądu inkwizycyjnego i zjazdu.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: mentioned
+  label: Miejsce rzeczywiste
+  media:
+    key: places/strzelin/hero
+    alt: "Panorama Strzelina znad wzgórza ze szubienicą, z kamiennymi murami, zamkiem, rotundą świętego Gotarda i wieżami kościołów klasztornych"
+    caption: "Tom I, rozdz. 7 — A w dole rozłożył się przed podróżnymi Strzelin."
+
+summary:
+  type: Miasto książęce z zamkiem, murami, klasztorami i rotundą.
+  region: Dolny Śląsk, dolina Oławy.
+  ruler: "Starosta Henryk von Reideburg (obraz z książki); historycznie Piastowie brzescy."
+  tomes: "N rozdz. 6–8 (na scenie), BB rozdz. 5, 19–21, 23 (wspomniane), LP rozdz. 1, 10 (wspomniane)."
+  firstAppearance: "N, rozdz. 6"
+  coordinates:
+    lat: 50.7822
+    lon: 17.0681
+  atlas: "miasto · Warowne miasto między Wrocławiem a Ziębicami na szlaku ucieczki i wojen."
+
+whereLies:
+  heading: "Granitowe miasto nad Oławą na trakcie ku Ziębicom"
+  profile: |
+    Strzelin leży na Dolnym Śląsku, w dolinie rzeki Oławy, u podnóża wzgórz między Wrocławiem a Ziębicami. W powieściowym roku 1425 jest to warowne miasto otoczone murami miejskimi z czasów Bolka I Surowego, z zamkiem książęcym, barwnym podgrodziem, prastarą rotundą świętego Gotarda oraz klasztornymi kościołami dominikanów i Braci Mniejszych.
+
+    W imieniu władzy świeckiej urzęduje tu dumny starosta Henryk von Reideburg, lecz podczas wizytacji sądownictwo nad sprawami wiary oraz śledztwo w sprawie morderstwa pod Karczynem nadzoruje wrocławski kanonik Otto Beess. W mieście krzyżują się drogi uciekającego przed zemstą Sterczów Reynevana, kaznodziei Urbana Horna oraz brzeskiego rabina Hirama ben Eliezera.
+
+    W pierwszym tomie Strzelin stanowi główną scenę sądu i rozstania bohaterów. W kolejnych dwóch tomach powraca już tylko we wspomnieniach jako miejsce antyhusyckiej konfederacji oraz cel husyckich najazdów.
+
+quote:
+  text: "A w dole rozłożył się przed podróżnymi Strzelin, z jego barwnym podgrodziem, murem miejskim, zamkiem z czasów Bolka Surowego, wielce starożytną rotundą świętego Gotarda i nowoczesnymi wieżami kościołów klasztornych."
+  ref: "N rozdz. 7"
+
+road:
+  - tome: I
+    panel: "Reynevan trafia tu wozem prosto na egzekucję i spotkanie z kanonikiem."
+    summary: "W drodze przez Śląsk Reynevan jedzie z księdzem Granciszkiem, Dorotą Faber, rabinem Hiramem i Urbanem Hornem. Pod miastem trafiają na stos trojga skazańców. Na zamku kanonik Otto Beess rozmawia z rabinem o podatku, a Reynevanowi daje konia, trzos i list do Strzegomia. W karczmie chłopak przekupuje jednak ojca Felicjana i rusza ku Ziębicom."
+  - tome: II
+    panel: "Nazwa miasta wraca w raportach o polityce i marszach wojsk."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "W lutym 1427 roku zawarto tu antyhusycki Związek Strzeliński, później patrycjat ułożył się z husytami, a w mieście krążyły antybiskupie ulotki (BB rozdz. 5)."
+  - tome: III
+    panel: "Miasto powraca w rozmowach o fiasku sojuszy i stratach wojennych."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Książę Kantner wytyka bezradność Związku Strzelińskiego, a kanonik Otto Beess wyjawia, że Sierotki Královca spaliły Strzelin (LP rozdz. 1, 10)."
+
+whoYoullMeet:
+  - name: Reinmar z Bielawy (Reynevan)
+    character: reynevan
+    role: "przybywa z towarzyszami, rozmawia z kanonikiem i przekupuje ojca Felicjana"
+    tomes: [I]
+    ref: "N rozdz. 8"
+  - name: Otto Beess
+    character: otto-beess
+    role: "wrocławski kanonik odprawiający sądy w sprawie herezji i mordów"
+    tomes: [I]
+    ref: "N rozdz. 7"
+  - name: Henryk von Reideburg
+    character: henryk-von-reideburg
+    role: "starosta strzeliński nadzorujący egzekucję oraz śledztwo w sprawie pana Barta"
+    tomes: [I]
+    ref: "N rozdz. 7"
+  - name: Urban Horn
+    character: urban-horn
+    role: "towarzyszy Reynevanowi w drodze do miasta, gdzie znika bez śladu"
+    tomes: [I]
+    ref: "N rozdz. 7, 8"
+  - name: Hiram ben Eliezer
+    character: hiram-ben-eliezer
+    role: "brzeski rabin proszący kanonika o ochronę gminy przed pogromami"
+    tomes: [I]
+    ref: "N rozdz. 7"
+  - name: Ksiądz Filip Granciszek i Dorota Faber
+    character: ksiadz-filip-granciszek-i-dorota-faber
+    role: "przywożą Reynevana oraz rabina swoim wozem do miasta"
+    tomes: [I]
+    ref: "N rozdz. 6, 7"
+  - name: Ojciec Felicjan
+    character: felicjan
+    role: "totumfacki kanonika zdradzający za trzos miejsce pobytu Adeli"
+    tomes: [I]
+    ref: "N rozdz. 8"
+  - name: Strzelińscy rajcowie, dominikanie i Bracia Mniejsi
+    character: strzelinscy-rajcowie-dominikanie-i-bracia-mniejsi
+    role: "uczestniczą w egzekucji oraz naradzie z kanonikiem na zamku"
+    tomes: [I]
+    ref: "N rozdz. 7"
+  - name: Troje skazańców
+    character: troje-skazancow
+    role: "dwaj mężczyźni i kobieta spaleni publicznie na stosie za herezję"
+    tomes: [I]
+    ref: "N rozdz. 7"
+
+events:
+  - date: "Sierpień 1425"
+    text: "Reynevan mija patrol starosty Reideburga szukający zabójcy Albrechta von Barta"
+    ref: "N rozdz. 7"
+  - date: "Sierpień 1425"
+    text: "Podróżni widzą w Strzelinie spalenie trojga rzekomych heretyków pod eskortą biskupią"
+    ref: "N rozdz. 7"
+  - date: "Sierpień 1425"
+    text: "Otto Beess przyjmuje rabina Hirama i wysyła Reynevana z listem do Strzegomia"
+    ref: "N rozdz. 8"
+  - date: "Sierpień 1425"
+    text: "W strzelińskiej karczmie Reynevan przekupuje ojca Felicjana i jedzie ku Ziębicom"
+    ref: "N rozdz. 8"
+  - date: "14 lutego 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 5"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "W mieście powstaje antyhusycki Związek Strzeliński książąt, starostów i rad miejskich"
+  - date: "1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 21"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Tabor omija miasto dzięki ugodzie patrycjatu; w Strzelinie krążą antybiskupie ulotki"
+  - date: "1430"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 1"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Sierotki Jana Královca puszczają Strzelin z dymem podczas najazdu na Śląsk"
+
+history:
+  circa: |
+    Około 1425: Strzelin jest otoczonym granitowymi murami z czterema wieżami narożnymi i Basztą Prochową miastem książęcym nad Oławą, z zamkiem z końca XIII wieku, gotyckim ratuszem, starą kamienną rotundą świętego Gotarda z gotycką nawą, kościołem parafialnym świętego Michała, klasztorem klarysek, kościołem zwanym czeskim, kaplicą szpitalną świętego Jerzego oraz poświadczonym od XIV wieku kwartałem żydowskim.
+  anachronisms:
+    - "Renesansowa przebudowa ratusza (1520) i Dom Książąt Brzeskich (1585)."
+    - "Barokizacja kościoła klarysek (1700–1721) oraz przebudowa kościoła „czeskiego” (1750)."
+    - "Wielki kamieniołom granitu (1861), linia kolejowa (1871) i cukrownia (1872)."
+    - "Zniszczenia z marca i kwietnia 1945 roku, kiedy przepadła większość zabudowy Rynku."
+  timeline:
+    - year: "1228–1245"
+      text: "Pierwsze wzmianki o ośrodku kasztelańskim i komesie Radosławie w dokumentach śląskich"
+    - year: "30 listopada 1292"
+      text: "Książę Bolko I Surowy nadaje prawa miejskie, wznosi mury i rozbudowuje zamek"
+    - year: "Koniec XIII w."
+      text: "Fundacja klasztoru klarysek oraz budowa kościoła parafialnego św. Michała"
+    - year: "1385–1436"
+      text: "Miasto przechodzi od linii ziębickiej pod rządy Piastów cieszyńskich i brzeskich"
+    - year: "14 lutego 1427"
+      text: "Zawarcie antyhusyckiego Związku Strzelińskiego przez książąt śląskich, miasta i panów czeskich"
+    - year: "1428–1434"
+      text: "W pierwszej połowie XV wieku husyci trzykrotnie zdobywają i plądrują Strzelin"
+    - year: "1633"
+      text: "Wojna trzydziestoletnia i zaraza pochłaniają w mieście ponad cztery tysiące ofiar"
+    - year: "Marzec–kwiecień 1945"
+      text: "Walki o miasto niszczą około osiemdziesięciu pięciu procent zabudowy, lecz rotunda ocalała"
+  today: "Nowoczesne miasto powiatowe z ocalałą granitową rotundą świętego Gotarda, fragmentami murów obronnych i odbudowaną zabudową rynkową."
+  sources:
+    - name: "Wikipedia (pl) — Strzelin"
+      url: "https://pl.wikipedia.org/wiki/Strzelin"
+      note: "wtórne"
+    - name: "Wikipedia (pl) — Rotunda św. Gotarda w Strzelinie"
+      url: "https://pl.wikipedia.org/wiki/Rotunda_%C5%9Bw._Gotarda_w_Strzelinie"
+      note: "wtórne"
+    - name: "Gmina Strzelin"
+      url: "https://www.strzelin.pl/asp/pl_start.asp?typ=14&menu=18&schemat=2"
+      note: "wtórne, oficjalna strona gminy"
+    - name: "Atlas Historyczny Miast Polskich — Strzelin"
+      url: "https://atlasmiast.umk.pl/pliki/strzelin/AHMP_Strzelin_intro.pdf"
+      note: "wtórne, opracowanie naukowe"
+
+booksVsHistory: |
+  Sapkowski wiernie odtwarza średniowieczną topografię Strzelina z murami Bolka Surowego i rotundą świętego Gotarda, a także historyczny Związek Strzeliński z lutego 1427 roku i późniejsze zniszczenie miasta przez husytów. W warstwie obyczajowej i ustrojowej dopuszcza jednak zmiany: obok franciszkanów w mieście działają w powieści dominikanie (historycznie w Strzelinie funkcjonowały klasztory klarysek i augustianów), a na czele grodu stoi nieznany źródłom jako tutejszy starosta Henryk von Reideburg.
+
+whatSapkowskiDoes: |
+  W „Narrenturm” Strzelin działa jak soczewka skupiająca napięcia całego Śląska w przededniu wojen husyckich. Na jednej przestrzeni spotykają się tu płonący stos dla domniemanych heretyków, zimny pragmatyzm kościelnej hierarchii, strach gminy żydowskiej przed pogromem oraz osobista lekkomyślność Reynevana, który za garść srebra przekreśla bezpieczny ratunek ofiarowany przez kanonika. Miasto nie jest więc tylko przystankiem na mapie, lecz miejscem, gdzie prywatna intryga zderza się z mechanizmem religijnego i politycznego terroru.

@@ -1,0 +1,205 @@
+banner:
+  overline: "Dolny Śląsk · 1425–1434"
+  name: Wrocław
+  otherNames:
+    - Vratislavia
+  role: Stołeczny bastion biskupa Konrada i arena tajnych walk wywiadów.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+  label: Miejsce rzeczywiste
+  media:
+    key: places/wroclaw/hero
+    alt: "Obwarowany Wrocław między rozlewami Odry i Oławy, z gotyckimi farami, ratuszem, katedrą i Ostrowem Tumskim widziany znad wiosennej Ślęzy w 1428 roku"
+    caption: "Tom II, rozdz. 21 — Znajdując dymy przedmieść w wiosennej dolinie Ślęzy, Sierotki patrzą na wieże Wrocławia."
+
+summary:
+  type: Największe miasto Śląska, stolica biskupstwa i księstwa wrocławskiego.
+  region: Dolny Śląsk (nad Odrą i Oławą).
+  ruler: "Biskup Konrad z Oleśnicy (namiestnik króla Zygmunta) i rada miejska."
+  tomes: "I (rozdz. 8, 14, 22, 29), II (rozdz. 5, 21, 24), III (rozdz. 1, 2, 7, 10, 23) na scenie."
+  firstAppearance: "Tom I, rozdz. 8"
+  coordinates:
+    lat: 51.1100
+    lon: 17.0325
+  atlas: "miasto · Warowna katolicka metropolia Śląska, siedziba biskupa Konrada i Inkwizycji."
+
+whereLies:
+  heading: "Metropolia nad Odrą w cieniu biskupa i rady"
+  profile: |
+    Wrocław to największe i najbogatsze miasto Śląska, położone na Dolnym Śląsku pośród rozlewisk Odry i Oławy oraz wysp: Ostrowa Tumskiego, Piasku i Wyspy Słodowej. Otoczone potężnymi murami z Bramą Świdnicką i Mikołajską, stanowi centrum handlowe i stolicę diecezji z gotycką katedrą, farami św. Elżbiety i Marii Magdaleny, ratuszem oraz kościołami św. Macieja i św. Wojciecha. Władzę dzielą tu — często w ostrym sporze — rada miejska oraz książę-biskup Konrad z Oleśnicy, cesarski namiestnik Śląska.
+
+    W *Narrenturm* miasto pojawia się jako zaplecze biskupich intryg, siedziba inkwizycji w ratuszowych piwnicach oraz punkt informacyjny w kościele szpitalników św. Macieja. W *Bożych bojownikach* staje się celem pochodu husyckiej armii Prokopa Gołego i miejscem krwawych pokazów siły biskupa.
+
+    W *Lux perpetua* Wrocław jest główną areną polityczną na Śląsku — miejscem ogłoszenia anatemy, ryzykownych misji Reynevana i walki o władzę nad miastem.
+
+quote:
+  text: "Silny wiatr dął nad Wrocławiem, gnał ciemne chmury od strony Ślęzy, marszczyła się pod podmuchami szarosina woda Odry, kołysały gałęziami wierzby na Wyspie Słodowej, falowały trzcinowiska między starorzeczami."
+  ref: "N rozdz. 14"
+
+road:
+  - tome: I
+    panel: "Tajne donosy u św. Macieja i przesłuchania Inkwizycji w ratuszu."
+    summary: "W domu przy Szewskiej prepozyt Otto Beess odbiera tajne donosy od sekretarza Gwiberta Bancza, który wkrótce ginie w biały dzień w zaułku za Kurzym Targiem, podczas gdy kanonik odprawia mszę w katedrze. Jesienią 1425 roku Pomurnik przylatuje do kościoła szpitalników św. Macieja, po czym odwiedza inkwizytora Grzegorza Hejnczego w piwnicy ratusza."
+  - tome: II
+    panel: "Stosy za kościołem św. Wojciecha i husyci nad Ślęzą."
+    summary: "Wiosną 1428 roku biskup Konrad urządza pokazowe spalenie ośmiu skazańców za kościołem św. Wojciecha, a w maju armia Prokopa Gołego podchodzi pod mury nad rozlaną Ślęzą."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Prokop uznaje szturm za szaleństwo i po spaleniu przedmieść odchodzi, natomiast biskup i miasto wystawiają sto pięćdziesiąt konnych na wyprawę przeciw husytom (BB rozdz. 21, 24)."
+  - tome: III
+    panel: "Publiczna anatema w katedrze, pościg na ulicach i spiski wywiadów."
+    summary: "W styczniu 1429 roku biskup Konrad obkłada Reynevana anatemą w katedrze. W lutym wyklęty medyk wraca potajemnie do Ottona Beessa i z Allerdingsem szuka Jutty, lecz wpada w ręce straży miejskiej i biskupiego ochroniarza Kuczery von Hunta."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Reynevan zbiega, Rixa zabija szpiega Grajcarka w wielkanocnym tłumie na Ostrowie Tumskim, a później biskup mianuje Pomurnika jedynowładcą Wrocławia, na którego Reynevan dybie z trucizną (LP rozdz. 1)."
+
+whoYoullMeet:
+  - name: Konrad z Oleśnicy
+    character: bishop-konrad
+    role: "biskup wrocławski i namiestnik Śląska rządzący z Ostrowa Tumskiego"
+    tomes: [I, II, III]
+    ref: "N/BB/LP rozdz. 29, BB rozdz. 5, LP rozdz. 2, 23"
+  - name: Birkart von Grellenort (Pomurnik)
+    character: birkart-grellenort
+    role: "zaufany czarownik biskupa i skrytobójca operujący w mieście"
+    tomes: [I, II, III]
+    ref: "N/BB/LP rozdz. 14, 29, BB rozdz. 5, LP rozdz. 1"
+  - name: Grzegorz Hejncze
+    character: hejncze
+    role: "inkwizytor papieski u dominikanów św. Wojciecha i w ratuszu"
+    tomes: [I, II, III]
+    ref: "N/BB/LP rozdz. 14, BB rozdz. 5, 21, LP rozdz. 1, 10"
+  - name: Otto Beess
+    character: otto-beess
+    role: "prepozyt kapituły przyjmujący informatorów i ukrywający Reynevana"
+    tomes: [I, III]
+    ref: "N/LP rozdz. 8, LP rozdz. 1"
+  - name: Gwibert Bancz
+    character: gwibert-bancz
+    role: "młody sekretarz biskupa przekazujący tajne donosy na Szewskiej"
+    tomes: [I]
+    ref: "N rozdz. 14"
+  - name: Kuczera von Hunt
+    character: kuczera-von-hunt
+    role: "zbrojny ochroniarz biskupa tropiący Reynevana i heretyków"
+    tomes: [II, III]
+    ref: "BB/LP rozdz. 5, LP rozdz. 2"
+  - name: Reynevan z Bielawy
+    character: reynevan
+    role: "wyklęty medyk szukający Jutty w mieście i uciekający przed pościgiem"
+    tomes: [III]
+    ref: "LP rozdz. 1"
+  - name: Ojciec Felicjan Gwisdek
+    character: felicjan
+    role: "altarysta dwóch wrocławskich świątyń donoszący Pomurnikowi"
+    tomes: [III]
+    ref: "LP rozdz. 1"
+  - name: Kundrie
+    character: kundrie
+    role: "neufra żyjąca we Wrocławiu od najazdu tatarskiego i doradczyni Pomurnika"
+    tomes: [III]
+    ref: "LP rozdz. 7"
+  - name: Grajcarek i Rixa Cartafila de Fonseca
+    character: grajcarek-i-rixa-cartafila-de-fonseca
+    role: "szpieg i agentka ścierający się w wielkanocnym tłumie"
+    tomes: [III]
+    ref: "LP rozdz. 1"
+
+events:
+  - date: "18 lipca 1418"
+    text: "Buntownicy na Nowym Mieście zabijają burmistrza Freibergera i rajców"
+    ref: "N/BB rozdz. 29, BB rozdz. 5, 24"
+  - date: "Lato 1425"
+    text: "Bancz zdaje relację Beessowi na Szewskiej i ginie w zaułku"
+    ref: "N rozdz. 14"
+  - date: "Jesień 1425"
+    text: "Pomurnik spotyka szpitalnika u św. Macieja i Hejnczego w ratuszu"
+    ref: "N rozdz. 14"
+  - date: "Wiosna 1428"
+    text: ""
+    ref: "BB rozdz. 21"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Biskup Konrad pali ośmiu skazańców za kościołem św. Wojciecha"
+  - date: "Maj 1428"
+    text: ""
+    ref: "BB rozdz. 21"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Tabor podchodzi nad Ślęzę i pali Żerniki oraz Muchobór"
+  - date: "Styczeń–luty 1429"
+    text: ""
+    ref: "LP rozdz. 1"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Biskup rzuca anatemę; Reynevan wraca, wpada i ucieka"
+  - date: "Wielkanoc 1429"
+    text: ""
+    ref: "LP rozdz. 1, 10"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Rixa zabija Grajcarka w procesji na Ostrowie Tumskim"
+  - date: "1434–1437"
+    text: ""
+    ref: "LP rozdz. 1"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Grellenort rządzi miastem; po wojnie Parsifal i Ofka jadą przez Wrocław"
+
+history:
+  circa: "Około 1425 roku Wrocław był najbogatszym miastem Śląska w Koronie Czeskiej, rozłożonym nad Odrą, Oławą i wyspami (kościelnym Ostrowem Tumskim, Piaskiem, Wyspą Słodową), otoczonym podwójnym pierścieniem murów (1299–1351) z fosą, z gotyckim ratuszem na Rynku, farami św. Elżbiety i Marii Magdaleny, kościołami św. Macieja i św. Wojciecha oraz ukończoną około 1416 roku katedrą na Ostrowiu."
+  anachronisms:
+    - "Późnogotyckiej rozbudowy południowego traktu Ratusza (ok. 1470–1504), renesansowego hełmu wieży (1558–1559) i zegara astronomicznego (1580)."
+    - "Barokowego gmachu głównego Uniwersytetu Wrocławskiego na miejscu zamku cesarskiego (1728–1739)."
+    - "Barokowego Pałacu Królewskiego (powstałego od ok. 1705–1717 i rozbudowanego w latach 1751–1796)."
+    - "Rozbiórki średniowiecznych murów i bram (1807–1838) oraz Hali Stulecia i Mostu Grunwaldzkiego (1913)."
+  timeline:
+    - year: "985 i 1000"
+      text: "Gród Mieszka I na Ostrowie Tumskim; Bolesław Chrobry i Otton III ustanawiają biskupstwo wrocławskie (1000)"
+    - year: "1241–1274"
+      text: "Spalenie przed najazdem mongolskim (1241), lokacja na prawie niemieckim (1242), rada miejska (1262), prawo mili i składu"
+    - year: "1335–1348"
+      text: "Po śmierci Henryka VI Dobrego księstwo przejmują Luksemburgowie (1335); Karol IV włącza Śląsk do Korony Czeskiej (1348)"
+    - year: "1418–1420"
+      text: "Sedycja wrocławska (18 VII 1418) i odwet Zygmunta Luksemburskiego (stracenie 27 buntowników i Jana Krásy)"
+    - year: "1428–1475"
+      text: "Husyci pod murami (1428), rządy Macieja Korwina (1468–1490) i pierwsze polskie druki w Drukarni Świętokrzyskiej (1475)"
+    - year: "1523–1741"
+      text: "Reformacja (1523), Habsburgowie (od 1526), Akademia Leopoldyńska (1702) i przejęcie miasta przez Prusy"
+    - year: "1807–1945"
+      text: "Rozbiórka murów (1807–1838), Hala Stulecia (1913), oblężenie *Festung Breslau* (1945) i odbudowa"
+  today: "Stolica województwa dolnośląskiego z odbudowanym Starym Miastem, Ratuszem, Ostrowem Tumskim i Halą Stulecia (UNESCO)."
+  sources:
+    - name: "Historia Wrocławia (Wikipedia pl)"
+      url: "https://pl.wikipedia.org/wiki/Historia_Wroc%C5%82awia"
+      note: "wtórne (dzieje miasta od 985 do 1945 r., sedycja 1418, wojny husyckie)"
+    - name: "Ratusz we Wrocławiu (Wikipedia pl)"
+      url: "https://pl.wikipedia.org/wiki/Ratusz_we_Wroc%C5%82awiu"
+      note: "wtórne (fazy budowy ratusza XIII–XVI w., hełm 1559, zegar 1580)"
+    - name: "Mury miejskie we Wrocławiu (Wikipedia pl)"
+      url: "https://pl.wikipedia.org/wiki/Mury_miejskie_we_Wroc%C5%82awiu"
+      note: "wtórne (mury z lat 1299–1351, Nowe Miasto w XV w., rozbiórka 1807–1838)"
+    - name: "Ostrów Tumski (Wrocław) — Wikipedia pl"
+      url: "https://pl.wikipedia.org/wiki/Ostr%C3%B3w_Tumski_(Wroc%C5%82aw)"
+      note: "wtórne (jurysdykcja kościelna od 1315 r., mosty i zamek)"
+    - name: "Gmach główny Uniwersytetu Wrocławskiego (Wikipedia pl)"
+      url: "https://pl.wikipedia.org/wiki/Gmach_g%C5%82%C3%B3wny_Uniwersytetu_Wroc%C5%82awskiego"
+      note: "wtórne (budowa barokowa 1728–1739)"
+
+booksVsHistory: |
+  Sapkowski wiernie odtwarza topografię średniowiecznego Wrocławia (Ostrów Tumski, Piasek, Wyspę Słodową, Szewską, Młyńską, kościoły i Bramę Świdnicką), spory rady miejskiej z biskupem Konradem IV Starszym, jego urząd namiestnika od 1422 roku oraz sedycję z 18 lipca 1418 roku (choć w powieści nieco przesuwa liczbę straconych ławników i przyczyny buntu). Historyczne jest też spalenie przedmieść przez husytów w maju 1428 roku bez szturmu na miasto. Literacką fikcją pozostają natomiast dzieje Pomurnika jako *Oberlandeshauptmanna*, Kundrie i akcje Reynevana.
+
+whatSapkowskiDoes: |
+  Wrocław jest w trylogii antytezą husyckiej Pragi: miastem o potężnych murach i trzydziestu pięciu świątyniach, które z zewnątrz wygląda jak „oaza w pustyni wojennej destrukcji”, lecz wewnątrz dusi się od tłoku, strachu i powszechnego donosicielstwa. Sapkowski zderza w nim majestat katedry z brutalną grą o władzę — od rywalizacji ratusza z Ostrowem Tumskim po cyniczne rządy Pomurnika, któremu przerażony tłum rzuca pod nogi kwiaty.

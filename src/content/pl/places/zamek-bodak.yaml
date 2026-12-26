@@ -1,0 +1,162 @@
+banner:
+  overline: "Śląsk · Góry Złotostockie · 1425"
+  name: Zamek Bodak
+  otherNames:
+    - Bodak
+    - zamczysko Bodak
+  role: Górskie gniazdo raubritterów Krossigów w Górach Złotostockich.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: mentioned
+  label: Miejsce wymyślone
+  media:
+    key: places/zamek-bodak/hero
+    alt: "Zębaty zamek Bodak na skale z czatownią, krenelażem i wysoką wieżą nad mglistą przepaścią Czeluść o zapadającym zmierzchu"
+    caption: "Tom I, rozdz. 24 — Zamek Bodak góruje nad spowitą mgłą przepaścią Czeluść."
+
+summary:
+  type: Fikcyjna górska warownia raubritterów w Górach Złotostockich.
+  region: Pogranicze śląsko-kłodzkie, Góry Złotostockie (okolice Reichensteinu).
+  ruler: "Formoza von Pannewitz (wdowa po Ottonie von Krossig) (obraz z książki)."
+  tomes: "I (rozdz. 24–26, 29 — na scenie i wspomniane), II (rozdz. 14 — wspomniane), III (rozdz. 3 — wspomniane)."
+  firstAppearance: "Tom I, rozdz. 24"
+  coordinates:
+    lat: 50.450
+    lon: 16.850
+  atlas: "zamek · Fikcyjna warownia raubritterów Krossigów nad przepaścią Czeluść w Górach Złotostockich."
+
+whereLies:
+  heading: "Warownia raubritterów nad przepaścią Gór Złotostockich"
+  profile: |
+    Zamek Bodak to fikcyjna, trudno dostępna warownia wzniesiona w Górach Złotostockich, na północno-zachodnim krańcu pasm Rychlebów i Jesionika, niedaleko Reichensteinu, Barda i Kłodzka. Bezpośredni szlak od strony śląskiej wiedzie przez skaliste jary ponad głęboką, spowitą mgłą przepaścią zwaną Czeluścią; od strony Kłodzka prowadzi druga, znacznie dłuższa droga okrężna.
+
+    Warownię wniosła w wianie Formoza z możnego śląskiego rodu Pannewitzów, wychodząc za Ottona von Krossig, i po śmierci męża pozostała jej dożywotnią panią — choć jej syn Buko nazywa zamek swym ojcowskim *patrimonium*, faktycznie jest to jej *matrimonium*. Na zamku mieszka z Bukiem, śląskim raubritterem, oraz z alchemikiem i czarodziejem Huonem von Sagarem, zbiegłym przed magdeburską Inkwizycją.
+
+    W pierwszym tomie trylogii zamek stanowi główny przystanek przymusowej podróży Reynevana z kompanią Buka von Krossig, a w trzecim powraca jedynie we wspomnieniu bohatera.
+
+quote:
+  text: "Zobaczył zębaty, zwieńczony krenelażem mur. Bramę, nad nią czworokątną czatownię. I wznoszącą się nad tym wszystkim wieżę. – Zamek Bodak – wyjaśnił Hubercik. – Doma my są."
+  ref: "N rozdz. 24"
+
+road:
+  - tome: I
+    panel: "Przeprawa przez Czeluść i nocleg w siedzibie raubritterów Krossigów."
+    summary: "Buko von Krossig prowadzi po lodowym moście nad Czeluścią swą *comitivę*, porwaną Nikolettę, Reynevana, Szarleja i Samsona. Podczas uczty w zamkowym hallu Formoza strofuje syna, a Huon von Sagar przyjmuje Reynevana na szczycie wieży."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Po bójce w hali Reynevan uwalnia Nikolettę i ucieka z nią z wieży na posmarowanej maścią Huona latającej ławce (N rozdz. 24)."
+  - tome: II
+    panel: "Wspomnienie dawnej nauki Formozy o śląskich rodach."
+    summary: "Zamek powraca jedynie we wspomnieniu, gdy Reynevan przypomina sobie lekcję Formozy von Krossig o cechach kobiet ze śląskich rodów."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Widząc kobiety o cechach śląskich rodów, Reynevan przypomina sobie lekcję Formozy z zamku Bodak (BB rozdz. 14)."
+  - tome: III
+    panel: "Wspomnienia porwanej panny i dawnej zwady z Paszkiem."
+    summary: "Zamek pojawia się we wzmiankach, gdy Reynevan szuka zdrajcy i wspomina pannę porwaną niegdyś na Bodak."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Dawny towarzysz z comitivy Buka wypomina Reynevanowi zdradzieckie pchnięcie „na Bodaku” i kopniak od dziewki (LP rozdz. 3)."
+
+whoYoullMeet:
+  - name: Formoza von Pannewitz (von Krossig)
+    character: formoza-von-pannewitz-von-krossig
+    role: "dożywotnia pani zamku, strofuje syna przy stole"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: Buko von Krossig
+    character: buko
+    role: "syn Formozy, raubritter sprowadzający gości i brankę"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: Huon von Sagar
+    character: huon-von-sagar
+    role: "alchemik w wieży zamkowej i faworyt Formozy"
+    tomes: [I]
+    ref: "N rozdz. 24, 25"
+  - name: Reynevan
+    character: reynevan
+    role: "przybywa z *comitivą* Buka i rozmawia z Huonem w wieży"
+    tomes: [I, II, III]
+    ref: "N rozdz. 24, BB rozdz. 14, LP rozdz. 3"
+  - name: Nikoletta (Katarzyna von Biberstein)
+    character: katarzyna-biberstein
+    role: "uprowadzona panna przetrzymywana na zamku"
+    tomes: [I]
+    ref: "N rozdz. 24, 25"
+  - name: Szarlej
+    character: szarlej
+    role: "towarzysz Reynevana obecny na uczcie w hali"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: Samson Miodek
+    character: samson
+    role: "olbrzym towarzyszący Reynevanowi w zamku"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: Hubercik
+    character: hubercik
+    role: "giermek Buka von Krossig na zamku Bodak"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: Notker von Weyrach i Tassilo de Tresckow
+    character: notker-von-weyrach-i-tassilo-de-tresckow
+    role: "raubritterzy z *comitivy* Buka ucztujący w hali"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: Paszko Rymbaba, Kuno Wittram i Woldan z Osin
+    character: paszko-rymbaba-kuno-wittram-i-woldan-z-osin
+    role: "raubritterzy z *comitivy* Buka ucztujący na zamku"
+    tomes: [I]
+    ref: "N rozdz. 24"
+
+events:
+  - date: "Jesień 1425"
+    text: "*Comitiva* Buka przechodzi po lodowym moście Huona nad Czeluścią na zamek Bodak"
+    ref: "N rozdz. 24"
+  - date: "Jesień 1425"
+    text: "Formoza strofuje Buka podczas uczty w hallu za porwanie córki Jana Bibersteina"
+    ref: "N rozdz. 24"
+  - date: "Jesień 1425"
+    text: "Huon von Sagar przyjmuje Reynevana w wieży i zostawia na stole lotną maść"
+    ref: "N rozdz. 25"
+  - date: "Jesień 1425"
+    text: "Wybucha bójka w hali, w której Samson włącza się do walki, używając Hubercika"
+    ref: "N rozdz. 24"
+  - date: "Jesień 1425"
+    text: "Reynevan uwalnia Nikolettę i ulatuje z nią z wieży na posmarowanej maścią ławce"
+    ref: "N rozdz. 24, 25"
+  - date: "Listopad 1428"
+    text: ""
+    ref: "BB rozdz. 14"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan przypomina sobie lekcję Formozy o rodach śląskich na zamku Bodak"
+  - date: "1429"
+    text: ""
+    ref: "LP rozdz. 3"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan wspomina pannę porwaną na Bodak, a jego rozmówca wypomina mu cios „na Bodaku”"
+
+history:
+  circa: "Zamek Bodak to fikcyjna, trudno dostępna warownia wzniesiona w Górach Złotostockich."
+  anachronisms: []
+  timeline: []
+  today: "Zamek Bodak pozostaje fikcyjną górską warownią raubritterów Krossigów w Górach Złotostockich."
+  sources: []
+
+booksVsHistory: |
+  Zamek Bodak to fikcyjna, trudno dostępna warownia wzniesiona w Górach Złotostockich, na północno-zachodnim krańcu pasm Rychlebów i Jesionika, niedaleko Reichensteinu, Barda i Kłodzka.
+
+whatSapkowskiDoes: |
+  Zamek Bodak to w *Narrenturm* odwrócony, groteskowy obraz rycerskiej warowni. Zamiast dwornego zamku z romansów stoi tu ponura siedziba poturbowanych rabusiów, w której pięćdziesięcioletnia matrona stroi się jak podlotek, a słynny czarodziej pędzi afrodyzjaki w zamian za dach nad głową. Gdy w hali dochodzi do zdrady, baśniowy ratunek przychodzi nie przez rycerski pojedynek, lecz przez lot na zaczarowanej ławce w głąb nocnego nieba nad Śląskiem.

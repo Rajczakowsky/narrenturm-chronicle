@@ -1,0 +1,203 @@
+banner:
+  overline: "Dolny Śląsk · 1425–1428"
+  name: Ziębice
+  role: Stolica księstwa piastowskiego i arena turniejów oraz dworskich intryg.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: Miejsce rzeczywiste
+  media:
+    key: places/ziebice/hero
+    alt: "Ziębice 8 września 1425, ufortyfikowane miasto i zamek nad rzeką Oławą, z turniejowymi szrankami, namiotami i trybunami na podmiejskim błoniu"
+    caption: "Tom I, rozdz. 19 — imponujące mury i wieże Ziębic wyłaniają się zza porośniętego lasem pagórka."
+
+summary:
+  type: Stolica księstwa piastowskiego, miasto warowne z zamkiem i klasztorem
+  region: Dolny Śląsk, nad rzeką Oławą
+  ruler: "Książę Jan Ziębicki (do XII 1428), potem Puta z Častolovic (historycznie od 1429)"
+  tomes: "I (rozdz. 8, 19, 20 — na scenie), II (rozdz. 5, 12, 16, 18, 21, 25 — na scenie), III (rozdz. 12, 16 — wspomniane)"
+  firstAppearance: "Tom I, rozdz. 8"
+  coordinates:
+    lat: 50.6003
+    lon: 17.0411
+  atlas: "miasto · Piastowska stolica na południe od Wrocławia, miejsce turnieju i późniejszych prześladowań."
+
+whereLies:
+  heading: "Książęca stolica nad Oławą — Turnieje i cień lochu"
+  profile: |
+    Ziębice to warowne miasto na Dolnym Śląsku, położone nad górną Oławą na południe od Henrykowa i Wrocławia. Liczy około pięciu tysięcy mieszkańców i stanowi ośrodek niewielkiego, mało dochodowego księstwa, którym rządzi rozmiłowany w zbytkach, zadłużony u Żydów książę Jan Ziębicki, członek Towarzystwa Obroży (Rudenband). Po śmierci bogatej żony, Elżbiety Melsztyńskiej, władca jeszcze chętniej urządza wystawne turnieje, uczty i polowania, ściągające rycerstwo ze Śląska, Czech oraz sąsiednich Moraw.
+
+    Otoczone murami, wieżami i bramami miasto skupia życie dworskie na zamku, w klasztorze klarysek oraz wokół ratusza, a za obwarowaniami, przy Furcie Tkackiej, działa przytułek Serca Jezusowego. Dla fabuły trylogii Ziębice są ważnym przystankiem w pierwszym tomie oraz punktem zwrotnym w losach Reynevana, który musi stąd uciekać. W kolejnych tomach miasto powraca jako tło dworskich porachunków, działań Inkwizycji oraz wojennych zmagań na Śląsku.
+
+quote:
+  text: "Byli już tak blisko Ziębic, że mogli w całiej okazałości podziwiać imponujące mury i wieże, wyłaniające się zza porośniętego lasem pagórka."
+  ref: "N rozdz. 19"
+
+road:
+  - tome: I
+    panel: "Miasto turnieju, w którym Reynevan próbuje wywieść ukochaną."
+    summary: "Reynevan z Szarlejem i Samsonem Miodkiem dociera pod Ziębice ósmego września 1425 roku, w święto Narodzin Marii Panny, gdy na błoniu trwa huczny turniej księcia Jana. Młodzieniec liczy, że w tłumie zdoła odbić Adelę von Sterczą, lecz wkrada się za książęce namioty wprost na swoich wrogów."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Zdemaskowany za namiotami Reynevan trafia na trzy doby do zamkowej wieży, po czym eskortowany Bramą Paczkowską rusza ku Stolzowi (N rozdz. 20)."
+  - tome: II
+    panel: "Przytułek pod murami i widmo mrocznych porachunków książęcych."
+    summary: "Dwa lata później do przytułku Serca Jezusowego za Furtą Tkacką przybywają żelaznooki dominikanin oraz Tybald Raabe, szukający dawnej znajomej Reynevana. W tym samym czasie miasto staje się widownią dworskich spisków, oskarżeń o czary oraz husyckiego nacisku na księstwo."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Elencza ucieka z przytułku przed zasadzką, Adela ginie w ratuszowej ciemnicy, a książę Jan ginie pod Starym Wielisławiem (BB rozdz. 5, 12, 16, 25)."
+  - tome: III
+    panel: "Dawna siedziba księcia Jana wspominana w wojennej zawierusze."
+    summary: "Wraca we wspomnieniach grudniowych rozkazów oraz poszukiwań na Śląsku."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Książę Jan zastraszał w tutejszej sali rycerskiej Juttę de Apolda (LP rozdz. 12, 16)."
+
+whoYoullMeet:
+  - name: "Jan Ziębicki"
+    character: jan-ziebicki
+    role: "Gospodarz turnieju rycerskiego, książę panujący na zamku"
+    tomes: [I, II]
+    ref: "N rozdz. 19, 20"
+  - name: Eufemia
+    character: eufemia
+    role: "Starsza siostra księcia, wstrzymuje samosąd nad Reynevanem"
+    tomes: [I]
+    ref: "N rozdz. 19"
+  - name: "Adela von Stercza"
+    character: adela-von-stercza
+    role: "Kochanka księcia Jana i Królowa Urody turnieju"
+    tomes: [I, II]
+    ref: "N rozdz. 19"
+  - name: "Reinmar z Bielawy (Reynevan)"
+    character: reinmar-z-bielawy-reynevan
+    role: "Zakrada się na turniej, później pali okoliczne sioła"
+    tomes: [I, II]
+    ref: "N/BB rozdz. 19, BB rozdz. 21"
+  - name: "Szarlej i Samson Miodek"
+    character: szarlej-i-samson-miodek
+    role: "Towarzyszą Reynevanowi w podróży na ziębicki turniej"
+    tomes: [I]
+    ref: "N rozdz. 19"
+  - name: "Marszałek Borschnitz"
+    character: marszalek-borschnitz
+    role: "Pilnuje uwięzionego Reynevana w zamkowej wieży"
+    tomes: [I]
+    ref: "N rozdz. 19"
+  - name: "Henryk Hackeborn"
+    character: henryk-hackeborn
+    role: "Eskortuje związanego Reynevana Bramą Paczkowską ku Stolzowi"
+    tomes: [I]
+    ref: "N rozdz. 20"
+  - name: "Elencza von Stietencron"
+    character: elencza-von-stietencron
+    role: "Opiekunka chorych w przytułku Serca Jezusowego"
+    tomes: [II]
+    ref: "BB rozdz. 5"
+  - name: "Żelaznooki dominikanin i Tybald Raabe"
+    character: zelaznooki-dominikanin-i-tybald-raabe
+    role: "Odwiedzają Elenczę w przytułku za Furtą Tkacką"
+    tomes: [II]
+    ref: "BB rozdz. 5"
+  - name: "Mikołaj Kappitz"
+    character: mikolaj-kappitz
+    role: "Opat kamieniecki prowadzący sprawę o czary Adeli"
+    tomes: [II]
+    ref: "BB rozdz. 12"
+
+events:
+  - date: "Przed 8 IX 1425"
+    text: "Adela ucieka do Ziębic pod opiekę księcia"
+    ref: "N rozdz. 19"
+  - date: "8 IX 1425"
+    text: "Reynevan, Szarlej i Samson przybywają na turniej"
+    ref: "N rozdz. 19"
+  - date: "8–12 IX 1425"
+    text: "Reynevan siedzi w wieży, potem jedzie na Stolz"
+    ref: "N rozdz. 19, 20"
+  - date: "Między 1425 a 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 12"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Adela ginie w ratuszowej ciemnicy"
+  - date: "6 I 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 16"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Zamach sztyletem na księcia Jana pod kościołem"
+  - date: "Jesień 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 5"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Dominikanin i Raabe odwiedzają Elenczę za Furtą Tkacką"
+  - date: "XII 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 18, 21, 25"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Taboryci żądają wypalnego; Jan ginie pod Wielisławiem"
+  - date: "Po XII 1428"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "LP rozdz. 1, 12, 16"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Bożyczko wspomina rozkaz, Jutta salę rycerską"
+
+history:
+  circa: |
+    Około 1425: Warowne miasto książęce nad Oławą otaczał kamienny pierścień murów obronnych z bramami, w tym Bramą Paczkowską z 1324 roku, a nad zabudową górował zamek książęcy wzniesiony pod koniec XIII wieku przez Bolka I Surowego, średniowieczny ratusz, klasztor krzyżowców z czerwoną gwiazdą oraz wczesnogotycki kościół św. Jerzego z nową kaplicą Mariacką księcia Jana.
+  anachronisms:
+    - "Późnogotyckie prezbiterium i wolno stojąca kamienna dzwonnica kościoła św. Jerzego (1477–1504 oraz 2. poł. XV w.)."
+    - "Renesansowy ratusz z ośmioboczną wieżą (1561) i obecny gmach eklektyczny (1887–1890)."
+    - "Barokowy kościół św. Piotra i Pawła (1726–1730)."
+    - "Linia kolejowa (1872–1873)."
+  timeline:
+    - year: "1234"
+      text: "Pierwsza wzmianka osady jako Sambice; po najeździe mongolskim w 1241 r. lokowana na prawie niemieckim przez Henryka III Białego ok. 1243–1250 r."
+    - year: "1265–1275"
+      text: "Wzniesienie wczesnogotyckiego kościoła św. Jerzego oraz założenie klasztoru krzyżowców z czerwoną gwiazdą ok. 1270 r."
+    - year: "1322–1336"
+      text: "Ziębice stają się stolicą samodzielnego księstwa ziębickiego, a w 1336 r. Bolko II składa hołd lenny królowi Czech"
+    - year: "1410–1428"
+      text: "Rządy księcia Jana Ziębickiego, fundatora kaplicy Mariackiej (1420–1423), poległego 27 grudnia 1428 r. pod Starym Wielisławiem"
+    - year: "1429–1454"
+      text: "Księstwo jako lenno króla Zygmunta obejmuje Puta III z Častolovic (1429–1435), następnie Eufemia ziębicka i Wilhelm opawski"
+    - year: "1454–1742"
+      text: "Panowanie Podiebradów (1454–1647), rozbiórka zamku w 1488 r., rządy Habsburgów (od 1526) i Auerspergów (1654–1791)"
+    - year: "1742–1945"
+      text: "Przejście pod panowanie Prus (1742), doprowadzenie kolei (1872–1873), powrót do Polski w 1945 r."
+  today: "Miasto w powiecie ząbkowickim z zachowanymi murami, Bramą Paczkowską, bazyliką św. Jerzego (Pomnik Historii od 2024 r.) i XIX-wiecznym ratuszem."
+  sources:
+    - name: "Wikipedia (pl) — Ziębice"
+      url: "https://pl.wikipedia.org/wiki/Zi%C4%99bice"
+      note: "źródło wtórne"
+    - name: "Wikipedia (pl) — Bazylika św. Jerzego Męczennika i Sanktuarium Męki Pańskiej w Ziębicach"
+      url: "https://pl.wikipedia.org/wiki/Bazylika_%C5%9Bw._Jerzego_M%C4%99czennika_i_Sanktuarium_M%C4%99ki_Pa%C5%84skiej_w_Zi%C4%99bicach"
+      note: "źródło wtórne"
+    - name: "Wikipedia (pl) — Ratusz w Ziębicach"
+      url: "https://pl.wikipedia.org/wiki/Ratusz_w_Zi%C4%99bicach"
+      note: "źródło wtórne"
+    - name: "Urząd Miasta i Gminy Ziębice"
+      url: "https://www.ziebice.pl/asp/pl_start.asp?typ=14&sub=377&subsub=135&menu=51&strona=1"
+      note: "źródło wtórne"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje sylwetkę księcia Jana Ziębickiego, jego przynależność do Towarzystwa Obroży (Rudenband), zadłużenie, małżeństwo ze starszą wdową Elżbietą Melsztyńską, obecność siostry Eufemii (wdowy po Fryderyku IV z Oettingen) oraz śmierć księcia 27 grudnia 1428 roku pod Starym Wielisławiem. Zgadza się także topografia miasta: mury obronne, Brama Paczkowska, ratusz oraz zamek książęcy. Natomiast postacie Adeli, Reynevana i Elenczy, a także przytułek Serca Jezusowego przy Furcie Tkackiej i zamach z 1428 roku są fikcją literacką.
+
+whatSapkowskiDoes: |
+  Ziębice są w trylogii miejscem bolesnego zderzenia młodzieńczych złudzeń Reynevana z bezwzględną rzeczywistością dworską. Bohater przybywa tu jak błędny rycerz, przekonany o sile swej miłości i uroku rycerskiego turnieju, a wyjeżdża zdradzony, pobity i wyśmiany, by wkrótce odkryć, jak okrutnie książęcy dwór obchodzi się nawet z dawną faworytą. W ten sposób miasto wyznacza granicę między rycerską fantazją z początku powieści a brutalnym światem polityki, inkwizycji i wojny.

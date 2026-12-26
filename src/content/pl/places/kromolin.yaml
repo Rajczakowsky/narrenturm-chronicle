@@ -1,0 +1,153 @@
+banner:
+  overline: "Śląsk · Okolice Srebrnej Góry · 1425–1427"
+  name: Kromolin
+  otherNames:
+    - "raubritterska osada Kromolin"
+    - "siodło Kromolin"
+  role: "Ufortyfikowana osada wyspowa raubritterów i miejsce ich tingu."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: mentioned
+  label: Miejsce wymyślone
+  media:
+    key: places/kromolin/hero
+    alt: "Kromolin o zmierzchu 1425, wyspowa osada przy zamulonej odnodze rzeki Jadkowej, most z łańcuchem i poświata pochodni na majdanie"
+    caption: "Tom I, rozdz. 17 — „Raubritterska osada Kromolin była ulokowana korzystnie — leżała na wyspie.”"
+
+summary:
+  type: "Ufortyfikowana osada wyspowa śląskich raubritterów."
+  region: "Śląsk, okolice Srebrnej Góry i Stoszowic, przy Ścieżce Czeskiej."
+  ruler: "Starszyzna raubritterów, m.in. Markwart von Stolberg (obraz z książki)."
+  tomes: "I (rozdz. 16–18, 21 — na scenie), II (rozdz. 5 — wspomniane)."
+  firstAppearance: "Tom I, rozdz. 16"
+  coordinates:
+    lat: 50.5833
+    lon: 16.65
+  atlas: "zamek · Ufortyfikowane gniazdo śląskich raubritterów na wyspie rzeki Jadkowej przy Ścieżce Czeskiej."
+
+whereLies:
+  heading: "Wyspowa osada raubritterów nad rzeką Jadkową"
+  profile: |
+    Kromolin to ufortyfikowana osada śląskich raubritterów położona w pobliżu Srebrnej Góry i Stoszowic, przy Ścieżce Czeskiej wiodącej z Czech przez Przełęcz Srebrną do Frankensteinu i na trakt wrocławski. Osada leży na wyspie utworzonej przez szeroką, zamuloną odnogę rzeki Jadkowej, będącą w istocie młynówką. Przystępu broni skryty wśród wierzb i wiklin drewniany most z grubym łańcuchem, zapory z kozłów i kobylic, zasieki, zaostrzone pale oraz czatownia nad olszynką.
+
+    Za umocnieniami ciągnie się majdan, wokół którego stoją kryte darnią klecie i szopy, kuźnia, rzeźnia w stodole, sernik na słupach, ufortyfikowany młyn oraz obszerna karczma z oświetlonym podsieniem. To bezpieczne siodło śląskich rycerzy-rozbójników, w którym mogą swobodnie hulać i obradować mimo ścigających ich pogoni.
+
+    W pierwszym tomie trylogii Kromolin jest miejscem wielkiego zjazdu zwanego tingiem, a w drugim powraca już tylko w relacjach o dawnych wydarzeniach z września 1425 roku.
+
+quote:
+  text: "Z punktu widzenia strategii i obronności, raubritterska osada Kromolin była ulokowana korzystnie - leżała na wyspie, utworzonej przez szeroką i zamuloną odnogę rzeki Jadkowej."
+  ref: "N rozdz. 17"
+
+road:
+  - tome: I
+    panel: "Schronienie u raubritterów, narada o krucjacie i niespodziewani goście."
+    summary: "Uciekający Szarlej, Reynevan i Samson przybywają z Notkerem von Weyrachem do Kromolina. Reynevan zszywa ucho Schoenfelda i słucha obrad o krucjacie, gdy do osady wjeżdżają Sterczowie, a po nich Hayn von Czirne."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Sterczowie uciekają przed Czirnem, który w pojedynku na samopały zabija Ekharda von Sulza; Reynevan rusza za Czirnem, licząc na sojusz, lecz na trakcie poza osadą zostaje przezeń pojmany dla Inkwizycji (N rozdz. 17)."
+  - tome: II
+    panel: "Wspomnienia dawnego zjazdu raubritterów i wydarzeń z września 1425 roku."
+    summary: "Dwa lata później Kromolin powraca w rozmowach z Vlkiem."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Tybald Raabe i Fryczko von Nostitz wspominają tamtejszy zjazd oraz późniejsze pojmanie Reynevana na trakcie (BB rozdz. 5)."
+
+whoYoullMeet:
+  - name: "Reynevan z Bielawy"
+    character: reynevan-z-bielawy
+    role: "przybywa z towarzyszami, leczy Schoenfelda i kryje się przed Sterczami"
+    tomes: [I]
+    ref: "N rozdz. 17"
+  - name: Szarlej
+    character: szarlej
+    role: "szuka schronienia w osadzie i obserwuje zjazd raubritterów"
+    tomes: [I]
+    ref: "N rozdz. 17"
+  - name: "Samson Miodek"
+    character: samson-miodek
+    role: "towarzyszy Reynevanowi i słucha narady w karczmie"
+    tomes: [I]
+    ref: "N rozdz. 17"
+  - name: "Notker von Weyrach"
+    character: notker-von-weyrach
+    role: "wprowadza zbiegów do osady i bierze udział w tingu"
+    tomes: [I]
+    ref: "N rozdz. 17"
+  - name: "Markwart von Stolberg"
+    character: markwart-von-stolberg
+    role: "starszy raubritter przewodniczący kromolińskiemu tingowi"
+    tomes: [I]
+    ref: "N rozdz. 17"
+  - name: "Traugott von Barnhelm i pater Hiacynt"
+    character: traugott-von-barnhelm-i-pater-hiacynt
+    role: "ogłaszają w karczmie krucjatę przeciw husytom"
+    tomes: [I]
+    ref: "N rozdz. 17"
+  - name: "Ekhard von Sulz"
+    character: ekhard-von-sulz
+    role: "domaga się krucjaty i wyzywa Czirnego na samopały"
+    tomes: [I]
+    ref: "N rozdz. 17, 18"
+  - name: "Błażej Poraj Jakubowski i Tybald Raabe"
+    character: blazej-poraj-jakubowski-i-tybald-raabe
+    role: "polski rycerz oraz goliard czytający Cztery Artykuły Praskie"
+    tomes: [I]
+    ref: "N rozdz. 17, 21"
+  - name: "Bracia Sterczowie"
+    character: bracia-sterczowie
+    role: "Wolfher, Morold i Wittich szukają w osadzie Reynevana"
+    tomes: [I]
+    ref: "N rozdz. 17, 18"
+  - name: "Hayn von Czirne"
+    character: hayn-von-czirne
+    role: "pan na Nimmersatt przybywający z Nostitzem i Gaetanim"
+    tomes: [I]
+    ref: "N rozdz. 18"
+
+events:
+  - date: "Wrzesień 1425"
+    text: "Notker von Weyrach przywozi Reynevana, Szarleja i Samsona na wyspę Kromolin."
+    ref: "N rozdz. 17"
+  - date: "Wrzesień 1425"
+    text: "Reynevan zszywa rozrąbany policzek i ucho Johna von Schoenfelda po zwadzie z Glaubitzem."
+    ref: "N rozdz. 17"
+  - date: "Wrzesień 1425"
+    text: "Markwart von Stolberg otwiera ting, na którym Barnhelm i pater Hiacynt wzywają do krucjaty."
+    ref: "N rozdz. 17"
+  - date: "Wrzesień 1425"
+    text: "Na znak Poraja Jakubowskiego goliard Tybald Raabe odczytuje Cztery Artykuły Praskie."
+    ref: "N rozdz. 17, 21"
+  - date: "Wrzesień 1425"
+    text: "Sterczowie szukają Reynevana, lecz uciekają przez bród na wieść o przybyciu Czirnego."
+    ref: "N rozdz. 17"
+  - date: "Wrzesień 1425"
+    text: "Hayn von Czirne grozi raubritterom za napady na Walonów oraz kupców Fuggerów."
+    ref: "N rozdz. 18"
+  - date: "Wrzesień 1425"
+    text: "Hayn von Czirne zabija Ekharda von Sulza w pojedynku na samopały i odjeżdża."
+    ref: "N rozdz. 18"
+  - date: "Wrzesień 1427"
+    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    ref: "BB rozdz. 5"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Tybald Raabe i Fryczko von Nostitz wspominają Vlkowi wydarzenia z Kromolina sprzed dwóch lat."
+
+history:
+  circa: |
+    Kromolin jest miejscem wymyślonym.
+  anachronisms: []
+  timeline: []
+  today: "Miejsce fikcyjne w świecie trylogii husyckiej."
+  sources: []
+
+booksVsHistory: |
+  Kromolin jest miejscem wymyślonym, przedstawionym jako ufortyfikowana osada śląskich raubritterów.
+
+whatSapkowskiDoes: |
+  Kromolin służy Sapkowskiemu jako krzywe zwierciadło śląskiego rycerstwa u progu wojen husyckich. Na błotnistej wyspie zbójnicy roztrząsają teologię, politykę i zyski z krucjaty z równą powagą co prałaci we Wrocławiu, a przy tym wyśmiewają świętoszkowate kazania patera Hiacynta. Gdy zaś w rycerski spór wkracza broń palna i bezwzględny pragmatyzm Hayna von Czirne, dawny świat turniejowych zasad ustępuje przed „nowoczesnością” i czystym interesem.

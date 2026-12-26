@@ -1,0 +1,165 @@
+banner:
+  overline: "Śląsk · Przedbramie Frankensteinu · 1425"
+  name: Narrenturm
+  otherNames:
+    - Wieża Błaznów
+  role: Szpitalna wieża obłąkanych i zastępcze więzienie Inkwizycji pod Frankensteinem.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+  label: Miejsce częściowo rzeczywiste
+  media:
+    key: places/narrenturm/hero
+    alt: "Kamienna wieża szpitalna przy ośnieżonym hospicjum św. Jerzego i młynie pod Frankensteinem w 1425 roku"
+    caption: "Tom I, rozdz. 27 — Wieża jest przy hospicjum świętego Jerzego, prowadzonego przez bożogrobców z Nysy."
+
+summary:
+  type: Szpitalna wieża obłąkanych i tymczasowy karcer Inkwizycji.
+  region: Śląsk, przedbramie Frankensteinu, przy Bramie Kłodzkiej.
+  ruler: "Zakon bożogrobców z Nysy; nadzór śledczy Świętego Oficjum (obraz z książki)."
+  tomes: "I (rozdz. 7, 10, 14, 25, 27–29 — na scenie i wspomniane), II (nie występuje), III (nie występuje)."
+  firstAppearance: "Tom I, rozdz. 7"
+  coordinates:
+    lat: 50.5852
+    lon: 16.8098
+  atlas: "klasztor · Szpitalna wieża obłąkanych przy hospicjum bożogrobców pod Frankensteinem, służąca Inkwizycji za tymczasowy karcer."
+
+whereLies:
+  heading: "Wieża obłąkanych przy hospicjum pod Frankensteinem"
+  profile: |
+    Narrenturm, zwany też Wieżą Błaznów, stoi tuż poza murami śląskiego Frankensteinu, przy moście na Budzówce i przed Bramą Kłodzką. Tworzy część kompleksu hospicjum i kościoła świętego Jerzego, prowadzonego przez kanoników regularnych, stróżów grobu jerozolimskiego z Nysy, obok szpitalnego młyna i bud farbiarzy.
+
+    Z zewnątrz wieża zamyka ślepy zaułek schodzących się murów hospicjum, a w jej wnętrzu kręcone drewniane schody wiodą z góry do sali z kamiennym klepiskiem, słomianymi barłogami, żelazną klatką i filarami oznaczonymi greckimi literami. Posiłek z kotła poprzedza tu chóralna modlitwa, a obok działa szpitalne medicinarium oraz budynek kuchni.
+
+    Ponieważ karcer miejscowych dominikanów jest w remoncie, a oba więzienia miejskie — w ratuszu i pod Krzywą Wieżą — są przepełnione, Święte Oficjum wykorzystuje Narrenturm jako zastępcze więzienie dla swoich aresztantów, co czyni zeń kluczową scenę finału pierwszego tomu.
+
+quote:
+  text: "Wieża jest przy hospicjum świętego Jerzego, prowadzonego przez bożogrobców z Nysy. Na zewnątrz murów miejskich, przy Bramie Kłodzkiej."
+  ref: "N rozdz. 27"
+
+road:
+  - tome: I
+    panel: "Zamknięcie w Wieży Błaznów, śledztwa Inkwizycji i dramatyczny finał."
+    summary: "Reynevan i Szarlej trafiają do Narrenturmu pod opiekę brata Trankwilusa, gdzie poznają astrologa Koppirniga i Urbana Horna. Gdy przybywa inkwizytor Grzegorz Hejncze, ruszają śledztwa, a zdesperowany Reynevan próbuje magicznej ewokacji."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Drzwi wysadza prochem czeski podjazd Sierotek pod wodzą Brazdy z Klinsztejna z Tybaldem Raabe i Samsonem; więźniowie uchodzą wśród płomieni, a brat Trankwilus i Tomasz Alfa giną (N rozdz. 28, 29)."
+
+whoYoullMeet:
+  - name: Reynevan z Bielawy
+    character: reynevan
+    role: "osadzony pod filarem Omega jako Korneliusz"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: Szarlej
+    character: szarlej
+    role: "uwięziony jako Cyprian, oswaja szczura Marcina"
+    tomes: [I]
+    ref: "N rozdz. 28"
+  - name: Brat Trankwilus
+    character: brat-trankwilus
+    role: "bożogrobiec, mistrz szpitalny i nadzorca wieży"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: Urban Horn
+    character: urban-horn
+    role: "szpieg husycki osadzony jako Mummolin"
+    tomes: [I]
+    ref: "N rozdz. 27, 29"
+  - name: Mikołaj Koppirnig
+    character: mikolaj-koppirnig
+    role: "wolny mularz z Frankensteinu i astronom amator"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: Tomasz Alfa
+    character: tomasz-alfa
+    role: "rzekomy wynalazca i zbiegły mnich spod filara Alfa"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: Circulos (Circulos Meos)
+    character: circulos-circulos-meos
+    role: "starzec kreślący kredą figury i znaki"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: Bonawentura i Institor
+    character: bonawentura-i-institor
+    role: "pisarz grodzki i kupiec parający się alchemią"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: Kameduła i Izajasz
+    character: kamedula-i-izajasz
+    role: "milczący duchowny oraz młody prorok z celi"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: Grzegorz Hejncze i brat Arnulf
+    character: grzegorz-hejncze-i-brat-arnulf
+    role: "inkwizytor i dominikanin prowadzący przesłuchania"
+    tomes: [I]
+    ref: "N rozdz. 28"
+
+events:
+  - date: "16 września 1425"
+    text: "Reynevan i Szarlej trafiają do Narrenturmu jako Korneliusz i Cyprian pod opiekę brata Trankwilusa"
+    ref: "N rozdz. 27"
+  - date: "16 października 1425"
+    text: "Zbrojni wrzucają do wieży poturbowanego Urbana Horna, ochrzczonego Mummolinem"
+    ref: "N rozdz. 27"
+  - date: "Po 21 października 1425"
+    text: "Koppirnig trafia z czyrakami do medicinarium; Szarlej oswaja szczura Marcina"
+    ref: "N rozdz. 28"
+  - date: "10 listopada 1425"
+    text: "Izajasz i Normalny wychodzą na wolność; wkrótce umierają Circulos oraz szczur Marcin"
+    ref: "N rozdz. 28"
+  - date: "Koniec listopada 1425"
+    text: "Grzegorz Hejncze i brat Arnulf rozpoczynają śledztwa, zabierając Koppirniga, Institora i Reynevana"
+    ref: "N rozdz. 28"
+  - date: "Koniec listopada 1425"
+    text: "Podczas nieudanego rytuału Reynevana czeski podjazd Sierotek wysadza drzwi prochem i uwalnia więźniów"
+    ref: "N rozdz. 28"
+
+history:
+  circa: "Około 1425: Przed Bramą Kłodzką poza murami Frankensteinu znajdował się ufundowany około 1319 roku przez wójta ząbkowickiego kompleks szpitala św. Jerzego, prowadzony przez bożogrobców z Nysy, obejmujący ukończony pod koniec XIV wieku mały kamienny kościół bez sklepień (z zachowanym do dziś prezbiterium), wzniesiony w 1418 roku murowany dom szpitalny dla ponad dwudziestu pensjonariuszy, zabudowania gospodarcze oraz młyny."
+  anachronisms:
+    - "Renesansowego zamku księcia Karola I Podiebrada (1524–1532) oraz renesansowego ratusza (1533–1534)."
+    - "Późniejszych budynków szpitalnych z 1824 r. i lat 1850–1852, wzniesionych po zburzeniu starszej zabudowy."
+    - "Zwieńczenia Krzywej Wieży po pożarze (1858–1860) oraz neogotyckiej elewacji kościoła św. Anny (1893–1896)."
+    - "Wiedeńskiego Narrenturmu (wzniesionego w latach 1783–1784 za cesarza Józefa II)."
+  timeline:
+    - year: "ok. 1319"
+      text: "Wójt ząbkowicki funduje przed Bramą Kłodzką szpital św. Jerzego dla bożogrobców z Nysy"
+    - year: "2. poł. XIV w. – 1418"
+      text: "Powstaje kamienny kościół św. Jerzego i w 1418 r. dom szpitalny dla ponad dwudziestu osób"
+    - year: "1428"
+      text: "Najazd husycki niszczy Ząbkowice, w tym kościół parafialny i klasztor dominikanów"
+    - year: "1540 i 1617"
+      text: "Rada miejska przejmuje szpital i probostwo (1540); w 1617 r. kościół otwarto jako ewangelicki"
+    - year: "1646"
+      text: "W wojnie trzydziestoletniej płoną kościół, szpital i młyny; ocalało gotyckie prezbiterium"
+    - year: "1783–1784"
+      text: "W Wiedniu za cesarza Józefa II powstaje pięciokondygnacyjna rotunda właściwego Narrenturmu"
+    - year: "1806–1931"
+      text: "Rozbiórka Bramy Kłodzkiej (1805–1823) i starego szpitala (1824), przebudowy oraz odkrycie fresków (1931)"
+  today: "Przy ul. Kłodzkiej 6 stoi dawny kościół św. Jerzego (od lat 60. XX w. cerkiew prawosławna) i budynek mieszkalny w dawnym szpitalu; wiedeński Narrenturm mieści zbiory NHM."
+  sources:
+    - name: "Gmina Ząbkowice Śląskie — Kościół św. Jerzego i dawny szpital bożogrobców"
+      url: "https://www.zabkowiceslaskie.pl/kosciol-pw-sw-jerzego-i-dawny-szpital-bozogrobcow"
+      note: "wtórne (fundacja 1319, budynek 1418, malowidła 1931, cerkiew prawosławna)"
+    - name: "NID Zabytek.pl — Kaplica pw. św. Jerzego, ob. cerkiew prawosławna"
+      url: "https://zabytek.pl/pl/obiekty/zabkowice-slaskie-kaplica-pw-sw-jerzego-ob-cerkiew-prawosla"
+      note: "wtórne (kaplica z poł. XIV w. i szpital przy ul. Kłodzkiej 6)"
+    - name: "Atlas Historyczny Miast Polskich — Ząbkowice"
+      url: "https://atlasmiast.umk.pl/pliki/zabkowice/AHMP_Zabkowice_intro.pdf"
+      note: "wtórne (bożogrobcy z Nysy, 1540, 1617, 1646, 1824)"
+    - name: "Wikipedia (de) — Narrenturm"
+      url: "https://de.wikipedia.org/wiki/Narrenturm"
+      note: "wtórne (wiedeński Narrenturm z lat 1783–1784)"
+    - name: "Naturhistorisches Museum Wien — Narrenturm"
+      url: "https://www.nhm.at/besuch/standorte/narrenturm"
+      note: "wtórne (zbiory patologiczno-anatomiczne w wiedeńskim Narrenturmie)"
+
+booksVsHistory: |
+  Sapkowski osadza tytułową Wieżę Błaznów w rzeczywistej topografii Ząbkowic Śląskich przed Bramą Kłodzką: historyczne są ufundowany około 1319 roku kompleks szpitala św. Jerzego (z murowanym domem z 1418 roku i młynami), opieka bożogrobców z Nysy oraz najazd husycki w 1428 roku. Fikcyjne są natomiast sama wieża Narrenturm jako zastępczy karcer Inkwizycji, filary z greckimi literami, galeria więźniów oraz rajd dwudziestu Sierotek z listopada 1425 roku.
+
+whatSapkowskiDoes: |
+  Narrenturm pełni w pierwszym tomie rolę przewrotnego zwierciadła świata „normalnego”: pod jednym dachem z ludźmi dotkniętymi obłędem Inkwizycja zamyka zbuntowanych mnichów, astronomów, alchemików i szpiegów. W zamkniętej sali przy skąpych porcjach kaszy i śledzi więźniowie toczą uczone spory o proroctwie Malachiasza, heliocentryzmie czy naturze zła, zanim tortury brata Arnulfa i wybuch husyckiego prochu brutalnie przypomną, że prawdziwe szaleństwo nadciąga z zewnątrz.

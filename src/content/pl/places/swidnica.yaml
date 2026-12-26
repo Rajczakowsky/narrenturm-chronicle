@@ -1,0 +1,219 @@
+banner:
+  overline: "Dolny Śląsk · Księstwo Świdnicko-Jaworskie · 1425–1429"
+  name: Świdnica
+  role: Bogate miasto rzemieślnicze, piwne i arena spotkań wywiadów.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: Miejsce rzeczywiste
+  media:
+    key: places/swidnica/hero
+    alt: "Gotycka Świdnica około 1425 roku: fara, ratusz z podcieniami i mury z Bramą Dolną, widziane od strony rynku"
+    caption: "Tom I, rozdz. 15 — Świdnickie dzwony kończą pracę gorącego dnia."
+
+summary:
+  type: Wielkie miasto królewskie z zamkiem, murami i farą.
+  region: Dolny Śląsk (księstwo świdnicko-jaworskie nad Bystrzycą).
+  ruler: "Starosta Albrecht von Kolditz z ramienia króla Zygmunta."
+  tomes: "I (rozdz. 6, 15, 16 na scenie), II (rozdz. 5, 13, 21, 24, 25 na scenie), III (rozdz. 1, 6 wspomniane)."
+  firstAppearance: "Tom I, rozdz. 6"
+  coordinates:
+    lat: 50.8411
+    lon: 16.4919
+  atlas: "miasto · Bogaty gród piwa marcowego, rzemiosła i tajnych spotkań w trylogii."
+
+whereLies:
+  heading: "Stolica piwa marcowego i tajnych spotkań wywiadów"
+  profile: |
+    Świdnica to jedno z najbogatszych miast Dolnego Śląska, historyczna stolica księstwa świdnicko-jaworskiego, otoczona silnymi murami z Bramą Dolną, Strzegomską i Łuczniczą. Nad gęstą zabudową — od ulicy Tkaczy, Bednarskiej i Kotlarskiej po Kraszewicką — górują fara świętych Stanisława i Wacława oraz cztery inne świątynie, a na rynku stoi ratusz z podcieniami warzywnymi. Miasto słynie z eksportowanego piwa marcowego i apteki „Pod Złotym Lindwurmem”, a w obrębie murów rezydują też inkwizytorzy u dominikanów i starosta Albrecht von Kolditz.
+
+    Dla młodego Reynevana z Bielawy, który praktykował w tutejszej aptece, Świdnica jest ważnym punktem zaopatrzenia i spotkań. W *Narrenturm* w pracowni ksylografa Justusa Schottela dochodzi tu do rozmowy o wynalazku druku. W *Bożych bojownikach* gród staje się areną konspiracyjnych kontaktów i przemarszów, a w *Lux perpetua* powraca w relacjach o twardej obronie przed husytami i dawnych procesach beginek.
+
+quote:
+  text: "Głęboko i dźwięcznie rozległ się dzwon kościoła farnego, jego wezwanie do modlitwy na Anioł Pański podjęły dzwonnice wszystkich pozostałych czterech świdnickich świątyń. Dzwony ostatecznie zakończyły dzień pracy - zamilkły wreszcie nawet pracowite i hałaśliwe warsztaty z ulicy Kotlarskiej."
+  ref: "N rozdz. 15"
+
+road:
+  - tome: I
+    panel: "Cztery dni w mieście i pokaz ruchomej czcionki u ksylografa."
+    summary: "Po ucieczce z Wrocławia Reynevan, Szarlej i Samson spędzają tu cztery dni, pijąc marcowe, gromadząc ekwipunek w pracowni Justusa Schottela i Szymona Ungera oraz poznając Jana Gutenberga z Moguncji."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Starosta Kolditz i inkwizycja ścigają czeskich emisariuszy (ośmiu spłonęło przed Dolną Bramą), lecz bohaterowie w przebraniach i na nowych koniach ruszają do Kromolina (N rozdz. 15)."
+  - tome: II
+    panel: "Tajne spotkania na Kotlarskiej i Łuczniczej oraz przejazd pod eskortą."
+    summary: "W październiku 1427 roku Reynevan spotyka przebranego Flutka na Kotlarskiej przy zaułku do synagogi; w listopadzie 1428 roku najpierw przejeżdża pod eskortą Liebenthala, a potem z Hornem rozmawia w szynku na Łuczniczej z Błażejem Jakubowskim."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Świdnica ocalała wiosną 1428 roku dzięki tajnemu układowi z husytami, w listopadzie świętuje zwycięstwo pod Kratzau, a w grudniu chorągiew podstarosty Stosza uchodzi spod Starego Wielisławia (BB rozdz. 25)."
+  - tome: III
+    panel: "Pięciodniowe oblężenie przez Sierotki Královca i mroczne echa z przeszłości."
+    summary: "Miasto powraca w rozmowach we Wrocławiu, na mapie Fuggerów oraz we wspomnieniach o dawnym świdnickim beginażu."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Świdnica odpiera pięciodniowe oblężenie Sierotek Královca do 2 lutego 1429 roku, a Horn wspomina spalenie matki w 1393 roku (LP rozdz. 1)."
+
+whoYoullMeet:
+  - name: Reynevan z Bielawy
+    character: reynevan
+    role: "praktykował „Pod Złotym Lindwurmem”, poznaje Gutenberga i spotyka agentów"
+    tomes: [I, II]
+    ref: "N/BB rozdz. 15, BB rozdz. 13"
+  - name: Szarlej
+    character: szarlej
+    role: "odwiedza piwnice piwne i spiera się z Gutenbergiem o druk"
+    tomes: [I]
+    ref: "N rozdz. 15"
+  - name: Samson Miodek
+    character: samson
+    role: "ostrzega przed zalewem kłamstw po wynalezieniu druku"
+    tomes: [I]
+    ref: "N rozdz. 15"
+  - name: Justus Schottel
+    character: justus-schottel
+    role: "świdnicki snycerz i ksylograf zaopatrujący Szarleja w konie"
+    tomes: [I]
+    ref: "N rozdz. 15"
+  - name: Szymon Unger
+    character: szymon-unger
+    role: "malarz w pracowni Schottela narzekający na rewizje Kolditza"
+    tomes: [I]
+    ref: "N rozdz. 15"
+  - name: Jan Gutenberg
+    character: jan-gutenberg
+    role: "bakałarz z Moguncji prezentujący ruchome czcionki w tłoczni"
+    tomes: [I]
+    ref: "N rozdz. 15"
+  - name: Bohuchval Neplach (Flutek)
+    character: flutek
+    role: "przebrany za goliarda wciąga Reynevana w służbę na Kotlarskiej"
+    tomes: [II]
+    ref: "BB rozdz. 13"
+  - name: Urban Horn
+    character: urban-horn
+    role: "przyjeżdża w listopadzie 1428 r. na rozmowy o broni"
+    tomes: [II]
+    ref: "BB rozdz. 24"
+  - name: Bisclavret
+    character: bisclavret
+    role: "przyjeżdża z Hornem i relacjonuje bitwę pod Kratzau"
+    tomes: [II]
+    ref: "BB rozdz. 13"
+  - name: Błażej Jakubowski
+    character: blazej-jakubowski
+    role: "polski raubritter dobijający targu w szynku na Łuczniczej"
+    tomes: [II]
+    ref: "BB rozdz. 24"
+
+events:
+  - date: "1393"
+    text: ""
+    ref: "LP rozdz. 6"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Kat Jorg Schmiede torturuje beginkę Małgorzatę Roth, matkę Urbana Horna"
+  - date: "Lato 1425"
+    text: "Reynevan, Szarlej i Samson oglądają pokaz czcionek Gutenberga u Schottela"
+    ref: "N rozdz. 15"
+  - date: "19 X 1427"
+    text: ""
+    ref: "BB rozdz. 13, 24"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Flutek wyznacza Reynevanowi zadania wywiadowcze na ulicy Kotlarskiej"
+  - date: "Wiosna 1428"
+    text: ""
+    ref: "BB rozdz. 21, 25"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Świdnica unika spustoszenia dzięki tajnemu układowi z husytami"
+  - date: "9 XI 1428"
+    text: ""
+    ref: "BB rozdz. 13"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Eskorta Liebenthala i Zielona Dama przeprowadzają Reynevana przez Świdnicę"
+  - date: "Po 11 XI 1428"
+    text: ""
+    ref: "BB rozdz. 13, 24"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Horn i Reynevan negocjują z Jakubowskim podczas fety po Kratzau"
+  - date: "Grudzień 1428"
+    text: ""
+    ref: "BB rozdz. 25"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Chorągiew podstarosty Hinka Stosza walczy pod Starym Wielisławiem i uchodzi z pola"
+  - date: "Styczeń–2 II 1429"
+    text: ""
+    ref: "LP rozdz. 1"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Miasto pod dowództwem Kolditza odpiera pięciodniowe oblężenie Sierotek Královca"
+
+history:
+  circa: "Około 1425 roku Świdnica była otoczonym od 1285 roku murami obronnymi z sześcioma bramami (m.in. Dolną, Strzegomską i Kraszowicką) królewskim miastem Korony Czeskiej o regularnej siatce ulic wokół rynku z gotyckim ratuszem (1329–1336), wznoszącą się w południowo-wschodnim narożu monumentalną gotycką farą św. Stanisława i Wacława (1330–1410), zamkiem książęcym oraz domem kupieckim."
+  anachronisms:
+    - "Podwyższenia wieży fary (1525) oraz renesansowego hełmu wieży kościelnej (1613) i barokizacji wnętrza (XVII/XVIII w.)."
+    - "Renesansowej (1548–1555) i barokowej (1717–1720) przebudowy ratusza po pożarze z 1528 r. oraz dzisiejszej wieży ratuszowej (zrekonstruowanej w latach 2010–2012 po katastrofie z 1967 r.)."
+    - "Drewnianego, barokowego Kościoła Pokoju pw. Świętej Trójcy poza murami miasta (1657)."
+    - "Pruskiej Twierdzy Świdnica z fortami i redutami (1747–1783, rozbieranej od 1867 r.) oraz kolei żelaznej (XIX w.)."
+  timeline:
+    - year: "1267–1285"
+      text: "Pierwsza wzmianka o osadzie miejskiej (1267), wójt (1274), prawo mili i początek budowy murów (1285)"
+    - year: "1290–1392"
+      text: "Stolica księstwa świdnicko-jaworskiego z zamkiem, ratuszem (1329–1336) i farą (1330–1410); potem w Koronie Czeskiej"
+    - year: "Wrzesień 1332"
+      text: "Inkwizytor Jan Schwenkenfeld wytacza w Świdnicy proces dwudziestu beginkom"
+    - year: "1429–1430"
+      text: "Husyci oblegają miasto; Czettritz zawiera rozejm, a odsiecz wrocławska bije oblegających (1 IX 1430)"
+    - year: "1525–1613"
+      text: "Pożar (1528), odbudowa ratusza (1548–1555) oraz podwyższenie i hełm wieży fary"
+    - year: "1657 i 1747–1783"
+      text: "Budowa Kościoła Pokoju (1657) i pruskiej twierdzy (1747–1783)"
+    - year: "1967–2012"
+      text: "Zawalenie się wieży ratuszowej (1967), wpis Kościoła Pokoju na listę UNESCO (2001) i katedra (2004)"
+  today: "Miasto powiatowe na Dolnym Śląsku ze słynnym Kościołem Pokoju (UNESCO), katedrą św. Stanisława i św. Wacława, ratuszem i fragmentami murów."
+  sources:
+    - name: "Historia Świdnicy (Wikipedia pl)"
+      url: "https://pl.wikipedia.org/wiki/Historia_%C5%9Awidnicy"
+      note: "wtórne (1267, 1285, księstwo 1290–1392, bramy miejskie)"
+    - name: "Ratusz w Świdnicy (Wikipedia pl)"
+      url: "https://pl.wikipedia.org/wiki/Ratusz_w_%C5%9Awidnicy"
+      note: "wtórne (gotycki ratusz 1329–1336, 1548–1555, 1717–1720, 1967–2012)"
+    - name: "Katedra św. Stanisława i św. Wacława (Zabytek.pl)"
+      url: "https://zabytek.pl/pl/obiekty/swidnica-katedra-sw-stanislawa-i-sw-waclawa"
+      note: "wtórne (fara 1330–1410, 1525, 1613, 2004)"
+    - name: "Wojny husyckie — Świdnicki Portal Historyczny"
+      url: "https://historia-swidnica.pl/wojny-husyckie/"
+      note: "wtórne (oblężenia 1429–1430 i bitwa 1 IX 1430)"
+    - name: "Historia Kościoła Pokoju"
+      url: "https://kosciolpokoju.pl/historia/"
+      note: "wtórne (budowa w 1657 r., UNESCO)"
+    - name: "Fortyfikacje obronne w Świdnicy (Wikipedia pl)"
+      url: "https://pl.wikipedia.org/wiki/Fortyfikacje_obronne_w_%C5%9Awidnicy"
+      note: "wtórne (Twierdza Świdnica 1747–1783, 1867)"
+    - name: "Beginki i begardzi (Wikipedia pl)"
+      url: "https://pl.wikipedia.org/wiki/Beginki_i_begardzi"
+      note: "wtórne (proces świdnickich beginek w 1332 r.)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje rangę Świdnicy jako zamożnego ośrodka rzemiosła i piwowarstwa pod rządami starosty Albrechta von Kolditza, realia dawnych procesów beginek oraz opór miasta wobec husytów w 1429 roku. Według opracowań w notatniku autor przesuwa jednak chronologię wynalazku Jana Gutenberga — technikę odlewu ruchomych czcionek upowszechnił on około 1450 roku, podczas gdy w powieści prezentuje ją w Świdnicy już w roku 1425. Fikcją literacką są też spotkania szpiegów na Kotlarskiej i Łuczniczej.
+
+whatSapkowskiDoes: |
+  Świdnica działa w trylogii jako zwierciadło mieszczańskiego pragmatyzmu i nowoczesności zderzonych z chaosem wojny. To tutaj w jednym tygodniu 1425 roku zbrojne patrole Kolditza i stosy przed Bramą Dolną sąsiadują z pracownią drzeworytnika i głośną dysputą o wolności słowa wokół czcionek Gutenberga. Później miasto nie ginie jak sąsiednie grody, lecz gra na przetrwanie układami, handlem bronią i twardą obroną.

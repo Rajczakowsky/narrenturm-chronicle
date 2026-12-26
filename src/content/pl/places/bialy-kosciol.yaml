@@ -1,0 +1,202 @@
+banner:
+  overline: "Śląsk · Księstwo Ziębickie · 1428"
+  name: Biały Kościół
+  otherNames:
+    - Alba Ecclesia
+  role: Wiejska prepozytura klarysek i utajniony ośrodek myśli kobiecej.
+  appearsIn:
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: Miejsce częściowo rzeczywiste
+  media:
+    key: places/bialy-kosciol/hero
+    alt: "Wiejski klasztor klarysek w Białym Kościele pośród zaśnieżonego leśnego krajobrazu, z otwartą drewnianą furtą i płonącym stosem ksiąg na dziedzińcu"
+    caption: "Tom II, rozdz. 24 — A te księgi i piśmidła na kupę! I spalić!"
+
+summary:
+  type: Wieś oraz wiejska prepozytura zakonu klarysek strzelińskich.
+  region: Śląsk, Księstwo Ziębickie
+  ruler: "Jan Ziębicki (obraz z książki); historycznie księstwo ziębickie i klaryski ze Strzelina."
+  tomes: "II (rozdz. 15, 16, 22–24, na scenie), III (rozdz. 1, 16, wspomniane)."
+  firstAppearance: "Tom II, rozdz. 15"
+  coordinates:
+    lat: 50.7297
+    lon: 17.0394
+  atlas: "klasztor · Wiejska prepozytura klarysek w lasach Księstwa Ziębickiego, w powieści tajny ośrodek mistyczny."
+
+whereLies:
+  heading: "Cichy klasztor klarysek. Utajony azyl wolnomyślicielek na Śląsku."
+  profile: |
+    Biały Kościół to położona w granicach Księstwa Ziębickiego wieś oraz niewielka prepozytura zakonu klarysek ze Strzelina. Swą nazwę osada zawdzięcza tynkowanemu na biało kościołowi (Alba Ecclesia), który w świecie powieści stoi już od przeszło stu pięćdziesięciu lat. Niegdyś wieś należała do panów z Byczenia, a po ich wymarciu książę Bolko I Świdnicki przekazał ją strzelińskim klaryskom i ufundował przy niej klasztorek.
+
+    Na co dzień za murami obowiązuje surowa reguła zakonna, ścisły post i milczenie. Pod osłoną miejsca zesłania dla nieprawomyślnych zakonnic prepozytura pełni jednak funkcję utajnionego „babskiego uniwersytetu” – niedostępnego dla kobiet w żadnej zwykłej akademii. To właśnie tutaj w drugim tomie trylogii krzyżują się duchowe poszukiwania bohaterów, brutalnie zderzone z realiami śląskiej polityki i wojny religijnej.
+
+quote:
+  text: "Biały Kościół, powiadają, to miejsce kary. Miejsce zesłania. Dla mniszek nieprawomyślnych. Czyli takich, co myślą. Zbyt dużo, zbyt często, zbyt samodzielnie i zbyt swobodnie. Podobno zebrała się tam już istna elitka wolnomyślicielek."
+  ref: "BB rozdz. 16"
+
+road:
+  - tome: II
+    panel: "Azyl w lasach ziębickich i utajniony uniwersytet mniszek."
+    summary: "Jutta zapowiada powrót do Białego Kościoła, a Malevolt i Horn zdradzają istnienie ukrytego w klasztorze ośrodka wolnomyślicielek. Ranny Reynevan z Samsonem i Elenczą docierają tam o brzasku; chłopak poznaje trzy kręgi klasztoru oraz teologię i białą magię opatki. W przyklasztornej grangii zjawiają się Bisclavret i Rzehors."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Książę Jan Ziębicki i Pomurnik najeżdżają klasztor, przeszukują klauzurę, palą heretyckie księgi oraz uprowadzają Juttę i Reynevana (BB rozdz. 24)."
+  - tome: III
+    panel: "Losy klasztoru i mniszek po grudniowym najeździe."
+    summary: "Miejsce powraca we wspomnieniach z niewoli i rozmowach we Wrocławiu."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Biskup rozwiązuje konwent i rozsyła klaryski, a opatkę wysyła na pokutę (LP rozdz. 1)."
+
+whoYoullMeet:
+  - name: "Reynevan z Bielawy"
+    character: reynevan-z-bielawy
+    role: "leczy rany, mieszka z Juttą i poznaje naukę opatki"
+    tomes: [II]
+    ref: "BB rozdz. 23"
+  - name: "Jutta de Apolda"
+    character: jutta-de-apolda
+    role: "przebywa w klasztorze i spotyka się z Reynevanem"
+    tomes: [II]
+    ref: "BB rozdz. 15"
+  - name: "Opatka (siostra Jana Ziębickiego)"
+    character: opatka-siostra-jana-ziebickiego
+    role: "celebruje mszę, uczy o Trzecim Kościele i uprawia białą magię"
+    tomes: [II]
+    ref: "BB rozdz. 23"
+  - name: "Samson Miodek"
+    character: samson-miodek
+    role: "przybywa z Reynevanem i kuruje się w klasztornej infirmerii"
+    tomes: [II]
+    ref: "BB rozdz. 22"
+  - name: "Elencza Stietencron"
+    character: elencza-stietencron
+    role: "towarzyszy rannym Reynevanowi i Samsonowi w drodze do furty"
+    tomes: [II]
+    ref: "BB rozdz. 23"
+  - name: "Bisclavret i Rzehors"
+    character: bisclavret-i-rzehors
+    role: "czekają przy studni w grangii, wzywając Reynevana do dywersji"
+    tomes: [II]
+    ref: "BB rozdz. 23"
+  - name: "Jan Ziębicki"
+    character: jan-ziebicki
+    role: "wkracza ze zbrojnymi na dziedziniec klasztorny"
+    tomes: [II]
+    ref: "BB rozdz. 24"
+  - name: "Birkart von Grellenort (Pomurnik)"
+    character: birkart-von-grellenort-pomurnik
+    role: "przybywa z książęcymi zbrojnymi do klasztoru"
+    tomes: [II]
+    ref: "BB rozdz. 24"
+  - name: "Hyncze Borschnitz i Seiffersdorf"
+    character: hyncze-borschnitz-i-seiffersdorf
+    role: "towarzyszą księciu Janowi na terenie klasztoru"
+    tomes: [II]
+    ref: "BB rozdz. 24"
+  - name: "Klaryski i konwersy"
+    character: klaryski-i-konwersy
+    role: "zachowują regułę, studiują zakazane księgi i strzegą furty"
+    tomes: [II]
+    ref: "BB rozdz. 16"
+
+events:
+  - date: "17 grudnia 1427"
+    text: ""
+    ref: "BB rozdz. 16"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Mamun Malevolt wyjawia Reynevanowi, że Biały Kościół to utajony uniwersytet dla wolnomyślicielek"
+  - date: "zima 1427/1428"
+    text: ""
+    ref: "BB rozdz. 16"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Po trzeciej niedzieli Adwentu Reynevan kilka razy jeździ do Białego Kościoła na schadzki z Juttą w przyklasztornym ogrodzie"
+  - date: "maj 1428"
+    text: ""
+    ref: "BB rozdz. 23"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Ranny Reynevan z Samsonem i Elenczą docierają o świcie do klasztoru, gdzie odnajdują Juttę"
+  - date: "lato 1428"
+    text: ""
+    ref: "BB rozdz. 23"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan odkrywa, że opatka odprawia mszę, czci Wielką Matkę i uprawia białą magię"
+  - date: "24 września 1428"
+    text: ""
+    ref: "BB rozdz. 23"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Bisclavret i Rzehors wzywają Reynevana z przyklasztornej grangii do powrotu na służbę dywersyjną"
+  - date: "grudzień 1428"
+    text: ""
+    ref: "BB rozdz. 24"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Książę Jan Ziębicki i Pomurnik najeżdżają klasztor, palą księgi oraz porywają Juttę i Reynevana"
+  - date: "początek 1429"
+    text: ""
+    ref: "LP rozdz. 1"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Biskup Konrad rozwiązuje konwent, rozsyła klaryski po klasztorach i skazuje opatkę na pokutę"
+  - date: "koniec 1429"
+    text: ""
+    ref: "LP rozdz. 16"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Uwięziona w Cronschwitz Jutta wspomina grudniowy napad na Biały Kościół sprzed roku"
+
+history:
+  circa: |
+    Około 1425: Wieś położona około siedmiu kilometrów na południe od Strzelina, na stoku Wzgórz Strzelińskich i w granicach księstwa ziębickiego, podlegała strzelińskiemu klasztorowi klarysek i skupiała się wokół niewielkiego jednonawowego romańskiego kościoła Najświętszej Marii Panny z trzeciej ćwierci XIII wieku, wzniesionego z granitu, z prostym prezbiterium, sklepieniem kolebkowym oraz wieżą od strony zachodniej.
+  anachronisms:
+    - "Klasycystyczna przebudowa kościoła z zachodnim portykiem i nowym prezbiterium (1827)."
+    - "Stacja kolejowa na linii Wrocław–Międzylesie wraz z budynkiem dworca (1884–1885)."
+    - "Postmodernistyczna odbudowa świątyni po wysadzeniu składu amunicji w maju 1945 roku (1984–1994)."
+  timeline:
+    - year: "1264"
+      text: "Pierwsza wzmianka o wsi i kościele jako Nova Ecclesia, wyposażonym przez biskupa wrocławskiego Tomasza; w 1284 r. pojawia się nazwa Alba Ecclesia"
+    - year: "20 maja 1301"
+      text: "Książę Bolko I wykupuje wieś od rycerza Mojka z Byczenia i nadaje ją klasztorowi klarysek w Strzelinie"
+    - year: "1321"
+      text: "Wskutek podziału księstwa świdnickiego Biały Kościół przechodzi do nowo utworzonego księstwa ziębickiego"
+    - year: "ok. 1550–1552"
+      text: "W dobie reformacji kościół przejmują ewangelicy, którzy użytkują go do 1945 roku"
+    - year: "1643 i 1768"
+      text: "Pożary niszczą zabudowania wsi i świątynię, którą w 1827 roku odbudowano w stylu klasycystycznym"
+    - year: "maj 1945"
+      text: "Wycofujące się oddziały niemieckie wysadzają w kościele skład amunicji; odbudowa następuje w latach 1984–1994"
+  today: "Wieś w gminie Strzelin z odbudowanym kościołem Najświętszej Marii Panny, kamieniołomami i ośrodkiem wypoczynkowym nad zalewem."
+  sources:
+    - name: "Wikipedia (pl) — Biały Kościół"
+      url: "https://pl.wikipedia.org/wiki/Bia%C5%82y_Ko%C5%9Bci%C3%B3%C5%82_(wojew%C3%B3dztwo_dolno%C5%9Bl%C4%85skie)"
+      note: "wtórne (Wikipedia pl: historia wsi, architektura romańska i przebudowy)"
+    - name: "Wikipedia (de) — Biały Kościół"
+      url: "https://de.wikipedia.org/wiki/Bia%C5%82y_Ko%C5%9Bci%C3%B3%C5%82_(Strzelin)"
+      note: "wtórne (Wikipedia de za ZVGS 1874 i Dehio 2005: inkorporacja do klarysek w 1301 r., księstwo ziębickie w 1321 r.)"
+    - name: "bialykosciol.pl"
+      url: "https://bialykosciol.pl/?page_id=194"
+      note: "wtórne (za: Strzelin. Monografia geograficzno-historyczna miasta i powiatu, Ossolineum 1974)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje położenie wsi na ziemi ziębickiej, nazwę Alba Ecclesia oraz fakt wykupienia jej przez księcia Bolka I od rodu z Byczenia i nadania strzelińskim klaryskom. Historycznie jednak nie istniał tu odrębny klasztor ani osobna opatka — wieś podlegała konwentowi w Strzelinie. Powieść przekształca ją w otoczony murem tajny ośrodek wolnomyślicielek łączących herezję joachimitów z magią aradyjską oraz dopisuje fikcyjną siostrę Jana Ziębickiego i grudniowy najazd Pomurnika z 1428 roku.
+
+whatSapkowskiDoes: |
+  Biały Kościół stanowi w powieści ideową przeciwwagę zarówno dla zbrojnego fanatyzmu husytów, jak i dla przemocy rzymskiej Inkwizycji. W leśnym odosobnieniu kobiety tworzą własny świat ducha i wiedzy, z którego mężczyźni – nawet tak wykształceni jak Reynevan – są na co dzień wykluczeni. Gdy do klasztoru wkraczają zbrojni księcia Jana i ludzie Pomurnika, prywatna utopia zostaje zniszczona przez brutalną politykę i ortodoksję, a ogień trawiący bibliotekę zwiastuje koniec jedynego bezpiecznego azylu w trylogii.

@@ -1,0 +1,202 @@
+banner:
+  overline: "Śląsk · Księstwo Ziębickie · 1425–1429"
+  name: Frankenstein
+  role: Warowne miasto z Narrenturmem i arena wielkopiątkowego szturmu.
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: Miejsce rzeczywiste
+  media:
+    key: places/frankenstein/hero
+    alt: "Widok zza rzeki Budzówki na warowny Frankenstein: most, hospicjum bożogrobców z Narrenturmem, Brama Kłodzka, zamek, wieża ratusza i fara"
+    caption: "Tom I, rozdz. 25 — Oto i Frankenstein. Most na rzece Budzówce."
+
+summary:
+  type: Warowne miasto z zamkiem, ratuszem, klasztorem i podmiejskim hospicjum.
+  region: Śląsk, Księstwo Ziębickie, nad rzeką Budzówką.
+  ruler: "Książę Jan Ziębicki, później Korona Czeska oraz Puta III z Častolovic."
+  tomes: "I (rozdz. 13, 23, 25–29 — na scenie), II (rozdz. 5, 20, 24, 25 — na scenie), III (rozdz. 1, 2, 6, 12 — wspomniane)."
+  firstAppearance: "Tom I, rozdz. 13"
+  coordinates:
+    lat: 50.5908
+    lon: 16.8122
+  atlas: "miasto · Warowne miasto nad Budzówką z zamkiem, sukiennicami i szpitalną Wieżą Błaznów poza murami."
+
+whereLies:
+  heading: "Warownia nad Budzówką i Wieża Błaznów"
+  profile: |
+    Frankenstein to warowne miasto na pograniczu śląsko-kłodzkim, położone w granicach Księstwa Ziębickiego nad rzeką Budzówką, przy ważnym trakcie handlowym prowadzącym z Wrocławia i Świdnicy ku Kłodzku i Pradze. Miasto otaczają obronne mury z Bramą Kłodzką oraz Bramą Ziębicką, a nad zabudową górują zamek książęcy, wieża ratuszowa, Krzywa Wieża, sukiennice ze smatruzem oraz kościół farny Świętej Anny i dominikański kościół Podwyższenia Świętego Krzyża.
+
+    Poza murami miejskimi, przy moście na Budzówce przed Bramą Kłodzką, stoi hospicjum bożogrobców z Nysy z kościołem Świętego Jerzego oraz szpitalną wieżą dla obłąkanych zwaną Narrenturmem — Wieżą Błaznów, służącą też przejściowo jako więzienie Inkwizycji. W pobliżu rozciągają się młyny i budy farbiarzy.
+
+    Dzięki swojemu położeniu i więzieniu Frankenstein staje się głównym miejscem uwięzienia bohaterów w pierwszym tomie, areną wielkiego szturmu w drugim oraz echem wojennych wydarzeń w trzecim.
+
+quote:
+  text: "Oto i Frankenstein. Most na rzece Budzówce. Na lewo od drogi hospicjum bożogrobców, kościół świętego Jerzego i Narrenturm. Na prawo młyny i budy farbiarzy. Dalej, za mostem, brama miejska, zwana Kłodzką."
+  ref: "N rozdz. 25"
+
+road:
+  - tome: I
+    panel: "Ucieczka przed pościgiem, zdrada w mieście i uwięzienie w Narrenturmie."
+    summary: "Dzierżka de Wirsing przywozi Reynevana pod Frankenstein, gdzie w smatruzie odnajduje Szarleja i Samsona, lecz diakon Andrzej Kantor wydaje go Inkwizycji. W Narrenturmie poznają brata Trankwilusa, Koppirniga, Circulosa i Horna, a Grzegorz Hejncze przesłuchuje Reynevana."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Podczas próby ewokacji demona podjazd husytów brata Ambroża wysadza prochem drzwi wieży, uwalniając więźniów kosztem śmierci Tomasza Alfy i konającego brata Trankwilusa (N rozdz. 28)."
+  - tome: II
+    panel: "Tajne wizyty u Kantora, wielkopiątkowy szturm i zimowe przejazdy."
+    summary: "Pod kościołem Podwyższenia Świętego Krzyża żelaznooki ksiądz i Pomurnik odwiedzają Andrzeja Kantora, a w Wielki Tydzień oddział Sierotek w cysterskich habitach podchodzi pod Bramę Kłodzką; później Reynevan mija okolice miasta."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "W Wielki Piątek Sierotki otwierają bramy, palą miasto i mordują dominikanów, Reynevan zabija z kuszy Andrzeja Kantora, a zamek odpiera szturm; zimą Reynevan omija gród przez Sadlno (BB rozdz. 20)."
+  - tome: III
+    panel: "Wspomnienia zdradzonych bram i odwrót Sierotek po śląskiej rejzie."
+    summary: "Miasto wraca wyłącznie w relacjach o zdradzonych bramach i odwrocie Sierotek Královca spod Strzegomia."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Po tym, jak Reynevan przeciął mu karbunkuł, hejtman Smil Pulpan umiera, a przed śmiercią oskarża Reynevana o magię i trucicielstwo; później Reynevan wspomina, że rok temu we Frankensteinie żelazny grot urwał Pulpanowi ucho (LP rozdz. 5, 6)."
+
+whoYoullMeet:
+  - name: "Reynevan z Bielawy"
+    character: reynevan-z-bielawy
+    role: "ukrywa się, trafia do Narrenturmu i powraca pod miasto"
+    tomes: [I, II]
+    ref: "N rozdz. 25, 27, BB rozdz. 20, 24, 25"
+  - name: "Szarlej"
+    character: szarlej
+    role: "spotyka Reynevana w smatruzie i dzieli z nim losy w Narrenturmie"
+    tomes: [I, II]
+    ref: "N rozdz. 26, BB rozdz. 5, 20, 24, 25"
+  - name: "Samson Miodek"
+    character: samson-miodek
+    role: "odnajduje towarzyszy na rynku i powraca w drugim tomie"
+    tomes: [I, II]
+    ref: "N rozdz. 25, 26, BB rozdz. 24"
+  - name: "Brat Trankwilus"
+    character: brat-trankwilus
+    role: "bożogrobiec, mistrz szpitalny i nadzorca Wieży Błaznów"
+    tomes: [I]
+    ref: "N rozdz. 27–29"
+  - name: "Mikołaj Koppirnig"
+    character: mikolaj-koppirnig
+    role: "wolny mularz i astronom amator osadzony w Narrenturmie"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: "Grzegorz Hejncze"
+    character: grzegorz-hejncze
+    role: "inkwizytor przesłuchujący Reynevana w przyklasztornej katowni"
+    tomes: [I]
+    ref: "N rozdz. 27"
+  - name: "Urban Horn"
+    character: urban-horn
+    role: "więzień Narrenturmu, później w drodze pod miastem ku Świdnicy"
+    tomes: [I, II]
+    ref: "N rozdz. 27, BB rozdz. 25"
+  - name: "Andrzej Kantor"
+    character: andrzej-kantor
+    role: "diakon od Podwyższenia Świętego Krzyża wydający Reynevana i zabity w szturmie"
+    tomes: [I, II]
+    ref: "N rozdz. 25, BB rozdz. 5, 20"
+  - name: "Żelaznooki ksiądz (Vlk) i Pomurnik"
+    character: zelaznooki-ksiadz-vlk-i-pomurnik
+    role: "kolejno odwiedzają Andrzeja Kantora pod klasztorem"
+    tomes: [II]
+    ref: "BB rozdz. 5"
+  - name: "Jan Královec z Hradku"
+    character: jan-kralovec-z-hradku
+    role: "hejtman Sierotek dowodzący pod miastem w Wielki Piątek"
+    tomes: [II]
+    ref: "BB rozdz. 20"
+  - name: "Jan Buda i Mikołaj Karpentariusz"
+    character: jan-buda-i-mikolaj-karpentariusz
+    role: "dominikanie z miejscowego klasztoru Podwyższenia Świętego Krzyża"
+    tomes: [II]
+    ref: "BB rozdz. 5"
+
+events:
+  - date: "15 września 1425"
+    text: "Andrzej Kantor wydaje Reynevana Inkwizycji; Reynevan i Szarlej trafiają do Narrenturmu"
+    ref: "N rozdz. 25"
+  - date: "16 października 1425"
+    text: "Zbrojni przywożą do Wieży Błaznów pobitego Urbana Horna"
+    ref: "N rozdz. 27"
+  - date: "Listopad–grudzień 1425"
+    text: "Hejncze przesłuchuje Reynevana; podjazd brata Ambroża wysadza drzwi i uwalnia więźniów"
+    ref: "N rozdz. 28"
+  - date: "1427"
+    text: ""
+    ref: "BB rozdz. 5"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Żelaznooki ksiądz (Vlk) i Pomurnik kolejno odwiedzają Andrzeja Kantora pod kościołem"
+  - date: "Wielki Piątek 1428"
+    text: ""
+    ref: "BB rozdz. 20"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Sierotki palą miasto; Reynevan zabija z kuszy Kantora; zamek odpiera szturm"
+  - date: "Jesień–zima 1428"
+    text: ""
+    ref: "BB rozdz. 25"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Reynevan przejeżdża obok miasta z Hornem, eskortą na Stolz oraz przez Sadlno"
+  - date: "Luty 1429–później"
+    text: ""
+    ref: "LP rozdz. 1, 2, 5, 6"
+    spoiler:
+      label: "tomy II–III"
+      scope: II
+      text: "Sierotki wracają przez Frankenstein; Smil Pulpan umiera po przecięciu karbunkułu, a Reynevan wspomina, że rok temu żelazny grot urwał mu ucho we Frankensteinie"
+
+history:
+  circa: |
+    Około 1425: Frankenstein (dzisiejsze Ząbkowice Śląskie) był warownym miastem w księstwie ziębickim nad rzeką Budzówką, z gotyckim zamkiem granicznym wzniesionym około 1290 roku przez Bolka I, ceglano-kamienną dzwonnicą z przełomu XIV i XV wieku (Krzywą Wieżą, jeszcze przed jej pochyleniem), trójnawowym gotyckim kościołem halowym ufundowanym przez Karola IV (1354–1415) oraz klasztorem dominikanów.
+  anachronisms:
+    - "Kryty ganek łączący Krzywą Wieżę z kościołem farnym (1507), samo pochylenie wieży (koniec XVI w., po wstrząsach z 1590 r.) oraz jej zwieńczenie w jaskółcze ogony (1860)."
+    - "Renesansowa przebudowa zamku książęcego podjęta przez Karola I Podiebrada (1522–1532, po zburzeniu gotyckiej warowni w 1468 r.)."
+    - "Późnobarokowa kaplica św. Anny przy kościele farnym (1772) oraz neogotycka restauracja świątyni z lat 1893–1896."
+  timeline:
+    - year: "ok. 1290"
+      text: "Książę świdnicko-ziębicki Bolko I wznosi nad miastem piastowski zamek graniczny"
+    - year: "1354–1415"
+      text: "Z fundacji Karola IV Luksemburskiego powstaje trójnawowy gotycki kościół halowy (dzisiejsza fara św. Anny), a na przełomie XIV i XV w. ceglana część dzwonnicy (Krzywej Wieży)"
+    - year: "2 kwietnia 1428 (Wielki Piątek)"
+      text: "Wojska husyckie zdobywają i palą miasto wraz z kościołem i klasztorem dominikanów, choć zamek odpiera szturm"
+    - year: "1444–1453"
+      text: "Odbudowa zniszczonego w 1428 r. gotyckiego kościoła parafialnego"
+    - year: "1467–1468"
+      text: "Podczas walk czesko-śląskich zamek jest dwukrotnie oblegany i w 1468 r. zburzony przez wrocławian"
+    - year: "1522–1532"
+      text: "Książę Karol I Podiebrad wznosi na miejscu średniowiecznej warowni renesansową rezydencję"
+    - year: "1590 i 1858–1860"
+      text: "Pod koniec XVI w. (po wstrząsach z 1590 r.) dzwonnica ulega pochyleniu; po pożarze z 1858 r. otrzymuje w 1860 r. zwieńczenie w jaskółcze ogony"
+  today: "Ząbkowice Śląskie, miasto powiatowe w województwie dolnośląskim ze zrewitalizowanymi ruinami renesansowego zamku, Krzywą Wieżą (punktem widokowym) i kościołem św. Anny."
+  sources:
+    - name: "Wikipedia (pl) — Kościół św. Anny w Ząbkowicach Śląskich"
+      url: "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Anny_w_Z%C4%85bkowicach_%C5%9Al%C4%85skich"
+      note: "wtórne (Wikipedia pl: budowa 1354–1415, zniszczenie 1428, odbudowa 1444–1453, kaplica 1772, renowacja 1893–1896)"
+    - name: "Portal Gminy Ząbkowice Śląskie — Krzywa Wieża"
+      url: "https://www.zabkowiceslaskie.pl/krzywa-wieza"
+      note: "wtórne (Portal Gminy Ząbkowice Śląskie: historia Krzywej Wieży, ganek 1507, pochylenie XVI w., pożar 1858 i odbudowa 1860)"
+    - name: "ZCKiT Ząbkowice Śląskie — Zamek"
+      url: "https://www.zckit.pl/zamek/"
+      note: "wtórne (ZCKiT Ząbkowice Śląskie: zamek piastowski ok. 1290, zburzenie 1468, odbudowa renesansowa 1522–1532)"
+    - name: "Wikipedia (pl) — Puta III z Czastolowic"
+      url: "https://pl.wikipedia.org/wiki/Puta_III_z_Czastolowic"
+      note: "wtórne (Wikipedia pl: wygaśnięcie linii Piastów ziębickich w 1428 r. i rządy Puty III w księstwie ziębickim 1429–1435)"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje topografię średniowiecznego Frankensteinu nad Budzówką, układ bram oraz wielkopiątkowy najazd husycki z 1428 roku, w którym płonie miasto i fara, lecz broni się zamek. Krzywa Wieża (ówcześnie prosta) i kościół parafialny (historycznie odbudowany dopiero w latach 1444–1453) istniały już jednak przed 1425 rokiem. Fikcyjne są sama Wieża Błaznów (Narrenturm), uwięzienie Reynevana w 1425 roku, udział bohaterów w otwarciu bram oraz rola Andrzeja Kantora jako dawnego donosiciela. Szczegóły ataku omawia strona bitwy *Szturm Frankensteinu*.
+
+whatSapkowskiDoes: |
+  Frankenstein pełni w trylogii funkcję podwójnego zwierciadła wojny i obłędu. W pierwszym tomie to właśnie tu, w szpitalnym Narrenturmie na przedmieściu, zamknięto ludzi myślących zbyt swobodnie lub niewygodnych dla Inkwizycji — czyniąc z Wieży Błaznów metaforę całego świata przedstawionego. W drugim tomie to samo miasto, dotąd bezpieczne za murami, zostaje zdobyte podstępem w przebraniu mnichów i spalone w Wielki Piątek, pokazując, jak wojna religijna pochłania zarówno prześladowców, jak i niewinnych mieszkańców.

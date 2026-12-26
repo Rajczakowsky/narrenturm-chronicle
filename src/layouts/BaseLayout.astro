@@ -4,21 +4,28 @@ import '../styles/base.css';
 import '../styles/panels.css';
 import SiteFooter from '../components/astro/SiteFooter.astro';
 import SiteHeader from '../components/astro/SiteHeader.astro';
-import { ui } from '../i18n/pl';
+import { ui, type FooterLink, type FooterSource } from '../i18n/pl';
 
-interface Source {
-  name: string;
-  url?: string;
+interface FooterProps {
+  prev?: FooterLink;
+  next?: FooterLink;
+  sources?: FooterSource[];
+  sourcesLabel?: string;
   note?: string;
+  pagerLabel?: string;
 }
 
 interface Props {
   title: string;
   description?: string;
-  sources?: Source[];
+  /** Backwards-compatible: same as `footer.sources`. */
+  sources?: FooterSource[];
+  /** Footer pager and sources/note. Omitted prev/next fall back to route defaults in `i18n/pl.ts`. */
+  footer?: FooterProps;
 }
 
-const { title, description = ui.disclaimer, sources = [] } = Astro.props;
+const { title, description = ui.disclaimer, sources, footer = {} } = Astro.props;
+const footerSources = footer.sources ?? sources;
 const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
 ---
 
@@ -61,7 +68,14 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
     <main id="main">
       <slot />
     </main>
-    <SiteFooter sources={sources} />
+    <SiteFooter
+      prev={footer.prev}
+      next={footer.next}
+      sources={footerSources}
+      sourcesLabel={footer.sourcesLabel}
+      note={footer.note}
+      pagerLabel={footer.pagerLabel}
+    />
     <script is:inline>
       (function () {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

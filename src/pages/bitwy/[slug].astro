@@ -94,6 +94,16 @@ const nextHero = nextBattle
   ? { key: battleMedia(nextBattle.id, 'hero'), alt: nextBattle.data.banner.name }
   : null;
 
+const orderedBattles = [...battles].sort((a, b) =>
+  a.data.banner.name.localeCompare(b.data.banner.name, 'pl'),
+);
+const battleIndex = orderedBattles.findIndex((item) => item.id === entry.id);
+const previousBattle = battleIndex > 0 ? orderedBattles[battleIndex - 1] : undefined;
+const followingBattle =
+  battleIndex >= 0 && battleIndex < orderedBattles.length - 1
+    ? orderedBattles[battleIndex + 1]
+    : undefined;
+
 const sections = [
   { id: 'sides', label: ui.battle.whoFought },
   { id: 'phases', label: ui.battle.phases },
@@ -105,7 +115,29 @@ const sections = [
 ];
 ---
 
-<BaseLayout title={battle.banner.name} description={battle.banner.role} sources={battle.history.sources}>
+<BaseLayout
+  title={battle.banner.name}
+  description={battle.banner.role}
+  sources={battle.history.sources}
+  footer={{
+    prev: previousBattle
+      ? {
+          label: ui.footer.previousBattle,
+          title: `← ${previousBattle.data.banner.name}`,
+          href: entryHref(previousBattle),
+        }
+      : { label: ui.footer.previousBattle, title: `← ${ui.battle.back}`, href: '/bitwy' },
+    next: followingBattle
+      ? {
+          label: ui.battle.next,
+          title: `${followingBattle.data.banner.name} →`,
+          href: entryHref(followingBattle),
+        }
+      : { label: ui.battle.next, title: ui.footer.noLater },
+    pagerLabel: ui.footer.battlePager,
+    note: ui.footer.bookModeNote,
+  }}
+>
   <section class="hero chero battle-hero" aria-labelledby="battle-title">
     <MediaFrame media={heroMedia} />
     <div class="wrap hero-in">

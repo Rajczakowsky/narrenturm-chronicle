@@ -7,7 +7,7 @@ import SectionHead from "../../components/astro/SectionHead.astro";
 import SectionIndex from "../../components/astro/SectionIndex.astro";
 import { ui } from "../../i18n/pl";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { bookTome } from "../../lib/books";
+import { bookTome, sortBooksByTome } from "../../lib/books";
 import { entryHref, entryTitle, refId, resolveRef } from "../../lib/content";
 import { bookMedia, characterMedia } from "../../lib/media";
 
@@ -27,6 +27,11 @@ const { entry } = Astro.props;
 const book = entry.data;
 const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const volume = bookTome(entry.id);
+const volumes = sortBooksByTome(await getCollection("books"));
+const volumeIndex = volumes.findIndex((item) => item.id === entry.id);
+const previousVolume = volumeIndex > 0 ? volumes[volumeIndex - 1] : undefined;
+const followingVolume =
+  volumeIndex >= 0 && volumeIndex < volumes.length - 1 ? volumes[volumeIndex + 1] : undefined;
 
 const [characters, places, battles, factions, nextBook] = await Promise.all([
   Promise.all(
@@ -164,7 +169,28 @@ const tabs = [
 ];
 ---
 
-<BaseLayout title={book.title} description={book.tagline}>
+<BaseLayout
+  title={book.title}
+  description={book.tagline}
+  footer={{
+    prev: previousVolume
+      ? {
+          label: ui.footer.previousVolume,
+          title: `← ${previousVolume.data.title}`,
+          href: `/ksiazki/${previousVolume.id}`,
+        }
+      : { label: ui.book.indexTitle, title: `← ${ui.footer.threeVolumes}`, href: "/#books" },
+    next: followingVolume
+      ? {
+          label: ui.footer.nextVolume,
+          title: `${followingVolume.data.title} →`,
+          href: `/ksiazki/${followingVolume.id}`,
+        }
+      : { label: ui.footer.nextVolume, title: ui.footer.lastVolume },
+    pagerLabel: ui.footer.volumePager,
+    note: ui.footer.bookBasedPage,
+  }}
+>
   <section class="hero chero" aria-labelledby="book-title">
     <MediaFrame media={heroMedia} />
     <div class="wrap hero-in">

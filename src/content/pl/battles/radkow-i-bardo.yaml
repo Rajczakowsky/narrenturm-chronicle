@@ -74,43 +74,23 @@ whoFought:
       role: "śląski rycerz z rodu Sterczów, walczy w polu"
       historical: false
       ref: "N rozdz. 29"
-    - name: "Reynevan (Reinmar z Bielawy)"
-      side: "husyci (pod nadzorem)"
-      role: "medyk przy sztabie Ambroża, bierze udział w wyprawie"
-      historical: false
-      ref: "N rozdz. 29"
-    - name: "Szarlej"
-      side: "husyci (pod nadzorem)"
-      role: "towarzysz Reynevana przy sztabie Ambroża"
-      historical: false
-      ref: "N rozdz. 29"
-    - name: "Samson Miodek"
-      side: "husyci (pobliże)"
-      role: "pomaga w kuchni polowej i w taborze"
-      historical: false
-      ref: "N rozdz. 29"
-    - name: "Urban Horn"
-      side: "husyci"
-      role: "wysłannik i zaufany przy sztabie Ambroża"
-      historical: false
-      ref: "N rozdz. 29"
 
 phases:
   - title: "Poddanie i grabież Radkowa"
     description: "Podjazd Brazdy z Klinsztejna doprowadza uwolnionych z Narrenturmu pod Radków, gdzie po zapaleniu kilku strzech mieszczanie już złożyli okup i wychodzą bramą w szpaler husytów. Wieśniacy donosiciele wskazują ukrytego w kobiecych szatach proboszcza Mikołaja Megerleina oraz jego poprzednika, ojca Straubego. Ambroż każe spalić Megerleina w słomie jako ognistą kukłę, a Hlusziczka zabija Straubego cepem. Wojsko plądruje miasto (N rozdz. 29)."
-    diagramNote: "Armia Ambroża z bombardą za zatarasem stoi przed bramą Radkowa, jazda Chrastickiego patroluje okolice, a ludność wychodzi szpalerem ku sztabowi (schemat, bez skali)."
+    diagramNote: "Armia Ambroża z bombardą za zatarasem stoi przed bramą Radkowa, jazda Chrastickiego patroluje okolice, a ludność wychodzi szpalerem ku sztabowi."
   - title: "Marsz przez Ratno, Ścinawkę i Wojbórz"
     description: "Nocą armia Ambroża rusza do Ratna, zdobywa broniącą się warownię przed świtem i wybija załogę do nogi. Następnie husyci palą do gruntu należącą do Jana Haugwitza Ścinawkę — na dwa dni przed świętem św. Barbary płonie tamtejszy kościółek — oraz doszczętnie niszczą Wojbórz, dobra Zeschauów. Stukonny poczet joannitów, Haugwitzów, Muschenów i Zeschauów ucieka na sam widok husytów, a nocą w lesie nad Nysą wojsko ciosa ostrzewie do szturmu (N rozdz. 29)."
-    diagramNote: "Kolumna husytów maszeruje z Radkowa przez Ratno, Ścinawkę i Wojbórz na wschód, rozbijając obóz w lesie blisko Nysy przed Bardem (schemat, bez skali)."
+    diagramNote: "Kolumna husytów maszeruje z Radkowa przez Ratno, Ścinawkę i Wojbórz na wschód, rozbijając obóz w lesie blisko Nysy przed Bardem."
   - title: "Szturm na mury Barda"
     description: "Obrońcy Barda biją w dzwony obu kościołów i na postrach palą przed murami dziewięciu więźniów. Piechota husycka klęka za ścianą z pawęży i tarasów, odmawiając z Ambrożem „Ojcze nasz”, po czym rusza do szturmu. Salwa z hufnic, taraśnic, hakownic, handkanonów i kusz zmiata obrońców z blanków, pociski zapalające podpalają dachy, a pięćdziesięciofuntowa kula z bombardy roztrzaskuje bramę (N rozdz. 29)."
-    diagramNote: "Piechota za pawężami i artyleria za zatarasem ostrzeliwują mury Barda z frontu, po czym uderzają przez wyłom w bramie i po ostrzewiach na blanki (schemat, bez skali)."
+    diagramNote: "Piechota za pawężami i artyleria za zatarasem ostrzeliwują mury Barda z frontu, po czym uderzają przez wyłom w bramie i po ostrzewiach na blanki."
   - title: "Upadek miasta i rzeź"
     description: "Napastnicy wdzierają się przez rozbitą bramę oraz po ostrzewiach na mury. Dzwony obu bardzkich kościołów cichną, dzwonnice stają w dymie i płomieniach, a miasto zamienia się w płonący stos. Wychodzący z miasta uciekinierzy przechodzą przez kontrolę wieśniaków donosicieli, którzy wskazują ukrywających się wrogów — rozpoznanego przez kulawą wieśniaczkę młodego rycerza husyci zabijają cepami, widłami i sudlicami (N rozdz. 29)."
-    diagramNote: "Oddziały husyckie zalewają wnętrze Barda, a kolumna uciekinierów wychodzi z płonącego miasta przez punkt kontroli przy sztabie Ambroża (schemat, bez skali)."
+    diagramNote: "Oddziały husyckie zalewają wnętrze Barda, a kolumna uciekinierów wychodzi z płonącego miasta przez punkt kontroli przy sztabie Ambroża."
   - title: "Zasadzka na rozstajach"
     description: "W drodze powrotnej ku Broumovowi na ariergardę Halady i dwa wozy z łupami uderza z zasadzki przy kamiennym krzyżu pokutnym ciężkozbrojna jazda śląska, w tym joannici, Haugwitzowie, Zedlitzowie i Sterczowie. Spieszeni husyci kryją się za wozami i pod nimi, rażą szarżę z kusz i rucznic oraz podcinają koniom pęciny. Nadciągająca konnica Brazdy i piechota rozbijają zasadzkę, choć ginie Oldrzych Halada i dwudziestu czterech ludzi (N rozdz. 29)."
-    diagramNote: "Śląscy kopijnicy szarżują na dwa wozy zatrzymane na rozstajach przy krzyżu pokutnym, gdzie spieszeni husyci odpierają atak do nadejścia odsieczy Brazdy (schemat, bez skali)."
+    diagramNote: "Śląscy kopijnicy szarżują na dwa wozy zatrzymane na rozstajach przy krzyżu pokutnym, gdzie spieszeni husyci odpierają atak do nadejścia odsieczy Brazdy."
 
 result: "Husyci Ambroża łupią i palą Radków, Ratno, Ścinawkę, Wojbórz oraz Bardo, a następnie odpierają śląską zasadzkę przy krzyżu pokutnym i odchodzą ku Broumovowi, tracąc Oldrzycha Haladę i dwudziestu czterech wojowników (N rozdz. 29)."
 
@@ -190,6 +170,4 @@ booksVsHistory:
     inHistory: "postacie fikcyjne"
     verdict: "książka dodaje"
 
-nextBattle: |
-  Oblężenie Kolína, jesień 1427, Boży bojownicy, rozdz. 4
-  Kolejna scena wojenna trylogii z udziałem Reynevana: czeskie oblężenie bronionego przez stronników Zygmunta miasta w drugim tomie.
+nextBattle: "oblezenie-kolina"

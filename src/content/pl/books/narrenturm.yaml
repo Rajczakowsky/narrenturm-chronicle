@@ -82,8 +82,10 @@ inThisBook:
       role: "finałowy cel rajdu i sanktuarium"
       chapters: "21–23, 29"
   battles:
-    - battle: bitwa-pod-lipanami
-      note: "nie występuje w tym tomie"
+    - battle: radkow-i-bardo
+      name: "Radków i Bardo"
+      note: "Radków i Bardo (grudzień 1425): odwetowa wyprawa husytów księdza Ambroża z Hradca na ziemię kłodzką, która zamyka tom I"
+      presence: "na scenie (rozdz. 29)"
   factions:
     - faction: husyci
       short: "Kielich, tabor i cztery artykuły: ruch reformacyjny, który odpierał krucjaty."

@@ -18,11 +18,11 @@ summary:
   place: "Lipany i stok Lipskiej Góry (pod Hrzibami) (LP rozdz. 22)"
   tome: "Lux perpetua, rozdz. 22"
   result: "Koalicja kalikstyńsko-katolicka rozbija Tabor i Sierotki; ginie Prokop Goły (LP rozdz. 22)."
-  heroPresence: "Reynevan walczy w wagenburgu u boku Jana Czapka, po czym ucieka (LP rozdz. 22)."
+  heroPresence: "Reynevan walczy w wagenburgu u boku Jana Czapka z San; widząc śmierć Vranova, Prokopa Gołego i Prokupka, ulega strachowi i ucieka z Czapkiem na trakt koliński, gdzie zrozpaczony odmawia dalszej walki (LP rozdz. 22)."
   spoiler:
     label: "Tom III"
     scope: III
-    text: "Pełna treść bitwy i jej wynik."
+    text: "Obecność bohaterów w bitwie."
 
 whoFought:
   heading: "Tabor i Sierotki kontra koalicja kalikstynów i katolików"
@@ -74,21 +74,21 @@ phases:
 result: "Całkowita klęska Taboru i Sierotek; ginie blisko dwa tysiące Bożych bojowników z Prokopem Gołym na czele, a wojska polne przestają istnieć."
 
 inBooks: |
-  Reynevan przybywa ze Śląska z Biedrzychem ze Strażnicy, lecz pod Lipanami staje w wagenburgu u boku Jana Czapka z San. Gdy rożmberscy wbijają się w rozwarty tabor, skacze w wir walki: rąbie mieczem pierwszego kopijnika, uchyla się przed ciosem drugiego, a trzeciego obala stającym dęba koniem. Widząc śmierć Vranova, Prokopa Gołego i Prokupka, ulega strachowi i ucieka z Czapkiem na trakt koliński, gdzie zrozpaczony odmawia dalszej walki.
+  Reynevan przybywa ze Śląska z Biedrzychem ze Strażnicy, lecz pod Lipanami staje w wagenburgu u boku Jana Czapka z San. Gdy rożmberscy wbijają się w rozwarty tabor, skacze w wir walki: rąbie mieczem pierwszego kopijnika, uchyla się przed ciosem drugiego, a trzeciego obala stającym dęba koniem.
 
 quote:
   text: "Na oczach Reynevana rożmberscy pancerni zarzucili na wozy wagenburga łańcuchy z hakami, obrócili konie, targnęli. Wozy przewróciły się, przygniatając strzelców i kuszników. W wyłom wwaliła się kalikstyńska jazda, konni rzeką wtargnęli się do wewnątrz, kłując, rąbiąc i tratując."
   ref: "LP rozdz. 22"
 
 whatItChanges: |
-  Dla Reynevana Lipany są chwilą załamania i ostatecznego pożegnania z wojennym idealizmem: zamiast bohaterskiej śmierci w obronie wiary wybiera paniczną ucieczkę, zamykając swój udział w wojnach husyckich. W historii trylogii klęska kładzie kres potędze taborycko-sierocych wojsk polnych, torując drogę ugodzie kalikstynów i katolików z cesarzem Zygmuntem Luksemburskim.
+  Klęska kładzie kres potędze taborycko-sierocych wojsk polnych, torując drogę ugodzie kalikstynów i katolików z cesarzem Zygmuntem Luksemburskim.
 
 aftermath:
   - when: "Bezpośrednio po bitwie"
     text: "Zwycięzcy pędzą ponad siedemset pojmanych Bożych bojowników do stodół pod Czeskim Brodem i palą ich żywcem"
     ref: "LP rozdz. 22"
   - when: "Na trakcie kolińskim"
-    text: "Jan Czapek z San jedzie do Kolina z zamiarem dalszej walki, a Reynevan odłącza się od niego"
+    text: "Jan Czapek z San jedzie do Kolina z zamiarem dalszej walki"
     ref: "LP rozdz. 22"
   - when: "1436"
     text: "Zygmunt Luksemburski wjeżdża do Pragi; Biedrzych ze Strażnicy układa się z cesarzem i wiedzie resztki taborytów na Węgry przeciw Turkom"
@@ -140,8 +140,6 @@ booksVsHistory:
     inHistory: "ok. 1300 zabitych radykałów, ok. 700 spalonych jeńców, ok. 200 zabitych po stronie koalicji"
     verdict: "zgodne"
   - aspect: "udział bohatera"
-    inBooks: "Reynevan walczy w wagenburgu i ucieka z Czapkiem"
+    inBooks: "Reynevan walczy w wagenburgu u boku Jana Czapka z San"
     inHistory: "postać fikcyjna"
     verdict: "książka dodaje"
-
-nextBattle: "Brak — ostatnia bitwa na scenie w trylogii."

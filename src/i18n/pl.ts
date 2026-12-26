@@ -382,6 +382,62 @@ export const ui = {
   place: {
     indexTitle: 'Miejsca',
     indexLead: 'Miasta, klasztory i pola, które naprawdę leżą na mapie albo tylko w książce.',
+    indexHeading: 'Atlas',
+    indexKicker: 'Śląsk, Czechy i dalej · 1425–1434',
+    indexRole:
+      'Miejsca Trylogii husyckiej: zamki, miasta i klasztory, według regionów albo tom po tomie.',
+    indexHeroAlt: 'Baner strony Miejsca',
+    countOne: 'miejsce',
+    countFew: 'miejsca',
+    countMany: 'miejsc',
+    countRegionsOne: 'region',
+    countRegionsFew: 'regiony',
+    countRegionsMany: 'regionów',
+    orderLabel: 'Układ atlasu',
+    viewRegion: 'Według regionów',
+    viewRoad: 'Tom po tomie',
+    hintRegion: 'Sześć regionów, każdy ze schematyczną mapą.',
+    hintRoad: 'Miejsca każdego tomu w kolejności rozdziałów, w których się pojawiają.',
+    regionLabel: 'Region',
+    mapCaption:
+      'Mapa schematyczna, położenia według współrzędnych z danych miejsc. Złota pinezka: miejsce wyróżnione.',
+    mapLabel: 'Mapa schematyczna',
+    othersIn: 'Pozostałe miejsca',
+    booksLabel: 'Tomy',
+    openPlace: 'Otwórz stronę miejsca',
+    roadMentioned: 'tylko wspomniane',
+    kinds: {
+      city: 'Miasto',
+      castle: 'Zamek lub dwór',
+      monastery: 'Klasztor',
+      wild: 'Miejsce dzikie lub pole',
+    },
+    regions: {
+      oder: {
+        title: 'Wrocław i nizina nadodrzańska',
+        lead: 'Tu zaczyna się tom pierwszy i rozgrywa tom trzeci.',
+      },
+      west: {
+        title: 'Księstwo świdnicko-jaworskie i zachodnie wzgórza',
+        lead: 'Zamek templariuszy w górach, miasta piwa i sukna oraz trakt ku Łużycom.',
+      },
+      frank: {
+        title: 'Ząbkowice i Kotlina Kłodzka',
+        lead: 'Wieża Błaznów, wyspowa warownia rozbójników, wzgórze sabatu i droga do Bardo.',
+      },
+      duchies: {
+        title: 'Ziębice i dolina Oławy',
+        lead: 'Stolica książęca z turniejem, Strzelin na trakcie i klasztor klarysek w lasach.',
+      },
+      bohemia: {
+        title: 'Czechy i Morawy',
+        lead: 'Praga, katolicki zamek na dwóch bazaltowych szczytach, morawskie Odry i pole pod Lipanami.',
+      },
+      franconia: {
+        title: 'Frankonia',
+        lead: 'Miasto i zamek na szlaku zimowej rejzy w głąb Rzeszy.',
+      },
+    },
     where: 'Gdzie leży',
     inShort: 'W skrócie',
     type: 'Rodzaj',

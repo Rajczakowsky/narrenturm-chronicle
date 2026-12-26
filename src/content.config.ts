@@ -169,8 +169,24 @@ const characterSchema = z.object({
 /* ------------------------------------------------------------------ */
 /* Who's Who (minor character cards)                                   */
 /* ------------------------------------------------------------------ */
+export const whosWhoCircleSchema = z.enum([
+  'companions',
+  'hussites',
+  'church',
+  'dukes',
+  'thugs-robbers',
+  'black-riders',
+  'magic',
+]);
+
 const whosWhoSchema = z.object({
   name: z.string(),
+  /** Which circle the card is grouped under on the single /kto-jest-kim page. */
+  circle: whosWhoCircleSchema,
+  /** Aliases and other spellings; also matched by the page search. */
+  otherNames: z.array(z.string()).optional(),
+  /** Optional portrait key override. Defaults to `characters/<slug>/portrait`. */
+  portrait: z.string().optional(),
   idline: z.string(), // "Hejtman polowy Sierotek · Postać historyczna · Tomy II–III"
   summary: z.string(),
   tomes: z.array(tomeSchema),

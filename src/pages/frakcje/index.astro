@@ -1,70 +1,985 @@
 ---
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
+import { entryHref, resolveRef } from '../../lib/content';
+import { characterMedia, factionMedia, resolveMediaSrc } from '../../lib/media';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { factionMedia } from '../../lib/media';
 
-const factions = await getCollection('factions');
+type RelType = 'ally' | 'enemy' | 'complex';
+
+/**
+ * Presentation order, accent colours and pennants follow the factions prototype
+ * (factions-panels.html). Everything textual comes from the faction YAML.
+ */
+const ORDER = [
+  'husyci',
+  'kosciol-i-inkwizycja',
+  'krzyzowcy-i-liga-zygmunta',
+  'czarni-jezdzcy',
+  'ksiazeta-slascy',
+  'polska-i-korybut',
+  'czarownice-i-wiedzmy',
+  'rycerze-rabusie',
+  'zakony',
+];
+
+interface Look {
+  ac: string;
+  short: string;
+  flag: [string, string, string];
+  solid?: boolean;
+  glyph: string;
+}
+
+const GLYPH = {
+  chalice:
+    '<path d="M25 15H75Q75 52 50 54Q25 52 25 15Z"/><rect x="45" y="54" width="10" height="20"/><path d="M30 88Q50 70 70 88Z"/>',
+  mitre:
+    '<path d="M28 82V50Q28 18 50 8Q72 18 72 50V82Z"/><path d="M50 14V82" stroke="#100a06" stroke-width="4" fill="none"/><path d="M28 62H72" stroke="#100a06" stroke-width="4" fill="none"/>',
+  cross: '<path d="M42 8H58V36H86V52H58V92H42V52H14V36H42Z"/>',
+  hood: '<path d="M20 90Q18 24 50 10Q82 24 80 90Z"/><ellipse cx="50" cy="48" rx="13" ry="17" fill="#100a06"/>',
+  eagle:
+    '<path d="M6 34L36 30L50 14L64 30L94 34L72 50L82 70L58 62L50 90L42 62L18 70L28 50Z"/>',
+  cauldron:
+    '<path d="M18 38H82Q84 84 50 84Q16 84 18 38Z"/><rect x="12" y="32" width="76" height="8"/><path d="M30 86L24 96M70 86L76 96" stroke="#f0e2c4" stroke-width="5" fill="none"/>',
+  shield: '<path d="M18 12H82V54Q82 82 50 94Q18 82 18 54Z"/>',
+};
+
+const LOOKS: Record<string, Look> = {
+  husyci: { ac: '#dbb956', short: 'Husyci', flag: ['#e8e0cc', '#d9b44a', '#8a2a12'], solid: true, glyph: GLYPH.chalice },
+  'kosciol-i-inkwizycja': { ac: '#b879a3', short: 'Kościół', flag: ['#6d3a5c', '#d9b44a', '#2a1a22'], glyph: GLYPH.mitre },
+  'krzyzowcy-i-liga-zygmunta': { ac: '#e7694a', short: 'Krzyżowcy', flag: ['#8a2a12', '#e8e0cc', '#2a1a22'], glyph: GLYPH.cross },
+  'czarni-jezdzcy': { ac: '#8f9bb3', short: 'Czarni Jeźdźcy', flag: ['#14100e', '#6d3a5c', '#8a2a12'], solid: true, glyph: GLYPH.hood },
+  'ksiazeta-slascy': { ac: '#d9904a', short: 'Książęta śląscy', flag: ['#d9b44a', '#2a1a22', '#b6b0a0'], solid: true, glyph: GLYPH.eagle },
+  'polska-i-korybut': { ac: '#f0e6cf', short: 'Polska', flag: ['#8a2a12', '#e8e0cc', '#d9b44a'], glyph: GLYPH.eagle },
+  'czarownice-i-wiedzmy': { ac: '#86b47d', short: 'Czarownice', flag: ['#3f5a3a', '#d9b44a', '#2a1a22'], glyph: GLYPH.cauldron },
+  'rycerze-rabusie': { ac: '#b87a4b', short: 'Rycerze-rabusie', flag: ['#8a2a12', '#b6b0a0', '#2a1a22'], glyph: GLYPH.shield },
+  zakony: { ac: '#b8c8d8', short: 'Zakony', flag: ['#2a1a22', '#e8e0cc', '#8a2a12'], glyph: GLYPH.cross },
+};
+
+const FALLBACK_LOOK: Look = { ac: '#e0c075', short: '', flag: ['#2a1a22', '#8a7340', '#1a0e06'], glyph: GLYPH.shield };
+
+/** Relation labels that name a faction without carrying its slug. */
+const NAME_ALIASES: Record<string, string> = {
+  'liga zygmunta': 'krzyzowcy-i-liga-zygmunta',
+  'czarownicy i znachorki': 'czarownice-i-wiedzmy',
+};
+
+const TYPE_LABEL: Record<RelType, string> = {
+  ally: ui.faction.relAlly,
+  enemy: ui.faction.relEnemy,
+  complex: ui.faction.relComplex,
+};
+
+const all = await getCollection('factions');
+const rank = (id: string) => {
+  const i = ORDER.indexOf(id);
+  return i === -1 ? ORDER.length : i;
+};
+const factions = [...all].sort((a, b) => rank(a.id) - rank(b.id) || a.data.banner.name.localeCompare(b.data.banner.name, 'pl'));
+const ids = new Set(factions.map((f) => f.id));
+const byId = new Map(factions.map((f) => [f.id, f]));
+const indexOf = new Map(factions.map((f, i) => [f.id, i]));
+
+const nameIndex = new Map<string, string>();
+for (const f of factions) {
+  nameIndex.set(f.data.banner.name.toLowerCase(), f.id);
+  for (const other of f.data.banner.otherNames ?? []) {
+    if (!nameIndex.has(other.toLowerCase())) nameIndex.set(other.toLowerCase(), f.id);
+  }
+}
+for (const [name, id] of Object.entries(NAME_ALIASES)) if (ids.has(id)) nameIndex.set(name, id);
+
+function targetOf(relation: { with: string; faction?: string }): string | null {
+  if (relation.faction && ids.has(relation.faction)) return relation.faction;
+  return nameIndex.get(relation.with.trim().toLowerCase()) ?? null;
+}
+
+interface Rel {
+  other: string;
+  type: RelType;
+  note: string;
+}
+
+/** Directed view per faction: its own relations first, then relations others declare about it. */
+const relsByFaction = new Map<string, Rel[]>(factions.map((f) => [f.id, []]));
+const declared = new Map<string, { from: string; to: string; type: RelType }[]>();
+
+for (const f of factions) {
+  for (const relation of f.data.relations ?? []) {
+    const to = targetOf(relation);
+    if (!to || to === f.id) continue;
+    const list = relsByFaction.get(f.id)!;
+    if (!list.some((r) => r.other === to)) list.push({ other: to, type: relation.type, note: relation.note });
+    const key = [f.id, to].sort().join('~');
+    declared.set(key, [...(declared.get(key) ?? []), { from: f.id, to, type: relation.type }]);
+  }
+}
+for (const f of factions) {
+  for (const relation of f.data.relations ?? []) {
+    const to = targetOf(relation);
+    if (!to || to === f.id) continue;
+    const list = relsByFaction.get(to)!;
+    if (!list.some((r) => r.other === f.id)) list.push({ other: f.id, type: relation.type, note: relation.note });
+  }
+}
+for (const list of relsByFaction.values()) {
+  list.sort((a, b) => (indexOf.get(a.other) ?? 0) - (indexOf.get(b.other) ?? 0));
+}
+
+interface Edge {
+  a: string;
+  b: string;
+  type: RelType;
+}
+const edges: Edge[] = [];
+for (const [key, list] of declared) {
+  const [a, b] = key.split('~');
+  const types = new Set(list.map((d) => d.type));
+  edges.push({ a, b, type: types.size === 1 ? list[0].type : 'complex' });
+}
+edges.sort((x, y) => (indexOf.get(x.a) ?? 0) - (indexOf.get(y.a) ?? 0) || (indexOf.get(x.b) ?? 0) - (indexOf.get(y.b) ?? 0));
+
+const look = (id: string): Look => LOOKS[id] ?? FALLBACK_LOOK;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+const shortName = (id: string) => look(id).short || byId.get(id)!.data.banner.name;
+const anchor = (id: string) => `f-${id}`;
+
+/* Wheel geometry: nodes on a circle, edges bowed through the centre. */
+const CX = 360;
+const CY = 300;
+const R = 205;
+const n = factions.length;
+const pos = new Map(
+  factions.map((f, i) => {
+    const angle = -Math.PI / 2 + (2 * Math.PI * i) / Math.max(n, 1);
+    return [f.id, { x: CX + R * Math.cos(angle), y: CY + R * Math.sin(angle), cos: Math.cos(angle) }] as const;
+  }),
+);
+const fmt = (v: number) => v.toFixed(1);
+
+/* Leaders: people listed in "Kogo spotkasz" who have a portrait or a linked page, up to four. */
+const bands = await Promise.all(
+  factions.map(async (f, i) => {
+    const data = f.data;
+    const people = data.whoYoullMeet ?? [];
+    const picked = people.filter((p) => p.portrait || p.person).slice(0, 4);
+    const leaders = await Promise.all(
+      (picked.length ? picked : people.slice(0, 4)).map(async (person) => {
+        const linked = person.person ? await resolveRef(person.person, ['characters', 'whos-who']) : null;
+        const key = person.portrait ?? (linked ? characterMedia(linked.id, 'portrait') : undefined);
+        return {
+          name: person.name,
+          href: linked ? entryHref(linked) : undefined,
+          src: key ? resolveMediaSrc(key) : null,
+        };
+      }),
+    );
+    const rels = relsByFaction.get(f.id) ?? [];
+    const others = factions.filter((o) => o.id !== f.id);
+    const emblem = data.banner.emblem ?? data.inShort.emblem;
+    const decorative = /^brak/i.test(emblem.trim());
+    const heroKey = data.heroMedia?.key ?? factionMedia(f.id, 'hero');
+    return {
+      f,
+      data,
+      i,
+      leaders,
+      rels,
+      others,
+      emblem,
+      decorative,
+      heroSrc: resolveMediaSrc(heroKey),
+      allies: rels.filter((r) => r.type === 'ally'),
+      enemies: rels.filter((r) => r.type === 'enemy'),
+      mixed: rels.filter((r) => r.type === 'complex'),
+    };
+  }),
+);
+
+const heroSrc = resolveMediaSrc('factions/hero');
+const total = factions.length;
+const COUNT_WORDS = ['Zero', 'Jedna', 'Dwie', 'Trzy', 'Cztery', 'Pięć', 'Sześć', 'Siedem', 'Osiem', 'Dziewięć', 'Dziesięć'];
+const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : total < 5 ? 'frakcje' : 'frakcji'}`;
 ---
 
 <BaseLayout title={ui.faction.indexTitle} description={ui.faction.indexLead}>
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">{ui.nav.factions}</p>
-      <h1 class="display">{ui.faction.indexTitle}</h1>
-      <p class="lead">{ui.faction.indexLead}</p>
-    </div>
-  </section>
+  <div class="fx" id="frakcje">
+    <section class="hero chero fhero" aria-labelledby="h1">
+      {heroSrc && <MediaFrame media={{ key: 'factions/hero', alt: ui.faction.heroAlt }} wide />}
+      <div class="wrap hero-in">
+        <p class="kicker">{ui.whosWho.kicker}</p>
+        <h1 id="h1" class="display">{ui.faction.indexTitle}</h1>
+        <p class="role">{ui.faction.indexRole}</p>
+        <p class="alias">{ui.faction.countLabel}: {total}</p>
+      </div>
+      <a class="cue" href="#index"><span>{ui.character.scroll}</span><i></i></a>
+    </section>
 
-  <section class="section" id="index">
-    <div class="wrap">
-      <ol class="index-list">
+    <section class="findex" id="index" aria-label={ui.faction.indexTitle}>
+      <div class="wrap">
+        <div class="mosaic strip">
+          {
+            bands.map(({ f, data, heroSrc }) => (
+              <a href={`#${anchor(f.id)}`} aria-label={data.banner.name} style={`--ac:${look(f.id).ac}`}>
+                {heroSrc && <img src={heroSrc} alt="" decoding="async" loading="lazy" onerror="this.classList.add('missing')" />}
+                <span class="mn">{shortName(f.id)}</span>
+              </a>
+            ))
+          }
+        </div>
+        <p class="label">{countLabel}</p>
+        <hr class="rule" />
+        <ol>
+          {
+            bands.map(({ f, data, i }) => (
+              <li>
+                <a href={`#${anchor(f.id)}`} style={`--ac:${look(f.id).ac}`}>
+                  <span class="num">{num(i)}</span>
+                  <span class="nm">{data.banner.name}</span>
+                  <span class="tg">{data.banner.shortLine}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="web" id="web" aria-labelledby="wh">
+      <div class="wrap">
+        <div class="webhead reveal">
+          <p class="label">{ui.faction.webKicker}</p>
+          <hr class="rule" />
+          <h2 class="big" id="wh">{ui.faction.webTitle}</h2>
+        </div>
+        <div class="webgrid">
+          <div class="reveal">
+            <ul class="legend">
+              <li class="l-ally"><i></i>{ui.faction.relAlly}</li>
+              <li class="l-enemy"><i></i>{ui.faction.relEnemy}</li>
+              <li class="l-mixed"><i></i>{ui.faction.relComplex}</li>
+            </ul>
+            <svg id="wheel" viewBox="-60 0 840 600" role="group" aria-label={ui.faction.webTitle}>
+              {
+                edges.map((e) => {
+                  const a = pos.get(e.a)!;
+                  const b = pos.get(e.b)!;
+                  return (
+                    <path
+                      class={`edge e-${e.type === 'complex' ? 'mixed' : e.type}`}
+                      data-a={e.a}
+                      data-b={e.b}
+                      d={`M${fmt(a.x)} ${fmt(a.y)} Q${CX} ${CY} ${fmt(b.x)} ${fmt(b.y)}`}
+                    />
+                  );
+                })
+              }
+              {
+                factions.map((f, i) => {
+                  const p = pos.get(f.id)!;
+                  const top = Math.abs(p.cos) < 0.2;
+                  const right = p.cos > 0;
+                  const lx = top ? p.x : right ? p.x + 40 : p.x - 40;
+                  const ly = top ? p.y - 46 : p.y;
+                  return (
+                    <g
+                      class="node"
+                      data-id={f.id}
+                      tabindex="0"
+                      role="button"
+                      aria-pressed="false"
+                      style={`--ac:${look(f.id).ac}`}
+                      aria-label={`${f.data.banner.name}: ${ui.faction.showRelations}`}
+                    >
+                      <circle cx={fmt(p.x)} cy={fmt(p.y)} r="27" />
+                      <text class="nn" x={fmt(p.x)} y={fmt(p.y)}>{num(i)}</text>
+                      <text class="lb" x={fmt(lx)} y={fmt(ly)} text-anchor={top ? 'middle' : right ? 'start' : 'end'} dominant-baseline="central">
+                        {shortName(f.id)}
+                      </text>
+                    </g>
+                  );
+                })
+              }
+            </svg>
+          </div>
+          <div class="readout reveal d1" aria-live="polite">
+            <p class="idle">{ui.faction.webIdle}</p>
+            {
+              factions.map((f) => (
+                <div class="ro" data-for={f.id} hidden>
+                  <p class="label" style={`color:${look(f.id).ac}`}>{ui.faction.relations}</p>
+                  <h3>{f.data.banner.name}</h3>
+                  <ul>
+                    {(relsByFaction.get(f.id) ?? []).map((r) => (
+                      <li>
+                        <i class={`t-${r.type === 'complex' ? 'mixed' : r.type}`} />
+                        <span>
+                          <a href={`#${anchor(r.other)}`}><b>{byId.get(r.other)!.data.banner.name}</b></a> · {TYPE_LABEL[r.type]}
+                          <small>{r.note}</small>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="depth">
+                    <a class="golink" href={`/frakcje/${f.id}`}>{ui.faction.openPage} <span aria-hidden="true">→</span></a>
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="fnav fxnav" aria-label={ui.faction.indexTitle}>
+      <ul>
         {
-          factions.map((faction, index) => (
+          factions.map((f, i) => (
             <li>
-              <a href={`#${faction.id}`}>
-                <span class="num">{String(index + 1).padStart(2, '0')}</span>
-                <span>
-                  <strong>{faction.data.banner.name}</strong>
-                  <br />
-                  {faction.data.banner.shortLine}
-                </span>
+              <a href={`#${anchor(f.id)}`} style={`--ac:${look(f.id).ac}`}>
+                <i></i>
+                <span class="nn0">{num(i)}</span>
+                <span class="nmx">{shortName(f.id)}</span>
               </a>
             </li>
           ))
         }
-      </ol>
-    </div>
-  </section>
+      </ul>
+    </nav>
 
-  <section class="section" id="bands">
-    <div class="wrap stack">
-      {
-        factions.map((faction) => (
-          <article class="panel grid-2" id={faction.id}>
-            <MediaFrame
-              media={faction.data.heroMedia ?? { key: factionMedia(faction.id, 'hero'), alt: faction.data.banner.name }}
-              wide
-            />
-            <div>
-              <p class="label">{faction.data.banner.overline}</p>
-              <h2 class="panel-title">
-                <a href={`/frakcje/${faction.id}`}>{faction.data.banner.name}</a>
-              </h2>
-              <p>{faction.data.banner.role}</p>
-              <p>{faction.data.inShort.goal}</p>
-              <ul class="chips">
-                {faction.data.banner.appearsIn.map((item) => (
-                  <li>
-                    {ui.tome[item.tome]} · {ui.presence[item.presence]}
-                  </li>
-                ))}
-              </ul>
+    {
+      bands.map(({ f, data, i, leaders, rels, others, emblem, decorative, heroSrc, allies, enemies, mixed }) => {
+        const lk = look(f.id);
+        const m = others.length;
+        const dots = others.map((o, k) => {
+          const angle = -Math.PI / 2 + (2 * Math.PI * k) / Math.max(m, 1);
+          const rel = rels.find((r) => r.other === o.id);
+          return {
+            id: o.id,
+            name: o.data.banner.name,
+            x: 60 + 44 * Math.cos(angle),
+            y: 60 + 44 * Math.sin(angle),
+            type: rel ? (rel.type === 'complex' ? 'mixed' : rel.type) : 'none',
+          };
+        });
+        return (
+          <section class="fband" id={anchor(f.id)} aria-labelledby={`t-${f.id}`} style={`--ac:${lk.ac}`}>
+            <div class="fb">
+              <div class="px">
+                {heroSrc && <img class="bgimg" src={heroSrc} alt="" decoding="async" loading="lazy" onerror="this.classList.add('missing')" />}
+              </div>
+              <div class="wrap fin">
+                <div class="ftxt reveal">
+                  <p class="label"><span class="num">{num(i)}</span> {data.banner.overline}</p>
+                  <hr class="rule" />
+                  <h2 id={`t-${f.id}`}>{data.banner.name}</h2>
+                  {data.banner.otherNames && data.banner.otherNames.length > 0 && (
+                    <p class="alt">{data.banner.otherNames.slice(0, 4).join(' · ')}</p>
+                  )}
+                  <p class="idl">{data.banner.shortLine}</p>
+                  <p class="rl">{data.banner.role}</p>
+                  <div class="acts">
+                    <a class="golink" href={`/frakcje/${f.id}`}>{ui.faction.openPage} <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+                <div class="fpanel reveal d1">
+                  <div class="fp-top">
+                    <div
+                      class:list={['flagp', { solid: lk.solid }]}
+                      style={`--c0:${lk.flag[0]};--c1:${lk.flag[1]};--c2:${lk.flag[2]}`}
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 100 100" set:html={lk.glyph} />
+                    </div>
+                    <p class="fcap2">
+                      <b>{decorative ? ui.faction.decorativeColours : ui.faction.emblemFromBooks}</b>
+                      {emblem}
+                    </p>
+                  </div>
+                  {leaders.length > 0 && (
+                    <div>
+                      <p class="fp-h">{ui.faction.leadersInBooks}</p>
+                      <div class="lchips">
+                        {leaders.map((leader) => {
+                          const inner = (
+                            <>
+                              <span class="av">
+                                {leader.src && (
+                                  <img src={leader.src} alt="" decoding="async" loading="lazy" onerror="this.classList.add('missing')" />
+                                )}
+                              </span>
+                              <span class="n">{leader.name}</span>
+                            </>
+                          );
+                          return leader.href ? (
+                            <a class="lchip" href={leader.href}>{inner}</a>
+                          ) : (
+                            <div class="lchip">{inner}</div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  {rels.length > 0 && (
+                    <div>
+                      <p class="fp-h">{ui.faction.alliesAndEnemies}</p>
+                      <div class="relbox">
+                        <svg viewBox="0 0 120 120" role="img" aria-label={`${ui.faction.relations}: ${data.banner.name}`}>
+                          <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(224,192,117,.16)" />
+                          {dots.filter((d) => d.type !== 'none').map((d) => (
+                            <line x1="60" y1="60" x2={fmt(d.x)} y2={fmt(d.y)} class={`edge e-${d.type}`} style="stroke-width:1.6" />
+                          ))}
+                          {dots.map((d) => (
+                            <circle class={`rd ${d.type}`} cx={fmt(d.x)} cy={fmt(d.y)} r="6">
+                              <title>{d.name}</title>
+                            </circle>
+                          ))}
+                          <circle cx="60" cy="60" r="9" fill={lk.ac} />
+                        </svg>
+                        <div>
+                          {allies.length > 0 && (
+                            <p class="rg">
+                              <b><i style="background:#8fc27a" />{ui.faction.allies}</b>
+                              {allies.map((r) => <a class="rc" href={`#${anchor(r.other)}`}>{shortName(r.other)}</a>)}
+                            </p>
+                          )}
+                          {enemies.length > 0 && (
+                            <p class="rg">
+                              <b><i style="background:#e0614a" />{ui.faction.enemies}</b>
+                              {enemies.map((r) => <a class="rc" href={`#${anchor(r.other)}`}>{shortName(r.other)}</a>)}
+                            </p>
+                          )}
+                          {mixed.length > 0 && (
+                            <p class="rg">
+                              <b><i style="background:#e0b050" />{ui.faction.mixedOrUneasy}</b>
+                              {mixed.map((r) => <a class="rc" href={`#${anchor(r.other)}`}>{shortName(r.other)}</a>)}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+          </section>
+        );
+      })
+    }
+  </div>
 </BaseLayout>
+
+<script>
+  const root = document.getElementById('frakcje');
+  if (root) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const svg = root.querySelector<SVGSVGElement>('#wheel');
+    const nodes = Array.from(root.querySelectorAll<SVGGElement>('#wheel .node'));
+    const ros = Array.from(root.querySelectorAll<HTMLElement>('.readout .ro'));
+    const idle = root.querySelector<HTMLElement>('.readout .idle');
+
+    function focusF(id: string | null) {
+      if (!svg) return;
+      nodes.forEach((node) => node.setAttribute('aria-pressed', node.dataset.id === pin ? 'true' : 'false'));
+      if (!id) {
+        svg.removeAttribute('data-focus');
+        nodes.forEach((node) => node.classList.remove('hl', 'on'));
+        svg.querySelectorAll('.edge').forEach((edge) => edge.classList.remove('hl'));
+        ros.forEach((ro) => (ro.hidden = true));
+        if (idle) idle.hidden = false;
+        return;
+      }
+      svg.setAttribute('data-focus', id);
+      if (idle) idle.hidden = true;
+      const related = new Set<string>([id]);
+      svg.querySelectorAll<SVGPathElement>('.edge').forEach((edge) => {
+        const hit = edge.dataset.a === id || edge.dataset.b === id;
+        edge.classList.toggle('hl', hit);
+        if (hit) {
+          if (edge.dataset.a) related.add(edge.dataset.a);
+          if (edge.dataset.b) related.add(edge.dataset.b);
+        }
+      });
+      nodes.forEach((node) => {
+        node.classList.toggle('hl', related.has(node.dataset.id ?? ''));
+        node.classList.toggle('on', node.dataset.id === id);
+      });
+      ros.forEach((ro) => (ro.hidden = ro.dataset.for !== id));
+    }
+
+    let pin: string | null = null;
+    nodes.forEach((node) => {
+      const id = node.dataset.id ?? null;
+      node.addEventListener('mouseenter', () => focusF(id));
+      node.addEventListener('focus', () => focusF(id));
+      node.addEventListener('mouseleave', () => focusF(pin));
+      node.addEventListener('blur', () => focusF(pin));
+      node.addEventListener('click', () => {
+        pin = pin === id ? null : id;
+        focusF(pin ?? id);
+      });
+      node.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          node.dispatchEvent(new MouseEvent('click'));
+        }
+        if (event.key === 'Escape') {
+          pin = null;
+          focusF(null);
+        }
+      });
+    });
+    focusF(null);
+
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.fxnav a'));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            const a = links.find((link) => link.getAttribute('href') === '#' + entry.target.id);
+            if (!a) return;
+            a.setAttribute('aria-current', 'true');
+            const ul = a.parentElement?.parentElement;
+            if (ul) ul.scrollTo({ left: a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+          });
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      root.querySelectorAll('.fband').forEach((band) => observer.observe(band));
+    }
+
+    if (!reduce) {
+      const layers = Array.from(root.querySelectorAll<HTMLElement>('.fb .px'));
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        layers.forEach((layer) => {
+          const rect = layer.parentElement!.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          const progress = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          layer.style.transform = `translate3d(0, ${(-progress * 8).toFixed(2)}%, 0)`;
+        });
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        },
+        { passive: true },
+      );
+      update();
+    }
+  }
+</script>
+
+<style>
+  /* Factions index, after factions-panels.html. */
+  .fhero { min-height: 100svh; }
+  .hero.fhero .role { max-width: 34ch; font-size: clamp(1.5rem, 2.4vw, 2.2rem); }
+  .hero.fhero .alias { margin: 0; }
+  .hero.fhero .display { font-size: clamp(4.4rem, 12.5vw, 12rem); }
+  .hero.fhero :global(.frame img) { filter: brightness(0.8) saturate(0.95); }
+  .hero.fhero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(8, 4, 2, 0.97) 0%, rgba(8, 4, 2, 0.82) 34%, rgba(8, 4, 2, 0) 62%),
+      linear-gradient(to bottom, rgba(8, 4, 2, 0.7), transparent 16%);
+  }
+
+  .findex { padding: clamp(5rem, 12vh, 8rem) 0 clamp(3rem, 8vh, 5rem); scroll-margin-top: var(--header-height); }
+  .mosaic.strip {
+    position: relative;
+    display: flex;
+    height: 9rem;
+    margin: 0 0 2.4rem;
+    border: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+  .mosaic a {
+    position: relative;
+    flex: 1 1 0;
+    overflow: hidden;
+    border-right: 1px solid rgba(8, 4, 2, 0.8);
+    background:
+      radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--ac, var(--gold)) 28%, #1a0e06), #0c0704 80%);
+    transition: flex-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .mosaic a:last-child { border-right: 0; }
+  .mosaic a:hover,
+  .mosaic a:focus-visible { flex-grow: 3.2; }
+  .mosaic img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.62) saturate(0.9);
+    transition: filter 0.6s, transform 1.6s;
+  }
+  .mosaic a:hover img,
+  .mosaic a:focus-visible img { filter: brightness(1.05); transform: scale(1.04); }
+  .mosaic img.missing,
+  .fb .bgimg.missing,
+  .lchip .av img.missing { display: none; }
+  .mosaic .mn {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.6rem;
+    z-index: 2;
+    font-family: var(--head);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-bright);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px #000;
+    white-space: nowrap;
+  }
+  .mosaic a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 4, 2, 0.7), transparent 55%);
+    pointer-events: none;
+  }
+
+  .findex ol {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 3rem;
+  }
+  .findex a {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0 0.6rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    text-decoration: none;
+    color: var(--cream);
+    transition: color 0.3s, padding 0.3s;
+  }
+  .findex a:hover,
+  .findex a:focus-visible { color: var(--gold-bright); padding-left: 0.4rem; }
+  .findex .nm { font-size: 1.5rem; line-height: 1.15; }
+  .findex .tg { grid-column: 2; font-size: 1.02rem; font-style: italic; color: var(--ink-dim); line-height: 1.35; }
+  .findex .num { color: var(--ac, var(--gold)); }
+
+  /* web */
+  .web {
+    padding: clamp(3rem, 8vh, 5rem) 0 var(--pad);
+    background: radial-gradient(ellipse at 80% 40%, rgba(150, 70, 15, 0.12), transparent 55%), var(--bg);
+  }
+  .webhead .big { font-size: clamp(2.8rem, 7vw, 6rem); }
+  .webgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    margin-top: 2.4rem;
+  }
+  .webgrid svg { width: 100%; height: auto; overflow: visible; }
+  .edge { stroke-width: 2.2; fill: none; transition: opacity 0.3s; stroke-linecap: round; }
+  .e-ally { stroke: #8fc27a; }
+  .e-enemy { stroke: #e0614a; }
+  .e-mixed { stroke: #e0b050; }
+  svg[data-focus] .edge:not(.hl) { opacity: 0.07; }
+  svg[data-focus] .node:not(.hl) { opacity: 0.35; }
+  .node { cursor: pointer; outline: none; transition: opacity 0.3s; }
+  .node circle { fill: #14100a; stroke: var(--ac); stroke-width: 2.4; transition: fill 0.3s; }
+  .node:hover circle,
+  .node:focus circle,
+  .node.on circle { fill: var(--ac); }
+  .node .nn {
+    font-family: var(--head);
+    font-size: 13px;
+    fill: var(--cream);
+    text-anchor: middle;
+    dominant-baseline: central;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+  }
+  .node:hover .nn,
+  .node:focus .nn,
+  .node.on .nn { fill: #100a06; }
+  .node .lb { font-family: var(--body); font-size: 19px; fill: var(--cream); pointer-events: none; }
+  .node:focus-visible circle { stroke-width: 4; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin: 0 0 1.6rem;
+    padding: 0;
+    list-style: none;
+    font-family: var(--head);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .legend i { display: inline-block; width: 2.2rem; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 0.5rem; }
+  .legend .l-ally i { border-color: #8fc27a; }
+  .legend .l-enemy i { border-color: #e0614a; }
+  .legend .l-mixed i { border-color: #e0b050; }
+  .readout {
+    border: 1px solid var(--line);
+    background: linear-gradient(rgba(224, 192, 117, 0.05), rgba(224, 192, 117, 0.015));
+    padding: clamp(1.4rem, 2.4vw, 2.2rem);
+    min-height: 36rem;
+  }
+  .readout h3 { font-family: var(--body); font-weight: 500; font-size: 2.2rem; line-height: 1; color: var(--cream); margin: 0.6rem 0 1.2rem; }
+  .readout ul { list-style: none; margin: 0; padding: 0; }
+  .readout li {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.2rem 0.6rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--line-soft);
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+  .readout li i { width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-top: 0.45rem; }
+  .readout li small { display: block; color: var(--ink-faint); font-style: italic; font-size: 1rem; }
+  .readout li a { color: var(--cream); text-decoration: none; }
+  .readout li a:hover { color: var(--gold-bright); }
+  .readout .idle { color: var(--ink-dim); font-style: italic; }
+  .readout [hidden] { display: none; }
+  .t-ally { background: #8fc27a; }
+  .t-enemy { background: #e0614a; }
+  .t-mixed { background: #e0b050; }
+  .depth { margin-top: 1.2rem; }
+
+  .golink {
+    font-family: var(--head);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-dim);
+    padding-bottom: 0.25rem;
+  }
+  .golink:hover { border-color: var(--gold-bright); }
+
+  /* sticky nav */
+  .fxnav ul {
+    gap: 0.2rem;
+    scrollbar-width: none;
+    width: min(1240px, calc(100% - clamp(2rem, 8vw, 6rem)));
+    margin: 0 auto;
+  }
+  .fxnav ul::-webkit-scrollbar { display: none; }
+  .fxnav li { flex: none; }
+  .fxnav a {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0.9rem 0.9rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    color: var(--ink-dim);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .fxnav a i { width: 0.55rem; height: 0.55rem; background: var(--ac); transform: rotate(45deg); flex: none; }
+  .fxnav a:hover { color: var(--gold-bright); }
+  .fxnav a[aria-current='true'] { color: var(--cream); border-bottom-color: var(--ac); }
+
+  /* bands */
+  .fband { position: relative; scroll-margin-top: calc(var(--header-height) + 3.4rem); }
+  .fb {
+    position: relative;
+    min-height: min(100svh, 940px);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    isolation: isolate;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    background:
+      radial-gradient(ellipse at 75% 40%, color-mix(in srgb, var(--ac) 16%, #100a06), #080402 75%);
+  }
+  .fb .px { position: absolute; inset: -8% 0; z-index: -2; will-change: transform; }
+  .fb .bgimg { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.05) contrast(1.05); }
+  .fb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(8, 4, 2, 0.94) 0%, rgba(8, 4, 2, 0.76) 36%, rgba(8, 4, 2, 0.2) 62%, rgba(8, 4, 2, 0.5) 100%),
+      linear-gradient(to top, rgba(8, 4, 2, 0.95), transparent 40%),
+      linear-gradient(to bottom, rgba(8, 4, 2, 0.6), transparent 22%);
+  }
+  .fb::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--ac); opacity: 0.85; z-index: 1; }
+  .fin {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 3rem;
+    align-items: center;
+    padding: calc(var(--header-height) + 5rem) 0 5rem;
+  }
+  .fband .label,
+  .fband .num { color: var(--ac); }
+  .fband .rule { background: linear-gradient(to right, var(--ac), var(--line-soft) 60%, transparent); border: 0; height: 1px; margin: 1.1rem 0 0; }
+  .fb h2 {
+    font-family: var(--body);
+    font-weight: 500;
+    font-size: clamp(3rem, 7.2vw, 6.8rem);
+    line-height: 0.95;
+    color: var(--cream);
+    margin: 1.4rem 0 0.8rem;
+    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.6);
+  }
+  .fb .alt {
+    font-family: var(--head);
+    font-size: 0.74rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin: 0 0 1.8rem;
+  }
+  .fb .idl {
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3.2vw, 3rem);
+    line-height: 1.12;
+    color: var(--ac);
+    margin: 0 0 1.4rem;
+    max-width: 20ch;
+    text-shadow: 0 3px 24px rgba(0, 0, 0, 0.7);
+  }
+  .fb .rl { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--ink); max-width: 36em; margin: 0 0 1.8rem; }
+  .fb .acts { display: flex; gap: 1.2rem 2rem; align-items: center; flex-wrap: wrap; }
+  .fpanel {
+    background: rgba(10, 6, 4, 0.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--ac);
+    padding: clamp(1.4rem, 2.4vw, 2.2rem);
+    display: grid;
+    gap: 1.6rem;
+  }
+  .fp-top { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.4rem; align-items: center; }
+  .flagp {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    clip-path: polygon(0 0, 100% 0, 84% 50%, 100% 100%, 0 100%);
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, var(--c0) 0 34%, var(--c1) 34% 67%, var(--c2) 67% 100%);
+  }
+  .flagp svg { width: 56%; height: auto; margin-left: -8%; fill: var(--cream); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+  .flagp.solid { background: var(--c0); }
+  .flagp.solid svg { fill: #c9992c; stroke: #8a2a12; stroke-width: 3; }
+  .fcap2 { font-size: 1rem; line-height: 1.4; color: var(--ink-dim); font-style: italic; margin: 0; }
+  .fcap2 b {
+    display: block;
+    font-family: var(--head);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ac);
+    margin-bottom: 0.3rem;
+  }
+  .fp-h {
+    font-family: var(--head);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ac);
+    margin: 0 0 0.8rem;
+    font-weight: 600;
+  }
+  .lchips { display: flex; flex-wrap: wrap; gap: 0.9rem 1.2rem; }
+  .lchip { display: flex; gap: 0.7rem; align-items: center; color: var(--cream); text-decoration: none; max-width: 12rem; }
+  .lchip .av {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid var(--ac);
+    background:
+      radial-gradient(circle at 50% 35%, #3a281a 0 18%, transparent 19%),
+      radial-gradient(ellipse 52% 40% at 50% 105%, #3a281a 0 98%, transparent 100%),
+      #1a0e06;
+    flex: none;
+  }
+  .lchip .av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
+  .lchip span.n { font-size: 1.05rem; line-height: 1.1; }
+  a.lchip:hover .n { color: var(--gold-bright); }
+  .relbox { display: grid; grid-template-columns: 8.2rem 1fr; gap: 1.2rem; align-items: center; }
+  .relbox svg { width: 100%; height: auto; }
+  .rg {
+    margin: 0 0 0.6rem;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: var(--ink-dim);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.45rem;
+    align-items: center;
+  }
+  .rg b {
+    font-family: var(--head);
+    font-weight: 600;
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-right: 0.3rem;
+    color: var(--cream);
+  }
+  .rg b i { width: 0.65rem; height: 0.65rem; border-radius: 50%; display: inline-block; }
+  .rc { border: 1px solid var(--line-soft); padding: 0 0.45rem; font-size: 0.95rem; color: var(--cream); text-decoration: none; }
+  a.rc:hover { color: var(--gold-bright); border-color: var(--gold-dim); }
+  .rd { stroke: var(--ink-faint); }
+  .rd.ally { fill: #8fc27a; }
+  .rd.enemy { fill: #e0614a; }
+  .rd.mixed { fill: #e0b050; }
+  .rd.none { fill: #2a1f14; }
+
+  @media (max-width: 980px) {
+    .findex ol { grid-template-columns: 1fr 1fr; }
+    .webgrid { grid-template-columns: 1fr; }
+    .readout { min-height: 0; }
+    .fb { min-height: 0; }
+    .fin { grid-template-columns: 1fr; gap: 2.4rem; padding-top: calc(var(--header-height) + 3.4rem + 2rem); }
+    .fb::before { background: linear-gradient(to bottom, rgba(8, 4, 2, 0.9) 0%, rgba(8, 4, 2, 0.72) 45%, rgba(8, 4, 2, 0.95) 100%); }
+    .hero.fhero::before { background: linear-gradient(to top, rgba(8, 4, 2, 0.96) 0%, rgba(8, 4, 2, 0.75) 45%, rgba(8, 4, 2, 0.2) 80%); }
+    .mosaic.strip { display: grid; grid-template-columns: repeat(3, 1fr); height: auto; }
+    .mosaic a { aspect-ratio: 3 / 4; border-bottom: 1px solid rgba(8, 4, 2, 0.8); }
+  }
+  @media (max-width: 560px) {
+    .findex ol { grid-template-columns: 1fr; }
+    .fp-top { grid-template-columns: 5rem 1fr; }
+    .relbox { grid-template-columns: 6rem 1fr; }
+    .fxnav a span.nmx { display: none; }
+    .fxnav a { padding: 0.9rem 0.6rem; }
+    .mosaic .mn { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fb .px { transform: none !important; inset: 0 !important; }
+    .mosaic a,
+    .mosaic img { transition: none !important; }
+  }
+</style>

@@ -1,0 +1,60 @@
+banner:
+  overline: "Śląsk, 1425 · Niezwykły towarzysz Reynevana"
+  name: Samson Miodek
+  otherNames:
+    - "Beowulf miodożerca"
+    - "Samson Miodojadek"
+  role: "Istota z innego świata uwięziona w ciele klasztornego posługacza; wierny druh Reynevana."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Samson Miodek to tajemnicza istota pochodząca z innego planu egzystencji — Wędrowiec, którego duch na skutek niefortunnych egzorcyzmów zostaje uwięziony w ciele prostodusznego posługacza z klasztoru benedyktynów. Wbrew pozorom, jakie stwarza jego nowa powłoka cielesna, Samson odznacza się wybitną erudycją, rozległą wiedzą filozoficzną i teologiczną oraz pełną biegłością w łacinie, językach nowożytnych i poezji. Po opuszczeniu klasztoru dołącza do zbiegłego Reynevana oraz cynicznego demeryta Szarleja, tworząc wraz z nimi nierozłączną trójkę towarzyszy przemierzających Śląsk, Czechy i ziemie ościenne w dobie narastających wojen religijnych. Choć sam szuka sposobu na powrót do własnego bytu, nie narzuca się z własną tajemnicą i cierpliwie dzieli trudy wędrówki z ludźmi.
+
+  W świecie ogarniętym fanatyzmem, okrucieństwem i bezwzględną grą polityczną Samson uosabia stoicki spokój, głęboką empatię oraz etyczną rozwagę. Jest łagodny, skłonny do namysłu i unika niepotrzebnego rozlewu krwi, zawsze dążąc do ochrony bezbronnych oraz łagodzenia cudzego cierpienia. Gdy jednak sytuacja tego wymaga, potrafi sięgnąć po niezwykłą siłę i zaskakujący refleks, stając się niezawodnym obrońcą kompanów w chwilach śmiertelnego zagrożenia. W relacjach z porywczym medykiem i wyrachowanym demerytem pełni funkcję cichego głosu rozsądku i moralnego sumienia, zachowując trzeźwy dystans wobec dogmatów i nienawiści obu walczących stron.
+
+inShort:
+  fullName: "Samson Miodek (prawdziwe imię nieznane)"
+  origin: "nieznane; Wędrowiec z innego planu egzystencji, ciało z klasztoru benedyktynów"
+  traits:
+    - łagodny
+    - nadludzko silny
+    - wykształcony
+    - empatyczny
+  occupation: "wędrowiec, obrońca, były posługacz klasztorny"
+  firstAppearance: "Narrenturm, rozdz. 12"
+
+quote:
+  text: "Wczoraj wieczór myślałem o ratowaniu świata... Dziś rano o ratowaniu ludzkości. Ale cóż, trzeba mierzyć siły na zamiary. I ratować to, co można."
+  speaker: Samson Miodek
+  ref: "N rozdz. 29"
+
+road:
+  - tome: I
+    panel: "Niezwykły przybysz w ciele posługacza staje się współtowarzyszem uciekinierów."
+    summary: "W pierwszej części trylogii Samson dołącza do ściganych bohaterów po wydarzeniach w klasztorze benedyktynów i szybko zyskuje ich zaufanie jako lojalny kompan. W niewielkiej drużynie pełni rolę cichego opiekuna, łącząc rozległą uczoność ze stoickim spokojem i poczuciem humoru. Jego niezwykła siła oraz opanowanie niejednokrotnie ratują towarzyszy w starciach z raubritterami i w pułapkach zastawianych na Śląsku. Choć sam zabiega o odzyskanie dawnej postaci i powrót do swojego świata, konsekwentnie przedkłada bezpieczeństwo oraz dobro przyjaciół ponad własne pragnienia."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Samson doprowadza do uwolnienia Reynevana i Szarleja z Narrenturmu przez husyckie Sierotki z Hradca Králové, po czym wyrusza wraz z nimi i oddziałem Ambroża do Czech (N rozdz. 29)."
+  - tome: II
+    panel: "Wyjątkowy druh szuka drogi powrotu, a mimo to osłania przyjaciela."
+    summary: "W drugim tomie Samson nadal wspiera Reynevana w burzliwych realiach wojennych, nie tracąc przy tym dystansu do religijnego zapału ani politycznych intryg. Równolegle nie ustaje w poszukiwaniu sposobu na uwolnienie swojego ducha z niechcianej powłoki cielesnej, szukając rady u uczonych i magów. Nawet gdy w jego życiu pojawia się osobiste uczucie zmieniające jego dotychczasową samotność, pozostaje gotów ruszyć z odsieczą w obliczu śmiertelnego zagrożenia, jakie wisi nad młodym medykiem."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Podczas zasadzki na Śląsku odnosi ranę głowy, co na chwilę przywraca świadomość pierwotnego właściciela ciała; po rekonwalescencji w Oławie i w Białym Kościele decyduje się wrócić sam do Pragi, do ukochanej Markety (BB rozdz. 22–23)."
+  - tome: III
+    panel: "Moralne sumienie trylogii niesie ocalenie w płonącym świecie."
+    summary: "W finałowej części trylogii Samson trwa u boku Reynevana i Szarleja w wędrówce przez objęte pożogą wojenną ziemie Saksonii, Łużyc i Frankonii. W obliczu narastającego okrucieństwa, pościgu Inkwizycji oraz bezlitosnych działań czarnych jeźdźców staje się dla towarzyszy ostoją spokoju i przypomnieniem o ludzkiej godności. Zamiast szukać łatwego wyzwolenia z własnej niedoli za cenę krzywdy niewinnego człowieka, wybiera czynną pomoc słabszym i cierpiącym, pokazując wyższość miłosierdzia nad logiką odwetu."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Podczas walk pod Chebem wynosi dzieci z płonącego domu i ginie od postrzału ze strzelby przy bramie, żegnając się słowami o wiekuistej światłości, czemu towarzyszy tajemnicze pożegnanie Markety w Szumperku (LP rozdz. 19)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski konstruuje postać Samsona Miodka jako moralne sumienie trylogii oraz uosobienie ewangelicznego miłosierdzia w świecie pogrążonym w religijnej nienawiści. Celowy kontrast pomiędzy pozornie prostoduszną powierzchownością a subtelnym umysłem, erudycją i wrażliwością służy przełamaniu powierzchownych sądów i pokazaniu, że prawdziwa mądrość nie zależy od zewnętrznych pozorów. Poprzez jego opowieści, cytaty z Dantego oraz cichą gotowość do niesienia pomocy słabszym autor przeciwstawia humanistyczną dobroć bezdusznemu fanatyzmowi zarówno strony katolickiej, jak i husyckiej. Samson staje się tym samym cichym punktem odniesienia dla moralnych wyborów bohaterów, wnosząc w brutalną rzeczywistość XV-wiecznych wojen promień łagodności, nadziei i transcendencji.
+
+heroMedia:
+  key: characters/samson/hero
+  alt: "Samson Miodek — niezwykły towarzysz Reynevana"
+circle: companions

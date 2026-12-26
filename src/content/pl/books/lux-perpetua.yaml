@@ -70,7 +70,7 @@ inThisBook:
       name: "Szarlej"
       oneLiner: "Cyniczny pragmatyk i dowódca Podpalaczy, który mimo różnic światopoglądowych ratuje Reynevana z opresji i ostatecznie odchodzi ku własnemu życiu."
       historical: fictional
-    - character: samson-miodek
+    - character: samson
       name: "Samson Miodek"
       oneLiner: "Nadludzko silny olbrzym rozdarty między lojalnością wobec Markety a przyjaźnią."
       historical: fictional
@@ -78,7 +78,7 @@ inThisBook:
       name: "Rixa Cartafila de Fonseca"
       oneLiner: "Tajemnicza agentka o kocich oczach, powiązana ze środowiskiem wywiadu i żydowskimi kontaktami, która pomaga Reynevanowi szukać Jutty."
       historical: fictional
-    - character: birkart-von-grellenort
+    - character: birkart-grellenort
       name: "Birkart von Grellenort (Pomurnik)"
       oneLiner: "Czarownik i bezwzględny Oberlandeshauptmann Wrocławia."
       historical: fictional

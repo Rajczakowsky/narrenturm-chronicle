@@ -1,0 +1,59 @@
+banner:
+  overline: "Śląsk, 1425 · Tajemniczy wywiadowca"
+  name: Urban Horn
+  otherNames:
+    - "pan Mummolin"
+  role: "Błyskotliwy wywiadowca, emisariusz i strateg działający między Śląskiem, Czechami i Polską."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Urban Horn to jeden z najbardziej tajemniczych, opanowanych i przenikliwych graczy działających w cieniu wojen husyckich na Śląsku, w Czechach oraz w Polsce. Wyróżnia się nienagannymi manierami, rozległą wiedzą polityczną i teologiczną oraz chłodnym, pozbawionym złudzeń spojrzeniem na ludzkie motywacje. Nie zdradza swojego pochodzenia ani prawdziwych pobudek, poruszając się swobodnie zarówno wśród uczonych i duchownych, jak i pośród najemników, szpiegów czy możnowładców. W podróży towarzyszy mu wierny, doskonale wyszkolony pies Belzebub, a sam Horn potrafi równie sprawnie prowadzić błyskotliwe dysputy o herezjach, jak i błyskawicznie rozstrzygać starcia na trakcie.
+
+  W świecie rozdartym przez religijny fanatyzm i bezwzględną walkę o władzę Horn uosabia trzeźwy, niemal nowożytny pragmatyzm. Doskonale rozumie społeczne i majątkowe przyczyny sporów o reformę Kościoła, lecz sam nie ulega ideologicznemu zaślepieniu ani sentymentom. Dla młodego i porywczego Reynevana staje się nieoczekiwanym przewodnikiem po świecie tajnych służb, dyplomacji i politycznego wyrachowania — sojusznikiem, który potrafi ocalić życie, ale nigdy nie waha się stawiać własnych celów ponad cudze skrupuły.
+
+inShort:
+  fullName: "Urban Horn (prawdziwa tożsamość ukryta)"
+  origin: "Śląsk; przeszłość starannie skrywana"
+  traits:
+    - pragmatyczny
+    - błyskotliwy
+    - chłodny
+    - bezwzględny
+  occupation: "tajny wywiadowca, emisariusz i organizator zaopatrzenia"
+  firstAppearance: "Narrenturm, rozdz. 6"
+
+quote:
+  text: "Wszystko na tym świecie — zauważył od niechcenia Urban Horn — odbywa się pod hasłem walki o prawdę."
+  speaker: Urban Horn
+  ref: "N rozdz. 6"
+
+road:
+  - tome: I
+    panel: "Tajemniczy jeździec ratuje podróżnych i wprowadza Reynevana w świat spisków."
+    summary: "W pierwszej części trylogii Urban Horn pojawia się jako zagadkowy, świetnie poinformowany nieznajomy, który wybawia z opresji grupę podróżnych na trakcie ku Strzelinowi. Podczas wspólnej jazdy prowadzi z oławskim proboszczem ostrą dyskusję o obłudzie duchowieństwa i prześladowaniach begardów, bez trudu odgadując też prawdziwe imię Reynevana. W kolejnych spotkaniach daje się poznać jako człowiek działający na styku tajnych siatek informacyjnych, który zna kulisy głośnych zbrodni na Śląsku, lecz dla dobra własnej misji odmawia wyjaśnień i przestrzega medyka przed nieostrożnością."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Schwytany przez Inkwizycję i osadzony we frankensteinowskim Narrenturmie — gdzie traci swego psa Belzebuba, zostaje nazwany przez Tomasza Alfę panem Mummolinem, a inkwizytor Hejncze wymienia jego prawdziwe miano Bernhard Roth — zaprzyjaźnia się z Szarlejem i radzi Reynevanowi zostać podwójnym agentem; po uwolnieniu przez Sierotki z Hradca Králové rusza z husytami do Czech, planując wyjazd do Głogówka i Polski (N rozdz. 27–29)."
+  - tome: II
+    panel: "Wytrawny emisariusz prowadzi rokowania i organizuje dostawy broni."
+    summary: "W drugim tomie Horn działa jako jeden z kluczowych wysłanników i koordynatorów wywiadu w służbie obozu husyckiego, kursując między Czechami, Śląskiem i Polską. Łączy zadania wywiadowcze z misjami dyplomatycznymi oraz złożoną logistyką wojenną, wykorzystując rozległe kontakty wśród kupców, kuźników i śląskich książąt. W kontaktach z Reynevanem pozostaje rzeczowy i wymagający, traktując wojnę nie jak rycerską przygodę, lecz chłodną grę interesów, w której liczy się skuteczność, zastraszenie przeciwnika i precyzyjna kalkulacja zysków."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "W grudniu 1427 roku przybywa do Gdziemierza jako wysłannik Prokopa Gołego i Neplacha do grupy Vogelsang, a w marcu 1428 roku pod Stradunią wspólnie z Reynevanem nakłania księcia Bolka Wołoszka do przejścia na stronę Taboru; później przerzuca grupę dywersyjną pod Kłodzko i negocjuje w polskich kuźnicach dostawy kul oraz prochu (BB rozdz. 16–17, 24)."
+  - tome: III
+    panel: "Chłodny strateg odsłania prywatne rachunki i szuka nieoczekiwanych sojuszy."
+    summary: "W finałowej części trylogii Urban Horn operuje na najwyższym szczeblu tajnych rozgrywek, łącząc dyplomację wojenną z osobistymi porachunkami, których długo przed nikim nie ujawnia. Jego metody coraz częściej zderzają się z idealizmem i lojalnością Reynevana, prowadząc do otwartych napięć między dawnymi kompanami. W świecie, w którym sojusze zmieniają się z dnia na dzień, Horn konsekwentnie przedkłada polityczną użyteczność ponad ideologiczne podziały, gotów zawrzeć pakt nawet z zaprzysięgłym wrogiem, jeśli tylko prowadzi to do zniszczenia głównego celu."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Po akcji wymiany jeńców nad Olzą i przesłuchaniu dezertera Bruna Schillinga na Sowińcu wyjawia Reynevanowi, że naprawdę nazywa się Bernhard Roth i szuka zemsty na biskupie Konradzie za spalenie matki Małgorzaty Roth; po bójce z Szarlejem oraz rozmowie z Reynevanem w Odrach o sojuszu polsko-czeskim wpada w ręce inkwizytora Grzegorza Hejnczego, z którym zawiera tymczasowy rozejm i wspólnie zdobywa oraz pali zamek Sensenberg (LP rozdz. 6, 13)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski konstruuje postać Urbana Horna jako ucieleśnienie chłodnego pragmatyzmu politycznego i profesjonalnego wywiadu w świecie zdominowanym przez religijne hasła oraz rycerskie mity. Podczas gdy inni bohaterowie kierują się wiarą, honorem albo porywami serca, Horn patrzy na konflikt jak na grę sił, w której racja moralna ustępuje miejsca interesom, pieniądzom i propagandzie. Poprzez jego rozmowy z Reynevanem i duchownymi autor obnaża mechanizmy władzy kościelnej, okrucieństwo wojen religijnych oraz dwuznaczność rewolucyjnych przemian, pokazując, że za wielkimi sztandarami kryją się konkretne ludzkie krzywdy i bezwzględna kalkulacja.
+
+heroMedia:
+  key: characters/urban-horn/hero
+  alt: "Urban Horn — tajemniczy wywiadowca"
+circle: hussites

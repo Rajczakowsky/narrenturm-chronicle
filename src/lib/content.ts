@@ -23,6 +23,8 @@ const COLLECTION_PATH: Record<CollectionName, string> = {
 export type ContentRef = { collection: CollectionName; id: string };
 
 export function hrefFor(collection: CollectionName, id: string): string {
+  // Who's Who is one page; each entry is a card anchor on /kto-jest-kim.
+  if (collection === 'whos-who') return `${COLLECTION_PATH[collection]}#${id}`;
   return `${COLLECTION_PATH[collection]}/${id}`;
 }
 

@@ -1,58 +1,816 @@
 ---
 import { getCollection } from 'astro:content';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
 import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
+import { entryHref, entryTitle, refId, resolveRef } from '../../lib/content';
+import { characterMedia } from '../../lib/media';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const cards = await getCollection('whos-who');
+type Circle = keyof typeof ui.whosWho.circles;
+
+/** Canonical circle order, matching the prototype tabs. */
+const CIRCLES: Circle[] = [
+  'companions',
+  'hussites',
+  'church',
+  'dukes',
+  'thugs-robbers',
+  'black-riders',
+  'magic',
+];
+
+const collator = new Intl.Collator('pl');
+const cards = (await getCollection('whos-who')).sort((a, b) =>
+  collator.compare(a.data.name, b.data.name),
+);
+
+const groups = CIRCLES.map((circle) => ({
+  circle,
+  label: ui.whosWho.circles[circle],
+  cards: cards.filter((card) => card.data.circle === circle),
+})).filter((group) => group.cards.length > 0);
+
+const panels = await Promise.all(
+  cards.map(async (card) => {
+    const data = card.data;
+    const gated = !data.tomes.includes('I');
+    const gateTome: 'II' | 'III' = data.tomes.includes('II') ? 'II' : 'III';
+    const openBooks = data.books.filter((book) => book.tome === 'I');
+    const laterBooks = data.books.filter((book) => book.tome !== 'I');
+    const related = await Promise.all(
+      (data.related ?? []).map(async (ref) => {
+        const linked = await resolveRef(ref, ['characters', 'whos-who', 'places', 'battles', 'factions']);
+        return linked
+          ? { href: entryHref(linked), title: entryTitle(linked), gated: linked.collection === 'whos-who' && !linked.data.tomes.includes('I') }
+          : { href: undefined, title: refId(ref) ?? '', gated: false };
+      }),
+    );
+    return {
+      card,
+      data,
+      gated,
+      gateTome,
+      openBooks,
+      laterBooks,
+      related,
+      hasLater: laterBooks.length > 0,
+      portrait: data.portrait ?? characterMedia(card.id, 'portrait'),
+      search: [data.name, ...(data.otherNames ?? []), data.idline].join(' '),
+    };
+  }),
+);
+const panelById = new Map(panels.map((panel) => [panel.card.id, panel]));
+
+const total = cards.length;
+const circleCount = groups.length;
+let number = 0;
 ---
 
 <BaseLayout title={ui.whosWho.indexTitle} description={ui.whosWho.indexLead}>
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">{ui.nav.characters}</p>
-      <h1 class="display">{ui.whosWho.indexTitle}</h1>
-      <p class="lead">{ui.whosWho.indexLead}</p>
-    </div>
-  </section>
+  <div class="ww" id="whos-who" data-sp="0">
+    <section class="hero chero whero" aria-labelledby="h1">
+      <MediaFrame media={{ key: 'whos-who/hero', alt: ui.whosWho.heroAlt }} wide />
+      <div class="wrap hero-in">
+        <p class="kicker">{ui.whosWho.kicker}</p>
+        <h1 id="h1" class="display">{ui.whosWho.indexTitle}</h1>
+        <p class="lead">{ui.whosWho.indexLead}</p>
+        <p class="alias">{ui.whosWho.countPeople}: {total} · {ui.whosWho.countCircles}: {circleCount}</p>
+      </div>
+    </section>
 
-  <section class="section" id="cards">
-    <div class="wrap stack">
+    <div class="wrap wtool" id="tools">
+      <div class="wsearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+        <input
+          id="wq"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label={ui.whosWho.searchLabel}
+          placeholder={ui.whosWho.searchPlaceholder}
+        />
+      </div>
+      <div class="wr">
+        <p
+          class="wcount"
+          aria-live="polite"
+          data-wcount
+          data-showing={ui.whosWho.showing}
+          data-found={ui.whosWho.found}
+          data-of={ui.whosWho.of}
+          data-people={ui.whosWho.people}
+        >
+          {ui.whosWho.showing}: {total} {ui.whosWho.people}
+        </p>
+        <button type="button" class="spbtn" data-sp-toggle aria-pressed="false">
+          <span class="off">{ui.whosWho.showLater}</span>
+          <span class="on">{ui.whosWho.hideLater}</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="wtabs" id="tabs" aria-label={ui.whosWho.circlesNav}>
+      <div class="wrap">
+        <div class="wt-row" role="tablist">
+          <button type="button" class="wt" role="tab" data-tab="all" aria-selected="true" aria-controls="wlist">
+            <span>{ui.whosWho.all}</span><span class="n">{total}</span>
+          </button>
+          {
+            groups.map((group) => (
+              <button
+                type="button"
+                class="wt"
+                role="tab"
+                data-tab={group.circle}
+                aria-selected="false"
+                tabindex="-1"
+                aria-controls="wlist"
+              >
+                <span>{group.label}</span><span class="n">{group.cards.length}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </nav>
+
+    <div id="listtop"></div>
+    <div id="wlist">
       {
-        cards.map((card, index) => (
-          <article class="panel stack" id={card.id}>
-            <p class="label">
-              <span class="num">{String(index + 1).padStart(2, '0')}</span>
-              {' · '}
-              {card.data.idline}
-            </p>
-            <h2 class="panel-title">
-              <a href={`/kto-jest-kim/${card.id}`}>{card.data.name}</a>
-            </h2>
-            <ul class="chips">
-              {card.data.tomes.map((tome) => (
-                <li>{ui.tome[tome]}</li>
-              ))}
-            </ul>
-            <Prose text={card.data.summary} />
-            {
-              card.data.books.map((book) => (
-                <div>
-                  <p class="label">{ui.tome[book.tome]}</p>
-                  <Prose text={book.text} />
-                  {book.spoiler && (
-                    <SpoilerLatch label={book.spoiler.label} scope={book.spoiler.scope} bookSection>
-                      <Prose text={book.spoiler.text} />
-                    </SpoilerLatch>
-                  )}
-                </div>
-              ))
-            }
-            <a href={`/kto-jest-kim/${card.id}`}>{ui.readMore} →</a>
-          </article>
+        groups.map((group, groupIndex) => (
+          <section class="wgrp" id={`g-${group.circle}`} data-circle={group.circle} aria-labelledby={`t-${group.circle}`}>
+            <header class="wband">
+              <div class="wrap">
+                <p class="label">
+                  <span class="num">{String(groupIndex + 1).padStart(2, '0')}</span> {ui.whosWho.circleLabel}
+                </p>
+                <hr class="rule" />
+                <h2 id={`t-${group.circle}`}>{group.label}</h2>
+                <p class="count">{ui.whosWho.countPeople}: {group.cards.length}</p>
+              </div>
+            </header>
+            <div class="wrap wlist">
+              {group.cards.map((card) => {
+                const panel = panelById.get(card.id)!;
+                number += 1;
+                return (
+                  <article
+                    class:list={['wpanel', { gated: panel.gated }]}
+                    id={card.id}
+                    data-circle={panel.data.circle}
+                    data-search={panel.search}
+                    data-gate={panel.gated ? panel.gateTome : undefined}
+                    tabindex="-1"
+                  >
+                    <div class="wp-fig">
+                      <MediaFrame media={{ key: panel.portrait, alt: `${panel.data.name}, ${ui.whosWho.portraitAlt}` }} />
+                      {panel.gated && (
+                        <span class="lockbadge" aria-hidden="true">{ui.whosWho.lockBadge[panel.gateTome]}</span>
+                      )}
+                    </div>
+                    <div class="wp-body">
+                      <div class="wp-head">
+                        <p class="label wp-circ">
+                          <span class="num">{String(number).padStart(2, '0')}</span> {group.label}
+                        </p>
+                        <h3>
+                          {panel.data.name}
+                          {panel.data.otherNames && panel.data.otherNames.length > 0 && (
+                            <span class="wp-alias">{panel.data.otherNames.join(' · ')}</span>
+                          )}
+                        </h3>
+                        <p class="wp-role">{panel.data.idline}</p>
+                        <div class="wp-chips">
+                          <span class="lab">{ui.whosWho.appearsIn}</span>
+                          <ul class="chips" aria-label={ui.whosWho.appearsIn}>
+                            {panel.data.tomes.map((tome) => <li>{ui.tome[tome]}</li>)}
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div class="wp-rest">
+                        <div class="wp-text">
+                          <Prose text={panel.data.summary} />
+                          {panel.openBooks.map((book) => (
+                            <div class="wp-book">
+                              <Prose text={book.text} />
+                              {book.spoiler && (
+                                <SpoilerLatch label={book.spoiler.label} scope={book.spoiler.scope}>
+                                  <Prose text={book.spoiler.text} />
+                                </SpoilerLatch>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+
+                        {panel.hasLater && (
+                          <div class="wp-later sp">
+                            <span class="lt">{ui.whosWho.laterInBooks}</span>
+                            {panel.laterBooks.map((book) => (
+                              <div class="wp-book">
+                                <p class="label wp-tome">{ui.tome[book.tome]}</p>
+                                <Prose text={book.text} />
+                                {book.spoiler && (
+                                  <div class="wp-spoiler">
+                                    <p class="spoil-kicker">{ui.spoiler.kicker} · {ui.spoiler.scope[book.spoiler.scope]}</p>
+                                    <Prose text={book.spoiler.text} />
+                                  </div>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {panel.hasLater && (
+                          <p class="wp-later-tag sp-lockonly">
+                            <button
+                              type="button"
+                              class="lbtn"
+                              data-card-reveal
+                              aria-pressed="false"
+                              data-show={ui.whosWho.revealCard}
+                              data-hide={ui.whosWho.hideCard}
+                            >
+                              {ui.whosWho.revealCard}
+                            </button>
+                          </p>
+                        )}
+
+                        {panel.related.length > 0 && (
+                          <p class="wp-see">
+                            <span class="label">{ui.whosWho.seeAlso}</span>
+                            {panel.related.map((item) =>
+                              item.href ? (
+                                <a href={item.href} class:list={[{ sp: item.gated }]}>{item.title}</a>
+                              ) : (
+                                <span class="soon">{item.title}</span>
+                              ),
+                            )}
+                          </p>
+                        )}
+
+                        {(panel.data.history || panel.data.note) && (
+                          <div class="wp-extra">
+                            {panel.data.history && (
+                              <div class="wp-note">
+                                <p class="label">{ui.whosWho.inHistory}</p>
+                                <Prose text={panel.data.history} />
+                              </div>
+                            )}
+                            {panel.data.note && (
+                              <div class="wp-note">
+                                <p class="label">{ui.whosWho.note}</p>
+                                <Prose text={panel.data.note} />
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {panel.data.refs && panel.data.refs.length > 0 && (
+                          <p class="wp-refs">
+                            <span class="sr-only">{ui.whosWho.refs}: </span>
+                            {panel.data.refs.join(' · ')}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
         ))
       }
+      <p class="wrap wnone" id="wnone" hidden>{ui.whosWho.noResults}</p>
     </div>
-  </section>
+  </div>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    var root = document.getElementById('whos-who');
+    if (!root) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.wt'));
+    var groups = Array.prototype.slice.call(root.querySelectorAll('.wgrp'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.wpanel'));
+    var tabbar = document.getElementById('tabs');
+    var header = document.querySelector('header.site');
+    var qi = document.getElementById('wq');
+    var counter = root.querySelector('[data-wcount]');
+    var none = document.getElementById('wnone');
+    var cur = 'all';
+    var flashT = null;
+
+    function norm(s) {
+      return (s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ł/g, 'l')
+        .replace(/đ/g, 'd')
+        .replace(/ß/g, 'ss');
+    }
+    panels.forEach(function (p) { p.dataset.nn = norm(p.dataset.search); });
+
+    function globalOn() { return root.getAttribute('data-sp') === '1'; }
+
+    function syncCardButtons() {
+      root.querySelectorAll('[data-card-reveal]').forEach(function (b) {
+        var card = b.closest('.wpanel');
+        var open = globalOn() || (card && card.classList.contains('is-open'));
+        b.setAttribute('aria-pressed', open ? 'true' : 'false');
+        b.textContent = open ? b.dataset.hide : b.dataset.show;
+      });
+    }
+
+    function setSp(on) {
+      root.setAttribute('data-sp', on ? '1' : '0');
+      if (!on) panels.forEach(function (p) { p.classList.remove('is-open'); });
+      root.querySelectorAll('[data-sp-toggle]').forEach(function (b) {
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      syncCardButtons();
+    }
+
+    root.querySelectorAll('[data-sp-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () { setSp(!globalOn()); });
+    });
+    root.querySelectorAll('[data-card-reveal]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = b.closest('.wpanel');
+        if (!card) return;
+        if (globalOn()) { setSp(false); return; }
+        card.classList.toggle('is-open');
+        syncCardButtons();
+      });
+    });
+
+    function apply() {
+      var q = norm(qi.value.trim());
+      var shown = 0;
+      groups.forEach(function (g) {
+        var inTab = cur === 'all' || !!q || g.dataset.circle === cur;
+        var n = 0;
+        g.querySelectorAll('.wpanel').forEach(function (p) {
+          var m = !q || p.dataset.nn.indexOf(q) > -1;
+          p.hidden = !m;
+          if (m) n++;
+        });
+        g.hidden = !(inTab && n > 0);
+        if (!g.hidden) shown += n;
+      });
+      if (none) none.hidden = shown > 0;
+      if (counter) {
+        var all = panels.length;
+        var d = counter.dataset;
+        counter.textContent = (q ? d.found : d.showing) + ': ' + shown + (q || cur !== 'all' ? ' ' + d.of + ' ' + all : '') + ' ' + d.people;
+      }
+    }
+
+    function show(tab) {
+      cur = tab;
+      var row = root.querySelector('.wt-row');
+      tabs.forEach(function (t) {
+        var on = t.dataset.tab === tab && !qi.value.trim();
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on && row && row.scrollWidth > row.clientWidth) {
+          row.scrollLeft = t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2;
+        }
+      });
+      apply();
+    }
+
+    function offset() {
+      return (header ? header.offsetHeight : 68) + (tabbar ? tabbar.offsetHeight : 0);
+    }
+    function scrollToEl(el, auto) {
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + window.scrollY - offset() - 16;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduce || auto ? 'auto' : 'smooth' });
+    }
+    function flash(p) {
+      clearTimeout(flashT);
+      panels.forEach(function (x) { x.classList.remove('flash'); });
+      void p.offsetWidth;
+      p.classList.add('flash');
+      p.focus({ preventScroll: true });
+      flashT = setTimeout(function () { p.classList.remove('flash'); }, 3200);
+    }
+
+    function findPanel(id) {
+      for (var i = 0; i < panels.length; i++) if (panels[i].id === id) return panels[i];
+      return null;
+    }
+
+    function route(initial) {
+      var h = '';
+      try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
+      if (!h) return;
+      var card = findPanel(h);
+      if (card) {
+        qi.value = '';
+        show('all');
+        setTimeout(function () {
+          scrollToEl(card, initial);
+          setTimeout(function () { flash(card); }, reduce || initial ? 60 : 450);
+        }, 30);
+        return;
+      }
+      var circle = h === 'all' ? 'all' : null;
+      groups.forEach(function (g) { if (g.dataset.circle === h || g.id === h) circle = g.dataset.circle; });
+      if (circle) {
+        qi.value = '';
+        show(circle);
+        setTimeout(function () { scrollToEl(document.getElementById('listtop'), initial); }, 30);
+      }
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        qi.value = '';
+        var id = t.dataset.tab;
+        try { history.pushState(null, '', location.pathname + location.search + '#' + id); } catch (e) {}
+        show(id);
+        scrollToEl(document.getElementById('listtop'), false);
+      });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = tabs[(i + d + tabs.length) % tabs.length];
+        n.focus();
+        n.click();
+      });
+    });
+    qi.addEventListener('input', function () { if (qi.value.trim()) cur = 'all'; show(cur); });
+    qi.addEventListener('keydown', function (e) { if (e.key === 'Escape' && qi.value) { qi.value = ''; show(cur); } });
+
+    // Same-page "see also" links to another card: route even if the hash is unchanged.
+    root.querySelectorAll('.wp-see a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href').slice(1);
+        if (!findPanel(id)) return;
+        e.preventDefault();
+        try { history.pushState(null, '', location.pathname + location.search + '#' + id); } catch (x) {}
+        route(false);
+      });
+    });
+
+    window.addEventListener('hashchange', function () { route(false); });
+    show('all');
+    syncCardButtons();
+    route(true);
+  })();
+</script>
+
+<style>
+  /* Who's Who single page, laid out after whos-who-panels.html on site tokens. */
+  .ww :global([hidden]) { display: none !important; }
+
+  /* Spoilers: hidden unless the global switch is on or the card was opened on its own. */
+  .ww[data-sp="0"] .wpanel:not(.is-open) .sp { display: none !important; }
+  .ww[data-sp="1"] .sp-lockonly,
+  .ww[data-sp="0"] .wpanel.is-open .sp-lockonly { display: none !important; }
+
+  .whero { min-height: min(66svh, 640px); }
+  .hero.whero .alias {
+    font-family: var(--font-heading);
+    font-size: var(--type-label);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+
+  /* Toolbar */
+  .wtool {
+    display: flex;
+    gap: 1.2rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 2rem 0 1.4rem;
+  }
+  .wsearch { position: relative; flex: 1 1 20rem; max-width: 30rem; }
+  .wsearch input {
+    width: 100%;
+    font: inherit;
+    font-size: 1.15rem;
+    color: var(--ink-cream);
+    background: color-mix(in srgb, var(--surface-base) 70%, transparent);
+    border: 1px solid var(--accent-gold-dim);
+    padding: 0.85rem 1rem 0.85rem 2.9rem;
+    border-radius: 0;
+  }
+  .wsearch input::placeholder { color: var(--ink-faint); font-style: italic; }
+  .wsearch input:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; border-color: var(--accent-gold); }
+  .wsearch svg {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.15rem;
+    height: 1.15rem;
+    stroke: var(--accent-gold);
+    fill: none;
+    stroke-width: 1.6;
+  }
+  .wr { display: flex; gap: 1.2rem 1.6rem; align-items: center; flex-wrap: wrap; }
+  .wcount {
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+  .spbtn {
+    font-family: var(--font-heading);
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    background: color-mix(in srgb, var(--surface-base) 55%, transparent);
+    border: 1px solid var(--accent-gold-dim);
+    padding: 0.8rem 1.1rem;
+    cursor: pointer;
+  }
+  .spbtn:hover { background: color-mix(in srgb, var(--accent-gold) 12%, transparent); }
+  .spbtn[aria-pressed="true"] { border-color: var(--accent-spoiler); color: var(--accent-spoiler); }
+  .spbtn .on { display: none; }
+  .spbtn[aria-pressed="true"] .on { display: inline; }
+  .spbtn[aria-pressed="true"] .off { display: none; }
+
+  /* Sticky circle tabs */
+  .wtabs {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 60;
+    background: color-mix(in srgb, var(--surface-base) 95%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-hairline-soft);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .wt-row {
+    display: flex;
+    gap: 0.2rem;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wt-row::-webkit-scrollbar { display: none; }
+  .wt {
+    flex: 0 0 auto;
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 1.05rem clamp(0.7rem, 1.3vw, 1.1rem);
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+  }
+  .wt .n { color: var(--accent-gold-dim); font-size: 0.62rem; letter-spacing: 0.06em; }
+  .wt:hover { color: var(--accent-gold-bright); }
+  .wt[aria-selected="true"] { color: var(--accent-gold-bright); border-bottom-color: var(--accent-gold); }
+  .wt[aria-selected="true"] .n { color: var(--accent-gold); }
+
+  /* Circle groups */
+  .wgrp { scroll-margin-top: calc(var(--header-height) + 3.6rem); }
+  .wband {
+    border-bottom: 1px solid var(--border-hairline-soft);
+    background:
+      radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--accent-ember) 12%, transparent), transparent 60%),
+      var(--surface-raised);
+  }
+  .wband .wrap { padding: 2.6rem 0 2rem; }
+  .wband .label { margin: 0 0 0.8rem; }
+  .wband h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.3rem, 5vw, 4.4rem);
+    line-height: 0.98;
+    color: var(--ink-cream);
+    margin: 1rem 0 0.8rem;
+  }
+  .wband .count {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+  .wlist { padding: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 8vh, 5rem); }
+
+  /* Cards */
+  .wpanel {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(190px, 23vw, 290px) minmax(0, 1fr);
+    gap: clamp(1.6rem, 3.4vw, 3.2rem);
+    padding: clamp(1.4rem, 2.6vw, 2.2rem);
+    margin: 0 0 1.6rem;
+    border: 1px solid var(--border-hairline-soft);
+    background: linear-gradient(100deg, color-mix(in srgb, var(--accent-gold) 7%, transparent), color-mix(in srgb, var(--accent-gold) 1.5%, transparent) 55%, transparent);
+    scroll-margin-top: calc(var(--header-height) + 4.6rem);
+    transition: border-color 0.5s, box-shadow 0.5s;
+  }
+  .wpanel:focus { outline: none; }
+  .wpanel:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+  .wp-fig { position: relative; align-self: start; }
+  .wp-fig :global(.frame) { border-color: var(--accent-gold-dim); }
+  .wp-fig :global(.frame img) { object-position: 50% 18%; }
+  .wp-body { min-width: 0; }
+  .wp-circ { display: flex; gap: 0.7rem; align-items: baseline; margin: 0 0 0.5rem; color: var(--accent-gold); }
+  .wp-body h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+    line-height: 1;
+    margin: 0 0 0.5rem;
+    color: var(--ink-cream);
+  }
+  .wp-alias {
+    display: block;
+    margin-top: 0.4rem;
+    font-style: italic;
+    font-size: 0.5em;
+    color: var(--ink-muted);
+  }
+  .wp-role { font-style: italic; color: var(--ink-muted); margin: 0 0 1rem; font-size: 1.2rem; line-height: 1.35; }
+  .wp-chips { display: flex; gap: 0.6rem; align-items: center; margin: 0 0 1.2rem; flex-wrap: wrap; }
+  .wp-chips .lab {
+    font-family: var(--font-heading);
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-right: 0.2rem;
+  }
+  .wp-chips .chips { margin: 0; }
+  .wp-text { font-size: clamp(1.18rem, 1.45vw, 1.36rem); line-height: 1.62; margin: 0 0 1rem; max-width: 42em; }
+  .wp-book + .wp-book { margin-top: 0.8rem; }
+  .wp-tome { margin: 0 0 0.3rem; }
+  .wp-later {
+    font-size: clamp(1.1rem, 1.3vw, 1.24rem);
+    line-height: 1.58;
+    margin: 0 0 1rem;
+    max-width: 42em;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border-spoiler);
+    color: var(--ink-primary);
+  }
+  .wp-later .lt {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-spoiler);
+    margin-bottom: 0.3rem;
+  }
+  .wp-spoiler { margin-top: 0.6rem; }
+  .spoil-kicker {
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-spoiler);
+    margin: 0 0 0.3rem;
+  }
+  .wp-later-tag { margin: 0 0 1rem; }
+  .lbtn {
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-spoiler);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--accent-spoiler) 45%, transparent);
+    padding: 0.45rem 0.8rem;
+    cursor: pointer;
+  }
+  .lbtn:hover { background: color-mix(in srgb, var(--accent-spoiler) 10%, transparent); }
+
+  .wp-see {
+    margin: 0 0 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    align-items: baseline;
+    font-size: 1.08rem;
+  }
+  .wp-see .label { font-size: 0.6rem; letter-spacing: 0.22em; margin-right: 0.2rem; }
+  .wp-see a { color: var(--accent-gold-bright); text-decoration: none; border-bottom: 1px solid var(--accent-gold-dim); }
+  .wp-see a:hover { border-color: var(--accent-gold-bright); }
+  .wp-see .soon { color: var(--ink-faint); font-style: italic; }
+
+  .wp-extra {
+    margin: 1.2rem 0 0;
+    display: grid;
+    gap: 1rem;
+    max-width: 46em;
+  }
+  .wp-note {
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--border-hairline-soft);
+    background: color-mix(in srgb, var(--surface-raised) 60%, transparent);
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .wp-note .label { margin: 0 0 0.4rem; font-size: 0.6rem; letter-spacing: 0.22em; }
+
+  .wp-refs {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Locked portraits for Tom II–III-only cards */
+  .lockbadge {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-spoiler);
+    border: 1px solid color-mix(in srgb, var(--accent-spoiler) 60%, transparent);
+    background: color-mix(in srgb, var(--surface-base) 78%, transparent);
+    padding: 0.5rem 0.8rem;
+    white-space: nowrap;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .ww[data-sp="0"] .wpanel.gated:not(.is-open) .lockbadge { display: block; }
+  .ww[data-sp="0"] .wpanel.gated:not(.is-open) .wp-fig :global(.frame img) { filter: blur(14px) brightness(0.5); }
+  .ww[data-sp="0"] .wpanel.gated:not(.is-open) {
+    background: linear-gradient(100deg, color-mix(in srgb, var(--accent-spoiler) 5%, transparent), transparent 60%);
+  }
+
+  /* Arrival highlight */
+  .wpanel.flash {
+    border-color: var(--accent-gold-bright);
+    box-shadow: 0 0 0 1px var(--accent-gold-bright), 0 0 36px color-mix(in srgb, var(--accent-gold) 40%, transparent);
+    background: linear-gradient(100deg, color-mix(in srgb, var(--accent-gold) 20%, transparent), color-mix(in srgb, var(--accent-gold) 4%, transparent) 60%, transparent);
+    animation: wflash 2.8s ease-out;
+  }
+  @keyframes wflash {
+    0% { box-shadow: 0 0 0 2px var(--accent-gold-bright), 0 0 60px color-mix(in srgb, var(--accent-gold) 75%, transparent); }
+    100% { box-shadow: 0 0 0 1px var(--accent-gold-bright), 0 0 36px color-mix(in srgb, var(--accent-gold) 40%, transparent); }
+  }
+  .wnone { text-align: center; padding: 4rem 0; color: var(--ink-muted); font-style: italic; }
+
+  @media (max-width: 980px) {
+    .wt-row {
+      justify-content: flex-start;
+      margin-inline: calc(-1 * clamp(1rem, 4vw, 3rem));
+      padding-inline: clamp(1rem, 4vw, 3rem);
+    }
+  }
+  @media (max-width: 700px) {
+    .wpanel { grid-template-columns: 104px minmax(0, 1fr); gap: 1rem 1.1rem; padding: 1.1rem; }
+    .wp-body { display: contents; }
+    .wp-head { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; }
+    .wp-rest { grid-column: 1 / -1; }
+    .wp-body h3 { font-size: 1.9rem; }
+    .wp-circ { display: none; }
+    .wp-role { font-size: 1.08rem; margin-bottom: 0.6rem; }
+    .wp-fig :global(.frame) { box-shadow: none; }
+    .wtool { padding-top: 1.4rem; }
+    .wsearch { max-width: none; flex-basis: 100%; }
+    .lockbadge { font-size: 0.5rem; padding: 0.35rem 0.45rem; letter-spacing: 0.12em; white-space: normal; text-align: center; max-width: 90%; }
+    .wp-head .wp-chips { margin-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wpanel.flash { animation: none !important; }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import MediaFrame from './MediaFrame.astro';
+
+/**
+ * Collapsible "book" strip used by the character, place and faction detail pages
+ * (one panel per tome) and by the faction branches band.
+ *
+ * The default slot is the expanded text column (`.arc-text`); the optional
+ * `scene` slot is the image column beside it. The `label` slot fills the small
+ * kicker line above the title and is omitted entirely when not provided
+ * (faction branches have no kicker or hook).
+ */
+interface Props {
+  /** `id` of the `section.book` element, e.g. `book-II` or `branch-1`. */
+  id: string;
+  /** `id` given to the `h3` title, referenced by `aria-labelledby`. */
+  titleId: string;
+  /** `id` of the collapsible `.arc` panel, referenced by the button's `aria-controls`. */
+  panelId: string;
+  /** Large numeral in the strip: a tome (`I`–`III`) or a branch number. */
+  numeral: string | number;
+  title: string;
+  stripMedia: { key: string; alt: string };
+  hook?: string;
+  /** Button label while collapsed. */
+  closedLabel: string;
+  /** Button label while expanded. */
+  openLabel: string;
+}
+
+const { id, titleId, panelId, numeral, title, stripMedia, hook, closedLabel, openLabel } =
+  Astro.props;
+const hasLabel = Astro.slots.has('label');
+---
+
+<section class="book" id={id} aria-labelledby={titleId}>
+  <div class="strip">
+    <MediaFrame media={stripMedia} />
+    <div class="strip-shade"></div>
+    <div class="strip-in wrap">
+      <span class="numeral" aria-hidden="true">
+        {numeral}
+      </span>
+      <div class="strip-txt">
+        {hasLabel && (
+          <p class="label">
+            <slot name="label" />
+          </p>
+        )}
+        <h3 id={titleId}>{title}</h3>
+        {hook && <p class="hook">{hook}</p>}
+        <button
+          type="button"
+          class="btn expand"
+          aria-expanded="false"
+          aria-controls={panelId}
+          data-expand
+        >
+          <span data-closed={closedLabel} data-open={openLabel}>
+            {closedLabel}
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="arc" id={panelId} inert>
+    <div class="arc-clip">
+      <div class="arc-in wrap">
+        <div class="arc-body">
+          <div class="arc-text">
+            <slot />
+          </div>
+          <div class="scene">
+            <slot name="scene" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLButtonElement>('[data-expand]').forEach((button) => {
+    const controls = button.getAttribute('aria-controls');
+    const panel = controls ? document.getElementById(controls) : null;
+    if (!panel) return;
+    const sync = () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.querySelectorAll<HTMLElement>('[data-closed]').forEach((node) => {
+        node.textContent = open
+          ? node.getAttribute('data-open')
+          : node.getAttribute('data-closed');
+      });
+    };
+    sync();
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.classList.toggle('open', open);
+      if (open) panel.removeAttribute('inert');
+      else panel.setAttribute('inert', '');
+      sync();
+      if (!open || reduce) return;
+      const header = document.querySelector('header.site');
+      const top = header ? (header as HTMLElement).offsetHeight : 0;
+      const book = button.closest('.book');
+      if (!book) return;
+      const rect = book.getBoundingClientRect();
+      if (rect.top < top || rect.top > window.innerHeight * 0.5) {
+        window.scrollBy({ top: rect.top - top - 20, behavior: 'smooth' });
+      }
+    });
+  });
+</script>

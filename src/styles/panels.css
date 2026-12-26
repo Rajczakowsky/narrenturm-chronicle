@@ -110,6 +110,12 @@ html[data-spoiler-ack='1'] .spoiler-banner {
   overflow: hidden;
 }
 
+/* `.frame.frame-wide` sets 16 / 9 later with equal specificity; hero frames must fill the hero. */
+.hero .frame.frame-wide {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
 .hero .frame img {
   position: absolute;
   inset: 0;

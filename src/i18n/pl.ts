@@ -459,13 +459,7 @@ export const ui = {
       },
     },
     howTo: 'Jak czytać tę stronę',
-    howToBody:
-      'Karty pokazują datę i miejsce. Filtr wybiera bitwy z Reynevanem albo bez niego. Wynik bitwy, jeśli rozstrzyga tom, jest za zatrzaskiem.',
     filterGroup: 'Filtr udziału Reynevana',
-    filterAll: 'Wszystkie',
-    filterWith: 'Z udziałem Reynevana',
-    filterWithout: 'Bez Reynevana',
-    filterEmpty: 'Żadna bitwa nie pasuje do tego filtra.',
     whoFought: 'Kto walczył',
     sides: 'Strony',
     commanders: 'Dowódcy',

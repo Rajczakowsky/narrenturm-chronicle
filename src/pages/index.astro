@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { characterMedia, resolveMediaSrc } from '../lib/media';
 import { ui } from '../i18n/pl';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaFrame from '../components/astro/MediaFrame.astro';
 import { bookTome, sortBooksByTome } from '../lib/books';
 
 const [bookEntries, characters, whosWho, places, battles, factions] = await Promise.all([
@@ -30,7 +31,10 @@ function firstSrc(...keys: (string | undefined)[]): string | null {
 const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
 
 // Home-specific art keys, with collection art as a fallback where it fits.
-const heroSrc = firstSrc('site/home-hero', narrenturm?.data.heroMedia?.key, 'books/narrenturm-hero');
+const heroKey =
+  ['site/home-hero', narrenturm?.data.heroMedia?.key, 'books/narrenturm-hero'].find(
+    (key): key is string => Boolean(key && resolveMediaSrc(key)),
+  ) ?? 'site/home-hero';
 const whySrc = firstSrc('site/home-why', 'places/sensenberg/hero');
 
 const bookPanels = ui.home.bookPanels as Record<string, { years: string; mood: string; blurb: string }>;
@@ -113,8 +117,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <BaseLayout title={ui.siteName} description={narrenturm?.data.tagline ?? ui.disclaimer}>
   <!-- 1 HERO -->
-  <section class="hero hhero home-hero" id="top" aria-labelledby="home-title">
-    <div class="hero-bg" aria-hidden="true" data-px="0.12" style={bg(heroSrc)}></div>
+  <section class="hero hhero" id="top" aria-labelledby="home-title">
+    <MediaFrame media={{ key: heroKey, alt: ui.siteName }} />
+    <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <p class="kicker">{ui.home.kicker}</p>
       <h1 class="display" id="home-title">
@@ -130,6 +135,75 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
     <a class="cue" href="#why"><span>{ui.home.scrollCue}</span><i></i></a>
   </section>
+  <script is:inline>
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var homeHero = document.querySelector('.hero.hhero');
+      if (!homeHero) return;
+      var wordmark = homeHero.querySelector('h1');
+      if (!reduce && wordmark) {
+        var lines = [].slice.call(wordmark.children);
+        wordmark.setAttribute(
+          'aria-label',
+          lines
+            .map(function (line) {
+              return line.textContent.trim();
+            })
+            .join(' '),
+        );
+        var glyphIndex = 0;
+        lines.forEach(function (line) {
+          var text = line.textContent;
+          line.textContent = '';
+          Array.from(text).forEach(function (letter) {
+            var glyph = document.createElement('span');
+            glyph.className = 'glyph';
+            glyph.setAttribute('aria-hidden', 'true');
+            glyph.style.setProperty('--glyph-index', glyphIndex++);
+            glyph.textContent = letter === ' ' ? '\u00a0' : letter;
+            line.appendChild(glyph);
+          });
+        });
+        var pointerFrame = 0;
+        var pointerX = 0;
+        var pointerY = 0;
+        homeHero.addEventListener('pointermove', function (event) {
+          var box = homeHero.getBoundingClientRect();
+          pointerX = ((event.clientX - box.left) / box.width - 0.5) * 12;
+          pointerY = ((event.clientY - box.top) / box.height - 0.5) * 8;
+          if (pointerFrame) return;
+          pointerFrame = requestAnimationFrame(function () {
+            homeHero.style.setProperty('--hero-pointer-x', pointerX.toFixed(2) + 'px');
+            homeHero.style.setProperty('--hero-pointer-y', pointerY.toFixed(2) + 'px');
+            pointerFrame = 0;
+          });
+        });
+        homeHero.addEventListener('pointerleave', function () {
+          homeHero.style.setProperty('--hero-pointer-x', '0px');
+          homeHero.style.setProperty('--hero-pointer-y', '0px');
+        });
+      }
+      if (reduce) return;
+      var heroFrame = 0;
+      function updateHomeHero() {
+        var distance = Math.min(Math.max(window.scrollY - homeHero.offsetTop, 0), homeHero.offsetHeight);
+        var progress = distance / homeHero.offsetHeight;
+        homeHero.style.setProperty('--hero-parallax', (distance * 0.28).toFixed(1) + 'px');
+        homeHero.style.setProperty('--hero-content-y', (distance * 0.1).toFixed(1) + 'px');
+        homeHero.style.setProperty('--hero-content-opacity', Math.max(0.18, 1 - progress * 0.82).toFixed(3));
+        heroFrame = 0;
+      }
+      updateHomeHero();
+      addEventListener(
+        'scroll',
+        function () {
+          if (!heroFrame) heroFrame = requestAnimationFrame(updateHomeHero);
+        },
+        { passive: true },
+      );
+      addEventListener('resize', updateHomeHero);
+    })();
+  </script>
 
   <!-- 2 WHAT THIS SITE IS AND WHY -->
   <section class="sec why" id="why" aria-labelledby="why-title">
@@ -489,64 +563,33 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-color: var(--accent-gold-bright);
   }
 
-  /* 1 hero */
-  .hero.home-hero {
-    min-height: min(94vh, 1200px);
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 0 0 4.2rem;
-    background:
-      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent-ember-deep) 35%, var(--surface-deep)), var(--surface-deep) 75%);
-  }
-
-  .hero.home-hero::before {
-    content: none;
-  }
-
-  .home-hero .hero-bg {
-    position: absolute;
-    inset: -8% 0;
-    z-index: -2;
-    will-change: transform;
-    background-position: center 28%;
-    background-size: cover;
-    background-repeat: no-repeat;
-    filter: brightness(0.88) saturate(0.95);
-  }
-
-  .home-hero .hero-bg::before,
-  .home-hero .hero-bg::after {
-    content: "";
+  /* 1 hero — shared MediaFrame, home-only motion from home-panels.html */
+  .hero.hhero .hero-veil {
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
+    background:
+      radial-gradient(ellipse at 20% 10%, color-mix(in srgb, var(--accent-ember) 8%, transparent), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, color-mix(in srgb, var(--accent-ember-deep) 20%, transparent), transparent 55%);
+    mix-blend-mode: overlay;
+    animation: hhero-smoke 28s ease-in-out infinite alternate;
   }
 
-  .home-hero .hero-bg::before {
-    background: radial-gradient(ellipse at 50% 57%, var(--surface-deep) 8%, transparent 33%);
-  }
-
-  .home-hero .hero-bg::after {
-    box-shadow: inset 0 0 120px 24px color-mix(in srgb, var(--surface-deep) 65%, transparent);
-  }
-
-  .hero.home-hero::after {
-    box-shadow: inset 0 0 120px 24px color-mix(in srgb, var(--surface-deep) 65%, transparent);
-  }
-
-  .home-hero .hero-in {
+  .hero.hhero .hero-in {
     position: relative;
     z-index: 2;
     margin-inline: auto;
-    padding: calc(var(--header-height) + 2rem) 0 6rem;
+    padding: calc(var(--header-height) + 2rem) 0 clamp(3.5rem, 8vh, 6rem);
     display: flex;
     flex-direction: column;
     align-items: center;
+    opacity: var(--hero-content-opacity);
+    transform: translate3d(0, var(--hero-content-y), 0);
+    will-change: transform, opacity;
   }
 
-  .hero.home-hero .display {
+  .hero.hhero .display {
     font-family: var(--font-display);
     font-weight: 400;
     font-size: clamp(3.6rem, 9.4vw, 9rem);
@@ -555,13 +598,70 @@ const pad = (n: number) => String(n).padStart(2, '0');
     margin: 0 0 1.4rem;
     color: var(--ink-cream);
     text-shadow:
-      0 2px 0 #3a1208,
-      0 0 28px rgba(0, 0, 0, 0.95),
-      0 14px 36px rgba(0, 0, 0, 0.8),
+      0 2px 0 color-mix(in srgb, var(--accent-ember-deep) 42%, black),
+      0 0 28px color-mix(in srgb, black 95%, transparent),
+      0 14px 36px color-mix(in srgb, black 80%, transparent),
       0 0 42px color-mix(in srgb, var(--accent-ember) 28%, transparent);
+    transform: translate3d(var(--hero-pointer-x), var(--hero-pointer-y), 0) rotateX(0.01deg);
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out;
   }
 
-  .hero.home-hero .kicker {
+  .hero.hhero .display > span {
+    display: block;
+  }
+
+  .hero.hhero :is(.kicker, .hero-actions).reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero.hhero .display.reveal {
+    opacity: 1;
+  }
+
+  html.js .hero.hhero .kicker {
+    animation: hhero-rise 0.85s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.js .hero.hhero .hook {
+    animation: hhero-rise 0.9s 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.js .hero.hhero .hsub {
+    animation: hhero-rise 0.9s 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.js .hero.hhero .hcta {
+    animation: hhero-rise 0.9s 1.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes hhero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hhero-smoke {
+    from {
+      transform: translateY(0) scale(1);
+      opacity: 0.28;
+    }
+
+    to {
+      transform: translateY(-18px) scale(1.04);
+      opacity: 0.38;
+    }
+  }
+
+  .hero.hhero .kicker {
     display: inline-flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -571,10 +671,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     background: color-mix(in srgb, var(--surface-deep) 78%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent);
     box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.55),
-      0 8px 24px rgba(0, 0, 0, 0.45);
+      0 0 0 1px color-mix(in srgb, black 55%, transparent),
+      0 8px 24px color-mix(in srgb, black 45%, transparent);
     color: var(--accent-gold-bright);
-    text-shadow: 0 1px 2px #000;
+    text-shadow: 0 1px 2px black;
   }
 
   .hook {
@@ -586,8 +686,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--ink-cream);
     margin: 0 auto 1rem;
     text-shadow:
-      0 2px 12px #000,
-      0 0 24px rgba(0, 0, 0, 0.8);
+      0 2px 12px black,
+      0 0 24px color-mix(in srgb, black 80%, transparent);
   }
 
   .hsub {
@@ -596,7 +696,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-style: italic;
     margin: 0 auto 1.8rem;
     max-width: 36em;
-    text-shadow: 0 2px 10px #000;
+    text-shadow: 0 2px 10px black;
     text-wrap: balance;
   }
 
@@ -605,7 +705,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     justify-content: center;
   }
 
-  .home-hero .btn {
+  .hero.hhero .btn {
     font-size: 0.74rem;
     letter-spacing: 0.22em;
     color: var(--accent-gold-bright);
@@ -617,18 +717,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
       border-color 0.3s;
   }
 
-  .home-hero .btn:hover {
+  .hero.hhero .btn:hover {
     background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
     border-color: var(--accent-gold);
   }
 
-  .home-hero .btn.primary {
+  .hero.hhero .btn.primary {
     background: linear-gradient(#b8651f, var(--accent-ember-deep));
     border-color: #c9772b;
     color: var(--ink-cream);
   }
 
-  .home-hero .btn.primary:hover {
+  .hero.hhero .btn.primary:hover {
     background: linear-gradient(#cf7424, #a02410);
   }
 
@@ -1399,13 +1499,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       min-height: 300px;
     }
 
-    .hero.home-hero {
-      min-height: min(88vh, 720px);
-      padding-bottom: 2.6rem;
-    }
-
-    .home-hero .hero-in {
-      padding: calc(var(--header-height) + 1.6rem) 0 4rem;
+    .hero.hhero .hero-in {
+      padding: calc(var(--header-height) + 1.6rem) 0 5.5rem;
     }
 
     .afacts div {
@@ -1430,8 +1525,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
       transition: none;
     }
 
-    .hero.home-hero::after {
+    .hero.hhero .hero-veil,
+    .hero.hhero .kicker,
+    .hero.hhero .hook,
+    .hero.hhero .hsub,
+    .hero.hhero .hcta {
       animation: none !important;
+    }
+
+    .hero.hhero .hero-in,
+    .hero.hhero .display {
+      transform: none !important;
+      opacity: 1 !important;
     }
   }
 </style>

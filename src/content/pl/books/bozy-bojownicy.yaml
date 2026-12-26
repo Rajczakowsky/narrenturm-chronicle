@@ -70,7 +70,7 @@ inThisBook:
       name: "Szarlej"
       oneLiner: "Cyniczny pragmatyk i dowódca dywersji, weteran o bogatej przeszłości, który odnajduje się zarówno w obozie Prokopa Gołego, jak i w tajnych akcjach."
       historical: fictional
-    - character: samson-miodek
+    - character: samson
       name: "Samson Miodek"
       oneLiner: "Nadludzko silny olbrzym o niejasnym pochodzeniu duchowym, szukający w Czechach ratunku dla swej uwięzionej natury i osobistego szczęścia."
       historical: fictional
@@ -86,7 +86,7 @@ inThisBook:
       name: "Jutta de Apolda"
       oneLiner: "Córka cześnika i ukochana Reynevana, przebywająca w klasztorze klarysek w Białym Kościele."
       historical: fictional
-    - character: birkart-von-grellenort
+    - character: birkart-grellenort
       name: "Birkart von Grellenort (Pomurnik)"
       oneLiner: "Czarownik i zausznik biskupa Konrada, bezwzględnie polujący na Reynevana i siatkę husyckich szpiegów."
       historical: fictional

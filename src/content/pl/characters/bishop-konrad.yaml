@@ -1,0 +1,68 @@
+banner:
+  overline: "Śląsk, 1425 · Biskup wrocławski i książę oleśnicki"
+  name: biskup Konrad
+  otherNames:
+    - "Konrad Starszy"
+    - "Konrad z Oleśnicy"
+  role: "Biskup wrocławski, książę oleśnicki i starosta krajowy; główny polityczny mocodawca prześladowań husytów."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Konrad z Oleśnicy to biskup wrocławski, książę z rodu Piastów oraz starosta krajowy Śląska, sprawujący urząd namiestnika z ramienia króla Zygmunta Luksemburskiego. Łącząc w jednym ręku potężną władzę duchowną i świecką, rządzi twardo i samowładnie, bezwzględnie zwalczając wszelkie przejawy nieposłuszeństwa, herezji oraz politycznej opozycji. Choć w świecie świeckim słynie z zamiłowania do opilstwa, obżarstwa i wszeteczeństwa, ani na chwilę nie traci żelaznej kontroli nad sprawami diecezji i prowincji. Za nadrzędny cel swojej polityki stawia bezpardonową obronę majątku, przywilejów oraz dominującej pozycji Kościoła rzymskiego, traktując Śląsk jako własne lenno i bastion katolicyzmu na pograniczu z ogarniętymi rewolucją Czechami.
+
+  W powieściowej rzeczywistości biskup Konrad uosabia bezwzględny makiawelizm oraz brutalną siłę feudalnego obozu katolickiego. Jako mocodawca tajemniczego czarnoksiężnika Birkarta von Grellenorta nie cofa się przed skrytobójstwami, zacieraniem śladów zbrodni, korupcją czy samowolą prawną, usprawiedliwiając każde posunięcie wyższym dobrem Kościoła. W obliczu narastającego zagrożenia ze strony czeskich wojsk polnych staje się głównym organizatorem zbrojnego oporu śląskich książąt i rycerstwa. Mimo jawnie grzesznego trybu życia oraz cynicznego stosunku do spraw wiary konsekwentnie buduje wizerunek niezłomnego obrońcy chrześcijaństwa, przedkładając władzę, pieniądze i polityczne rachuby nad jakiekolwiek zasady moralne.
+
+inShort:
+  fullName: "Konrad IV Starszy (książę oleśnicki, biskup wrocławski)"
+  origin: "Śląsk; Piastowie oleśniccy"
+  traits:
+    - bezwzględny
+    - władczy
+    - bezlitosny
+    - pragmatyczny
+  occupation: "biskup wrocławski, książę oleśnicki, starosta krajowy (landeshauptmann)"
+  firstAppearance: "Narrenturm, rozdz. 22"
+
+quote:
+  text: "Na Śląsku rządzę ja. Chcecie rokować, to ze mną. Wóz albo przewóz."
+  speaker: Biskup Konrad
+  ref: "N rozdz. 22"
+
+road:
+  - tome: I
+    panel: "Książę-biskup organizuje opór polityczny i zbrojny przeciw wpływom czeskiej herezji."
+    summary: "W pierwszym tomie biskup Konrad występuje jako potężny włodarz Śląska, kierujący zakulisowymi działaniami przeciwko husyckim emisariuszom oraz ich miejscowym sprzymierzeńcom. Posługując się swoim zaufanym sługą i czarownikiem Birkartem von Grellenortem, tłumi w zarodku wszelki opór, a śledztwa w sprawie niewygodnych zabójstw popełnianych w interesie Kościoła zostają bezceremonialnie umorzone. Równocześnie wykorzystuje autorytet namiestnika królewskiego, by zjednoczyć śląskich książąt i zebrać zbrojnych pod hasłem obrony wiary katolickiej oraz porządku."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Wraz z Putą z Czastolovic pustoszy przygraniczne okolice Náchodu, Trutnova i Vizmburka, lecz przed husyckim kontratakiem ucieka w panice na wschód, ku Homolowi i Przełęczy Lewińskiej (N rozdz. 27)."
+  - tome: II
+    panel: "Zwierzchnik kościelny zaostrza terror i konfrontuje się z husyckim najazdem."
+    summary: "W drugim tomie Konrad działa jako bezwzględny polityk, zwalczający husyckie podziemie za pomocą publicznych egzekucji, prowokacji i policyjnych nagonek. Wchodzi w ostry spór kompetencyjny z papieskim inkwizytorem Grzegorzem Hejnczem, któremu zarzuca opieszałość i któremu narzuca własną, brutalną wizję sprawowania władzy w diecezji. Gdy Śląsk staje się celem wielkiej husyckiej rejzy pod wodzą Prokopa Gołego, biskup gromadzi siły książąt śląskich oraz posiłki z Kłodzka i staje na czele obrony, usiłując powstrzymać pochód wojsk polnych w otwartym polu."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Wojska biskupa i Puty z Czastolovic ponoszą klęskę w bitwie pod Nysą; porzucona biskupia chorągiew zostaje wdeptana w błoto przez konia Puty, a sam Konrad ucieka z miasta Bramą Wrocławską (BB rozdz. 18)."
+  - tome: III
+    panel: "Potężny hierarcha sieje anatemę i zawiera potajemne układy z ościennymi potęgami."
+    summary: "W finałowej części trylogii działania biskupa Konrada skupiają się na dyplomatycznych i politycznych grach wyższego rzędu, wykraczających daleko poza granice samego Śląska. Sięga po najcięższe kary kościelne wobec swoich przeciwników, rozprawia się z podejrzanymi o herezję ośrodkami w diecezji oraz umacnia rządy silnej ręki w ogarniętej wojną prowincji. Równolegle prowadzi poufne rokowania z dyplomacją sąsiednich państw, w tym z biskupem krakowskim Zbigniewem Oleśnickim, starając się za wszelką cenę nie dopuścić do polskiego wsparcia dla husytów ani do interwencji zbrojnej na Śląsku."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Obkłada Reynevana wieczystą anatemą w katedrze wrocławskiej i rozwiązuje konwent klarysek w Białym Kościele (LP rozdz. 1). Wraz ze Zbigniewem Oleśnickim ukartowuje prowokację wymierzoną w święty symbol — nasłana szajka rabuje i niszczy obraz na Jasnej Górze, co pozwala Oleśnickiemu ogłosić brak polskiej interwencji na Śląsku (LP rozdz. 21), natomiast świeckie namiestnictwo prowincji Konrad ceduje na Grellenorta, mianując go Oberlandeshauptmannem (LP rozdz. 23)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski wykorzystuje postać biskupa Konrada jako uosobienie feudalnej bezwzględności oraz cynicznego instrumentalizowania religii do celów czysto politycznych. Wrocławskiego hierarchy nie napędza jednak ślepy fanatyzm, lecz chłodny pragmatyzm, duma Piasta oraz absolutna wola zachowania stanu posiadania i władzy Kościoła. Poprzez zestawienie Konrada z legalistycznym inkwizytorem Grzegorzem Hejnczem oraz ideowym Reynevanem autor obnaża wewnętrzne pęknięcia, obłudę i bezlitosne mechanizmy rządzące elitami kościelnymi epoki. W świecie rozdartym przez wojny religijne biskup pozostaje dowodem na to, że walka w obronie wiary bywa w równym stopniu bezwzględną rozgrywką o majątek, wpływy i dominację nad poddanymi.
+
+history: |
+  Konrad IV Starszy urodził się około 1384 roku jako najstarszy syn księcia oleśnickiego Konrada III Starego z dynastii Piastów. Po wyborze kariery duchownej został kanonikiem i prepozytem kapituły wrocławskiej, a w 1417 roku objął urząd biskupa wrocławskiego, który sprawował przez dwadzieścia dziewięć lat. W okresie wojen husyckich należał do najzagorzalszych przeciwników ruchu reformacyjnego w Europie Środkowej oraz wiernych stronników króla Zygmunta Luksemburskiego, który w 1422 roku powierzył mu funkcję starosty krajowego Śląska. Przez lata organizował zbrojną obronę przed najazdami husyckimi i zabiegał o sojusze śląskich książąt oraz miast, choć kosztowne wojny i wystawny tryb życia wpędziły jego biskupstwo w głębokie długi.
+
+  Zmarł 9 sierpnia 1447 roku w wieku sześćdziesięciu siedmiu lat na zamku w Jelczu i dwa dni później został uroczyście pochowany w katedrze wrocławskiej; jego następcą na stolicy biskupiej został Polak Piotr Nowak z Niwnicy, który poprawił nadwerężone przez Konrada relacje z metropolią gnieźnieńską.
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje historyczną rolę Konrada jako bezkompromisowego wroga husytyzmu oraz potwierdza w przypisach autorskich, że w opisie jego przywar — skłonności do trunków i kobiet — opierał się bezpośrednio na kronice Jana Długosza. Świadomie zmienił natomiast wygląd biskupa: u Długosza Konrad jest człowiekiem niskiego wzrostu, tłustym, jąkającym się i o ropiejących oczach, podczas gdy w powieści otrzymuje postawną, rycerską prezencję lepiej współgrającą z jego władczym charakterem.
+
+heroMedia:
+  key: characters/bishop-konrad/hero
+  alt: "Biskup Konrad — biskup wrocławski i książę oleśnicki"
+circle: church

@@ -1,0 +1,61 @@
+banner:
+  overline: "Śląsk, 1425 · Towarzysz Reynevana"
+  name: Szarlej
+  otherNames:
+    - "mistrz Szarlej"
+    - "Paweł"
+    - "magister Benignus"
+  role: "Demeryt, oszust i awanturnik o niejasnej przeszłości; przewodnik Reynevana."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Szarlej to demeryt przetrzymywany w klasztorze karmelitów w Strzegomiu, człowiek o tajemniczej przeszłości, ciętym języku i chłodnym, pragmatycznym spojrzeniu na świat. Kiedy los krzyżuje jego ścieżki z młodym medykiem Reynevanem (Reinmarem z Bielawy), przyjmuje rolę jego przewodnika i opiekuna w ucieczce przed coraz groźniejszym pościgiem. Wraz z olbrzymem Samsonem Miodkiem tworzy trzon nierozłącznej trójki bohaterów, których drogi splatają się w niespokojnych czasach napięć religijnych, polowań na heretyków i narastającej wojennej zawieruchy na Śląsku i ziemiach ościennych. Choć sam chętnie przedstawia się jako egoista ceniący ponad wszystko własną wolność, wygodę i pełną sakiewkę, w praktyce niejednokrotnie dowodzi, że potrafi dotrzymać wierności towarzyszom w najtrudniejszych chwilach.
+
+  Jego największą bronią nie jest miecz, lecz błyskotliwa inteligencja, znajomość ludzkiej natury oraz imponująca erudycja. Szarlej biegle włada łaciną, zna prawo, teologię, pisma ojców Kościoła i literaturę, lecz całą tę uczoność wykorzystuje w sposób przewrotny — do bezczelnych mistyfikacji, kpin z autorytetów oraz wyciągania siebie i kompanów z pozornie beznadziejnych opresji. Potrafi również zadbać o własne bezpieczeństwo w bójce i doskonale orientuje się w realiach politycznych epoki. W świecie pełnym fanatyzmu, obłudy i dwulicowych intryg zachowuje trzeźwy dystans sceptyka, stając się dla porywczego i łatwowiernego Reynevana niezbędną przeciwwagą, doradcą oraz kotwicą zdrowego rozsądku.
+
+inShort:
+  fullName: "Szarlej (prawdziwe nazwisko nieznane)"
+  origin: "nieznane; demeryt w klasztorze karmelitów w Strzegomiu"
+  traits:
+    - cyniczny
+    - błyskotliwy
+    - lojalny
+    - pragmatyczny
+  occupation: "awanturnik, demeryt, mistrz mistyfikacji"
+  firstAppearance: "Narrenturm, rozdz. 9"
+
+quote:
+  text: "Kościół, karczma, bordel, a w środku między nimi kupa gówna. Oto parabola ludzkiego żywota."
+  speaker: Szarlej
+  ref: "N rozdz. 9"
+
+road:
+  - tome: I
+    panel: "Strzegomski demeryt zostaje przewodnikiem i opiekunem ściganego medyka."
+    summary: "W pierwszej części trylogii Szarlej wkracza w życie Reynevana jako wyprowadzony z klasztornej celi przewodnik, mający ocalić niedoświadczonego młodzieńca przed pościgiem i pomóc mu w ucieczce. Początkowo traktuje to zadanie czysto utylitarnie, jako drogę do własnej swobody i wyjazdu w bezpieczniejsze strony, z czasem jednak przymusowa opieka przeradza się w prawdziwą, choć szorstką przyjaźń. Jego spryt, zdolności aktorskie i chłodna kalkulacja wielokrotnie ratują kompanię z pułapek, a w obliczu naiwnego idealizmu Reynevana to właśnie Szarlej wyznacza granice rozsądku."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Uwięziony wraz z Reynevanem w Wieży Błaznów we Frankensteinie, zostaje uwolniony podczas husyckiego najazdu Sierotek z Hradca Králové, przyznaje się do udziału we wrocławskim buncie z 1418 roku i rusza z druhem do Czech (N rozdz. 29)."
+  - tome: II
+    panel: "Wytrawny realista balansuje między zawieruchą wojenną a troską o druha."
+    summary: "W drugim tomie Szarlej odnajduje się w realiach wojen husyckich jako doświadczony uczestnik walk, nie porzucając jednak swojego sceptycznego dystansu wobec religijnego zapału i wielkich haseł epoki. Wojenną służbę traktuje praktycznie, dbając o własne bezpieczeństwo i zysk, ale główną osią jego działań pozostaje pilnowanie porywczego Reynevana. Kiedy medyk wikła się w kolejne ryzykowne misje, tajne spiski i prywatne próby ratowania bliskich, Szarlej staje po jego stronie jako niezawodny towarzysz, gotów porzucić wygodę, by wyciągnąć przyjaciela z opresji."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Po powrocie ze śląskiej rejzy do Czech Szarlej walczy w wojskach polnych Taboru — między innymi przy oblężeniu Bechyni oraz w wyprawach do Rakus i Górnego Palatynatu — i nie uczestniczy w bitwie pod Starym Wielisławiem (BB rozdz. 24)."
+  - tome: III
+    panel: "Zmęczony wojną realista szuka własnego ocalenia i spokojnej przystani."
+    summary: "W finałowej części trylogii Szarlej nadal wspiera Reynevana w jego zmaganiach z Inkwizycją, wrogami i własnym załamaniem, lecz coraz wyraźniej dąży do zamknięcia wojennego rozdziału swojego życia. W miarę jak konflikt przynosi coraz większe zniszczenie i okrucieństwo, chłodny racjonalizm demeryta staje się dla kompanii ostatnią ostoją trzeźwości. Nie odwraca się od przyjaciela w najcięższych próbach, ale konsekwentnie buduje własne zaplecze i szuka drogi ucieczki ze świata ogarniętego pożogą, wierny zasadzie, że przetrwanie znaczy więcej niż ideowe deklaracje."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Dzięki fortunie z czarnego furgonu przejętego za sprawą układu z Fuggerami dokłada się finansowo do wykupienia Reynevana z Lelowa, po czym proponuje mu wspólny wyjazd do Konstantynopola; gdy Reynevan odmawia, przyjaciele żegnają się na zawsze, a zakończenie powieści sugeruje, że to Szarlej jest bezimiennym opowiadaczem zmierzającym nad Bosfor (LP rozdz. 22)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski konstruuje postać Szarleja jako świadomą, wyrazistą przeciwwagę dla romantycznej porywczości i młodzieńczego idealizmu Reynevana. Tam, gdzie główny bohater kieruje się sercem, honorem i wiarą w wielkie idee, Szarlej wprowadza trzeźwy sceptycyzm człowieka, który widział dość ludzkiej podłości, by nie ufać żadnym sztandarom. Jego głęboka wiedza teologiczna, prawnicza i klasyczna erudycja nie służą budowaniu pobożnego ładu, lecz stają się narzędziem kpin, oszustw i przetrwania w świecie pozbawionym zasad. Poprzez tę postać autor obnaża hipokryzję duchowieństwa oraz okrucieństwo wojen religijnych po obu stronach barykady — zarówno katolickiej, jak i husyckiej — pokazując świecki, przyziemny pragmatyzm jako jedyną skuteczną tarczę przed zbiorowym szaleństwem epoki.
+
+heroMedia:
+  key: characters/szarlej/hero
+  alt: "Szarlej — demeryt i towarzysz Reynevana"
+circle: companions

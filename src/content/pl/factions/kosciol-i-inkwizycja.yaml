@@ -86,7 +86,7 @@ goalsAndMethods:
 
 whoYoullMeet:
   - name: "Konrad z Oleśnicy"
-    person: konrad-z-olesnicy
+    person: bishop-konrad
     portrait: characters/bishop-konrad/portrait
     role: "książę-biskup wrocławski i landeshauptmann Śląska"
     tomes: [I, II, III]
@@ -113,7 +113,7 @@ whoYoullMeet:
     role: "diakon i pomocnik inkwizytora Hejnczego"
     tomes: [III]
   - name: "Birkart von Grellenort"
-    person: birkart-von-grellenort
+    person: birkart-grellenort
     portrait: characters/wallcreeper/portrait
     role: "biskupi zaufany i zausznik"
     tomes: [I, II, III]

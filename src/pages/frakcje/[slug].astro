@@ -7,7 +7,9 @@ import SectionHead from '../../components/astro/SectionHead.astro';
 import SectionIndex from '../../components/astro/SectionIndex.astro';
 import SlideRail from '../../components/astro/SlideRail.astro';
 import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
+import TomePanel from '../../components/astro/TomePanel.astro';
 import { ui } from '../../i18n/pl';
+import { bookByTome, tomeSlot } from '../../lib/books';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { entryHref, entryTitle, refId, resolveRef } from '../../lib/content';
 import { characterMedia, factionMedia } from '../../lib/media';
@@ -23,8 +25,6 @@ interface Props {
 
 const { entry } = Astro.props;
 const faction = entry.data;
-const tomeOrder = ['I', 'II', 'III'] as const;
-const tomeSlot = { I: 'tom-1', II: 'tom-2', III: 'tom-3' } as const;
 
 const heroMedia = faction.heroMedia ?? {
   key: factionMedia(entry.id, 'hero'),
@@ -100,9 +100,7 @@ const relations = await Promise.all(
 const books = (await getCollection('books')).sort(
   (a, b) => a.data.firstPublished - b.data.firstPublished,
 );
-const bookByTome = new Map(
-  books.slice(0, tomeOrder.length).map((book, index) => [tomeOrder[index], book]),
-);
+const booksByTome = bookByTome(books);
 const showBranches = (faction.branches?.length ?? 0) > 0 || Boolean(faction.schism);
 
 /** Prototype order of the nine factions (same as the /frakcje index bands). */
@@ -279,7 +277,7 @@ const sections = [
 
     {
       faction.road.map((tome) => {
-        const book = bookByTome.get(tome.tome);
+        const book = booksByTome.get(tome.tome);
         const arcId = `arc-${tome.tome}`;
         const closed =
           tome.spoiler && tome.tome !== 'I' ? ui.character.expandSpoilers : ui.character.expand;
@@ -295,70 +293,45 @@ const sections = [
           alt: sceneAlt,
         };
         return (
-          <section class="book" id={`book-${tome.tome}`} aria-labelledby={`book-title-${tome.tome}`}>
-            <div class="strip">
-              <MediaFrame media={stripMedia} />
-              <div class="strip-shade" />
-              <div class="strip-in wrap">
-                <span class="numeral" aria-hidden="true">
-                  {tome.tome}
-                </span>
-                <div class="strip-txt">
-                  <p class="label">
-                    {ui.tome[tome.tome]}
-                    {span && ` · ${span}`}
-                    {tome.spoiler && tome.tome !== 'I' && (
-                      <span class="spoil-tag">{ui.character.spoilers}</span>
+          <TomePanel
+            id={`book-${tome.tome}`}
+            titleId={`book-title-${tome.tome}`}
+            panelId={arcId}
+            numeral={tome.tome}
+            title={title}
+            stripMedia={stripMedia}
+            hook={tome.panel}
+            closedLabel={closed}
+            openLabel={ui.character.collapse}
+          >
+            <Fragment slot="label">
+              {ui.tome[tome.tome]}
+              {span && ` · ${span}`}
+              {tome.spoiler && tome.tome !== 'I' && (
+                <span class="spoil-tag">{ui.character.spoilers}</span>
+              )}
+            </Fragment>
+            {tome.summary && <Prose text={tome.summary} />}
+            {tome.spoiler && (
+              <SpoilerLatch label={tome.spoiler.label} scope={tome.spoiler.scope} bookSection>
+                <Prose text={tome.spoiler.text} />
+              </SpoilerLatch>
+            )}
+            <Fragment slot="scene">
+              <MediaFrame media={sceneMedia} wide>
+                {(sceneChapter || sceneCaption) && (
+                  <figcaption slot="caption">
+                    {sceneChapter && (
+                      <span class="scene-chapter">
+                        {tome.tome} · {ui.character.chapter} {sceneChapter}
+                      </span>
                     )}
-                  </p>
-                  <h3 id={`book-title-${tome.tome}`}>{title}</h3>
-                  <p class="hook">{tome.panel}</p>
-                  <button
-                    type="button"
-                    class="btn expand"
-                    aria-expanded="false"
-                    aria-controls={arcId}
-                    data-expand
-                  >
-                    <span data-closed={closed} data-open={ui.character.collapse}>
-                      {closed}
-                    </span>
-                    <span class="chev" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="arc" id={arcId} inert>
-              <div class="arc-clip">
-                <div class="arc-in wrap">
-                  <div class="arc-body">
-                    <div class="arc-text">
-                      {tome.summary && <Prose text={tome.summary} />}
-                      {tome.spoiler && (
-                        <SpoilerLatch label={tome.spoiler.label} scope={tome.spoiler.scope} bookSection>
-                          <Prose text={tome.spoiler.text} />
-                        </SpoilerLatch>
-                      )}
-                    </div>
-                    <div class="scene">
-                      <MediaFrame media={sceneMedia} wide>
-                        {(sceneChapter || sceneCaption) && (
-                          <figcaption slot="caption">
-                            {sceneChapter && (
-                              <span class="scene-chapter">
-                                {tome.tome} · {ui.character.chapter} {sceneChapter}
-                              </span>
-                            )}
-                            {sceneCaption}
-                          </figcaption>
-                        )}
-                      </MediaFrame>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+                    {sceneCaption}
+                  </figcaption>
+                )}
+              </MediaFrame>
+            </Fragment>
+          </TomePanel>
         );
       })
     }
@@ -383,48 +356,23 @@ const sections = [
             alt: branch.name,
           };
           return (
-            <section class="book" id={`branch-${number}`} aria-labelledby={`branch-title-${number}`}>
-              <div class="strip">
-                <MediaFrame media={stripMedia} />
-                <div class="strip-shade" />
-                <div class="strip-in wrap">
-                  <span class="numeral" aria-hidden="true">
-                    {number}
-                  </span>
-                  <div class="strip-txt">
-                    <h3 id={`branch-title-${number}`}>{branch.name}</h3>
-                    <button
-                      type="button"
-                      class="btn expand"
-                      aria-expanded="false"
-                      aria-controls={arcId}
-                      data-expand
-                    >
-                      <span data-closed={ui.faction.expandBranch} data-open={ui.character.collapse}>
-                        {ui.faction.expandBranch}
-                      </span>
-                      <span class="chev" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div class="arc" id={arcId} inert>
-                <div class="arc-clip">
-                  <div class="arc-in wrap">
-                    <div class="arc-body">
-                      <div class="arc-text">
-                        <Prose text={branch.description} />
-                        <p class="label">{ui.faction.roleInPlot}</p>
-                        <Prose text={branch.roleInPlot} />
-                      </div>
-                      <div class="scene">
-                        <MediaFrame media={sceneMedia} wide />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
+            <TomePanel
+              id={`branch-${number}`}
+              titleId={`branch-title-${number}`}
+              panelId={arcId}
+              numeral={number}
+              title={branch.name}
+              stripMedia={stripMedia}
+              closedLabel={ui.faction.expandBranch}
+              openLabel={ui.character.collapse}
+            >
+              <Prose text={branch.description} />
+              <p class="label">{ui.faction.roleInPlot}</p>
+              <Prose text={branch.roleInPlot} />
+              <Fragment slot="scene">
+                <MediaFrame media={sceneMedia} wide />
+              </Fragment>
+            </TomePanel>
           );
         })}
       </section>
@@ -566,39 +514,6 @@ const sections = [
     </div>
   </section>
 
-  <script is:inline>
-    (function () {
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.querySelectorAll('[data-expand]').forEach(function (button) {
-        var panel = document.getElementById(button.getAttribute('aria-controls'));
-        if (!panel) return;
-        function sync() {
-          var open = button.getAttribute('aria-expanded') === 'true';
-          button.querySelectorAll('[data-closed]').forEach(function (node) {
-            node.textContent = open ? node.getAttribute('data-open') : node.getAttribute('data-closed');
-          });
-        }
-        sync();
-        button.addEventListener('click', function () {
-          var open = button.getAttribute('aria-expanded') !== 'true';
-          button.setAttribute('aria-expanded', open ? 'true' : 'false');
-          panel.classList.toggle('open', open);
-          if (open) panel.removeAttribute('inert');
-          else panel.setAttribute('inert', '');
-          sync();
-          if (!open || reduce) return;
-          var header = document.querySelector('header.site');
-          var top = header ? header.offsetHeight : 0;
-          var book = button.closest('.book');
-          if (!book) return;
-          var rect = book.getBoundingClientRect();
-          if (rect.top < top || rect.top > window.innerHeight * 0.5) {
-            window.scrollBy({ top: rect.top - top - 20, behavior: 'smooth' });
-          }
-        });
-      });
-    })();
-  </script>
 </BaseLayout>
 
 <style>
@@ -615,12 +530,12 @@ const sections = [
   }
 
   /* Lining digit at the prototype strip size. Road numerals stay old-style. */
-  #branches .strip-in {
+  #branches :global(.strip-in) {
     align-items: flex-end;
     gap: clamp(1.5rem, 4vw, 4rem);
   }
 
-  #branches .numeral {
+  #branches :global(.numeral) {
     min-width: 0.6em;
     font-size: clamp(7rem, 17vw, 16rem);
     line-height: 0.72;
@@ -628,28 +543,28 @@ const sections = [
     font-feature-settings: 'lnum' 1;
   }
 
-  #branches .strip-txt {
+  #branches :global(.strip-txt) {
     max-width: 46rem;
   }
 
-  #branches .strip-txt h3 {
+  #branches :global(.strip-txt h3) {
     margin: 0.7rem 0 1rem;
     font-size: clamp(2.8rem, 6vw, 5.4rem);
   }
 
   @media (max-width: 1100px) {
-    #branches .strip-in {
+    #branches :global(.strip-in) {
       flex-direction: column;
       align-items: flex-start;
       gap: 1rem;
     }
 
-    #branches .numeral {
+    #branches :global(.numeral) {
       font-size: 6rem;
       line-height: 0.8;
     }
 
-    #branches .strip-txt h3 {
+    #branches :global(.strip-txt h3) {
       margin-bottom: 1rem;
     }
   }

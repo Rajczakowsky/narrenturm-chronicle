@@ -6,6 +6,9 @@ export const BOOK_TOMES = {
 
 export type BookTome = (typeof BOOK_TOMES)[keyof typeof BOOK_TOMES];
 
+/** Media slot suffix for each tome's strip / scene image (`tom-1` … `tom-3`). */
+export const tomeSlot = { I: "tom-1", II: "tom-2", III: "tom-3" } as const;
+
 const TOME_ORDER: Record<BookTome, number> = {
   I: 0,
   II: 1,
@@ -44,4 +47,18 @@ export function sortForthcomingByTome<T extends { mediaKey: string }>(
       TOME_ORDER[bookTome(rightSlug ?? "")]
     );
   });
+}
+
+/**
+ * Maps each tome (I–III) to its book entry. Books are ordered by
+ * `firstPublished`, so the first three entries line up with tomes I, II, III.
+ */
+export function bookByTome<T extends { data: { firstPublished: number } }>(
+  books: readonly T[],
+): Map<BookTome, T> {
+  const ordered = [...books].sort(
+    (left, right) => left.data.firstPublished - right.data.firstPublished,
+  );
+  const tomes = Object.keys(TOME_ORDER) as BookTome[];
+  return new Map(ordered.slice(0, tomes.length).map((book, index) => [tomes[index], book]));
 }

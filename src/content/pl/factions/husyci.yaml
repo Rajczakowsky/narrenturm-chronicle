@@ -1,0 +1,208 @@
+banner:
+  overline: "Ruch religijno-zbrojny · Królestwo Czeskie i Śląsk"
+  name: "Husyci"
+  otherNames:
+    - "boży bojownicy"
+    - "prawowierni"
+    - "dobrzy Czesi"
+    - "wiklefici"
+    - "utrakwiści"
+  role: "Rewolucyjny ruch czeski walczący o reformę wiary i odmieniający losy Śląska."
+  shortLine: "Zbrojne bractwa Kielicha między wiarą, wojną i polityką."
+  emblem: "Czerwony lub złoty Kielich na piersi i chorągwiach; biały sztandar Taboru z dewizą Veritas vincit, koroną cierniową i hostią oraz biały Pelikan Sierotek roniący krew do Kielicha."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Prokop Goły, Prokupek, Jan Královec, Ambroż."
+  bases: "Hradiszcze Góry Tabor, Hradec Králové, Praga, Biała Góra, zamek Odry."
+  emblem: "Czerwony Kielich, biały sztandar Veritas vincit oraz Pelikan Sierotek."
+  goal: "Komunia sub utraque specie i obrona czterech artykułów praskich."
+  allies: "Polska (nieoficjalnie), Zygmunt Korybutowicz, Bolko Wołoszek."
+  enemies: "Kościół katolicki, Inkwizycja, Zygmunt Luksemburski, krzyżowcy."
+  firstAppearance: "Narrenturm, rozdz. 4 (wspomniani); rozdz. 28 (na scenie)."
+
+whoTheyAre:
+  heading: "Zbrojni obrońcy Kielicha i czeskiej rewolucji."
+  body: |
+    Husyci to zbrojny i religijny ruch powstały w Królestwie Czeskim po spaleniu Jana Husa, łączący żądanie głębokiej odnowy Kościoła z walką przeciw królowi Zygmuntowi Luksemburskiemu oraz papieskim krucjatom. Wewnątrz ruchu współistnieją radykalne wspólnoty polowe — Tabor oraz wywodzące się z dawnego Mniejszego Taboru Jana Żiżki Sierotki — a także bardziej umiarkowani mieszczanie i szlachta z Pragi, zwani kalikstynami lub utrakwistami.
+
+    Dla katolickich sąsiadów na Śląsku i w Rzeszy pozostają groźnymi heretykami, podczas gdy sami nazywają siebie „prawowiernymi”, „dobrymi Czechami” i „bożymi bojownikami”. W Narrenturmie stanowią groźną siłę zza granicy, natomiast w tomach II i III stają się głównym środowiskiem działań wojennych, politycznych oraz wywiadowczych, w które wplątują się bohaterowie trylogii.
+
+quote:
+  text: "Należy mówić: „prawowierni”, „dobrzy Czesi” lub „boży bojownicy”."
+  speaker: "Oldrzych Halada"
+  ref: "Narrenturm, rozdz. 29"
+
+road:
+  - tome: I
+    panel: "Groźna potęga zza czeskiej granicy, budząca lęk na Śląsku."
+    summary: "Husyci powracają najpierw w opowieściach o wojnach i obawach Ślązaków, po czym wkraczają pod dowództwem Ambroża."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Podjazd Brazdy z Klinsztejna uwalnia więźniów z Narrenturmu, po czym Ambroż zdobywa Radków i pali Bardo w odwecie za spalonych heretyków."
+  - tome: II
+    panel: "Zwycięskie armie polowe i tajny wywiad w natarciu na Śląsk."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Po triumfie pod Ústí i oblężeniu Kolína Prokop Goły kieruje Taborem oraz wywiadem Flutka na Białej Górze. Wiosną 1428 roku husyci gromią Ślązaków pod Nysą, palą Kamieniec i Chojnów, a zimą Sierotki Královca wygrywają pod Starym Wielisławiem."
+  - tome: III
+    panel: "Szczyt potęgi wojennej, pogłębiający się rozłam i krwawy zmierzch."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Z bazy w Odrach husyci uderzają na Górny Śląsk, niszczą Bolesławiec i odbywają Wielką Rejzę po Rzeszy. Rozłam wewnętrzny kończy się klęską z rąk kalikstynów i katolików pod Lipanami, gdzie ginie Prokop Goły, a ostatni oporni padają w Sionie."
+
+branches:
+  - name: "Tabor (Stary Tabor, taboryci)"
+    description: "Radykalna wspólnota religijno-wojskowa skupiona wokół ufortyfikowanego Hradziszcza nad rzeką Łużnicą, wyrosła z wielkiego zgromadzenia na górze Tabor. Słynie z żelaznej dyscypliny wojennej, bezkompromisowości wobec katolickiego kleru i wierności ideałom Kielicha, a na czele jej armii polnych staje w tomie II najwyższy hejtman Prokop Goły."
+    roleInPlot: "Główna siła zbrojna i wywiadowcza husytów w tomach II–III, prowadząca kampanie na Śląsku i w Rzeszy."
+  - name: "Sierotki (Nowy / Mniejszy Tabor, dawni orebici)"
+    description: "Wschodnioczeskie bractwo polowe wywodzące się od orebitów spod góry Oreb koło Trzebiechowic, które po śmierci swojego założyciela Jana Żiżki przybrało nazwę Sierotek i skupiło się m.in. wokół Hradca Králové. Uważa się za spadkobiercę najsurowszych tradycji wodza."
+    roleInPlot: "Najbardziej zapalczywy odłam armii polnych, obecny od końca tomu I aż po finałowe walki w tomie III."
+  - name: "Prażanie (kalikstyni, utrakwiści)"
+    description: "Umiarkowane stronnictwo husyckie mieszczaństwa i szlachty, szczególnie silne na Starym Mieście Praskim, przywiązane do komunii pod dwiema postaciami, lecz otwarte na polityczną ugodę z Rzymem i królem. Przez radykałów bywa pogardliwie nazywane ugodowcami."
+    roleInPlot: "Tło polityczne Pragi oraz przeciwwaga dla radykałów, ujawniająca wewnętrzne napięcia obozu Kielicha w tomach II–III."
+
+schism: |
+  Ruch dzieli się na bractwa polowe i umiarkowanych kalikstynów praskich, otwartych na rokowania z Zygmuntem. Początkowo łączy ich wspólny wróg.
+
+goalsAndMethods:
+  heading: |
+    Kielich. Artykuły.
+    *Nacisk.*
+  goals:
+    - title: "Słowo i kielich"
+      text: "Obrona głoszenia słowa Bożego i komunii pod dwiema postaciami."
+    - title: "Cztery artykuły"
+      text: "Wprowadzenie czterech artykułów praskich oraz karanie grzechów i czarów."
+    - title: "Zbrojny nacisk"
+      text: "Wymuszenie na Rzymie i Rzeszy uznania reformy zbrojnym naciskiem."
+  methods:
+    - title: "Obrona w wagenburgu"
+      text: "Obrona z wozów bojowych, artylerii i piechoty."
+    - title: "Rejzy i okupy"
+      text: "Dalekie rejzy łupieżcze i wymuszanie okupów."
+    - title: "Wywiad i propaganda"
+      text: "Tajny wywiad i propaganda wśród chłopstwa."
+  arms: "Piechota w tunikach, kapalinach i kapturach kolczych walczy za pawężami cepami, halabardami, gizarmami, kuszami, hakownicami i artylerią."
+
+whoYoullMeet:
+  - name: "Prokop Goły"
+    person: prokop-goly
+    role: "najwyższy hejtman Taboru"
+    tomes: [I, II, III]
+  - name: "Ambroż"
+    role: "radykalny proboszcz hradecki i wódz wypraw"
+    tomes: [I, II, III]
+  - name: "Prokupek"
+    person: prokupek
+    role: "duchowy przywódca Sierotek"
+    tomes: [II, III]
+  - name: "Biedrzych ze Strażnicy"
+    role: "kaznodzieja orebicki i dowódca morawski"
+    tomes: [I, II, III]
+  - name: "Jan Královec"
+    role: "hejtman i wódz Sierotek"
+    tomes: [II, III]
+  - name: "Jan Czapek z San"
+    person: jan-capek
+    role: "hejtman jazdy i wojsk Sierotek"
+    tomes: [I, II, III]
+  - name: "Jan Rohacz z Dube"
+    role: "nieprzejednany hejtman czasławski"
+    tomes: [I, II, III]
+  - name: "Dobiesław Puchała"
+    role: "polski dowódca chorągwi przy Taborze"
+    tomes: [I, II, III]
+  - name: "Brazda z Klinsztejna"
+    role: "dowódca lekkiej jazdy Sierotek"
+    tomes: [I, II, III]
+  - name: "Bohuchval Neplach (Flutek)"
+    portrait: characters/flutek/portrait
+    role: "szef wywiadu Taboru"
+    tomes: [II, III]
+  - name: "Urban Horn"
+    portrait: characters/urban-horn/portrait
+    role: "agent i emisariusz na Śląsku"
+    tomes: [I, II, III]
+  - name: "Tybald Raabe"
+    portrait: characters/tybald-raabe/portrait
+    role: "goliard i wywiadowca z Hradca"
+    tomes: [I, II]
+
+relations:
+  - with: "Kościół i Inkwizycja"
+    type: enemy
+    note: "bezlitosna wojna religijna o reformę, kościelne dobra i herezję"
+    faction: kosciol-i-inkwizycja
+  - with: "Krzyżowcy i Liga Zygmunta"
+    type: enemy
+    note: "zbrojne odpieranie kolejnych krucjat papieskich i wojsk króla Zygmunta"
+  - with: "Książęta śląscy"
+    type: complex
+    note: "opór Piastów, wymuszone układy i sojusz Wołoszka"
+  - with: "Polska i Korybut"
+    type: complex
+    note: "tajna dyplomacja, polscy ochotnicy oraz napięcia wokół Korybutowicza"
+  - with: "Czarownicy i znachorki"
+    type: enemy
+    note: "czwarty artykuł praski nakazuje surowo ścigać i palić czarowników"
+  - with: "Czarni Jeźdźcy"
+    type: enemy
+    note: "tajni zabójcy i szpiedzy zwalczający przywódców oraz łączników obozu Kielicha"
+    faction: czarni-jezdzcy
+
+history:
+  circa: |
+    Około 1425: Po spaleniu Jana Husa w Konstancji (1415), praskiej defenestracji (1419) i śmierci króla Wacława IV ruch husycki opanował większość Czech, odpierając pierwsze krucjaty Zygmunta Luksemburskiego. W październiku 1424 roku pod Přibyslaviem zmarł wódz Jan Žižka, po którym jego bractwo przyjęło nazwę Sierotek, a na czele armii polnych Taboru rósł wpływ księdza Prokopa Holého.
+  timeline:
+    - year: "1415–1419"
+      text: "Spalenie Jana Husa w Konstancji i pierwsza defenestracja praska wywołują rewolucję w Czechach."
+    - year: "1420–1424"
+      text: "Ogłoszenie czterech artykułów praskich, obrona Witkowej Góry i śmierć Žižki pod Přibyslaviem."
+    - year: "16 czerwca 1426"
+      text: "Zwycięstwo Prokopa Holého nad krzyżowcami pod Ústí nad Labem."
+    - year: "1427–1428"
+      text: "Odparcie krucjaty pod Tachovem oraz zwycięskie rejzy na Śląsk pod Nysą i Starym Wielisławiem."
+      spoilerScope: II
+    - year: "1429–1430"
+      text: "Wielka Rejza w Rzeszy oraz zdobycie i spalenie Bolesławca 18 czerwca 1429."
+      spoilerScope: III
+    - year: "1431–1433"
+      text: "Klęska krucjaty pod Domažlicami, sobór w Bazylei i wyprawa Sierotek nad Bałtyk."
+    - year: "30 maja 1434"
+      text: "Klęska Taboru i Sierotek pod Lipanami z rąk kalikstynów i katolików; śmierć Prokopa Holého."
+      spoilerScope: III
+    - year: "1436–1437"
+      text: "Kompaktaty, wjazd cesarza Zygmunta do Pragi i stracenie Jana Roháča po upadku Sionu."
+      spoilerScope: III
+  sources:
+    - name: "Prokop Holý – Wikipedie"
+      url: "https://cs.wikipedia.org/wiki/Prokop_Hol%C3%BD"
+      note: "źródło wtórne"
+    - name: "Bitva u Lipan – Wikipedie"
+      url: "https://cs.wikipedia.org/wiki/Bitva_u_Lipan"
+      note: "źródło wtórne"
+    - name: "Spanilé jízdy – Wikipedie"
+      url: "https://cs.wikipedia.org/wiki/Spanil%C3%A9_j%C3%ADzdy"
+      note: "źródło wtórne"
+    - name: "Czarna niedziela – zdobycie Bolesławca przez husytów (Muzeum Ceramiki w Bolesławcu)"
+      url: "https://muzeum.boleslawiec.pl/2020/05/21/"
+      note: "źródło wtórne"
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje strukturę wewnętrzną husytów, podział na Tabor, Sierotki i prażan, taktykę wagenburga, uzbrojenie oraz przebieg głównych bitew i rejz od Nysy po Lipany. Na użytek fabuły dopisuje rozbudowaną, tajną siatkę wywiadowczą na Śląsku (kryptonim Vogelsang z Flutkiem, Urbanem Hornem i Tybaldem Raabe), fikcyjnych dowódców niższego szczebla jak Brazda z Klinsztejna oraz udział Reynevana, Szarleja i Samsona w historycznych starciach, takich jak kamienieckie opactwo, Stary Wielisław czy Lipany.
+
+mythVsBook: |
+  W potocznym odbiorze wszystkich husytów utożsamia się z radykalnymi „taborytami” albo z nagością i rozpustą adamitów-pikartów. Powieść wyraźnie to prostuje: rozróżnia Tabor, Sierotki i prażan oraz przypomina, że Jan Żiżka wytępił pikartów w Klokotach w 1421 roku.
+
+whatSapkowskiDoes: |
+  Autor nie przedstawia husytów jako jednowymiarowych fanatyków ani szlachetnych bojowników o wolność. W trylogii ruch przechodzi drogę od ideowego, surowego zrywu i świetności militarnej ku zmęczeniu, korupcji wojennej oraz politycznemu cynizmowi. Zestawiając biblijny patos kaznodziejów z rzeziami w Radkowie, Chojnowie czy Bolesławcu, Sapkowski pokazuje, jak rewolucja zrodzona ze słusznego buntu sama staje się bezlitosną machiną przemocy.

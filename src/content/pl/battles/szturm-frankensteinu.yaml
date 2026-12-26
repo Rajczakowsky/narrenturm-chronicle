@@ -1,0 +1,179 @@
+banner:
+  date: "Wielki Piątek, 1428"
+  overline: "Księstwo ziębickie, Wielki Piątek 1428 · Rejza Sierotek"
+  name: "Szturm Frankensteinu"
+  otherNames:
+    - "Frankenstein"
+  role: "Atak wojsk Sierotek na warowny Frankenstein w Wielki Piątek 1428 roku."
+  place: frankenstein
+  appearsIn:
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "Wielki Piątek, 1428"
+  place: "Frankenstein"
+  tome: "Boży bojownicy, rozdz. 20"
+  result: "Sierotki zdobywają i palą miasto wraz z klasztorem, lecz zamek się broni (BB rozdz. 20)."
+  heroPresence: "Reynevan, Szarlej i Samson biorą udział w szturmie miasta."
+  spoiler:
+    label: "Tom II"
+    scope: II
+    text: "Obecność bohaterów w bitwie."
+
+whoFought:
+  heading: "Sierotki z Czech kontra załoga i mieszkańcy Frankensteinu"
+  sides:
+    - name: "Sierotki"
+      commanders: ["Jan Královec z Hradku", "Prokupek", "Jan Kolda z Żampachu", "Jira z Rzeczycy", "Matej Salava z Lipy", "Smil Pulpan"]
+      strength: "oddział szturmowy oraz główne siły jazdy i piechoty Sierotek"
+      goal: "Uderzyć na warowne miasto i opanować je podstępem przed nadejściem odsieczy."
+    - name: "Załoga i mieszkańcy Frankensteinu"
+      commanders: ["wartownicy bramni", "bożogrobiec", "dominikanie z Janem Budą i Mikołajem Karpentariuszem", "mieszczanie i cechy"]
+      strength: "załogi bram oraz zbrojni zakonnicy i mieszczanie"
+      goal: "Obronić mury, bramy, zamek i klasztor przed armią Sierotek."
+  keyFigures:
+    - name: "Jan Královec z Hradku"
+      side: "Sierotki"
+      role: "Naczelny wódz Sierotek kierujący atakiem na miasto"
+      historical: true
+      ref: "BB rozdz. 20"
+    - name: "Jan Kolda z Żampachu"
+      side: "Sierotki"
+      role: "Hejtman Sierotek dowodzący częścią sił szturmowych"
+      historical: true
+      ref: "BB rozdz. 20"
+    - name: "Matej Salava z Lipy"
+      side: "Sierotki"
+      role: "Dowodzi oddziałem jazdy w armii Sierotek"
+      historical: true
+      ref: "BB rozdz. 20"
+    - name: "Smil Pulpan"
+      side: "Sierotki"
+      role: "Podhejtman nachodski prowadzący oddział piechoty Sierotek"
+      historical: false
+      ref: "BB rozdz. 20"
+    - name: "Prokupek (Prokop Mały)"
+      side: "Sierotki"
+      role: "Towarzyszy sztabowi Královca podczas szturmu"
+      historical: true
+      ref: "BB rozdz. 20"
+    - name: "Jira z Rzeczycy"
+      side: "Sierotki"
+      role: "Hejtman Sierotek w sztabie Jana Královca"
+      historical: true
+      ref: "BB rozdz. 20"
+    - name: "Brazda z Klinsztejna"
+      side: "Sierotki"
+      role: "Dowódca w sztabie Sierotek podczas szturmu"
+      historical: false
+      ref: "BB rozdz. 20"
+    - name: "Jan Buda"
+      side: "Załoga Frankensteinu"
+      role: "Kaznodzieja dominikański z miejscowego konwentu"
+      historical: true
+      ref: "BB rozdz. 20"
+    - name: "Mikołaj Karpentariusz"
+      side: "Załoga Frankensteinu"
+      role: "Przeor klasztoru dominikanów we Frankensteinie"
+      historical: true
+      ref: "BB rozdz. 20"
+
+phases:
+  - title: "Podstęp pod Bramą Kłodzką"
+    description: "Po spaleniu klasztoru w Kamieńcu husyci wdziewają zdarte z cystersów habity. Rzehors, Reynevan, Szarlej i Bisclavret podchodzą pod Bramę Kłodzką jako zbiegli zakonnicy. Gdy Szarlej odśpiewuje żądany kantyk, bożogrobiec każe otworzyć wrota; z ukrytego pod płachtą wozu wyskakują Sierotki, wybijają straż i wpuszczają konnicę oraz piechotę (BB rozdz. 20)."
+    diagramNote: "Grupa w habitach z ukrytym pod płachtą wozem wchodzi przez Bramę Kłodzką od południa i wpuszcza jazdę oraz piechotę Sierotek (schemat, bez skali)."
+  - title: "Rajd po Bramę Ziębicką"
+    description: "Dwudziestoosobowy oddział z Reynevanem, Szarlejem, Samsonem, Bisclavretem, Rzehorsem i Taulerem biegnie ulicą Nową, czyniąc ogłuszający zgiełk kołatkami, trąbami i cymbałem. Przerażeni mieszczanie uciekają ku rynkowi. Przy Dolnołaziennej pada dwóch husytów, lecz pod Bramą Ziębicką napastnicy rozbijają zastraszoną załogę, zrzucają zawory i otwierają wrota armii Královca (BB rozdz. 20)."
+    diagramNote: "Dwudziestu husytów biegnie nowomiejskim podwalem na wschód obok Dolnołaziennej i otwiera Bramę Ziębicką dla jazdy Královca (schemat, bez skali)."
+  - title: "Szturm rynku i zamku"
+    description: "Sierotki wlewają się ulicą Ziębicką na rynek, gdzie płoną dom opata henrykowskiego, sukiennice, kramy i domy cechowe. Trwa szturm ratusza i rzeź mieszczan w podcieniach, a obrońcy wyrzucani z okien giną na halabardach i sudlicach. Dzwonnica Świętej Anny staje w ogniu, lecz zamek atakowany przez Koldę z Żampachu stawia zacięty opór (BB rozdz. 20)."
+    diagramNote: "Jazda i piechota Královca nacierają ulicą Ziębicką ku rynkowi, a huf Koldy z Żampachu oblega zamek w południowej części miasta (schemat, bez skali)."
+  - title: "Obrona klasztoru dominikanów"
+    description: "Královec kieruje pod klasztor dominikanów piechotę Smila Pulpana i jazdę Mateja Salavy, która jednak rozjeżdża się po uliczkach, zostawiając szturm piechocie. Zakonnicy i mieszczanie bronią się zażarcie, lecz ustępują przed przewagą Sierotek. Ostatni opór stawiają w kruchcie kościoła Podwyższenia Krzyża, gdzie giną niemal wszyscy; pojmanych Jana Budę, przeora Karpentariusza i diakona Andrzeja Kantora okrutnie okaleczają i rzucają w płomienie (BB rozdz. 20)."
+    diagramNote: "Piechota Pulpana spycha obrońców z zabudowań klasztornych do kościoła Podwyższenia Krzyża na północy miasta (schemat, bez skali)."
+
+result: "Sierotki zdobywają, rabują i palą niemal cały Frankenstein wraz z kościołami farnym i dominikańskim; broni się jedynie zamek, spod którego armia odchodzi na wezwanie Prokopa Gołego (BB rozdz. 20)."
+
+inBooks: |
+  Reynevan w habicie cystersa z Kamieńca bierze udział w podstępie pod Bramą Kłodzką, po czym biegnie z dwudziestoosobowym oddziałem ulicą Nową pod Bramę Ziębicką. Tam z Samsonem i Taulerem zrzuca zawory pod osłoną Szarleja, za co chwali go sam Královec. Następnie idzie z druhami pod klasztor dominikanów, gdzie bez dobycia broni ogląda krwawy szturm i kaźń obu mnichów, a pojmanemu diakonowi Andrzejowi Kantorowi odmawia ratunku za dawną zdradę (BB rozdz. 20).
+
+quote:
+  text: "Było ich zaledwie dwudziestu, ale hałasu i wrzasku czynili za stu. Husyci ryczeli i hałłakowali, klekotali na drewnianych kołatkach. Bisclavret i Rzehors dęli w mosiężne trąby, Szarlej łupił w blaszany cymbał."
+  ref: "BB rozdz. 20"
+
+whatItChanges: |
+  Zdobycie Frankensteinu i rzeź dominikanów pokazują Reynevanowi bezlitosne oblicze wojny religijnej, a jednocześnie torują Sierotkom drogę na Rychbach, gdzie łączą się z główną armią Taboru Prokopa Gołego (BB rozdz. 20).
+
+aftermath:
+  - when: "Bezpośrednio po zawaleniu się Świętej Anny"
+    text: "Goniec wzywa Královca pod Rychbach na spotkanie z Taborem Prokopa Gołego"
+    ref: "BB rozdz. 20"
+  - when: "Przed Niedzielą Wielkanocną"
+    text: "Sierotki z łupem odchodzą spod broniącego się zamku, zostawiając płonące miasto"
+    ref: "BB rozdz. 20"
+  - when: "W Niedzielę Wielkanocną"
+    text: "Połączone armie Taboru i Sierotek ruszają spod dopalającego się Rychbachu na północ, ku Wrocławiowi"
+    ref: "BB rozdz. 20"
+
+history:
+  dateAndPlace: "W Wielki Piątek, 2 kwietnia 1428 roku, wojska husyckie wdarły się do Ząbkowic Śląskich (Frankensteinu), niszcząc miasto i klasztor dominikanów, choć nie zdobyły zamku."
+  timeline:
+    - year: "12 marca 1428"
+      text: "Husyci przekraczają Metuję, zajmują Homole i ruszają na ziemię kłodzką."
+    - year: "Druga połowa marca 1428"
+      text: "Po nieudanych szturmach na Kłodzko najeźdźcy pustoszą Kamieniec i ruszają na Ząbkowice."
+    - year: "2 kwietnia 1428 (Wielki Piątek)"
+      text: "Husyci zdobywają i palą Ząbkowice Śląskie; mordują ojca Jana Budę, superiora Mikołaja Carpentariusa i diakona Andrzeja Cantorisa, lecz zamek się broni."
+    - year: "1490–1515"
+      text: "Odbudowa zniszczonego kościoła i klasztoru dominikańskiego oraz złożenie relikwii zamordowanych zakonników."
+  sources:
+    - name: "Męczennicy dominikańscy z Ząbkowic Śląskich"
+      url: "https://pl.wikipedia.org/wiki/M%C4%99czennicy_dominika%C5%84scy_z_Z%C4%85bkowic_%C5%9Al%C4%85skich"
+      note: "wtórne"
+    - name: "Męczennicy dominikańscy"
+      url: "https://zabkowice.klaryski.org/meczennicy-dominikanscy/"
+      note: "wtórne"
+    - name: "Mury miejskie — Ząbkowice Śląskie"
+      url: "https://zamkiobronne.pl/mury-miejskie/zabkowice-slaskie/"
+      note: "wtórne"
+    - name: "Ząbkowice Śląskie — architectus"
+      url: "https://dbc.wroc.pl/Content/42831/architectus_2006_1_09.pdf"
+      note: "wtórne"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "Wielki Piątek 1428"
+    inHistory: "najpewniej 2 kwietnia 1428 (Wielki Piątek)"
+    verdict: "zgodne"
+  - aspect: "miejsce"
+    inBooks: "Frankenstein (bramy, rynek, fara św. Anny, klasztor dominikanów, zamek)"
+    inHistory: "Ząbkowice Śląskie (fara pw. NMP, klasztor dominikanów, zamek)"
+    verdict: "książka się różni"
+  - aspect: "dowódcy"
+    inBooks: "Jan Královec, Prokupek, Kolda, Salava, Jira, Smil Pulpan; brak wodza obrony"
+    inHistory: "w źródłach miejskich brak imion dowódców; część mieszczan zbiegła"
+    verdict: "książka dodaje"
+  - aspect: "liczebność"
+    inBooks: "oddział szturmowy i główne siły Sierotek (półszósta sta na starcie)"
+    inHistory: "brak dokładnych liczb w źródłach"
+    verdict: "otwarte"
+  - aspect: "wynik"
+    inBooks: "miasto zdobyte i spalone, zamek obroniony"
+    inHistory: "miasto zdobyte i spalone, zamek niezdobyty"
+    verdict: "zgodne"
+  - aspect: "straty"
+    inBooks: "rzeź w mieście i klasztorze; Buda, Karpentariusz i Kantor okaleczeni i spaleni"
+    inHistory: "śmierć Jana Budy, Mikołaja Carpentariusa i diakona Andrzeja Cantorisa"
+    verdict: "książka się różni"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan, Szarlej i Samson otwierają obie bramy"
+    inHistory: "postacie fikcyjne"
+    verdict: "książka dodaje"
+
+nextBattle: |
+  Szturm Chojnowa, sobota przed niedzielą Jubilate 1428, Boży bojownicy rozdz. 21
+  Połączone wojska Taboru i Sierotek ruszają w głąb Dolnego Śląska, podchodząc pod warowny Chojnów.

@@ -1,0 +1,195 @@
+banner:
+  date: "grudzień 1425 (w okolicach święta św. Barbary)"
+  overline: "Ziemia kłodzka · grudzień 1425"
+  name: "Radków i Bardo"
+  role: "Pierwsza odwetowa wyprawa husytów na ziemię kłodzką w zakończeniu tomu I."
+  place: bardo
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: mentioned
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "grudzień 1425"
+  place: "Radków, Bardo oraz okolice spalonego Wojborza"
+  tome: "Narrenturm, rozdz. 29 (wspomniane w Bożych bojownikach, rozdz. 3, 5)"
+  result: "Husyci łupią i palą Radków oraz Bardo, potem odpierają śląską zasadzkę (N rozdz. 29)."
+  heroPresence: "Reynevan, Szarlej i Samson towarzyszą sztabowi Ambroża i biorą udział w starciu."
+  spoiler:
+    label: "Tom I"
+    scope: I
+    text: "Obecność bohaterów w bitwie."
+
+whoFought:
+  heading: "Hradeccy husyci Ambroża przeciw miastom ziemi kłodzkiej i rycerstwu"
+  sides:
+    - name: "Husyci z Hradca Králové (Sierotki)"
+      commanders: ["ksiądz Ambroż z Hradca", "Brazda z Klinsztejna", "Oldrzych Halada", "Velek Chrasticky", "Hlusziczka"]
+      strength: "dobry tysiąc piechoty i ponad sto koni, ze średnią bombardą za zatarasem, taraśnicami i hufnicami"
+      goal: "odwet za jesienną rejzę biskupa Konrada, złamanie śląskiej blokady handlowej oraz przejęcie biskupich pieniędzy."
+    - name: "Miasta ziemi kłodzkiej i rycerstwo śląskie"
+      commanders: ["załogi miejskie Radkowa i Barda", "poczty joannitów", "Haugwitzów", "Zedlitzów", "Sterczów"]
+      strength: "nieznana liczba obrońców za murami; w polu poczty rycerskie (w tym oddział ok. stu koni)"
+      goal: "powstrzymać odwetowy najazd na ziemię kłodzką."
+  keyFigures:
+    - name: "Ambroż z Hradca"
+      side: "husyci"
+      role: "były hradecki proboszcz, dowódca całej wyprawy odwetowej"
+      historical: true
+      ref: "N rozdz. 29"
+    - name: "Brazda z Klinsztejna"
+      side: "husyci"
+      role: "hetman hradeckiej jazdy z rodu Ronoviców"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Oldrzych Halada"
+      side: "husyci"
+      role: "dowódca w sztabie Ambroża i ariergardy konnicy"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Velek Chrasticky"
+      side: "husyci"
+      role: "dowódca ze sztabu Ambroża, patroluje okolice Radkowa"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Hlusziczka"
+      side: "husyci"
+      role: "dowódca ze sztabu Ambroża"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Mikołaj Megerlein"
+      side: "strona śląska"
+      role: "proboszcz radkowskiej fary"
+      historical: true
+      ref: "N rozdz. 29"
+    - name: "Ojciec Straube"
+      side: "strona śląska"
+      role: "były proboszcz w Radkowie, starzec"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Wolfher Stercza"
+      side: "strona śląska"
+      role: "śląski rycerz z rodu Sterczów, walczy w polu"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Reynevan (Reinmar z Bielawy)"
+      side: "husyci (pod nadzorem)"
+      role: "medyk przy sztabie Ambroża, bierze udział w wyprawie"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Szarlej"
+      side: "husyci (pod nadzorem)"
+      role: "towarzysz Reynevana przy sztabie Ambroża"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Samson Miodek"
+      side: "husyci (pobliże)"
+      role: "pomaga w kuchni polowej i w taborze"
+      historical: false
+      ref: "N rozdz. 29"
+    - name: "Urban Horn"
+      side: "husyci"
+      role: "wysłannik i zaufany przy sztabie Ambroża"
+      historical: false
+      ref: "N rozdz. 29"
+
+phases:
+  - title: "Poddanie i grabież Radkowa"
+    description: "Podjazd Brazdy z Klinsztejna doprowadza uwolnionych z Narrenturmu pod Radków, gdzie po zapaleniu kilku strzech mieszczanie już złożyli okup i wychodzą bramą w szpaler husytów. Wieśniacy donosiciele wskazują ukrytego w kobiecych szatach proboszcza Mikołaja Megerleina oraz jego poprzednika, ojca Straubego. Ambroż każe spalić Megerleina w słomie jako ognistą kukłę, a Hlusziczka zabija Straubego cepem. Wojsko plądruje miasto (N rozdz. 29)."
+    diagramNote: "Armia Ambroża z bombardą za zatarasem stoi przed bramą Radkowa, jazda Chrastickiego patroluje okolice, a ludność wychodzi szpalerem ku sztabowi (schemat, bez skali)."
+  - title: "Marsz przez Ratno, Ścinawkę i Wojbórz"
+    description: "Nocą armia Ambroża rusza do Ratna, zdobywa broniącą się warownię przed świtem i wybija załogę do nogi. Następnie husyci palą do gruntu należącą do Jana Haugwitza Ścinawkę — na dwa dni przed świętem św. Barbary płonie tamtejszy kościółek — oraz doszczętnie niszczą Wojbórz, dobra Zeschauów. Stukonny poczet joannitów, Haugwitzów, Muschenów i Zeschauów ucieka na sam widok husytów, a nocą w lesie nad Nysą wojsko ciosa ostrzewie do szturmu (N rozdz. 29)."
+    diagramNote: "Kolumna husytów maszeruje z Radkowa przez Ratno, Ścinawkę i Wojbórz na wschód, rozbijając obóz w lesie blisko Nysy przed Bardem (schemat, bez skali)."
+  - title: "Szturm na mury Barda"
+    description: "Obrońcy Barda biją w dzwony obu kościołów i na postrach palą przed murami dziewięciu więźniów. Piechota husycka klęka za ścianą z pawęży i tarasów, odmawiając z Ambrożem „Ojcze nasz”, po czym rusza do szturmu. Salwa z hufnic, taraśnic, hakownic, handkanonów i kusz zmiata obrońców z blanków, pociski zapalające podpalają dachy, a pięćdziesięciofuntowa kula z bombardy roztrzaskuje bramę (N rozdz. 29)."
+    diagramNote: "Piechota za pawężami i artyleria za zatarasem ostrzeliwują mury Barda z frontu, po czym uderzają przez wyłom w bramie i po ostrzewiach na blanki (schemat, bez skali)."
+  - title: "Upadek miasta i rzeź"
+    description: "Napastnicy wdzierają się przez rozbitą bramę oraz po ostrzewiach na mury. Dzwony obu bardzkich kościołów cichną, dzwonnice stają w dymie i płomieniach, a miasto zamienia się w płonący stos. Wychodzący z miasta uciekinierzy przechodzą przez kontrolę wieśniaków donosicieli, którzy wskazują ukrywających się wrogów — rozpoznanego przez kulawą wieśniaczkę młodego rycerza husyci zabijają cepami, widłami i sudlicami (N rozdz. 29)."
+    diagramNote: "Oddziały husyckie zalewają wnętrze Barda, a kolumna uciekinierów wychodzi z płonącego miasta przez punkt kontroli przy sztabie Ambroża (schemat, bez skali)."
+  - title: "Zasadzka na rozstajach"
+    description: "W drodze powrotnej ku Broumovowi na ariergardę Halady i dwa wozy z łupami uderza z zasadzki przy kamiennym krzyżu pokutnym ciężkozbrojna jazda śląska, w tym joannici, Haugwitzowie, Zedlitzowie i Sterczowie. Spieszeni husyci kryją się za wozami i pod nimi, rażą szarżę z kusz i rucznic oraz podcinają koniom pęciny. Nadciągająca konnica Brazdy i piechota rozbijają zasadzkę, choć ginie Oldrzych Halada i dwudziestu czterech ludzi (N rozdz. 29)."
+    diagramNote: "Śląscy kopijnicy szarżują na dwa wozy zatrzymane na rozstajach przy krzyżu pokutnym, gdzie spieszeni husyci odpierają atak do nadejścia odsieczy Brazdy (schemat, bez skali)."
+
+result: "Husyci Ambroża łupią i palą Radków, Ratno, Ścinawkę, Wojbórz oraz Bardo, a następnie odpierają śląską zasadzkę przy krzyżu pokutnym i odchodzą ku Broumovowi, tracąc Oldrzycha Haladę i dwudziestu czterech wojowników (N rozdz. 29)."
+
+inBooks: |
+  Reynevan, Szarlej i Urban Horn, świeżo uwolnieni z Narrenturmu przez podjazd Brazdy z Klinsztejna, stają przed Ambrożem pod płonącym Radkowem. Szarlej i Reynevan znajdują się pod stałym, choć uprzejmym nadzorem husyckich dowódców, wypytujących ich o biskupie pieniądze; Reynevan zyskuje uznanie informacją o spisku na przywódców Taboru. Podczas rzezi w Radkowie i szturmu Barda obaj z Szarlejem patrzą na bezwzględność bożych bojowników, a Samson Miodek pomaga w kuchni polowej i po upadku Barda ratuje tylko małego kotka. Dopiero w zasadzce na rozstajach wszyscy trzej walczą u boku Halady: Samson osłania Reynevana i rannego dowódcę pawężem, Szarlej rąbie napastnika berdyszem, a Reynevan przebija spisą pancernika i na pobojowisku daruje życie rannemu Wolfherowi Sterczy, zapowiadając swój powrót na Śląsk (N rozdz. 29).
+
+quote:
+  text: "Bardo umierało. Umierało w biciu swych dzwonów."
+  ref: "N rozdz. 29"
+
+whatItChanges: |
+  Wyprawa Ambroża zamyka tom I i ostatecznie wciąga uwolnionych z Narrenturmu bohaterów w wir wojny husyckiej. Zamiast uciec na Węgry, Reynevan i Szarlej przechodzą chrzest bojowy u boku radykalnych Sierotek, poznając z bliska okrucieństwo obu stron konfliktu. Oszczędzony przez Reynevana Wolfher Stercza otrzymuje zapowiedź, że młody Bielawa jeszcze wróci na Śląsk, by zażądać rachunku za śmierć brata (N rozdz. 29).
+
+aftermath:
+  - when: "Po zasadzce"
+    text: "Husyci grzebią Oldrzycha Haladę i dwudziestu czterech poległych w kurhanie przy krzyżu pokutnym, na którym Samson zatyka pawęż z napisem „BUH PAN NAS”, po czym armia maszeruje ku Broumovowi"
+    ref: "N rozdz. 29"
+  - when: "Grudzień 1425"
+    text: "W rzezi w Bardzie giną krewni Elenczy von Stietencron; dziewczyna trafia w głębokiej apatii do przytułku w Ziębicach"
+    ref: "BB rozdz. 5"
+  - when: "Wiosna 1428"
+    text: "Bardo zostaje ponownie spalone przez Sierotki Jana Královca w drodze spod Kłodzka na Kamieniec i Frankenstein"
+    ref: "BB rozdz. 20"
+  - when: "Dwa lata później"
+    text: "Szarlej przypomina Reynevanowi, że to „historyczny czas” zimy 1425 r. przywiódł Ambroża pod Radków i Bardo"
+    ref: "BB rozdz. 3"
+
+history:
+  dateAndPlace: "Grudzień 1425 r., ziemia kłodzka (Radków i Bardo); spalenie obu kościołów w Bardzie nastąpiło w poniedziałek rano 3 grudnia 1425 r., w wigilię św. Barbary."
+  timeline:
+    - year: "1420–1425"
+      text: "Ksiądz Ambroż z Hradca staje na czele radykalnych husytów we wschodnich Czechach (orebitów / późniejszych Sierotek) po odsunięciu Hynka Krušiny z Lichtenburka."
+    - year: "Grudzień 1425"
+      text: "Oddział orebitów pod wodzą księdza Ambroża wkracza na ziemię kłodzką, zdobywa i doszczętnie plądruje Radków oraz pali żywcem tamtejszego proboszcza Nikolasa Megerleina."
+    - year: "3 grudnia 1425"
+      text: "W poniedziałek rano, w wigilię św. Barbary, husyci palą oba kościoły w Bardzie; w pożarze giną cystersi Bartłomiej prepozyt i Jakub, lecz cudowną figurkę Matki Boskiej udaje się wcześniej wywieźć do Kłodzka."
+    - year: "1428"
+      text: "Wojska husyckie (Sierotki) ponownie najeżdżają ziemię kłodzką i po raz drugi palą Bardo w drodze na Śląsk."
+  sources:
+    - name: "Rocznik Muzeum Papiernictwa"
+      url: "https://dbc.wroc.pl/Content/116520/rocznik_muz_pap_t14_2020_03.pdf"
+      note: "wtórne (artykuł naukowy cytujący F. Volkmera o najeździe ks. Ambroża na Radków w 1425 r. i spaleniu Nikolasa Megerleina)"
+    - name: "Parafia Bardo"
+      url: "https://parafia-bardo.pl/historia-parafii/"
+      note: "wtórne (cytuje źródło pierwotne: kamieniecką Liber z datą spalenia kościołów w Bardzie w wigilię św. Barbary 1425 r.)"
+    - name: "Wikipedia — Radków"
+      url: "https://de.wikipedia.org/wiki/Radk%C3%B3w"
+      note: "wtórne (potwierdza kilkukrotne złupienie i spalenie Radkowa w 1425 r.)"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "grudzień 1425 (BB); kościółek w Ścinawce spalony 2 dni przed św. Barbarą (N)"
+    inHistory: "grudzień 1425; Bardo spalone 3 grudnia (wigilia św. Barbary)"
+    verdict: "zgodne"
+  - aspect: "miejsce"
+    inBooks: "Radków, Ratno, Ścinawka, Wojbórz, Bardo i rozstaje"
+    inHistory: "Radków i Bardo (ziemia kłodzka)"
+    verdict: "książka dodaje"
+  - aspect: "dowódcy"
+    inBooks: "Ambroż z Hradca, Brazda z Klinsztejna, Halada, Chrasticky, Hlusziczka"
+    inHistory: "ksiądz Ambroż z Hradca"
+    verdict: "książka dodaje"
+  - aspect: "liczebność"
+    inBooks: "dobry tysiąc piechoty i ponad 100 koni; w zasadzce śląska jazda"
+    inHistory: "brak dokładnych liczb w źródłach"
+    verdict: "otwarte"
+  - aspect: "wynik"
+    inBooks: "łupienie i spalenie Radkowa, Ratna, Ścinawki, Wojborza i Barda; odparcie zasadzki"
+    inHistory: "złupienie Radkowa, spalenie kościołów w Bardzie"
+    verdict: "zgodne"
+  - aspect: "straty"
+    inBooks: "Megerlein i Straube w Radkowie; ludność Barda; Halada i 24 husytów w zasadzce"
+    inHistory: "proboszcz Megerlein w Radkowie; cystersi Bartłomiej i Jakub w Bardzie"
+    verdict: "książka się różni"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan, Szarlej i Samson przy sztabie, walczą w zasadzce"
+    inHistory: "postacie fikcyjne"
+    verdict: "książka dodaje"
+
+nextBattle: |
+  Oblężenie Kolína, jesień 1427, Boży bojownicy, rozdz. 4
+  Kolejna scena wojenna trylogii z udziałem Reynevana: czeskie oblężenie bronionego przez stronników Zygmunta miasta w drugim tomie.

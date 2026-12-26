@@ -1,0 +1,169 @@
+banner:
+  date: "sobota przed niedzielą Jubilate (wiosna 1428)"
+  overline: "Śląsk · sobota przed niedzielą Jubilate"
+  name: "Szturm Chojnowa"
+  role: "Jedna z głównych bitew śląskiej wyprawy husytów w drugim tomie."
+  place: chojnow
+  appearsIn:
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "sobota przed niedzielą Jubilate"
+  place: "Chojnów"
+  tome: "Boży bojownicy, rozdz. 21"
+  result: "Husyci zdobywają i palą miasto oraz mordują mieszkańców (BB rozdz. 21)."
+  heroPresence: "Reynevan i Szarlej biegną do szturmu w oddziale Polaków Dobka Puchały."
+  spoiler:
+    label: "Tom II"
+    scope: II
+    text: "Obecność bohaterów w bitwie."
+
+whoFought:
+  heading: "Połączone armie husyckie przeciwko obrońcom Chojnowa"
+  sides:
+    - name: "Połączone wojska Taboru i Sierotek"
+      commanders: ["Prokop Goły", "Jan Královec", "Jan Bleh", "Jan Zmrzlik", "Otik z Loży", "Tovaczovski", "Dobko Puchała", "Jarosław z Bukoviny"]
+      strength: "ponad 1 tys. konnych, 10 tys. piechoty i 300 wozów"
+      goal: "zdobyć miasto, zmuszając obrońców do rozciągnięcia sił."
+    - name: "Mieszczanie i obrońcy Chojnowa"
+      commanders: ["brak nazwanych dowódców"]
+      strength: "liczebność niepodana"
+      goal: "obronić miasto i mury przed połączoną armią husycką."
+  keyFigures:
+    - name: "Prokop Goły"
+      side: "Tabor"
+      role: "dowodzi połączonymi siłami"
+      historical: true
+      ref: "BB rozdz. 21"
+    - name: "Jan Královec"
+      side: "Sierotki"
+      role: "dowódca Sierotek"
+      historical: true
+      ref: "BB rozdz. 21"
+    - name: "Jan Bleh"
+      side: "Tabor"
+      role: "prowadzi cepników do szturmu"
+      historical: true
+      ref: "BB rozdz. 21"
+    - name: "Jan Zmrzlik"
+      side: "Tabor"
+      role: "dowodzi spieszonymi Czechami"
+      historical: true
+      ref: "BB rozdz. 21"
+    - name: "Otik z Loży"
+      side: "Tabor"
+      role: "dowodzi spieszonymi Czechami"
+      historical: false
+      ref: "BB rozdz. 21"
+    - name: "Tovaczovski"
+      side: "Tabor"
+      role: "prowadzi spieszonych Morawian"
+      historical: true
+      ref: "BB rozdz. 21"
+    - name: "Dobko Puchała"
+      side: "Tabor"
+      role: "dowodzi spieszonymi Polakami"
+      historical: true
+      ref: "BB rozdz. 21"
+    - name: "Jarosław z Bukoviny"
+      side: "Tabor"
+      role: "jeden z dowódców husyckich"
+      historical: true
+      ref: "BB rozdz. 21"
+    - name: "Książę Ruprecht"
+      side: "Chojnów"
+      role: "władca miasta"
+      historical: true
+      ref: "BB rozdz. 21"
+
+phases:
+  - title: "Ucieczka księcia i ostrzał"
+    description: "Jeszcze przed atakiem książę Ruprecht ucieka z rycerstwem do Lubina, zostawiając mieszczan samych. Husyci prowadzą kilkugodzinny ostrzał pociskami zapalającymi oraz z kusz, piszczał i taraśnic. Pożary wybuchają na dachach domów i drewnianych hurdycjach na murach. Zmuszeni do gaszenia ognia chojnowianie nie są w stanie utrzymać obrony korony murów (BB rozdz. 21)."
+    diagramNote: "Husyci oblegają miasto od strony Bramy Legnickiej i północnej kurtyny, prowadząc ostrzał w głąb zabudowy (schemat, bez skali)."
+  - title: "Przełamanie Bramy Legnickiej"
+    description: "Taboryci wspinają się na mury po obu stronach Bramy Legnickiej, a Sierotki atakują wzdłuż północnej kurtyny. Podpalona i ostrzelana z bombardy Brama Legnicka pęka, a jej skrzydła walą się w ogniu. Do wyłomu ruszają cepnicy Jana Bleha oraz spieszona jazda Czechów Zmrzlika i Otika z Loży, Morawian Tovaczovskiego i Polaków Puchały (BB rozdz. 21)."
+    diagramNote: "Taboryci wdzierają się przez Bramę Legnicką od strony południowo-wschodniej, a Sierotki forsują północną kurtynę (schemat, bez skali)."
+  - title: "Walka w mieście i wieża"
+    description: "Napastnicy wpadają w wąską uliczkę między płonącymi domami, wycinają stawiających opór obrońców i docierają na wydłużony rynek przed kamienny kościół. Sierotki przedzierają się tymczasem przez północny mur do środka grodu. Z wysokiej, osnutej dymem wieży kościelnej obrońcy otwierają ogień i rażą nacierających kulami oraz bełtami (BB rozdz. 21)."
+    diagramNote: "Oddziały z Bramy Legnickiej i Sierotki z północy zbiegają się na wydłużonym rynku pod ostrzałem z wieży kościelnej (schemat, bez skali)."
+  - title: "Upadek wieży i rzeź"
+    description: "Atakujący kłębią się pod płonącym kościołem, aż w końcu zdobywają wieżę i wywlekają z niej obrońców, w tym kobiety i dzieci. Pod murem Jarosław z Bukoviny daje znak do egzekucji jeńców. Prokop Goły i Jan Královec rozkazują nie dawać nikomu pardonu, wymordować wszystkich mieszkańców i spalić miasto do gołej ziemi (BB rozdz. 21)."
+    diagramNote: "Sierotki i taboryci otaczają kościół na rynku, spędzając pojmanych obrońców pod mur (schemat, bez skali)."
+
+result: "Chojnów zostaje zdobyty i spalony do gołej ziemi, a jego mieszkańcy wymordowani (BB rozdz. 21)."
+
+inBooks: |
+  Prokop Goły i Jan Královec każą chwycić za broń wszystkim zdolnym do jej noszenia, więc Reynevan i Szarlej biegną do szturmu przez Bramę Legnicką w grupie Polaków Dobka Puchały. Wpadają w płonącą uliczkę i wychodzą na rynek pod ostrzał z wieży kościelnej. Wokół padają ranni od kul i bełtów. Reynevan klęka przy konających i zamiast iść pod wieżę, opatruje rannego z urwaną nogą, drąc koszulę na pasy. Dopiero gdy Szarlej szarpie go za ramię, biegnie na rynek, gdzie jest już po walce i trwa masakra jeńców (BB rozdz. 21).
+
+quote:
+  text: "Za bramą wpadli wprost w ognistą paszczę pożogi, w wąską uliczkę pomiędzy płonącymi domami. Obrońców, którzy usiłowali stawić w uliczce opór, wyrżnięto w mgnieniu oka, reszta uciekła."
+  ref: "BB rozdz. 21"
+
+whatItChanges: |
+  Chojnów staje się dla Reynevana bolesną próbą: zamiast walczyć pod wieżą kościelną, zajmuje się ratowaniem rannych pośród totalnej rzezi. Dla śląskiej kampanii zagłada miasta jest punktem zwrotnym terroru — wieść o całkowitym wymordowaniu chojnowian sprawia, że kolejne grody, jak Lubin, bronią się z desperacją, wiedząc, iż kapitulacja nie ocali mieszkańców (BB rozdz. 21).
+
+aftermath:
+  - when: "Bezpośrednio po szturmie"
+    text: "Husyci zawracają spod spalonego Chojnowa i ruszają traktem zgorzeleckim na Bolesławiec, którego mieszkańcy sami podpalają miasto i uciekają w lasy"
+    ref: "BB rozdz. 21"
+  - when: "Kilka dni później"
+    text: "Prokop Goły zawraca spod Bolesławca na Śląsk i uderza na Lubin, który broni się dzielnie, znając los Chojnowa"
+    ref: "BB rozdz. 21"
+  - when: "Rok później (1429)"
+    text: "Reynevan i Rixa mijają Chojnów, który po ubiegłorocznej rejzie wciąż leży w gruzach jako wypalone pogorzelisko"
+    ref: "LP rozdz. 14"
+
+history:
+  dateAndPlace: "Chojnów (niem. Haynau), najazd husycki pod koniec kwietnia 1428 roku, datowany w opracowaniu lokalnym na 26 kwietnia 1428 r."
+  timeline:
+    - year: "Przed atakiem (kwiecień 1428)"
+      text: "Miejscowa załoga rycerska opuszcza Chojnów i udaje się do Legnicy, pozostawiając miasto bez wsparcia rycerstwa."
+    - year: "26 kwietnia 1428"
+      text: "Husyci zdobywają i palą Chojnów, mordując mieszkańców przy południowej furcie, ścięto plebana Jana Schweidnitza, a zakonników spalono zamkniętych w kościółku św. Jadwigi."
+    - year: "Koniec kwietnia 1428"
+      text: "Kobiety i dzieci zgromadzono na cmentarzu św. Mikołaja poza miastem i oszczędzono, a na wieży kościelnej ocalało piętnastu mieszczan, którzy zniszczyli za sobą schody."
+    - year: "Po 1428 (m.in. 1439)"
+      text: "Książę zwalnia zniszczone miasto z podatków na osiem lat, a kolejne ulgi podatkowe i czynszowe przyznano w 1439 roku."
+  sources:
+    - name: "Historia Chojnowa"
+      url: "https://pl.wikipedia.org/wiki/Historia_Chojnowa"
+      note: "wtórne"
+    - name: "chojnow.pl"
+      url: "https://chojnow.pl/news/news/view/id/6530"
+      note: "wtórne"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "sobota przed niedzielą Jubilate"
+    inHistory: "26 kwietnia 1428 (poniedziałek po Jubilate)"
+    verdict: "książka się różni"
+  - aspect: "miejsce"
+    inBooks: "Chojnów: Brama Legnicka, północny mur, rynek, kościół"
+    inHistory: "Chojnów: miasto, kościół i jego wieża, południowa furta, cmentarz św. Mikołaja"
+    verdict: "zgodne"
+  - aspect: "dowódcy"
+    inBooks: "Prokop Goły, Královec, Bleh, Zmrzlik, Puchała i inni; Ruprecht ucieka"
+    inHistory: "brak pełnej listy dowódców w ujęciu lokalnym; załoga jedzie do Legnicy (część opracowań wspomina ucieczkę Ruprechta)"
+    verdict: "książka dodaje"
+  - aspect: "liczebność"
+    inBooks: "ponad 1 tys. konnych, ponad 10 tys. pieszych, 300 wozów (spod Rychbachu)"
+    inHistory: "brak dokładnych danych liczbowych"
+    verdict: "książka dodaje"
+  - aspect: "wynik"
+    inBooks: "zdobycie, spalenie do gołej ziemi i rzeź mieszkańców"
+    inHistory: "zdobycie, pożar i rzeź obrońców"
+    verdict: "zgodne"
+  - aspect: "straty"
+    inBooks: "wg relacji wymordowano wszystkich mieszkańców"
+    inHistory: "ocalało 15 mieszczan na wieży oraz kobiety i dzieci na cmentarzu św. Mikołaja; zginął pleban Jan Schweidnitz i zakonnicy u św. Jadwigi"
+    verdict: "książka się różni"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan i Szarlej biegną z Polakami Puchały"
+    inHistory: "postacie fikcyjne"
+    verdict: "książka dodaje"
+
+nextBattle: "Bitwa pod Starym Wielisławiem, 27 grudnia 1428, Boży bojownicy rozdz. 25 — zimowe starcie śląskiego rycerstwa z wojskiem Sierotek w Kotlinie Kłodzkiej."

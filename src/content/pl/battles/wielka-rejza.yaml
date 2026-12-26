@@ -1,0 +1,187 @@
+banner:
+  date: "od ok. świętej Łucji (ok. 13 grudnia) 1429 do wtorku przed świętym Maciejem (luty) 1430"
+  overline: "Miśnia, Saksonia, Turyngia i Frankonia · zima 1429–1430"
+  name: "Wielka Rejza"
+  role: "Zimowa wyprawa połączonych wojsk husyckich w głąb Rzeszy, zamykająca wojenny szlak Reynevana i jego towarzyszy."
+  appearsIn:
+    - tome: III
+      presence: on-scene
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "ok. 13 grudnia 1429 – luty 1430 (Mulda: 7–8 stycznia 1430; Plauen: 25 stycznia 1430; Cheb: 11–12 lutego 1430)"
+  place: "Saksonia, Turyngia, Górna Frankonia i pogranicze czeskie (Cheb)"
+  tome: "Lux perpetua, rozdz. 15–19"
+  result: "Zwycięstwo husytów, wymuszone okupy pod Beheimstein i powrót z trzema tysiącami wozów łupu (LP rozdz. 19)."
+  heroPresence: "Reynevan, Szarlej i Samson Miodek walczą pod Kössern i są obecni pod Plauen, Kulmbachem i Chebem."
+  spoiler:
+    label: "Tom III"
+    scope: III
+    text: "Obecność bohaterów w kampanii."
+
+whoFought:
+  heading: "Tabor, Sierotki i prażanie przeciw książętom i miastom Rzeszy"
+  sides:
+    - name: "Wojska husyckie (Tabor, Sierotki, prażanie i poczty szlachty czeskiej)"
+      commanders: ["Prokop Goły", "Jakub Kromieszyn", "Jan Kralovec", "Jira z Rzeczycy", "Zygmunt Manda z Kotenczyc"]
+      strength: "ok. 10 000 ludzi i 500 wozów w pierwszym rzucie nad Muldą; drugiego dnia łącznie ok. 1500 jazdy i ponad 8000 piechoty z wozami (w tym 5000 Sierotek)"
+      goal: "złupienie i zniszczenie Miśni, Saksonii, Turyngii i Frankonii oraz wymuszenie okupu."
+    - name: "Siły sasko-łużycko-niemieckie (elektor saski Fryderyk II Wettyn, landgraf Turyngii, Brandenburczycy, Łużyczanie oraz załogi miast i zamków)"
+      commanders: ["elektor Fryderyk II Wettyn", "chorągiew Hanusza Polenza"]
+      strength: "pod Kössern ok. 400 koni łużyckiej straży przedniej; główne siły pod Dornau (liczebność niepodana)"
+      goal: "zatrzymanie najazdu na linii Muldy i obrona warownych miast."
+  keyFigures:
+    - name: "Prokop Goły"
+      side: "wojska husyckie"
+      role: "najwyższy wódz wyprawy i dowódca Taboru"
+      historical: true
+      ref: "LP rozdz. 15"
+    - name: "Jan Zmrzlik ze Svojszyna"
+      side: "wojska husyckie"
+      role: "dowodzi strażą przednią forsującą Muldę i zagonem pod Chebem"
+      historical: true
+      ref: "LP rozdz. 15, 19"
+    - name: "Jakub Kromieszyn z Brzezovic"
+      side: "wojska husyckie"
+      role: "hejtman wojsk polnych Taboru, współdowodzi oblężeniem Plauen"
+      historical: true
+      ref: "LP rozdz. 17"
+    - name: "Jan Kralovec"
+      side: "wojska husyckie"
+      role: "dowodzi miejskimi kontyngentami Sierotek nad Muldą"
+      historical: true
+      ref: "LP rozdz. 15"
+    - name: "Jira z Rzeczycy"
+      side: "wojska husyckie"
+      role: "hejtman wojsk polnych Sierotek nad Muldą"
+      historical: true
+      ref: "LP rozdz. 15"
+    - name: "Mikulasz Sokół z Lamberka"
+      side: "wojska husyckie"
+      role: "ubezpiecza przyczółek nad Muldą; samowolnie atakuje bramę Chebu"
+      historical: true
+      ref: "LP rozdz. 15, 19"
+    - name: "Jan Kolda z Żampachu"
+      side: "wojska husyckie"
+      role: "hejtman Sierotek w sztabie pod Kulmbachem"
+      historical: true
+      ref: "LP rozdz. 18"
+    - name: "Brazda Ronovic z Klinsztejna"
+      side: "wojska husyckie"
+      role: "hejtman Sierotek w sztabie pod Kulmbachem"
+      historical: false
+      ref: "LP rozdz. 18"
+    - name: "Przedbor z Pohorzilek"
+      side: "wojska husyckie"
+      role: "oficer straży przedniej Zmrzlika, ranny pod Kössern"
+      historical: false
+      ref: "LP rozdz. 15"
+    - name: "Fritzold von Warte"
+      side: "wojska husyckie"
+      role: "najemnik helwecki w straży przedniej Zmrzlika"
+      historical: false
+      ref: "LP rozdz. 15"
+    - name: "Fryderyk II Wettyn"
+      side: "siły Rzeszy"
+      role: "elektor saski, cofa się spod Dornau i pali przedmieścia Lipska"
+      historical: true
+      ref: "LP rozdz. 15"
+    - name: "Hanusz Polenz"
+      side: "siły Rzeszy"
+      role: "landwójt łużycki, pod którego chorągwią walczy straż przednia pod Kössern"
+      historical: true
+      ref: "LP rozdz. 15"
+
+phases:
+  - title: "Mulda i Kössern (7–8 stycznia 1430)"
+    description: "Po spaleniu Oschatz husyci stają nad wezbraną Muldą. Prokop Goły myli wroga przez swego balwierza, kierując armię saską pod Dornau, a sam wybiera bród pod Kössern. O świcie 7 stycznia ponad 300 konnych Jana Zmrzlika przepływa rzekę wpław, ubezpiecza przyczółek i rozbija nadciągającą straż przednią 400 Łużyczan. Do wieczora przechodzi połowa armii z artylerią, a 8 stycznia reszta wojsk. Fryderyk II Wettyn pali przedmieścia Lipska i cofa się na północ."
+    diagramNote: "Oddział Zmrzlika przepływa Muldę wpław, zajmuje bród pod Kössern i osaczając łużycką straż przednią ogniem ze wsi oraz szarżą z flank i tyłu otwiera przeprawę głównej kolumnie (schemat, bez skali)."
+  - title: "Plauen (25 stycznia 1430)"
+    description: "Pod Plauen, siedzibą znienawidzonego Henryka von Plauena, Tabor rozstawia bombardy, trebusze i katapulty z beczkami smoły. Prokop odmawia przyjęcia okupu i zapowiada przykład grozy za *bellum cottidianum*. Po południu 5000 taborytów rusza do szturmu: po drabinach sforsowano mury, taranami wyłamano bramy, a w trzeciej godzinie padły zamek i klasztor dominikański. Po zdobyciu grodu dochodzi do całonocnej rzezi, w której ginie ponad tysiąc osób, a miasto płonie."
+    diagramNote: "Działa i machiny oblężnicze ostrzeliwują mury i dachy Plauen, po czym pięciotysięczny szturm przełamuje bramy i spycha obrońców kolejno do zamku i klasztoru (schemat, bez skali)."
+  - title: "Kulmbach (po szturmie, luty 1430)"
+    description: "W Górnej Frankonii Sierotki zdobywają i plądrują miasto Kulmbach, po czym podkładają ogień; nie udaje im się jednak zająć górującego nad miastem zamku Plassenburg. Reynevan, Szarlej, Samson i Rixa docierają pod Kulmbach już po zakończeniu walk, próbując objechać szturmowane miasto, lecz konny podjazd zatrzymuje ich i odstawia do sztabu Sierotek, gdzie spotykają Jana Koldę z Żampachu i Brazdę z Klinsztejna."
+    diagramNote: "Wypalone miasto Kulmbach płonie u stóp niezdobytego zamku Plassenburg, podczas gdy podjazdy Sierotek kontrolują drogi wokół obozu (schemat, bez skali)."
+  - title: "Cheb (11–12 lutego 1430)"
+    description: "Po rokowaniach na zamku Beheimstein i wypłaceniu okupu przez margrafa brandenburskiego, falcgrafa i Norymbergę armia wraca w dwóch kolumnach. Północna kolumna Prokopa podchodzi pod Cheb 11 lutego po południu, paląc podgrodzie i okoliczne wsie. W nocy puszkarze i cieśle ustawiają praki, bombardy oraz moździerze do ciężkiego ostrzału. Prokop nie daje rozkazu do generalnego szturmu, licząc na okup, lecz Mikulasz Sokół z Lamberka na własną rękę wysadza bramę prochem; na przedbramiu obrońcy odpierają jednak napastników w walce na broń drzewcową i barykadują wyłom."
+    diagramNote: "Po spaleniu podgrodzia i ostrzale murów oddział Sokoła wysadza bramę od strony południowej, lecz zostaje zatrzymany i wyparty przez kontratak obrońców na przedbramiu (schemat, bez skali)."
+
+result: "Kampania kończy się pełnym sukcesem łupieżczym i politycznym husytów: wymuszonymi okupami we Frankonii i triumfalnym powrotem do Pragi z trzema tysiącami wozów zdobyczy."
+
+inBooks: |
+  Dla Reynevana Wielka Rejza jest tłem desperackich poszukiwań uwięzionej Jutty. Szantażowany przez Bożyczkę i naciskany przez Rixę nad Muldą zdradza miejsce przeprawy, co okazuje się testem lojalności zaplanowanym przez Prokopa. W boju pod Kössern walczy w pierwszej linii u boku Szarleja i Samsona, by zmyć podejrzenia. Pod Plauen towarzysze bezskutecznie wypatrują Jutty wśród uciekinierów z rzezi, a pod Kulmbachem trafiają w areszt Sierotek, lecz ratuje ich znajomość z Koldą i Brazdą. Pod Chebem Reynevan nie bierze udziału w paleniu wsi; podczas samowolnego szturmu Sokoła Samson Miodek ginie, ratując dzieci z płonącego domu.
+
+quote:
+  text: "Pięć tysięcy taborytów runęło do szturmu na Plauen."
+  ref: "LP rozdz. 17"
+
+whatItChanges: |
+  Wielka Rejza przynosi Reynevanowi największą osobistą stratę w całej trylogii: po śmierci Jutty w trakcie kampanii, pod Chebem ginie także jego najbliższy towarzysz, Samson Miodek. Osamotniony, załamany i trawiony gorączką Reynevan wraca na wozie do Pragi, co domyka jego wojenny szlak w szeregach armii polnych i zmusza go do podjęcia dalszych decyzji w finale tomu.
+
+aftermath:
+  - when: "Po 12 lutego 1430"
+    text: "Zwycięska armia Prokopa wraca od Chebu i Kynżvartu do Pragi przed świętym Maciejem, wioząc łupy na trzech tysiącach wozów"
+    ref: "LP rozdz. 19"
+  - when: "Luty 1430"
+    text: "Chory i rozbity Reynevan wjeżdża do Pragi na wozie, nie uczestnicząc w triumfalnej defiladzie"
+    ref: "LP rozdz. 19"
+  - when: "1430–1434"
+    text: "Zniszczenia w Miśni, Saksonii, Turyngii i Frankonii umacniają grozę husyckich rejz w Rzeszy aż do przełomu pod Lipanami"
+    ref: "LP rozdz. 19, 22"
+
+history:
+  dateAndPlace: "Przełom 1429 i 1430 roku (grudzień 1429 – luty 1430); wielka rejza husycka przez Miśnię i Saksonię (przeprawa przez Muldę w rejonie Grimmy) do Vogtlandu i Górnej Frankonii aż po okolice Norymbergi oraz odwrót przez Cheb do Czech."
+  timeline:
+    - year: "29 grudnia 1429"
+      text: "Po wkroczeniu do Miśni wojska husyckie zdobywają i palą Oschatz, a na początku stycznia 1430 r. forsują Muldę między Trebsen a Nerchau, łupiąc Grimmę (6 stycznia) i odrzucając ze stratami straż przednią Hansa von Polenza między Grimmą a Wurzen."
+    - year: "25–26 stycznia 1430"
+      text: "Husyci pod wodzą Prokopa Gołego zdobywają i palą Plauen (25 stycznia według źródeł saskich, 26 stycznia według opracowań frankońskich), zabijając ponad 400 ludzi na samym zamku i wielu mieszczan."
+    - year: "Koniec stycznia 1430"
+      text: "Armia husycka wkracza do Frankonii, zdobywa Hof, Münchberg i Kulmbach oraz zajmuje Bayreuth (30 stycznia), a Bamberg wykupuje się okupem w wysokości 50 000 guldenów."
+    - year: "10–19 lutego 1430"
+      text: "Na zamku Beheimstein hejtmani zawierają układ z elektorem brandenburskim Fryderykiem (10–11 lutego); 19 lutego rada Chebu donosi Erfurtowi o rozejmie z husytami, a 21 lutego wojska wracają do Pragi."
+  sources:
+    - name: "Neues Archiv für sächsische Geschichte"
+      url: "https://nasg.publia.org/nasg/article/download/1056/937/982"
+      note: "wtórne (artykuł naukowy R. Gundrama, cytujący m.in. Düringische Chronik, Zwickauer Rechtsbuch i listy z 1430 r.)"
+    - name: "Universität Passau"
+      url: "https://www.begegnungsraum-geschichte.uni-passau.de/fileadmin/dokumente/projekte/region/Dokumente/Online-Publikation/Online-Version_DE.pdf"
+      note: "wtórne (opracowanie naukowe o wyprawach husyckich 1429/1430 we Frankonii)"
+    - name: "Táborský archiv"
+      url: "https://rukovet.cms.flu.cas.cz/static/Odkazy_upload/TA_01_1987.pdf"
+      note: "regesty źródeł pierwotnych (wyd. Historický ústav AV ČR; regesty nr 246–252 z lutego 1430 r.)"
+    - name: "Deutsche Biographie — Hans von Polenz"
+      url: "https://www.deutsche-biographie.de/gnd139286020.html"
+      note: "wtórne (biogram Allgemeine Deutsche Biographie)"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "ok. 13 XII 1429 – luty 1430 (Mulda 7–8 I, Plauen 25 I, Cheb 11–12 II)"
+    inHistory: "koniec XII 1429 – 21 II 1430 (Grimma 6 I, Plauen 25/26 I, Bayreuth 30 I, Beheimstein 10–11 II, rozejm w Chebie przed 19 II)"
+    verdict: "zgodne"
+  - aspect: "miejsce"
+    inBooks: "Miśnia, Saksonia (Mulda/Kössern), Turyngia, Frankonia (Plauen, Kulmbach, Beheimstein), Cheb"
+    inHistory: "Miśnia, Saksonia (przeprawa przez Muldę między Trebsen a Nerchau koło Grimmy), Vogtland (Plauen), Frankonia (Kulmbach, Bayreuth, Beheimstein) i Cheb"
+    verdict: "zgodne"
+  - aspect: "dowódcy"
+    inBooks: "Prokop Goły, Jan Zmrzlik, Jakub Kromieszyn, Jan Kralovec, Elektor Fryderyk II, chorągiew Polenza"
+    inHistory: "Prokop Goły, Jíra z Řečice (glejt pod Kulmbachem 3 II), elektor Fryderyk Brandenburski; Hans von Polenz osobiście dowodzi strażą przednią"
+    verdict: "zgodne"
+  - aspect: "liczebność"
+    inBooks: "ok. 10 000 w pierwszym rzucie nad Muldą; 300 koni Zmrzlika vs 400 Łużyczan; 5000 pod Plauen"
+    inHistory: "300 koni straży przedniej vs ok. 400 Łużyczan uznane za prawdopodobne; brak pewnych liczb dla całej armii"
+    verdict: "otwarte"
+  - aspect: "wynik"
+    inBooks: "Zwycięstwo husytów, okupy pod Beheimstein, 3000 wozów łupu"
+    inHistory: "Zwycięstwo łupieżcze, układ i okupy pod Beheimstein (10–11 II) oraz rozejm w Chebie"
+    verdict: "zgodne"
+  - aspect: "straty"
+    inBooks: "ponad 1000 zabitych w Plauen, 20 miast i 2000 wsi; w książkach ginie Samson Miodek"
+    inHistory: "ponad 400 zabitych na samym zamku w Plauen (wg Zwickauer Rechtsbuch) i wysokie straty cywilne; śmierć Samsona jest literacka"
+    verdict: "książka dodaje"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan walczy pod Kössern, szuka Jutty pod Plauen i Kulmbachem, traci Samsona pod Chebem"
+    inHistory: "postać fikcyjna"
+    verdict: "książka dodaje"
+
+nextBattle: "Bitwa pod Lipanami, 30 maja 1434, LP rozdz. 22 — rozstrzygające starcie wewnątrzhusyckie, w którym armie polne mierzą się z koalicją kalikstynów i katolików."

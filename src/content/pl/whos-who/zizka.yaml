@@ -1,0 +1,39 @@
+name: "Jan Żiżka"
+circle: hussites
+otherNames:
+  - "Jan Žižka"
+  - "Jan Żiżka z Trocnowa"
+  - "Jan Żiżka z Kalicha"
+  - "brat Żiżka"
+idline: "Legendarny, niepokonany wódz husycki."
+historical: true
+summary: "Jan Żiżka z Trocnowa, zwany też Żiżką z Kalicha, był słynnym czeskim wodzem husyckim, który zmarł, zanim zaczyna się akcja trylogii. W książkach żyje wyłącznie w pamięci przyjaciół, legendzie żołnierzy i przerażeniu wrogów: dla bożych bojowników jest niedoścignionym wzorem wodza, dla katolickiego Śląska synonimem heretyckiej grozy."
+tomes: []
+books:
+  - tome: I
+    text: |
+      W pierwszym tomie Jan Żiżka funkcjonuje jako świeża, wciąż budząca żywe emocje pamięć po niedawnych wojnach w Czechach i zgonie wodza w Przybysławiu w 1424 roku, po którym jego żołnierze z Mniejszego Taboru nazwali się Sierotkami. Jego imię powraca na uczcie w Oleśnicy w gwałtownej tyradzie dominikanina Jana Nejedlego o rzeziach w Chomutowie, Prachaticach i Beruniu, w obozowej opowieści Zawiszy Czarnego o zimowej kampanii pod Kutną Horą oraz na zjeździe raubritterów w Kromolinie, gdzie ksiądz Hiacynt tłumaczy dawne zwycięstwo pod Witkową Górą rzekomą diabelską mocą. Dla śląskich możnowładców i królewskich dyplomatów naradzających się w stodole odejście wielkiego wodza staje się główną przesłanką politycznych kalkulacji. Biskup Konrad wyjawia, że Kościół i król Zygmunt odrzucali plany zamachu na Żiżkę, natomiast Puta z Czastolovic i Albrecht von Kolditz przyznają, że wbrew nadziejom katolików po jego śmierci Praga, Tabor i Sierotki zachowały jedność (N rozdz. 22).
+  - tome: II
+    text: |
+      W drugim tomie dziedzictwo Żiżki przenika bezpośrednio w codzienność husyckich armii polnych oraz zakulisową grę wywiadów. Szarlej i Reynevan odkrywają, jak rygorystycznie w obozach przestrzega się dawnych statutów wojskowych zakazujących pijaństwa, hazardu i rozpusty, choć wyżsi oficerowie omijają je po cichu. Weterani wspominają bezlitosne rozprawy wodza z pikartami w Klokotach i z klasztorem w Chrudimiu oraz nawrócenie jeńca Bohuslava ze Szwamberka na wiarę Kielicha, a w szeregach Sierotek szczególną czcią otacza się świadków jego ostatnich chwil, z Prokupkiem i Ambrożem na czele. Wychodzi też na jaw, że to Żiżka powierzył Bohuchvalowi Neplachowi kierowanie wywiadem i w 1423 roku nakazał utworzyć poza granicami Czech ściśle zakonspirowane grupy dywersyjne, w tym śląski Vogelsang, którego łącznikiem był brat Reynevana, Peterlin (BB rozdz. 1, 15).
+  - tome: III
+    text: |
+      W ostatnim tomie postać Żiżki staje się gorzkim probierzem tego, jak daleko odeszły wojska polne od jego pierwotnej surowości. Podczas gdy świadkowie przed trybunałem rewolucyjnym wciąż przysięgają na jego grób, weterani pamiętający śmiałą przeprawę przez Łabę pod Kostelcem widzą, jak pięć lat po jego śmierci dawne statuty wojskowe — nawet te karzące śmiercią za gwałty na kobietach — wychodzą z użycia. Imię wodza powraca też w retrospekcjach ukazujących drogę Biedrzycha ze Strażnicy z Mniejszego Taboru do boku Prokopa Gołego oraz niechęć Żiżki do narzucania Czechom obcego króla: „Wolnym ludziom króla nie potrzeba”. Pod koniec wojen dawna jedność i radykalizm kruszeją do tego stopnia, że wielu bożych bojowników jeszcze z Żiżkowych lat gromadzi się w Pradze u boku umiarkowanych stronnictw, wołając o pokój i uznanie cesarza Zygmunta Luksemburskiego (LP rozdz. 22).
+history: |
+  Jan Žižka z Trocnova urodził się około 1360 roku w południowoczeskiej rodzinie drobnej szlachty. W młodości utracił majątek, działał jako zbrojny i najemnik, a w 1410 roku walczył po stronie polsko-litewskiej w wielkiej wojnie z zakonem krzyżackim, m.in. w bitwie pod Grunwaldem, po czym służył na dworze króla Wacława IV. Po wybuchu rewolucji husyckiej w 1419 roku wyrósł na najwybitniejszego wodza i twórcę taktyki wagenburga — obrony za łańcuchowo spinanymi wozami bojowymi z lekką artylerią i rusznicami. Od 1420 roku jako hetman taborytów odnosił kolejne zwycięstwa nad wojskami króla Zygmunta Luksemburskiego i krzyżowcami, m.in. pod Sudomierzem, na Witkowej Górze pod Pragą oraz pod Kutną Horą i Niemieckim Brodem. Mimo utraty drugiego oka podczas oblężenia zamku Rabí w czerwcu 1421 roku pozostał niepokonany, a po rozłamie z umiarkowanymi prażanami założył w 1423 roku wschodnioczeskie bractwo Mniejszego Taboru i zwyciężył pod Hořicami oraz Malešovem.
+
+  Zmarł 11 października 1424 roku na zarazę podczas oblężenia zamku Přibyslav; pochowano go w kościele Świętego Ducha w Hradcu Králové, skąd później jego szczątki przeniesiono do Čáslavi, a jego imię stało się czeskim symbolem narodowym.
+note: |
+  Sapkowski wiernie oddaje chronologię ostatnich lat Żiżki (Malešov, śmierć pod Přibyslaviem, spoczęcie w Hradcu Králové, powstanie Sierotek i surowe statuty wojskowe) oraz jego bezwzględność wobec pikartów i katolickich klasztorów. Czystą fikcją literacką jest natomiast wpisanie w jego rozkazy z 1423 roku śląskiej siatki dywersyjnej Vogelsang oraz powiązanie z nim zmyślonych losów Bohuchvala Neplacha.
+
+  Sapkowski traktuje Jana Żiżkę jak nieobecnego patriarchę rewolucji — postać zbyt potężną, by zamykać ją w bieżącej fabule, a zarazem niezbędną jako moralny i wojskowy punkt odniesienia. Zestawiając pamięć o jego żelaznej dyscyplinie z późniejszą praktyką następców, autor pokazuje, jak z pierwotnego rygoru idei rodzi się zarówno wojskowa skuteczność, jak i późniejszy cynizm oraz ostateczny polityczny kompromis.
+refs:
+  - "N prolog, 3–4, 7, 17, 22, 27–29"
+  - "BB 1–8, 15, 19, 24"
+  - "LP 5, 8–9, 14–15, 22"
+related:
+  - prokop-goly
+  - flutek
+  - prokupek
+  - jan-capek
+  - peterlin

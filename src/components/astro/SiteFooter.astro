@@ -1,38 +1,95 @@
 ---
-import { ui } from '../../i18n/pl';
-
-interface Source {
-  name: string;
-  url?: string;
-  note?: string;
-}
+import { footerForPath, ui, type FooterLink, type FooterSource } from '../../i18n/pl';
+import { resolveMediaSrc } from '../../lib/media';
 
 interface Props {
-  sources?: Source[];
+  prev?: FooterLink;
+  next?: FooterLink;
+  sources?: FooterSource[];
+  sourcesLabel?: string;
+  note?: string;
+  pagerLabel?: string;
 }
 
-const { sources = [] } = Astro.props;
+/** Logical key for the stormy-moor footer painting (prototype: site--footer-stormy-moor-wide). */
+const FOOTER_MEDIA_KEY = 'site/footer-stormy-moor-wide';
+
+const defaults = footerForPath(Astro.url.pathname);
+const props = Astro.props;
+
+const prev = props.prev ?? defaults.prev;
+const next = props.next ?? defaults.next;
+const sources = props.sources ?? [];
+const sourcesLabel = props.sourcesLabel ?? defaults.sourcesLabel ?? ui.footer.sources;
+const note = props.note ?? defaults.note;
+const pagerLabel = props.pagerLabel ?? defaults.pagerLabel ?? ui.footer.pager;
+const hasPager = Boolean(prev || next);
+
+const bg = resolveMediaSrc(FOOTER_MEDIA_KEY);
+const bgStyle = bg ? `background-image: url('${bg.replace(/'/g, '%27')}')` : undefined;
+
+const sides = [
+  { item: prev, side: 'prev' },
+  { item: next, side: 'next' },
+] as const;
 ---
 
-<footer class="site-foot">
-  <div class="wrap stack">
+<footer class="site">
+  <div class="foot-bg" aria-hidden="true" style={bgStyle}></div>
+  <div class="wrap f-in">
     {
-      sources.length > 0 && (
-        <div>
-          <p class="label">{ui.footer.sources}</p>
-          <hr class="rule" />
-          <ul class="sources">
-            {sources.map((source) => (
-              <li>
-                {source.url ? <a href={source.url}>{source.name}</a> : source.name}
-                {source.note && <small> · {source.note}</small>}
-              </li>
-            ))}
-          </ul>
-        </div>
+      hasPager && (
+        <nav class="pn" aria-label={pagerLabel}>
+          {sides.map(({ item, side }) => {
+            const cls = side === 'next' ? 'next' : undefined;
+            if (!item) return <div class:list={['pn-empty', cls]} aria-hidden="true" />;
+            const body = (
+              <>
+                <span class="l">{item.label}</span>
+                <span class="n">{item.title}</span>
+                {item.soon && <span class="soon">{ui.footer.soon}</span>}
+              </>
+            );
+            return item.href && !item.soon ? (
+              <a class={cls} href={item.href}>
+                {body}
+              </a>
+            ) : (
+              <div class:list={['none', cls]}>{body}</div>
+            );
+          })}
+        </nav>
       )
     }
-    <p class="fine spoiler-foot">{ui.disclaimer}</p>
+    <div class="srcs">
+      <div>
+        <p class="label">{sourcesLabel}</p>
+        <hr class="rule" />
+      </div>
+      <div>
+        {
+          sources.length > 0 && (
+            <dl>
+              {sources.map((source) => (
+                <div>
+                  <dd>
+                    {source.url ? (
+                      <a href={source.url} rel="noopener">
+                        {source.name}
+                      </a>
+                    ) : (
+                      source.name
+                    )}
+                    {source.note && <small> · {source.note}</small>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+        {note && <p class:list={[{ 'has-sources': sources.length > 0 }]}>{note}</p>}
+      </div>
+    </div>
     <p class="fine">{ui.fanLine}</p>
   </div>
 </footer>

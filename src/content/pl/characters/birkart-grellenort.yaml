@@ -1,0 +1,60 @@
+banner:
+  overline: "Śląsk, 1425 · Czarnoksiężnik i główny antagonista"
+  name: Birkart von Grellenort
+  otherNames:
+    - "Pomurnik"
+    - "Rycerz Pomurnik"
+  role: "Czarnoksiężnik, dowódca czarnych jeźdźców, zaufany biskupa Konrada i główny antagonista trylogii."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Birkart von Grellenort, znany również jako Pomurnik, to tajemniczy rycerz, czarnoksiężnik i metamorf, pełniący rolę głównego antagonisty w całej trylogii. Jest zaufanym doradcą i wykonawcą tajnych poleceń biskupa wrocławskiego Konrada oraz dowódcą czarnych jeźdźców, zwanych Rotą Śmierci lub Demonami Południowej Pory. Dzięki zdolności przemiany w ptaka pomurnika potrafi bezszelestnie krążyć nad miastami i zamkami, szpiegować podejrzanych, przenikać w niedostępne miejsca oraz przekazywać wieści i wykonywać wyroki bez wzbudzania uwagi otoczenia. Choć formalnie pozostaje w cieniu hierarchii kościelnej, w rzeczywistości dysponuje ogromnymi wpływami i budzi strach zarówno wśród wrogów biskupa, jak i jego własnych stronników.
+
+  Jako teurg, nekromanta i mistrz czarnej magii Grellenort bezlitośnie sięga po zakazane rytuały, odurzające środki oraz magiczne trucizny, by eliminować przeciwników politycznych i religijnych. Wyróżnia się zimnym okrucieństwem, cynizmem i całkowitym brakiem skrupułów, a jego działania często wymykają się nawet kontroli papieskiej Inkwizycji. Jego droga raz po raz krzyżuje się z drogą Reynevana (Reinmara z Bielawy), którego ściga przez Śląsk, Czechy i sąsiednie krainy z niemal osobistą zawziętością. Dla czytelnika wchodzącego w świat powieści Grellenort uosabia najmroczniejszy wymiar wojny religijnej: połączenie okultystycznej grozy z bezwzględną siłą kościelnego aparatu terroru.
+
+inShort:
+  fullName: "Birkart von Grellenort"
+  origin: "nieznane; rycerz i czarnoksiężnik na służbie biskupa wrocławskiego (według plotek jego bękart)"
+  traits:
+    - bezwzględny
+    - mroczny
+    - mściwy
+    - przebiegły
+  occupation: "czarnoksiężnik, dowódca czarnych jeźdźców, zaufany doradca biskupa Konrada"
+  firstAppearance: "Narrenturm, rozdz. 2 (jako ptak; z nazwiska w rozdz. 14)"
+
+quote:
+  text: "Nie jestem diabłem. Ani wysłannikiem diabła. Diabeł losem jednostek przejmuje się mało."
+  speaker: Birkart von Grellenort
+  ref: "N rozdz. 14"
+
+road:
+  - tome: I
+    panel: "Biskupi zausznik i metamorf wykonuje tajne wyroki na Śląsku."
+    summary: "W pierwszej części trylogii Grellenort działa w cieniu jako zaufany doradca biskupa Konrada, stojąc za serią zagadkowych zabójstw na Śląsku. Wykorzystuje zdolność przemiany w ptaka pomurnika, by skrycie obserwować miasta, konfesjonały i drogi oraz wykonywać tajne wyroki. Jego metody budzą niepokój nawet u papieskiego inkwizytora, a w krąg jego zainteresowań stopniowo trafia również młody Reynevan (Reinmar z Bielawy)."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Przenika przez ścianę więziennej celi w ludzkiej postaci, zabija uwięzionego aptekarza Zachariasza Voigta i przejmuje ukryte przez niego traktaty oraz grymuary (N rozdz. 14). W ostatniej scenie tomu jako wielki pomurnik obserwuje ze zbocza Golińca maszerujące wojsko husyckie (N rozdz. 29)."
+  - tome: II
+    panel: "Mroczny czarnoksiężnik ściga uciekinierów i dowodzi czarnymi jeźdźcami."
+    summary: "W drugim tomie Grellenort osobiście tropi Reynevana (Reinmara z Bielawy) w Czechach i na Śląsku, dowodząc oddziałem czarnych jeźdźców – Rotą Śmierci. Nasyła na niego swoich zabójców i posługuje się czarną magią, starając się za wszelką cenę schwytać lub wyeliminować medyka. Jednocześnie jego bezwzględność i osobista zawziętość coraz częściej zderzają się z politycznymi kalkulacjami biskupa Konrada."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Zasadza się na Reynevana przy wyjściu z podziemnego przejścia pod Troskami, lecz ucieka w panice przed Samsonem Miodkiem i burzą; w tej samej scenie pada wprost, że to on zabił Peterlina (BB rozdz. 10). Później wraz z księciem Janem Ziębickim napada na klasztor klarysek w Białym Kościele (BB rozdz. 24), a pod Starym Wielisławiem husyci wybijają jego czarnych jeźdźców, podczas gdy on sam uchodzi z pola bitwy w postaci ptaka (BB rozdz. 25)."
+  - tome: III
+    panel: "Dowódca czarnych jeźdźców poluje na Reynevana i jego bliskich."
+    summary: "W finałowej części trylogii Grellenort kontynuuje bezwzględny pościg za Reynevanem (Reinmarem z Bielawy) i ludźmi z jego otoczenia, odbudowując szeregi swoich jeźdźców i nie cofając się przed najokrutniejszymi metodami. Wykorzystuje czarną magię, sieć szpiegów oraz zaufanie biskupa Konrada, by rozszerzać własne wpływy i szerzyć terror na Śląsku oraz poza jego granicami."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Inkwizytor Grzegorz Hejncze i husycki szpieg Urban Horn zdobywają i palą jego kryjówkę na zamku Sensenberg (LP rozdz. 13). W opuszczonej wsi pod Bayreuth Grellenort dopada Juttę de Apolda i zakaża ją magiczną zarazą (LP rozdz. 18). Biskup Konrad mianuje go Oberlandeshauptmannem i jedynowładcą Wrocławia, lecz na Moście Piaskowym Sybilla, córka Peterlina, strzela do niego z pistoletu; śmiertelnie ranny, przemienia się w ptaka, spada do Odry i tonie (LP rozdz. 23)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski wykorzystuje postać Birkarta von Grellenorta jako wcielenie zimnego, pragmatycznego zła oraz kościelnego aparatu terroru. Grellenort nie jest tradycyjnym baśniowym czarnoksiężnikiem: jego magia służy cynicznej polityce, skrytobójstwom i utrzymaniu władzy przez biskupa Konrada. Poprzez tę postać autor pokazuje, jak wojna ideologiczna wyzwala najmroczniejsze instynkty i jak instytucje religijne sięgają po bezwzględne zbrodnie pod płaszczykiem obrony wiary. Podwójna natura bohatera – rycerza i drapieżnego ptaka – podkreśla jego obcość, odczłowieczenie i drapieżną bezlitosność, stanowiąc mroczny kontrast dla idealizmu Reynevana (Reinmara z Bielawy).
+
+heroMedia:
+  key: characters/birkart-grellenort/hero
+  alt: "Birkart von Grellenort — Pomurnik, czarnoksiężnik biskupa Konrada"
+circle: church

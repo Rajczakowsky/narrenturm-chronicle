@@ -103,6 +103,34 @@ const books = (await getCollection('books')).sort(
 const booksByTome = bookByTome(books);
 const showBranches = (faction.branches?.length ?? 0) > 0 || Boolean(faction.schism);
 
+/** Prototype order of the nine factions (same as the /frakcje index bands). */
+const FACTION_ORDER = [
+  'husyci',
+  'kosciol-i-inkwizycja',
+  'krzyzowcy-i-liga-zygmunta',
+  'czarni-jezdzcy',
+  'ksiazeta-slascy',
+  'polska-i-korybut',
+  'czarownice-i-wiedzmy',
+  'rycerze-rabusie',
+  'zakony',
+];
+const factionRank = (id: string) => {
+  const rank = FACTION_ORDER.indexOf(id);
+  return rank === -1 ? FACTION_ORDER.length : rank;
+};
+const orderedFactions = (await getCollection('factions')).sort(
+  (a, b) =>
+    factionRank(a.id) - factionRank(b.id) ||
+    a.data.banner.name.localeCompare(b.data.banner.name, 'pl'),
+);
+const factionIndex = orderedFactions.findIndex((item) => item.id === entry.id);
+const previousFaction = factionIndex > 0 ? orderedFactions[factionIndex - 1] : undefined;
+const nextFaction =
+  factionIndex >= 0 && factionIndex < orderedFactions.length - 1
+    ? orderedFactions[factionIndex + 1]
+    : undefined;
+
 const sections = [
   { id: 'identity', label: ui.faction.identity },
   { id: 'trilogy', label: ui.faction.road },
@@ -114,7 +142,29 @@ const sections = [
 ];
 ---
 
-<BaseLayout title={faction.banner.name} description={faction.banner.role} sources={faction.history.sources}>
+<BaseLayout
+  title={faction.banner.name}
+  description={faction.banner.role}
+  sources={faction.history.sources}
+  footer={{
+    prev: previousFaction
+      ? {
+          label: ui.footer.previousFaction,
+          title: `← ${previousFaction.data.banner.name}`,
+          href: `/frakcje/${previousFaction.id}`,
+        }
+      : { label: ui.footer.previousFaction, title: `← ${ui.footer.allFactions}`, href: '/frakcje' },
+    next: nextFaction
+      ? {
+          label: ui.footer.nextFaction,
+          title: `${nextFaction.data.banner.name} →`,
+          href: `/frakcje/${nextFaction.id}`,
+        }
+      : { label: ui.footer.nextFaction, title: ui.footer.noLater },
+    pagerLabel: ui.footer.factionPager,
+    note: ui.footer.bookModeNote,
+  }}
+>
   <section class="hero chero" aria-labelledby="faction-title">
     <MediaFrame media={heroMedia} />
     <div class="wrap hero-in">

@@ -3020,3 +3020,121 @@ a.cchip:hover {
     width: 8rem;
   }
 }
+
+/* Site footer (prototype footer.site): stormy-moor backdrop, prev/next pager, sources, colophon. */
+footer.site {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 90svh;
+  overflow: hidden;
+  isolation: isolate;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-deep);
+}
+
+footer.site .foot-bg {
+  position: absolute;
+  inset: -10% 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+footer.site::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    var(--surface-base) 0%,
+    color-mix(in srgb, var(--surface-deep) 50%, transparent) 30%,
+    color-mix(in srgb, var(--surface-deep) 82%, transparent) 80%,
+    var(--surface-deep)
+  );
+}
+
+footer.site .f-in {
+  padding: clamp(5rem, 12vh, 8rem) 0 3rem;
+}
+
+footer.site .pn {
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+  padding-bottom: clamp(2.5rem, 6vh, 4rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+footer.site .pn .soon {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-family: var(--font-heading);
+  font-size: var(--type-caption);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+footer.site .srcs {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem 4rem;
+}
+
+footer.site .srcs dl {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+footer.site .srcs dl div {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-hairline-soft);
+}
+
+footer.site .srcs dd {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+footer.site .srcs dd a {
+  color: var(--accent-gold-bright);
+}
+
+footer.site .srcs dd small {
+  color: var(--ink-faint);
+  font-size: 0.9em;
+}
+
+footer.site .srcs p {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+footer.site .srcs p.has-sources {
+  margin-top: 1.2rem;
+}
+
+footer.site .fine {
+  margin-top: 3rem;
+  color: var(--ink-faint);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  footer.site .foot-bg {
+    inset: 0;
+  }
+
+  footer.site .srcs {
+    grid-template-columns: 1fr;
+  }
+
+  footer.site .pn .next {
+    text-align: left;
+  }
+}

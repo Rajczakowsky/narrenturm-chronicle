@@ -1,0 +1,195 @@
+banner:
+  date: "czwartek 18 marca 1428 (in crastino Sancte Gertrudis)"
+  overline: "Śląsk · wyprawa husytów · marzec 1428"
+  name: "Bitwa pod Nysą"
+  otherNames:
+    - "in crastino Sancte Gertrudis (łacińskie określenie daty w rozdziale)"
+  role: "Husyci Prokopa Gołego stają przeciw wojsku biskupa wrocławskiego."
+  place: nysa
+  appearsIn:
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "czwartek 18 marca 1428 (in crastino Sancte Gertrudis)"
+  place: "Nysa, Mnisia Łąka"
+  tome: "Tom II, rozdz. ?"
+  result: "Husyci rozbili wojsko biskupie; miasta nie zdobyli. (BB rozdz. ?)"
+  heroPresence: "Reynevan i Szarlej patrzą z gruszy na miedzy."
+  spoiler:
+    label: "Tom II"
+    scope: II
+    text: "Obecność bohaterów w bitwie."
+
+whoFought:
+  heading: "Dwie armie. Jedna łąka."
+  sides:
+    - name: "Taboryci Prokopa Gołego"
+      commanders: ["Prokop Goły", "Jan Bleh z Tiesznicy"]
+      strength: "z górą siedem tysięcy ludzi i blisko dwie setki wozów"
+      goal: "chcą palić i plądrować ziemie biskupie, zdobyć łup."
+    - name: "Wojsko biskupa wrocławskiego Konrada"
+      commanders: ["Puta z Czastolovic"]
+      strength: "tysiąc sto koni jazdy i prawie sześć tysięcy chłopskiej piechoty, w odwodzie uzbrojeni mieszczanie i mury"
+      goal: "chcą przyjąć bitwę w polu przed Nysą."
+  keyFigures:
+    - name: "Prokop Goły"
+      side: "taboryci"
+      role: "przyjmuje wyzwanie i modli się"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Jan Bleh z Tiesznicy"
+      side: "taboryci"
+      role: "wyjeżdża przed front i daje znak do natarcia"
+      historical: false
+      ref: "BB rozdz. ?"
+    - name: "Jarosław z Bukoviny"
+      side: "taboryci"
+      role: "dowodzi konnymi z lewego skrzydła"
+      historical: false
+      ref: "BB rozdz. ?"
+    - name: "Otik z Lozy"
+      side: "taboryci"
+      role: "dowodzi konnymi z lewego skrzydła"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Dobko Puchała"
+      side: "taboryci"
+      role: "wodzi Polaków na prawym skrzydle"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Jan Tovaczovsky"
+      side: "taboryci"
+      role: "wodzi Morawian na prawym skrzydle"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Puta z Czastolovic"
+      side: "biskupi"
+      role: "starosta kłodzki, zbiera rycerstwo"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Biskup Konrad"
+      side: "biskupi"
+      role: "biskup wrocławski, zbiera wojsko"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Ruprecht, książę lubiński"
+      side: "biskupi"
+      role: "wielki przeor joannitów, „musiał być” wśród nich"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Ludwik, książę na Oławie i Niemczy"
+      side: "biskupi"
+      role: "jego znaki i barwy widać w szyku"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Jan ziębicki"
+      side: "biskupi"
+      role: "jego chorągiew ma orła w połowie czarnego, w połowie czerwonego"
+      historical: true
+      ref: "BB rozdz. ?"
+    - name: "Haugwitz"
+      side: "biskupi"
+      role: "najemnik dowodzący piechotą za pawężami"
+      historical: false
+      ref: "BB rozdz. ?"
+
+phases:
+  - title: "Uszykowani"
+    description: "Biskup Konrad i Puta z Czastolovic zbierają tysiąc sto koni, prawie sześć tysięcy chłopskiej piechoty, uzbrojonych mieszczan i mury w odwodzie. Postanawiają przyjąć bitwę w polu. Prokop zastaje Ślązaków uszykowanych pod sztandarami, przyjmuje wyzwanie i modli się, gdy ich szeregi skandują „Hus kacerz!”."
+    diagramNote: "Taboryci z wozami po jednej stronie łąki, Ślązacy pod sztandarami naprzeciw; schemat, bez skali."
+  - title: "Równy krok"
+    description: "Taborycka piechota, około czterech tysięcy ludzi z wozami w szyku, idzie równym krokiem i śpiewa husycki chorał. Haugwitz trzyma śląską piechotę za pawężami i zabrania strzelać. To błąd: z trzystu kroków wozy otwierają ogień, a na komendę Bleha taboryci zaczynają biec."
+    diagramNote: "Blok taborytów z wozami w szyku idzie na śląską piechotę za pawężami; schemat, bez skali."
+  - title: "Linia pęka"
+    description: "Śląscy chłopi rzucają pawęże i dzidy i uciekają ku podgrodziu; Haugwitza obalono z koniem. Puta rzuca rycerstwo: tysiąc sto koni, klin pośrodku pod chorągwią biskupią, kleszcze po bokach. Taboryci zwierają się w jeża z pawęży, obracają wozy bokiem, a ich salwa rozstraja joannitów i hamuje jazdę z Ziębic i Oławy."
+    diagramNote: "Taboryci w jeżu z wozami bokiem; klin jazdy pod chorągwią biskupią naprzeciw, joannici z prawej, Ziębice i Oława z lewej; schemat, bez skali."
+  - title: "Kontruderzenie"
+    description: "Na rozkaz Prokopa z lewego skrzydła ruszają konni Jarosława i Otika, z prawego Morawianie i Polacy; za nimi piesi cepnicy ze Slaný. Nymburczycy zmiatają joannitów, Ziębice trzymają się, Oława pęka, gdy Puchała rozwala głowę Typrandowi de Reno. Puta widzi, że przegrał, i ucieka ku murom."
+    diagramNote: "Konni taboryci uderzają z obu skrzydeł, za nimi piechota; lewa flanka Ślązaków pęka, a Puta cofa się ku murom Nysy; schemat, bez skali."
+
+result: "Husyci rozbijają wojsko biskupie, Puta ucieka ku murom Nysy, miasta nie atakują."
+
+inBooks: |
+  Reynevan, wzorem Szarleja, włazi na gruszę na miedzy, żeby lepiej widzieć. Nie może wypatrzyć biskupa Konrada; widzi czerwonozłotą chorągiew biskupią, proporzec Puty i samego Putę, który powstrzymuje rycerstwo od bezładnej szarży. Dostrzega hufiec joannitów, barwy Ludwika oławskiego i, zgrzytając zębami, chorągiew Jana ziębickiego. Później rozpoznaje baranią głowę na tarczy Haugwitza. Wieczorem słyszy śpiewkę o liczbie poległych.
+  Jego udział: patrzy.
+
+quote:
+  text: "— Hus kacerz! — skandowały pierwsze szeregi uszykowanego na Mnisiej Łące biskupiego wojska."
+  ref: "BB rozdz. ?"
+
+whatItChanges: |
+  Po zwycięstwie Prokop woli okup od walki: Horn i Drosselbart jadą do Ziębic i Oławy z propozycją układu, a Reynevana, odsuniętego od rokowań, Prokop wiąże ze sprawą kielicha i obiecuje mu osobne, ważniejsze zadanie.
+
+aftermath:
+  - when: "Tego samego dnia"
+    text: "husyci palą podgrodzie, ale miasta nie atakują; Prokop ostrzeliwuje je z bombard, a Markolt urządza pod murami demonstrację z głowami poległych."
+    ref: "BB rozdz. ?"
+  - when: "Wieczorem"
+    text: "śpiewka podnosi liczbę zabitych z tysiąca do trzech tysięcy, o zmierzchu do pięciu."
+    ref: "BB rozdz. ?"
+  - when: "Nazajutrz"
+    text: "Drosselbart melduje, że biskup i książęta uciekli, a Puta trzyma Nysę; Prokop wysyła Horna i Drosselbarta po okup do Ziębic i Oławy."
+    ref: "BB rozdz. ?"
+  - when: "W sobotę przed niedzielą Judica"
+    text: "Prokop zaczyna z Putą pertraktacje o okup za jeńców, a jego dowódcy palą Otmuchów i Paczków."
+    ref: "BB rozdz. ?"
+
+history:
+  dateAndPlace: "18 marca 1428, Mnisia Łąka pod Nysą; rozbite wojsko biskupa wrocławskiego Konrada, naczelnym dowódcą był Puta z Častolovic."
+  timeline:
+    - year: "początek 1428"
+      text: "po rejzie na Górne Węgry husyci ruszają z Uherskiego Brodu przez Przerów i Odry ku granicy Śląska."
+    - year: "po 13 marca 1428"
+      text: "Bolko Opolski zawiera z husytami sojusz."
+    - year: "18 marca 1428"
+      text: "bitwa pod Nysą; wojsko biskupie rozbite, podgrodzie spalone."
+    - year: "po bitwie"
+      text: "husyci nie oblegają Nysy, ruszają w szybkie wypady, a mieszkańcy uciekają albo płacą okup."
+    - year: "po bitwie"
+      text: "Jan ziębicki zawiera z husytami ugodę."
+  sources:
+    - name: "Wikipedia — Bitwa pod Nysą"
+      url: "https://pl.wikipedia.org/wiki/Bitwa_pod_Nys%C4%85"
+      note: "wtórne"
+    - name: "Husitský bedekr"
+      url: "https://www.husitsky-bedekr.cz/misto/bitva-u-nisy"
+      note: "wtórne (cytuje kroniki: Kronika starého pražského kolegiáta i Bartošek z Drahonic, źródła pierwotne)"
+    - name: "Wikipedia CS — Bitva u Nisy"
+      url: "https://cs.wikipedia.org/wiki/Bitva_u_Nisy"
+      note: "wtórne (te same cytaty z kronik)"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "czwartek 18 marca 1428, in crastino Sancte Gertrudis"
+    inHistory: "18 marca 1428"
+    verdict: "zgodne"
+  - aspect: "miejsce"
+    inBooks: "Mnisia Łąka i okolice Nysy"
+    inHistory: "Mnisia Łąka pod Nysą"
+    verdict: "zgodne"
+  - aspect: "dowódcy"
+    inBooks: "Prokop Goły; po stronie biskupiej biskup Konrad i Puta"
+    inHistory: "Prokop Goły; naczelne dowództwo u Puty"
+    verdict: "zgodne"
+  - aspect: "liczebność"
+    inBooks: "husyci z góry siedem tysięcy i blisko 200 wozów; Ślązacy 1100 koni i prawie 6000 piechoty"
+    inHistory: "Wikipedia PL: 5500 piechoty, 1000 jazdy, 150 wozów; 6000 piechoty i 1100 jazdy (bez przypisu)"
+    verdict: "otwarte"
+  - aspect: "wynik"
+    inBooks: "wojsko biskupie rozbite; miasta nie atakowano"
+    inHistory: "zwycięstwo husytów; Puta odparł atak na miasto"
+    verdict: "książka się różni"
+  - aspect: "straty"
+    inBooks: "około tysiąca poległych (przypis autora)"
+    inHistory: "około 2000 (Kronika starego kolegiáta); Bartošek: kilka tysięcy ludzi"
+    verdict: "źródła się różnią"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan i Szarlej patrzą z gruszy"
+    inHistory: "brak takich postaci"
+    verdict: "książka dodaje"
+
+nextBattle: "Kłodzko, połowa Wielkiego Postu 1428, Tom II, rozdz. ? — Reynevan jedzie pod Kłodzko, by pomóc w zdobyciu miasta."

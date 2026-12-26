@@ -1,0 +1,189 @@
+banner:
+  date: "27 grudnia 1428 (dzień świętego Jana Ewangelisty, poniedziałek po Narodzeniu Pańskim)"
+  overline: "Kotlina Kłodzka, grudzień 1428 · Zimowa rejza Sierotek"
+  name: "Bitwa pod Starym Wielisławiem"
+  otherNames:
+    - "Wielisław"
+  role: "Przełomowe zimowe starcie w Kotlinie Kłodzkiej podczas grudniowej rejzy Sierotek."
+  place: stary-wielislaw
+  appearsIn:
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "27 grudnia 1428 (dzień św. Jana Ewangelisty)"
+  place: "Stary Wielisław (Kotlina Kłodzka)"
+  tome: "Boży bojownicy, rozdz. 25"
+  result: "Sierotki rozbijają śląską konnicę; w pościgu ginie książę Jan Ziębicki (BB rozdz. 25)."
+  heroPresence: "Reynevan walczy w szeregach Sierotek; Szarlej i Samson są poza polem bitwy."
+  spoiler:
+    label: "Tom II"
+    scope: II
+    text: "Obecność bohaterów w bitwie."
+
+whoFought:
+  heading: "Sierotki z Czech przeciwko koalicji śląsko-opawskiej"
+  sides:
+    - name: "Sierotki"
+      commanders: ["Jan Královec z Hradku", "Jan Kolda z Żampachu", "Matej Salava z Lipy", "Jan Salava z Lipy", "Brazda z Klinsztejna", "Wilem Jenik z Mieczkowa", "Piotr Polak"]
+      strength: "4 tysiące pieszych i 200 konnych (wagenburg z 200 wozów bojowych; 2,5 tys. przy wozach, 1 tys. w odwodzie, 200 jazdy w środku szyku)"
+      goal: "odeprzeć nocny atak śląskiej jazdy i utrzymać szyk taborowy w Kotlinie Kłodzkiej."
+    - name: "Koalicja książąt i miast śląsko-opawskich"
+      commanders: ["Jan Ziębicki", "Wacław Opawski", "Mikołaj Zedlitz z Alzenau", "Wawrzyniec von Rohrau", "Tamsz von Tannenfeld", "Hinko Stosz", "Jerzy Zettritz"]
+      strength: "około 1 tysiąca konnych (w tym 300 ciężkozbrojnego rycerstwa: 100 kopii opawskich, 70 biskupich, 150 wrocławian, 150 świdniczan)"
+      goal: "rozbić zaskoczeniem kolumnę lub obóz Sierotek przed rozwinięciem obrony."
+  keyFigures:
+    - name: "Jan Královec z Hradku"
+      side: "Sierotki"
+      role: "hejtman Sierotek, wódz naczelny wyprawy"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Jan Kolda z Żampachu"
+      side: "Sierotki"
+      role: "jeden z dowódców przy wagenburgu"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Matej Salava z Lipy"
+      side: "Sierotki"
+      role: "hejtman Policzki, współdowodzi jazdą"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Wilem Jenik z Mieczkowa"
+      side: "Sierotki"
+      role: "hejtman Litomyśla, dowodzi podjazdami"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Piotr Polak z Lichwina"
+      side: "Sierotki"
+      role: "komendant Homola, współdowodzi jazdą"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Brazda z Klinsztejna"
+      side: "Sierotki"
+      role: "dowódca w szeregach Sierotek"
+      historical: false
+      ref: "BB rozdz. 25"
+    - name: "Jan Ziębicki"
+      side: "Koalicja śląsko-opawska"
+      role: "głównodowodzący wyprawą książąt i miast"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Wacław Opawski"
+      side: "Koalicja śląsko-opawska"
+      role: "książę na Głubczycach, prowadzi hufiec opawski"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Mikołaj Zedlitz z Alzenau"
+      side: "Koalicja śląsko-opawska"
+      role: "starosta otmuchowski, dowodzi chorągwią biskupią"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Tamsz von Tannenfeld"
+      side: "Koalicja śląsko-opawska"
+      role: "starosta grodkowski w hufcu biskupa"
+      historical: false
+      ref: "BB rozdz. 25"
+    - name: "Hinko Stosz"
+      side: "Koalicja śląsko-opawska"
+      role: "podstarosta świdnicki, prowadzi rycerstwo ze Świdnicy"
+      historical: true
+      ref: "BB rozdz. 25"
+    - name: "Jerzy Zettritz"
+      side: "Koalicja śląsko-opawska"
+      role: "dowódca kontyngentu miasta Wrocławia"
+      historical: true
+      ref: "BB rozdz. 25"
+
+phases:
+  - title: "Ostrzeżenie i budowa hradby"
+    description: "Zamiast wciągnąć Sierotki w zasadzkę w dolinie Ścinawki, Reynevan ostrzega Královca przed tysiącem konnych Jana Ziębickiego. Czesi zatrzymują marsz pod Starym Wielisławiem i jeszcze przed zmierzchem ustawiają czworoboczny wagenburg z dwustu wozów spiętych łańcuchami systemem „koło na koło”, z działami w przerwach oraz bydłem i wozami spyżnymi pośrodku (BB rozdz. 25)."
+    diagramNote: "Sierotki formują kwadratowy wagenburg (po pięćdziesiąt wozów na bok) za rzeczką Wielisławką pod wzgórzem, wysuwając patrole na północ (schemat, bez skali)."
+  - title: "Nocna szarża i mordercza salwa"
+    description: "Przekonany, że zaskoczy śpiący obóz, Jan Ziębicki prowadzi przed świtem szarżę przez Schwedeldorf. Ze stu kroków wagenburg otwiera ogień z tysiąca luf, a obie strony podpalają chaty i stogi dla oświetlenia pola. Pierwsza linia jazdy pada, druga tratuje rannych, a trzecia grzęźnie przy wozach w gąszczu pik, cepów i bełtów (BB rozdz. 25)."
+    diagramNote: "Kolumna śląskiej jazdy naciera od północy przez Schwedeldorf na ścianę wagenburga, załamując się przed zaporą wozów i ogniem piechoty (schemat, bez skali)."
+  - title: "Załamanie i kontratak Sierotek"
+    description: "Pierwsza pęka i ucieka chorągiew biskupia Zedlitza i Rohraua, potem z pola schodzi Wacław Opawski. Próba przegrupowania jazdy pod ponowną salwą dział i rusznic kończy się paniczną ucieczką Tannenfelda, Stosza, wrocławian i ziębiczan. Královec otwiera ściany wagenburga i rzuca w pościg jazdę oraz piechotę z cepami (BB rozdz. 25)."
+    diagramNote: "Rozbita jazda śląska cofa się spod wagenburga na północ, a przez otwarte luki w ścianach taboru wypada lekka jazda i piechota Sierotek (schemat, bez skali)."
+  - title: "Pościg i śmierć księcia Jana"
+    description: "W bitewnym zamęcie Pomurnik z dziesięcioma Czarnymi Jeźdźcami wypatruje Reynevana, lecz salwa trzech wytoczonych w pole hufnic wybija im konie, a odwód Sierotek dobija jeźdźców. W pościgu ku Schwedeldorfowi Reynevan i Jan Kolda dopadają osaczonego Jana Ziębickiego; Reynevan przebija księcia rohatyną. Ranny Jerzy Zettritz broni się pod wierzbą, aż poddaje się Brazdzie z Klinsztejna (BB rozdz. 25)."
+    diagramNote: "Czeska jazda ściga rozbitków na północ ku Schwedeldorfowi, gdzie ginie Jan Ziębicki, a na miedzy poddaje się Zettritz (schemat, bez skali)."
+
+result: "Sierotki odnoszą miażdżące zwycięstwo; ginie książę Jan Ziębicki (wygasa męska linia Piastów ziębickich), a niedobitki śląskiego rycerstwa idą w rozsypkę (BB rozdz. 25)."
+
+inBooks: |
+  Reynevan, szantażowany przez Jana Ziębickiego losem uwięzionej Jutty, ma wciągnąć Sierotki w zasadzkę w dolinie Ścinawki, lecz wyjawia prawdę Královcowi. Prosi o miejsce na wozie w pierwszej linii, ale hejtman odmawia i zatrzymuje go przy sobie, by ruszył z jazdą. W pościgu pędzi między Salavą a Brazdą, a gdy dopada ugrzęzłego w oparzelisku księcia Jana i jego towarzyszy, odrzuca błagania o okup i dobija go rohatyną, po czym natychmiast gna do Ziębic ratować Juttę (BB rozdz. 25).
+
+quote:
+  text: "Wagenburg rozbłysnął ogniem tysiąca luf. I ogłuszającym gruchotem tysiąca wystrzałów. – Wśród kwiku koni, wśród wrzasku, wśród zgiełku i szczęku, ciemności rozjaśnił nagle ogień."
+  ref: "BB rozdz. 25"
+
+whatItChanges: |
+  Dla Reynevana bitwa jest momentem osobistej zemsty i odrzucenia zdrady — ratuje Sierotki kosztem bezpieczeństwa Jutty, własnoręcznie zabija Jana Ziębickiego i otwiera nowy etap tułaczki. W skali wojny klęska koalicji łamie opór śląskiego rycerstwa, oddaje Dolny Śląsk pod zimową rejzę Královca i przekreśla plan biskupa Konrada, by po Kratzau przełamać mit niezwyciężoności husytów (BB rozdz. 25).
+
+aftermath:
+  - when: "Bezpośrednio po bitwie"
+    text: "Reynevan opuszcza pobojowisko i pędzi do Ziębic, lecz Jutta została już wywieziona przez Inkwizycję"
+    ref: "BB rozdz. 25"
+  - when: "Grudzień 1428 – luty 1429"
+    text: "Královec wykorzystuje zwycięstwo: Sierotki łupią Duszniki, Bystrzycę, Ziębice, Strzelin, Niemczę oraz Henryków i przez ponad dwa miesiące pustoszą Śląsk aż po Strzegom"
+    ref: "LP rozdz. 1"
+  - when: "2 lutego 1429"
+    text: "Biskup Konrad kreuje zabitego Jana Ziębickiego na męczennika za wiarę i rozwiązuje konwent klarysek w Białym Kościele"
+    ref: "LP rozdz. 1"
+
+history:
+  dateAndPlace: "27 grudnia 1428 roku między Starym Wielisławiem (Altwilmsdorf) a Szalejowem Dolnym, w okolicy góry Czerwoniak (Czerwona Góra) na ziemi kłodzkiej."
+  timeline:
+    - year: "Grudzień 1428"
+      text: "Oddziały Sierotek pod wodzą Jana Královca wkraczają do Kotliny Kłodzkiej, zakładają warowny obóz pod Starym Wielisławiem i pustoszą okoliczne wsie."
+    - year: "27 grudnia 1428"
+      text: "Książę Jan Ziębicki na czele rycerstwa śląsko-opawskiego i kłodzkiego przekracza Bystrzycę Dusznicką i z marszu atakuje husycki tabor, lecz szarża załamuje się w ogniu z wozów."
+    - year: "27 grudnia 1428"
+      text: "W kontrataku husytów ginie około 650–700 śląskich rycerzy, a sam książę Jan Ziębicki zostaje zabity podczas ucieczki przez Bystrzycę Dusznicką."
+    - year: "Po 1428 (1429)"
+      text: "Wraz ze śmiercią Jana wygasa linia Piastów ziębickich; księstwo przypada Koronie Czeskiej, a król Zygmunt nadaje je w lenno Pucie III z Czastolovic."
+  sources:
+    - name: "Wikipedia — Bitwa pod Starym Wielisławiem"
+      url: "https://pl.wikipedia.org/wiki/Bitwa_pod_Starym_Wielis%C5%82awiem"
+      note: "wtórne"
+    - name: "Zabytek.pl"
+      url: "https://zabytek.pl/pl/obiekty/g-212622"
+      note: "wtórne"
+    - name: "e-stredovek.cz"
+      url: "https://www.e-stredovek.cz/post/puta-iii-z-castolovic/"
+      note: "wtórne"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "27 grudnia 1428 (św. Jana Ewangelisty)"
+    inHistory: "27 grudnia 1428 (część czeskich opracowań podaje 1 grudnia)"
+    verdict: "zgodne"
+  - aspect: "miejsce"
+    inBooks: "Stary Wielisław nad Wielisławką, pod Czerwoną Górą, blisko Schwedeldorfu"
+    inHistory: "między Starym Wielisławiem a Szalejowem Dolnym, pod Czerwoną Górą"
+    verdict: "zgodne"
+  - aspect: "dowódcy"
+    inBooks: "Královec, Kolda, Salava, Jenik, Piotr Polak; Jan Ziębicki, Wacław Opawski, Zedlitz, Stosz, Zettritz"
+    inHistory: "Jan Královec; Jan Ziębicki, Wacław II Opawski, Albrecht z Koldic, Puta III z Czastolovic"
+    verdict: "książka się różni"
+  - aspect: "liczebność"
+    inBooks: "Sierotki: 4 tys. pieszych, 200 konnych, 200 wozów; Ślązacy: ok. 1 tys. konnych"
+    inHistory: "brak pewnych danych liczbowych"
+    verdict: "książka dodaje"
+  - aspect: "wynik"
+    inBooks: "rozbicie jazdy śląskiej i śmierć Jana Ziębickiego"
+    inHistory: "zwycięstwo husytów i śmierć Jana Ziębickiego"
+    verdict: "zgodne"
+  - aspect: "straty"
+    inBooks: "zdziesiątkowanie Wrocławia i Świdnicy; śmierć Jana Ziębickiego, Kurzbacha, Borschnitza, Risina"
+    inHistory: "około 650–700 poległych Ślązaków, w tym Jan Ziębicki"
+    verdict: "zgodne"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan ostrzega Sierotki, szarżuje z jazdą i dobija Jana Ziębickiego"
+    inHistory: "postać fikcyjna"
+    verdict: "książka dodaje"
+
+nextBattle: "Oblężenie Bolesławca, czerwiec 1429, Lux perpetua rozdz. 14 — kolejna scena wojenna trylogii, rozgrywająca się na Śląsku podczas wiosennych działań zbrojnych."

@@ -1,0 +1,139 @@
+banner:
+  date: "środa przed Niedzielą Palmową, 1428"
+  overline: "Kotlina Kłodzka, marzec 1428 · Rejza Sierotek"
+  name: "Oblężenie Kłodzka"
+  otherNames:
+    - "Cladzco"
+  role: "Próba zdobycia warownego Kłodzka podczas wiosennej rejzy Sierotek na Śląsk."
+  place: klodzko
+  appearsIn:
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "środa przed Niedzielą Palmową, 1428"
+  place: "Kłodzko"
+  tome: "Boży bojownicy, rozdz. 19"
+  result: "Obrońcy odpierają szturm Sierotek, a dywersja w mieście zawodzi (BB rozdz. 19)."
+  heroPresence: "Reynevan, Szarlej, Samson Miodek i Bisclavret biorą udział w dywersji i szturmie."
+  spoiler:
+    label: "Tom II"
+    scope: II
+    text: "Obecność bohaterów w bitwie."
+
+whoFought:
+  heading: "Sierotki z Czech kontra załoga Kłodzka"
+  sides:
+    - name: "Sierotki"
+      commanders: ["Jan Královec z Hradku", "Prokupek (Prokop Mały)", "Jan Kolda z Żampachu", "Jira z Rzeczycy"]
+      strength: "200 konnych, 4000 pieszych, 150 wozów (w tym działa i machiny oblężnicze)"
+      goal: "Zdobyć warowne Kłodzko na czele wiosennej rejzy Sierotek na Śląsk."
+    - name: "Załoga Kłodzka"
+      commanders: ["Puta z Czastolovic", "Hanusz Czenebis", "Mikołaj Moschen", "przeor Henryk Vogsdorf"]
+      strength: "załoga zamkowa, najemnicy, zbrojni mieszczanie i zakonnicy"
+      goal: "Obronić miasto i twierdzę przed armią husycką idącą z południa."
+  keyFigures:
+    - name: "Jan Královec z Hradku"
+      side: "Sierotki"
+      role: "Dowodzi oblężeniem i szturmem miasta"
+      historical: true
+      ref: "BB rozdz. 19"
+    - name: "Jan Kolda z Żampachu"
+      side: "Sierotki"
+      role: "Prowadzi oddział pod murami podczas szturmu"
+      historical: true
+      ref: "BB rozdz. 19"
+    - name: "Puta z Czastolovic"
+      side: "Załoga Kłodzka"
+      role: "Starosta kłodzki kierujący obroną grodu"
+      historical: true
+      ref: "BB rozdz. 19"
+    - name: "Mikołaj Moschen"
+      side: "Załoga Kłodzka"
+      role: "Dowódca wojsk najemnych broniących Kłodzka"
+      historical: true
+      ref: "BB rozdz. 19"
+
+phases:
+  - title: "Zasadzka na dywersantów"
+    description: "Nocą przed szturmem Reynevan, Bisclavret, Szarlej, Samson i altarysta Trutwein idą na ulicę Rzeźniczą przy Furcie Wodnej po olej do bomb zapalających. Wpadają w zasadzkę zbrojnych; po użyciu piorunowego amuletu uciekają kanałem ściekowym do Młynówki i Nysy (BB rozdz. 19)."
+    diagramNote: "Dywersanci wchodzą w bramę na ulicy Rzeźniczej, gdzie otaczają ich napastnicy, po czym grupa cofa się przez kanał pod murami nad Nysę (schemat, bez skali)."
+  - title: "Ostrzał i szturm"
+    description: "Armia Sierotek otacza gród i ostrzeliwuje mury z dział oraz machin oblężniczych, po czym rusza do szturmu. Oddziały Koldy próbują forsować mury pod Bramą Czeską, a roty Jiry z Rzeczycy atakują odcinek między Bramą Zieloną a Furtą Łazienną (BB rozdz. 19)."
+    diagramNote: "Sierotki pod osłoną tarasów i pawęży nacierają od południa i zachodu na Bramę Czeską oraz mur między Bramą Zieloną a Furtą Łazienną (schemat, bez skali)."
+  - title: "Odpieranie ataku"
+    description: "Obrońcy pod wodzą Puty i przeora Vogsdorfa zasypują wspinających się na drabiny i ostrzewia pociskami, ukropem, smołą i głazami. Ponosząc straty, Královec nakazuje odwrót, a po nieudanej próbie zastraszenia załogi odchodzi spod miasta (BB rozdz. 19)."
+    diagramNote: "Załoga Kłodzka utrzymuje koronę murów i spycha atakujących spod bram, po czym oddziały Jiry i Koldy cofają się ku Zarzeczu i Neulende (schemat, bez skali)."
+
+result: "Kłodzko odpiera szturm, mimo że ćwierć miasta staje w ogniu; Sierotki wycofują się i ruszają dalej w głąb Śląska (BB rozdz. 19)."
+
+inBooks: |
+  Reynevan uczestniczy w nieudanej próbie podpalenia miasta od środka, ratując się ucieczką przez kanał ściekowy. Podczas szturmu wraz z Szarlejem, Samsonem, Bisclavretem, Rzehorsem i Taulerem posuwa taras pod mury i ostrzeliwuje obrońców, zanim Královec osobiście odwołuje go z pierwszej linii i zarządza odwrót (BB rozdz. 19).
+
+quote:
+  text: "Wycofujemy się — Szarlej otarł twarz, rozmazał sadzę. — Wycofujemy się, chłopaki. Koniec zabawy. Kłodzko odparło atak."
+  ref: "BB rozdz. 19"
+
+whatItChanges: |
+  Nieudana dywersja obnaża granice działań wywiadu, a odparty szturm utrwala sławę Puty z Czastolovic jako symbolu oporu i kieruje pochód Sierotek na Kamieniec oraz Frankenstein (BB rozdz. 19).
+
+aftermath:
+  - when: "Tuż po odwrocie"
+    text: "Královec wywiesza żądanie kapitulacji, na co obrońcy odpowiadają obelżywym napisem na płótnie"
+    ref: "BB rozdz. 19"
+  - when: "Bezpośrednio po Kłodzku"
+    text: "Sierotki ruszają za radą Reynevana na Kamieniec, paląc po drodze Bardo"
+    ref: "BB rozdz. 20"
+  - when: "Listopad–grudzień 1428"
+    text: "Rosnąca sława Puty skłania husytów do drugiej próby zdobycia Kłodzka, zakończonej wykryciem siatki i bitwą pod Starym Wielisławiem"
+    ref: "BB rozdz. 24"
+
+history:
+  dateAndPlace: "W marcu 1428 roku Sierotki wkroczyły na ziemię kłodzką (12 III Homole) i bezskutecznie szturmowały Kłodzko bronione przez Putę III z Czastolovic."
+  timeline: []
+  sources:
+    - name: "e-stredovek.cz"
+      url: "https://www.e-stredovek.cz/post/puta-iii-z-castolovic/"
+      note: "opracowanie wtórne"
+    - name: "Zamki i budowle obronne"
+      url: "https://zamki.pwr.edu.pl/zielone-ludowe-gm-lewin-klodzki-zamek-homole/"
+      note: "opracowanie naukowe, wtórne"
+    - name: "Repozytorium Uniwersytetu Karola"
+      url: "https://dspace.cuni.cz/bitstream/handle/20.500.11956/84931/BPTX_2013_1_11410_0_386995_0_144738.pdf?sequence=1&isAllowed=y"
+      note: "praca akademicka, wtórne"
+    - name: "Wikipedia — Puta III z Czastolowic"
+      url: "https://pl.wikipedia.org/wiki/Puta_III_z_Czastolowic"
+      note: "opracowanie encyklopedyczne, wtórne"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "środa przed Niedzielą Palmową 1428"
+    inHistory: "druga połowa marca 1428 (marsz przez Homole od 12 III)"
+    verdict: "zgodne"
+  - aspect: "miejsce"
+    inBooks: "Kłodzko (klasztor franciszkanów burzony w III 1428)"
+    inHistory: "Kłodzko (klasztor przedmiejski zburzony już w 1427 r.)"
+    verdict: "książka się różni"
+  - aspect: "dowódcy"
+    inBooks: "Jan Královec, Jan Kolda, Puta z Czastolovic, Mikołaj Moschen"
+    inHistory: "Královec, Prokůpek, Kolda; Půta III, Mikuláš Mosche, Mikuláš z Donína, Jan ze Sloupného, bracia z Rýzmburka"
+    verdict: "zgodne"
+  - aspect: "liczebność"
+    inBooks: "Sierotki: 200 konnych, 4000 pieszych, 150 wozów"
+    inHistory: "brak pewnych danych liczbowych w źródłach historycznych"
+    verdict: "otwarte"
+  - aspect: "wynik"
+    inBooks: "Kłodzko odpiera szturm; dywersja zawodzi"
+    inHistory: "Kłodzko odpiera szturmy; husyci łupią Kamieniec i Frankenstein"
+    verdict: "zgodne"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan bierze udział w dywersji i szturmie"
+    inHistory: "postać fikcyjna"
+    verdict: "książka dodaje"
+
+nextBattle: |
+  Szturm Frankensteinu, Wielki Tydzień 1428, Boży bojownicy rozdz. 20
+  Kolejny cel wiosennej rejzy Sierotek na Śląsku: ufortyfikowany Frankenstein.

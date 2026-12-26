@@ -1,0 +1,182 @@
+banner:
+  overline: "Zbrojne bractwo szlacheckie · Śląsk, 1425–1434"
+  name: "Rycerze-rabusie"
+  otherNames:
+    - "raubritterzy"
+    - "rycerze rabusie"
+    - "comitiva"
+  role: "Śląskie i polskie bractwa szlacheckich rabusiów działające na traktach i zamkach."
+  shortLine: "Zbrojni herbowi utrzymujący się z łupu na traktach."
+  emblem: "Brak wspólnego godła; własne herby, m.in. Poraj, złoty karp, złoty ryś i czerwony balk."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Markwart von Stolberg, Traugott von Barnhelm, Buko von Krossig i Hayn von Czirne."
+  bases: "Osada Kromolin na Jadkowej oraz zamki Bodak i Nimmersatt."
+  emblem: "Brak wspólnego; własne herby rodowe."
+  goal: "Łup na traktach, płatna ochrona i najemnictwo; formalnie katolicy."
+  allies: "Kompania Fuggerów u Czirnego; doraźnie miasta lub możni."
+  enemies: "Rody rycerskie, wśród nich Seidlitzowie, oraz Inkwizycja i Czarni Jeźdźcy."
+  firstAppearance: "Tom I, pod Lutomią (na scenie)."
+
+whoTheyAre:
+  heading: "Zbrojni herbowi na gościńcach między kodeksem a rozbojem."
+  body: |
+    Rycerze-rabusie, w powieści zwani zwykle raubritterami, to zbrojne kompanie zubożałej lub szukającej szybkiego zysku szlachty śląskiej, łużyckiej i polskiej. Nie tworzą jednego zakonu ani jednolitego stronnictwa politycznego: łączą się w doraźne roty, zjeżdżają na wspólne narady i uczty do ufortyfikowanego Kromolina, a część z nich trzyma własne warowne gniazda w górach, takie jak zamek Bodak czy Nimmersatt. Nie kryją się ze swoim rzemiosłem i nie uważają rozboju za ujmę dla herbu.
+
+    Utrzymują się z napaści na kupieckie wozy, wymuszania okupów za jeńców oraz płatnej opieki nad górnikami i karawanami. Wobec wojen religijnych zachowują cyniczny pragmatyzm — ważniejszy od haseł krucjaty jest dla nich pewny łup i żołd.
+
+    W Narrenturm dają bohaterom schronienie i wplątują ich w śmiertelne kłopoty, a w Bożych bojownikach i Lux perpetua ich dawni towarzysze odnajdują się w służbie miast, bogaczy i walczących armii.
+
+quote:
+  text: "Coraz trudniejsze nasze exercitium, coraz to cięższa nasza raubritterska dola."
+  speaker: "Notker von Weyrach"
+  ref: "Narrenturm"
+
+road:
+  - tome: I
+    panel: "Schronienie u raubritterów, ting w Kromolinie i porwanie na Bodaku."
+    summary: "Oddział Weyracha zabiera bohaterów na ting do Kromolina, a kompania Buka wymusza wskazanie poborcy i po napadzie wiedzie ich na Bodak."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Czirne zabija Sulza i traci Reynevana. Na Bodaku ginie Woldan, a Jakubowski dowodzi odsieczą pod Nysą."
+  - tome: II
+    panel: "Rozproszenie starych kompanii i przejście części rycerskich łupieżców na żołd."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Starą kompanię wspomina się z dawnych wypraw. Błażej Jakubowski handluje bronią i końmi w Świdnicy, a Hayn von Czirne posłuje od Wrocławia do księcia Jana Ziębickiego."
+  - tome: III
+    panel: "Zmierzch dawnej swobody i służba najemna u możnych panów."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Dawna comitiva rozbiega się. Paszko Rymbaba jako najemnik Ungeratha zostaje rozbrojony nad Olzą, a Hayn von Czirne dowodzi najemnikami wrocławskimi, po czym przechodzi do Taboru w Niemczy."
+
+branches:
+  - name: "Kromolińska comitiva Weyracha i Krossiga"
+    description: "Związek rycerskich towarzyszy ze Ścieżki Czeskiej i zamku Bodak, żyjący z napadów na wozy i poborców oraz okupów za jeńców. Narady prowadzą Markwart von Stolberg i Traugott von Barnhelm."
+    roleInPlot: "Ratują i goszczą bohaterów w pierwszym tomie, lecz z czasem stają się dla nich śmiertelnym zagrożeniem."
+  - name: "Orszak i najemnicy Hayna von Czirne"
+    description: "Karna, świetnie uzbrojona drużyna pana na zamku Nimmersatt, która zamiast drobnych rabunków pobiera stałe opłaty za ochronę od gwarków w Złotym Stoku i kompanii Fuggerów, tępiąc konkurencję na traktach."
+    roleInPlot: "Zaprowadza brutalny porządek na drogach i stanowi most między wolnymi raubritterami a regularną służbą najemną."
+
+goalsAndMethods:
+  heading: |
+    Łup. Okup.
+    *Żołd.*
+  goals:
+    - title: "Łup i okup"
+      text: "Szybki zysk z łupu na traktach i okupów za jeńców."
+    - title: "Ochrona i żołd"
+      text: "Płatna ochrona kupców i gwarków oraz służba najemna."
+  methods:
+    - title: "Zasadzki na traktach"
+      text: "Zasadzki na gościńcach przy brodach i mostach."
+    - title: "Tingi i pojedynki"
+      text: "Zwoływanie tingów w Kromolinie i pojedynki honorowe."
+    - title: "Magia na Bodaku"
+      text: "Korzystanie z magii Huona von Sagar na zamku Bodak."
+  arms: "Pełne lub niekompletne zbroje płytowe, lentnery z herbami, miecze, topory, morgensterny, kusze oraz piszczały i rucznice."
+
+whoYoullMeet:
+  - name: "Markwart von Stolberg i Traugott von Barnhelm"
+    role: "starsi prowadzący ting w Kromolinie"
+    tomes: [I]
+  - name: "Buko von Krossig"
+    portrait: characters/buko/portrait
+    role: "głośny raubritter z Bodaka, łupieżca kustosza głogowskiego"
+    tomes: [I, II]
+  - name: "Hayn von Czirne"
+    role: "pan na Nimmersatt, obrońca kupców Fuggerów"
+    tomes: [I, II, III]
+  - name: "Notker von Weyrach"
+    portrait: characters/notker-von-weyrach/portrait
+    role: "przywódca oddziału spod Lutomi i herold"
+    tomes: [I, II]
+  - name: "Paszko Pakosławic Rymbaba"
+    portrait: characters/paszko-rymbaba/portrait
+    role: "polski raubritter z comitivy Weyracha"
+    tomes: [I, III]
+  - name: "Kuno von Wittram i Tassilo de Tresckow"
+    role: "młodzi rycerze z drużyny spod Lutomi"
+    tomes: [I]
+  - name: "Woldan z Osin"
+    role: "wąsaty raubritter znający śląskie rody"
+    tomes: [I]
+  - name: "Błażej Poraj Jakubowski"
+    role: "polski rycerz herbu Poraj sprzyjający husytom"
+    tomes: [I, II]
+  - name: "Ekhard von Sulz"
+    role: "zwolennik krucjaty zabity w pojedynku w Kromolinie"
+    tomes: [I]
+  - name: "Fryczko von Nostitz"
+    role: "zbrojny z orszaku Czirnego i później Vlka"
+    tomes: [I, II]
+  - name: "Vitelozzo Gaetani"
+    role: "włoski zbrojny w orszaku Hayna von Czirne"
+    tomes: [I]
+
+relations:
+  - with: "Kupcy i ród Seidlitzów"
+    type: enemy
+    note: "okradani na traktach; pamiętliwie ścigają kompanie raubritterów"
+  - with: "Kompania Fuggerów"
+    type: complex
+    note: "Czirne pobiera opłatę za ochronę jej kupców przed innymi rabusiami"
+  - with: "Kościół i Inkwizycja"
+    type: complex
+    note: "kuszą obietnicą odpustu za krucjatę, lecz ściągają zbiegów"
+    faction: kosciol-i-inkwizycja
+  - with: "Czarni Jeźdźcy"
+    type: enemy
+    note: "ścierają się krwawo z oddziałem Czirnego nad rzeką Wężą"
+    faction: czarni-jezdzcy
+  - with: "Husyci"
+    type: complex
+    note: "część raubritterów walczy z nimi, inni dostarczają im broni lub przechodzą na ich stronę"
+    faction: husyci
+
+history:
+  circa: |
+    Około 1425: Rycerstwo rozbójnicze na Śląsku, w Czechach i na Łużycach stanowiło realny problem na pograniczu sudeckim. Zubożała szlachta wykorzystywała rozdrobnienie księstw oraz osłabienie władzy królewskiej w okresie wojen husyckich, napadając z górskich zamków na karawany kupieckie. Miasta takie jak Wrocław czy Świdnica najmowały dawnych raubritterów na własny żołd lub prowadziły przeciw nim wyprawy karne.
+  timeline:
+    - year: "XIV w.–pocz. XV w."
+      text: "W rozdrobnionym politycznie Śląsku i na Łużycach narasta plaga najazdów na gościńce, z którą walczy Związek Sześciu Miast."
+    - year: "lata 20. XV w."
+      text: "Hayn von Czirne, pan na zamku Niesytno, służy miastu Wrocław na pograniczu sudeckim."
+    - year: "1428"
+      text: "W wojnach husyckich Hayn von Czirne przechodzi na stronę husytów."
+    - year: "1441–ok. 1455"
+      text: "Czirne toczy prywatne spory z Wrocławiem i kupcami aż do śmierci około 1455 roku."
+    - year: "2. poł. XV w."
+      text: "Związki miast śląskich i łużyckich stopniowo ograniczają rycerskie rozbójnictwo aż do umocnienia władzy centralnej."
+  sources:
+    - name: "Wikipedia, Hans von Tschirn"
+      url: "https://pl.wikipedia.org/wiki/Hans_von_Tschirn"
+      note: "źródło wtórne"
+    - name: "Wikipedia, Raubritter"
+      url: "https://pl.wikipedia.org/wiki/Raubritter"
+      note: "źródło wtórne"
+    - name: "Wikipedia, Związek Sześciu Miast"
+      url: "https://pl.wikipedia.org/wiki/Zwi%C4%85zek_Sze%C5%9Bciu_Miast"
+      note: "źródło wtórne"
+    - name: "M. Chorowska, P. Błoniewski, Architectus 2013"
+      url: "https://architectus.pwr.edu.pl/files/numery/34_01.pdf"
+      note: "badania zamku Niesytno w Płoninie i dzieje rodu von Tschirn"
+    - name: "Begegnungsraum Geschichte, Universität Passau"
+      url: "https://www.begegnungsraum-geschichte.uni-passau.de/fileadmin/dokumente/projekte/region/Dokumente/Online-Publikation/Online-Version_DE.pdf"
+      note: "kontekst pogranicza śląsko-czeskiego w XV w."
+
+booksVsHistory: |
+  Sapkowski wiernie oddaje realia późnośredniowiecznego rozbójnictwa rycerskiego na Śląsku — niejasną granicę między służbą najemną, ochroną szlaków a zwykłym rabunkiem — oraz historyczną postać Hayna von Czirne z Nimmersatt, pana górskiego gniazda walczącego później z kupcami i Wrocławiem. Natomiast wyspowa osada Kromolin, zamek Bodak, ród Krossigów z magiem Huonem von Sagar oraz przygody Reynevana z kompanią Weyracha są w całości literacką fikcją.
+
+whatSapkowskiDoes: |
+  Rycerze-rabusie służą w trylogii do zburzenia romantycznego mitu średniowiecznego rycerstwa. Herbowi z Kromolina noszą kosztowne zbroje i powołują się na honor, lecz równie swobodnie dyskutują o zyskach z krucjaty, jak o napadzie na kupiecki wóz czy poborcę podatków. Zestawiając ich prywatną chciwość z religijnym zapałem husytów i bezwzględnością Kościoła, autor pokazuje, że na śląskim pograniczu granica między rycerzem, najemnikiem a pospolitym rozbójnikiem bywa kwestią okoliczności i ceny.

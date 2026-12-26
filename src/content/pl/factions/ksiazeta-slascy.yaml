@@ -1,0 +1,179 @@
+banner:
+  overline: "Dynastie panujące · Śląsk i pogranicze morawskie"
+  name: "Książęta śląscy"
+  otherNames:
+    - "Piastowie"
+    - "książęta śląscy"
+    - "hercog"
+  role: "Rozdrobnieni władcy dzielnicowi Śląska balansujący między krucjatą, neutralnością a dyplomacją."
+  shortLine: "Piastowscy i opawscy władcy podzielonego Śląska."
+  emblem: "Piastowskie orły, m.in. złoty opolski orzeł na bławacie oraz orzeł w połowie czarny, w połowie czerwony Jana Ziębickiego."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Brak jednego; nominalnie biskup Konrad jako landeshauptman."
+  bases: "Księstwa dzielnicowe: Oleśnica, Ziębice, Brzeg, Oława, Lubin, Opole, Głogówek, Racibórz, Opawa, Żagań, Głogów."
+  emblem: "Orły dzielnicowe na chorągwiach i tabartach."
+  goal: "Katoliccy lennicy Korony Czeskiej; w polityce szukają przetrwania, wpływów i nabytków."
+  allies: "Król Zygmunt Luksemburski, biskupstwo wrocławskie, Puta z Czastolovic, Sześć Miast, joannici."
+  enemies: "Husyci (Tabor i Sierotki)."
+  firstAppearance: "Tom I, rozdział 3 (Konrad Kantner, na scenie)."
+
+whoTheyAre:
+  heading: "Rozdrobnieni dziedzice Śląska między wiernością a przetrwaniem."
+  body: |
+    Książęta śląscy w trylogii to władcy kilkunastu drobnych księstw dzielnicowych — przede wszystkim z dynastii Piastów oraz Przemyślidów opawskich i raciborskich. Większość z nich podlega Koronie Czeskiej i uznaje zwierzchność króla Zygmunta Luksemburskiego, a nominalne przewodnictwo nad nimi sprawuje wybrany na landeshauptmana biskup wrocławski Konrad z linii oleśnickiej.
+
+    Nie tworzą jednak jednolitego obozu. Różnią ich zasoby, długi, ambicje i sąsiedzkie spory: od rycerskiego, lecz zadłużonego Jana Ziębickiego po ambitnego i bezwzględnego Bolka Wołoszka z Głogówka. W pierwszych tomach stanowią zbrojne zaplecze strony katolickiej, a w kolejnych stają przed próbą najazdów husyckich i własnych podziałów.
+
+quote:
+  text: "Jestem na Śląsku namiestnikiem króla Zygmunta. Jestem Piastem królewskiej krwi. Wszyscy książęta śląscy, moi krewniacy, cała śląska szlachta, wszyscy uznali moje przewodnictwo, wybierając mnie landeshauptmanem."
+  speaker: "Biskup Konrad z Oleśnicy"
+  ref: "Narrenturm, rozdz. 22"
+
+road:
+  - tome: I
+    panel: "Piastowie występują jako gospodarze dzielnic, uczestnicy turniejów i stronnicy króla Zygmunta."
+    summary: "Konrad Kantner przyjmuje Reynevana w drodze do Wrocławia i odsyła go do joannitów. Jan Ziębicki urządza wystawne turnieje Rudenbandu. W Dębowcu biskup Konrad i Ludwik Brzeski naradzają się z posłem królewskim nad wystawieniem chorągwi przeciw husytom."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Jan Ziębicki więzi Reynevana po turnieju, lecz w drodze na zamek Stolz odbija go dawny kolega ze studiów w Pradze, Bolko Wołoszek, ostrzegając przed powrotem do Ziębic."
+  - tome: II
+    panel: "Rola obronna i dyplomatyczna dzielnicowych władców podczas wojennej próby."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Książęta współtworzą Związek Strzeliński, lecz w 1428 roku Bolko Wołoszek wycofuje wojsko i nie wspiera biskupa pod Nysą. Po klęsce część władców uchodzi lub kupuje rozejm, a pod Starym Wielisławiem ginie Jan Ziębicki."
+  - tome: III
+    panel: "Podzieleni władcy śląscy jako uczestnicy zmiennych układów politycznych i granicznych."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Ludwik Oławski za rozgrzeszeniem biskupa łamie ugodę z Czechami, a Bolko Wołoszek otwarcie sprzymierza się z Taborem i zajmuje Koźle. Książęta żagańsko-głogowscy szukają polskiej opieki, lecz oleśniccy i Mikołaj Raciborski odbijają śląskie grody."
+
+goalsAndMethods:
+  heading: |
+    Dzielnica. Hołd.
+    *Przetrwanie.*
+  goals:
+    - title: "Przetrwanie dzielnic"
+      text: "Utrzymanie władzy, dochodów i całości drobnych księstw wobec zagrożenia wojną."
+    - title: "Obrona porządku"
+      text: "W części obozu: obrona katolickiego porządku i władzy króla Zygmunta."
+    - title: "Koligacje i sojusze"
+      text: "Wzmacnianie pozycji poprzez turnieje, koligacje i sojusze dynastyczne."
+  methods:
+    - title: "Kontyngenty zbrojne"
+      text: "Wystawianie zbrojnych kontyngentów kopijniczych i udział w związkach obronnych."
+    - title: "Tajna dyplomacja"
+      text: "Tajna dyplomacja i paktowanie z sąsiadami, gdy interes dzielnicy tego wymaga."
+    - title: "Więzi lenne"
+      text: "Wykorzystywanie powiązań rodowych, lennych oraz opieki nad wasalami."
+
+whoYoullMeet:
+  - name: "Biskup Konrad z Oleśnicy"
+    portrait: characters/bishop-konrad/portrait
+    role: "biskup wrocławski, landeshauptman i przywódca katolickiego Śląska"
+    tomes: [I, II, III]
+  - name: "Jan Ziębicki"
+    portrait: characters/jan-ziebice/portrait
+    role: "książę na Ziębicach, turniejowicz i członek Rudenbandu"
+    tomes: [I, II]
+  - name: "Konrad Kantner"
+    portrait: characters/konrad-kantner/portrait
+    role: "książę oleśnicki, brat biskupa Konrada, miłośnik sokołów"
+    tomes: [I, III]
+  - name: "Ludwik Brzeski"
+    role: "książę na Brzegu i Legnicy, mąż Elżbiety brandenburskiej"
+    tomes: [I, II]
+  - name: "Bolko V Wołoszek"
+    portrait: characters/bolko-woloszek/portrait
+    role: "dziedzic Opola i pan na Głogówku, dawny kamrat Reynevana"
+    tomes: [I, II, III]
+  - name: "Przemko Opawski"
+    role: "książę opawski z Przemyślidów, podejrzewany o układy"
+    tomes: [I, II, III]
+  - name: "Ruprecht Lubiński"
+    role: "książę na Lubinie i Chojnowie, jeden z dowódców śląskich"
+    tomes: [I, II]
+  - name: "Mikołaj Raciborski"
+    role: "książę raciborski z Przemyślidów, wspominany przez Zawiszę"
+    tomes: [I, II, III]
+  - name: "Bernard Niemodliński"
+    role: "stryj Wołoszka, traci spalony Niemodlin i walczy z bratankiem"
+    tomes: [I, II]
+  - name: "Wacław Głubczycki"
+    role: "syn Przemka Opawskiego, pasjonat alchemii, wycofuje hufce spod Wielisławia"
+    tomes: [II]
+  - name: "Ludwik Oławski"
+    role: "brat Ruprechta, najpierw paktuje z husytami, potem ich wydaje"
+    tomes: [II, III]
+  - name: "Jan Żagański i Henryk Głogowski"
+    role: "bracia, walczą pod Kratzau, potem szukają polskiej opieki"
+    tomes: [II, III]
+
+relations:
+  - with: "Krzyżowcy i Liga Zygmunta"
+    type: ally
+    note: "część książąt tworzy zbrojne ramię Ligi i Związku Strzelińskiego"
+    faction: krzyzowcy-i-liga-zygmunta
+  - with: "Kościół i Inkwizycja"
+    type: complex
+    note: "biskup Konrad przewodzi obozowi, lecz inni ścierają się z nim o wpływy"
+    faction: kosciol-i-inkwizycja
+  - with: "Husyci"
+    type: complex
+    note: "główny przeciwnik wojenny i przedmiot dyplomacji granicznej"
+    faction: husyci
+  - with: "Polska i Korybut"
+    type: complex
+    note: "koligacje, szukanie protekcji u Jagiełły oraz spory o Górny Śląsk"
+    faction: polska-i-korybut
+  - with: "Zakony"
+    type: ally
+    note: "ścisłe związki z joannitami, wśród nich Ruprecht jako wielki przeor, oraz z klasztorami"
+    faction: zakony
+
+history:
+  circa: |
+    Około 1425: Śląsk był mozaiką kilkunastu drobnych księstw piastowskich i opawsko-raciborskich, stanowiących lenna Korony Czeskiej. W 1420 roku książęta złożyli w Pradze hołd Zygmuntowi Luksemburskiemu, a od 1422 roku funkcję starosty generalnego pełnił biskup wrocławski Konrad IV Starszy z linii oleśnickiej. Dzielnice różniły się bogactwem i polityką wobec husyckich Czech.
+  timeline:
+    - year: "1327–1335"
+      text: "Książęta śląscy składają hołd lenny Janowi Luksemburskiemu, wiążąc Śląsk z Koroną Czeską."
+    - year: "1417–1422"
+      text: "Konrad IV Starszy zostaje biskupem wrocławskim w 1417 roku i landeshauptmanem Śląska z ramienia Zygmunta Luksemburskiego w 1422 roku."
+    - year: "1421–1427"
+      text: "Śląskie oddziały uczestniczą w najazdach na Czechy, a w 1427 roku powstaje antyhusycki Związek Strzeliński."
+    - year: "marzec–maj 1428"
+      text: "Najazd husycki na Śląsk: bitwa pod Nysą 18 marca, spalenie Brzegu i Niemodlina oraz układy części książąt z Taborem."
+    - year: "27 grudnia 1428"
+      text: "Bitwa pod Starym Wielisławiem: śmierć ostatniego Piasta ziębickiego, księcia Jana, i przejście księstwa pod bezpośrednie rządy Korony Czeskiej."
+    - year: "1430–1431"
+      text: "Bolko V Wołoszek przechodzi na stronę husytów i zajmuje część Górnego Śląska. W 1431 roku książęta oleśniccy zdobywają Gliwice, a później Mikołaj V Raciborski odbija Bytom i Rybnik."
+    - year: "1460"
+      text: "Śmierć Bolka V Wołoszka, pochowanego w kolegiacie w Głogówku pomimo długoletnich sporów z Kościołem."
+  sources:
+    - name: "Thomas A. Fudge, The Crusade against Heretics in Bohemia, 1418–1437"
+      url: "https://www.routledge.com/The-Crusade-against-Heretics-in-Bohemia-1418-1437-Sources-and-Documents-for-the-Hussite-Crusades/Fudge/p/book/9781032180199"
+      note: "zbiór dokumentów, 2002"
+    - name: "Scriptores rerum Silesiacarum, t. 6"
+      note: "Geschichtsschreiber der schlesischen Hussitenzeit, red. Colmar Grünhagen, 1871"
+    - name: "Wikipedia, Piastowie śląscy"
+      url: "https://pl.wikipedia.org/wiki/Piastowie_%C5%9Bl%C4%85scy"
+      note: "źródło wtórne"
+    - name: "Ewa Maleczyńska, Ruch husycki w Czechach i w Polsce"
+      note: "1959"
+    - name: "Kazimierz Jasiński, Rodowód Piastów śląskich"
+
+booksVsHistory: |
+  Sapkowski opiera książąt śląskich na rzeczywistych postaciach i kronikach śląskich, m.in. liniach oleśnickiej, ziębickiej, brzesko-oławskiej, opolskiej i opawsko-raciborskiej. Zgodne z historią są urzędy biskupa Konrada, zadłużenie i turniejowa pasja Jana Ziębickiego oraz wizerunek Piastów jako skłóconych władców małych księstw. Fikcją literacką są prywatne powiązania Reynevana z książętami: studia z Bolkiem Wołoszkiem i gościna u Kantnera.
+
+whatSapkowskiDoes: |
+  Książęta śląscy pokazują w trylogii kres rozdrobnionego porządku feudalnego w zderzeniu z wojną religijną. Zamiast jednolitej klasy rycerskiej czytelnik ogląda mozaikę pragmatyków, bankrutów, ryzykantów i oportunistów, dla których interes własnej dzielnicy szybko bierze górę nad hasłami krucjaty. Poprzez ich losy Sapkowski pokazuje, jak Śląsk z zaplecza katolickiej koalicji staje się polem gry między Czechami, Rzeszą a Polską, a rycerski etos ustępuje chłodnej kalkulacji politycznej.

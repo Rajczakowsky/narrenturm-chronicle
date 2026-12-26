@@ -1,0 +1,201 @@
+banner:
+  overline: "Koalicja zbrojna i polityczna · Europa Środkowa"
+  name: "Krzyżowcy i Liga Zygmunta"
+  otherNames:
+    - "krzyżowcy"
+    - "krzyżownicy"
+    - "anielska milicja"
+    - "milites Dei"
+    - "papieżnicy"
+    - "wojsko krzyżowe"
+    - "landfryd pilzneński"
+  role: "Zbrojne i dyplomatyczne ramię obozu katolicko-luksemburskiego zwalczające husyckie Czechy."
+  shortLine: "Krucjaty, sojusze i walka o czeską koronę."
+  emblem: "Czerwony krzyż noszony na tarczach i chorągwiach krucjatowych."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Zygmunt Luksemburski, biskup Konrad, legaci Orsini i Beaufort."
+  bases: "Wrocław, Kłodzko, zamki landfrydu (Troski) oraz Budapeszt i Buda."
+  emblem: "Czerwony krzyż na tarczach i chorągwiach."
+  goal: "Katolicyzm; stłumienie husytyzmu i przywrócenie władzy Zygmunta w Czechach."
+  allies: "Papiestwo, książęta Rzeszy, Krzyżacy, joannici, katoliccy panowie czescy i śląscy."
+  enemies: "Husyci (taboryci, sierotki, prażanie) oraz ich polscy i śląscy sympatycy."
+  firstAppearance: "Tom I, Prolog (wspomniana); na scenie: Tom I, rozdział 17."
+
+whoTheyAre:
+  heading: "Zbrojne ramię Rzymu i króla Zygmunta."
+  body: |
+    Szeroka koalicja militarna i dyplomatyczna łącząca króla Zygmunta Luksemburskiego, papieskich legatów, książąt Rzeszy oraz regionalnych sprzymierzeńców ze Śląska, Łużyc, Czech i Moraw.
+
+    Łączą hasła obrony wiary i odpustu grzechów z walką o odzyskanie czeskiej korony i likwidację herezji. Przeciwnicy widzą w nich chciwą łupów lub skłonną do paniki masę, a przywódcy — narzędzie dyplomacji.
+
+    W pierwszym tomie koalicja zbiera podatki i zaciągi; w tomach II i III prowadzi wielkie krucjaty, wojny graniczne i tajną grę polityczną.
+
+quote:
+  text: "Nie w obcinaniu rąk i nóg, bo królowi Zygmuntowi nic po bezrękich i beznogich poddanych. A i Jego Świątobliwość nie masakrować Czechów pragnie, lecz na łono prawdziwego Kościoła ich powrócić."
+  ref: "Narrenturm, rozdz. 22"
+
+road:
+  - tome: I
+    panel: "Zbiórka podatku, tajne narady i śląskie zaciągi na nową krucjatę."
+    summary: "W opowieściach powracają klęski Zygmunta pod Niemieckim Brodem. Na Śląsku zbiera się podatek wojenny, a w Kromolinie werbuje się anielską milicję. W Dębowcu Kaspar Schlick i legat Orsini ustalają z biskupem Konradem i sojusznikami plan kampanii."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Wbrew ustaleniom z królem biskup Konrad i Puta z Czastolovic urządzają rejzę na Nachodsko, zakończoną paniczną ucieczką i porzuceniem chorągwi."
+  - tome: II
+    panel: "Krucjaty i wojny graniczne na Śląsku."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Wiosną 1427 roku Marcin V ogłasza krucjatę pod wodzą Henryka Beauforta i Ottona von Ziegenhaina, lecz armia ucieka spod Tachowa. Na pograniczu Otto de Bergow sprzedaje jeńców na stosy w Sześciu Miastach. Jesienią 1428 roku siły śląskie wygrywają pod Kratzau, lecz 27 grudnia pod Starym Wielisławiem ginie Jan Ziębicki."
+  - tome: III
+    panel: "Dyplomacja oraz wewnętrzne rozgrywki wielkich wojen."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Biskup Konrad zwalnia Ludwika Oławskiego z przysiąg danych husytom i przyjmuje czterystu joannitów. Zabiegi o polską krucjatę zawodzą, a w 1431 roku piąta wyprawa upada pod Domażlicami. Dopiero sojusz katolików z kalikstynami rozbija radykałów pod Lipanami w maju 1434 roku, otwierając Zygmuntowi drogę do Pragi."
+
+branches:
+  - name: "Armie krucjatowe Rzeszy i legatów"
+    description: "Wyprawy zwoływane bullami papieskimi i uchwałami sejmów Rzeszy, złożone z kontyngentów elektorów, biskupów niemieckich i najemników."
+    roleInPlot: "Stanowią główne uderzenia na Czechy w pierwszych dwóch tomach i polityczne tło trzeciego."
+  - name: "Katolicki landfryd czesko-morawski"
+    description: "Katoliccy możnowładcy czescy i morawscy wierni Zygmuntowi, wśród nich Otto de Bergow i Puta z Czastolovic, oraz łużyckie Sześć Miast."
+    roleInPlot: "Prowadzą wojnę przygraniczną, wyłapują zbiegów i współtworzą rozgrywkę w Czechach."
+  - name: "Siły śląskie biskupa Konrada"
+    description: "Przymierze książąt śląskich i rad miejskich pod wodzą biskupa Konrada, wspierane przez zakony i najemnych raubritterów. W polu występują jako anielska milicja."
+    roleInPlot: "Bronią Śląska przed husytami, podejmują rejzy odwetowe i toczą główne bitwy graniczne."
+
+goalsAndMethods:
+  heading: |
+    Herezja. Korona.
+    *Krucjata.*
+  goals:
+    - title: "Wyplenienie herezji"
+      text: "Wyplenienie husyckiej herezji i powrót Czechów na łono Kościoła."
+    - title: "Korona dla Zygmunta"
+      text: "Odzyskanie czeskiej korony dla Zygmunta i rozbicie wojsk taborsko-orebickich."
+    - title: "Archidiecezja Wrocławia"
+      text: "Wyniesienie Wrocławia do rangi archidiecezji, o które zabiega biskup Konrad."
+  methods:
+    - title: "Bulle i podatek"
+      text: "Zwoływanie krucjat bullami z odpustem win i nakładanie podatku Rzeszy."
+    - title: "Rejzy i stosy"
+      text: "Łupieskie rejzy i wydawanie pojmanych na stosy."
+    - title: "Tajna dyplomacja"
+      text: "Tajna dyplomacja, zwalnianie z przysiąg i prowokacje polityczne."
+  arms: "Zbroje rycerskie, w tym mediolańskie, tarcze ze znakiem czerwonego krzyża, ciężkie bombardy i chorągwie krucjatowe."
+
+whoYoullMeet:
+  - name: "Zygmunt Luksemburski"
+    portrait: characters/emperor-sigismund/portrait
+    role: "król rzymski, węgierski i czeski, zwierzchnik obozu katolickiego"
+    tomes: [I, II, III]
+  - name: "Konrad z Oleśnicy"
+    portrait: characters/bishop-konrad/portrait
+    role: "biskup wrocławski, namiestnik Zygmunta na Śląsku i organizator wypraw"
+    tomes: [I, II, III]
+  - name: "Kardynał Jordan Orsini"
+    role: "legat papieski prowadzący naradę w Dębowcu"
+    tomes: [I]
+  - name: "Kaspar Schlick"
+    role: "kanclerz i poufnik Zygmunta koordynujący przygotowania"
+    tomes: [I]
+  - name: "Henryk Beaufort"
+    role: "kardynał i legat organizujący krucjatę 1427 roku"
+    tomes: [II]
+  - name: "Otto von Ziegenhain"
+    role: "arcybiskup Trewiru, wódz krucjaty spod Tachowa"
+    tomes: [II]
+  - name: "Puta z Czastolovic"
+    portrait: characters/puta-of-castolovice/portrait
+    role: "starosta kłodzki i dowódca katolickich wypraw"
+    tomes: [I, II]
+  - name: "Albrecht von Kolditz"
+    role: "starosta świdnicki wspierający zaciągi na Śląsku"
+    tomes: [I, II]
+  - name: "Otto de Bergow"
+    role: "pan na Troskach, przywódca landfrydu zwany Husytobójcą"
+    tomes: [II]
+  - name: "Jan Ziębicki"
+    portrait: characters/jan-ziebice/portrait
+    role: "książę śląski dowodzący kontratakiem pod Wielisławiem"
+    tomes: [I, II]
+  - name: "Baltazar von Schlieben"
+    role: "mistrz marchijskich joannitów przybyłych na Śląsk"
+    tomes: [III]
+  - name: "Ramfold von Oppeln"
+    role: "śląski rycerz w szeregach anielskiej milicji"
+    tomes: [I]
+  - name: "Pater Hiacynt"
+    role: "ksiądz werbujący raubritterów na krucjatę"
+    tomes: [I]
+
+relations:
+  - with: "Husyci"
+    type: enemy
+    note: "główny przeciwnik religijny i militarny zwalczany krucjatami"
+    faction: husyci
+  - with: "Kościół i Inkwizycja"
+    type: complex
+    note: "papież zwołuje krucjaty, lecz między biskupem a inkwizytorem trwają tarcia"
+    faction: kosciol-i-inkwizycja
+  - with: "Książęta śląscy"
+    type: complex
+    note: "część książąt wspiera krucjaty, inni zawierają osobne rozejmy"
+    faction: ksiazeta-slascy
+  - with: "Polska i Korybut"
+    type: complex
+    note: "liga zabiega o polską krucjatę, lecz Krzyżacy planują atak na Polskę"
+    faction: polska-i-korybut
+  - with: "Zakony"
+    type: ally
+    note: "Krzyżacy uczestniczą w naradach, a joannici walczą na Śląsku"
+    faction: zakony
+  - with: "Rycerze-rabusie"
+    type: complex
+    note: "rycerze-rabusie zaciągają się do milicji dla łupów"
+    faction: rycerze-rabusie
+
+history:
+  circa: |
+    Około 1425: Po klęskach krucjat z lat 1420–1422 Zygmunt Luksemburski skoncentrował się na sprawach węgierskich i dyplomacji, pozostawiając ciężar walk lokalnych katolickim landfrydom w Czechach oraz książętom i miastom na Śląsku i Łużycach, wspieranym podatkami uchwalanymi przez Sejm Rzeszy.
+  timeline:
+    - year: "1420–1422"
+      text: "Pierwsze krucjaty antyhusyckie Marcina V i Zygmunta ponoszą klęski pod Witkowem, Wyszehradem, Żatcem i Niemieckim Brodem."
+    - year: "luty 1427"
+      text: "Powstaje śląski Związek Strzeliński, koordynujący obronę przed najazdami z Czech."
+    - year: "sierpień 1427"
+      text: "Czwarta krucjata Henryka Beauforta i Ottona von Ziegenhaina ucieka spod Tachowa."
+    - year: "18 marca – 27 grudnia 1428"
+      text: "Śląska koalicja przegrywa pod Nysą, wygrywa pod Kratzau i ulega pod Starym Wielisławiem, gdzie ginie Jan Ziębicki."
+    - year: "14 sierpnia 1431"
+      text: "Piąta krucjata z udziałem kardynała Cesariniego ucieka spod Domażlic."
+    - year: "30 maja 1434"
+      text: "Katoliccy panowie czescy i kalikstyni gromią radykałów pod Lipanami."
+    - year: "1436"
+      text: "Po kompaktatach praskich Zygmunt wjeżdża do Pragi jako król Czech."
+  sources:
+    - name: "Thomas A. Fudge, The Crusade against Heretics in Bohemia, 1418–1437"
+      url: "https://www.routledge.com/The-Crusade-against-Heretics-in-Bohemia-1418-1437-Sources-and-Documents-for-the-Hussite-Crusades/Fudge/p/book/9781032180199"
+      note: "zbiór dokumentów, Ashgate/Routledge 2002"
+    - name: "Oxford Reference, Hussite Wars"
+      url: "https://www.oxfordreference.com/view/10.1093/acref/9780198601753.001.0001/acref-9780198601753-e-1900"
+      note: "źródło wtórne"
+    - name: "Wikipedia, Hussite Wars"
+      url: "https://en.wikipedia.org/wiki/Hussite_Wars"
+      note: "źródło wtórne"
+
+booksVsHistory: |
+  Trylogia wiernie odtwarza przebieg krucjat przeciw husytom, rolę podatków Rzeszy oraz działalność katolickiego landfrydu. Sapkowski wprowadza jednak warstwę fikcyjną: literacką naradę w Dębowcu oraz wymyślonych krzyżowców i kaznodziejów anielskiej milicji, Ramfolda von Oppeln i patra Hiacynta.
+
+whatSapkowskiDoes: |
+  Sapkowski zdziera z idei krucjaty rycerski mit. Choć bulle i kazania głoszą walkę za wiarę w szeregach anielskiej milicji, w praktyce wyprawy okazują się zbieraniną chciwych łupów raubritterów albo armiami uciekającymi w popłochu na widok husyckich wozów. Na szczeblu przywódców, jak w Dębowcu, święta wojna staje się cyniczną grą o podatki, wpływy i prowokacje polityczne.

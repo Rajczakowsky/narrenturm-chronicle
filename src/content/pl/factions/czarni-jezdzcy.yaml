@@ -1,0 +1,132 @@
+banner:
+  overline: "Tajna sekta zabójców · Śląsk"
+  name: "Czarni Jeźdźcy"
+  otherNames:
+    - "Rota Śmierci"
+    - "Demony Południowej Pory"
+    - "Mściciele"
+    - "asasyni"
+  role: "Tajny oddział skrytobójców na usługach biskupa Konrada."
+  shortLine: "Czarne płaszcze, haszysz i śmierć w imię Pana."
+  emblem: "Brak herbu; czarne płaszcze, kaptury i czarne zbroje."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Birkart von Grellenort zwany Pomurnikiem."
+  bases: "Zamek Sensenberg oraz kościół Świętego Macieja we Wrocławiu."
+  emblem: "Czarne płaszcze z kapturami, czarne blachy i brak herbu."
+  goal: "Katolicki terror wobec sympatyków husytyzmu oraz tajne zlecenia biskupa Konrada."
+  allies: "Biskup Konrad z Oleśnicy oraz wybrani szpitalnicy z Czerwoną Gwiazdą."
+  enemies: "Husyci, śląscy sympatycy Czechów, Inkwizycja i Reynevan z Bielawy."
+  firstAppearance: "Tom I, rozdział 2 (na scenie)."
+
+whoTheyAre:
+  heading: "Skrytobójcy w czarnych płaszczach na usługach biskupa."
+  body: |
+    Tajna, otoczona grozą organizacja zbrojnych zabójców działająca na Śląsku pod wodzą metamorfa Birkarta von Grellenorta, zwanego Pomurnikiem. Ich główną siedzibą jest odludny zamek Sensenberg, który powieść podaje za budowlę templariuszy.
+
+    Likwidują kupców, rycerzy oraz husyckich szpiegów, atakując w narkotycznym transie wywołanym arabskimi specyfikami i krzycząc „Adsumus!”. Zwykli ludzie biorą ich za demony, natomiast inkwizycja uważa ich za groźną, niekontrolowaną sektę.
+
+    Przez całą trylogię pozostają głównymi prześladowcami Reynevana, a w kolejnych tomach wychodzą na jaw ich sekrety i wewnętrzna struktura.
+
+quote:
+  text: "Nadszedł czas, by zadać kolejny cios! Zapamiętajcie, o bracia, to imię: Reinmar z Bielawy."
+  speaker: "Pomurnik"
+  ref: "Narrenturm, rozdz. 2"
+
+road:
+  - tome: I
+    panel: "Tajne narady na Sensenbergu, zamachy na kupców i pościg za Reynevanem."
+    summary: "Na ukrytym w górach Sensenbergu Pomurnik wyznacza Reynevana jako kolejny cel bractwa. We Wrocławiu Birkart von Grellenort odbiera donosy u szpitalników i ściera się z inkwizytorem Hejnczem. Jeźdźcy atakują kupców podejrzewanych o handel z Czechami, a także ścigają Reynevana."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Jeźdźcy mordują kupców podejrzewanych o handel z Czechami, w tym Hanusza Throsta. Grellenort ucisza informatora Bancza oraz zabija w celi torturowanego aptekarza Voigta, by przejąć jego księgi, a pod Grochową Górą Dzierżka i Reynevan znajdują ciało jednego z odurzonych Jeźdźców."
+  - tome: II
+    panel: "Rozwój legendy bractwa, działania na pograniczu oraz udział w wojnach śląskich."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Smirzycky ostrzega Reynevana przed Rotą Śmierci, a Hejncze prowadzi śledztwo w sprawie jej zbrodni. Grellenort urządza zasadzkę pod Troskami, lecz ucieka przed Samsonem, po czym biskup Konrad rozkazuje wycofać Rotę na Sensenberg. W noc przed bitwą pod Starym Wielisławiem Pomurnik wzywa oddział z Raduni, ale wszystkich dziesięciu Jeźdźców ginie pod wagenburgiem Sierotek."
+  - tome: III
+    panel: "Konfrontacja z dawnymi wrogami oraz kryzys organizacji."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Przesłuchania dezertera Bruna Schillinga ujawniają rolę alchemika Skirfira i trucizny Perferro. Urban Horn z inkwizytorem Hejnczem zdobywają i palą Sensenberg, pozbawiając Rotę bazy i narkotyków. Niedobitki z Grellenortem walczą w Saksonii, gdzie wielu Jeźdźców ginie z rąk Samsona i towarzyszy w stodole. Sam Grellenort zostaje namiestnikiem Wrocławia, lecz ginie zastrzelony przez Sybillę z Bielawy."
+
+goalsAndMethods:
+  heading: |
+    Strach. Donos.
+    *Adsumus.*
+  goals:
+    - title: "Eliminacja sympatyków"
+      text: "Fizyczna eliminacja kupców handlujących z Czechami oraz husyckich sympatyków i szpiegów."
+    - title: "Strach na Śląsku"
+      text: "Sianie zabobonnego strachu na Śląsku na zlecenie biskupa Konrada."
+    - title: "Uciszenie świadków"
+      text: "Bezwzględne uciszanie niewygodnych świadków oraz realizacja osobistych planów Pomurnika."
+  methods:
+    - title: "Trans i haszysz"
+      text: "Odurzanie się tajemnymi arabskimi substancjami przed atakami, by wywołać trans i nieczułość na ból."
+    - title: "Czarna magia"
+      text: "Wykorzystywanie czarnej magii, w tym zmiany postaci przez przywódcę w ptaka pomurnika."
+    - title: "Sieć donosów"
+      text: "Korzystanie z sieci donosicieli w klasztorach i strukturach kościelnych."
+  arms: "Pełne czarne zbroje płytowe, czarne hundsgugle, płaszcze z kapturami i kare konie; w walce miecze, morgensterny i oszczepy."
+
+whoYoullMeet:
+  - name: "Birkart von Grellenort (Pomurnik)"
+    portrait: characters/wallcreeper/portrait
+    role: "metamorf, wódz bractwa i zaufany biskupa"
+    tomes: [I, II, III]
+  - name: "Skirfir"
+    portrait: characters/skirfir/portrait
+    role: "sverg, stuletni alchemik na Sensenbergu warzący eliksiry i trucizny"
+    tomes: [III]
+  - name: "Douce von Pack"
+    role: "towarzyszka i kochanka Grellenorta biorąca udział w pościgach"
+    tomes: [II, III]
+  - name: "Szpitalnicy z Czerwoną Gwiazdą"
+    role: "wrocławscy zakonnicy przekazujący donosy Grellenortowi"
+    tomes: [I, II]
+  - name: "Bruno Schilling"
+    portrait: characters/buno-schilling/portrait
+    role: "były Czarny Jeździec, uczestnik mordu na Peterlinie, dezerter"
+    tomes: [III]
+
+relations:
+  - with: "Kościół i Inkwizycja"
+    type: complex
+    note: "służą biskupowi Konradowi, lecz zwalcza ich inkwizytor Hejncze"
+    faction: kosciol-i-inkwizycja
+  - with: "Husyci"
+    type: enemy
+    note: "polują na sympatyków Czechów, kupców i husyckich wysłanników na Śląsku"
+    faction: husyci
+  - with: "Zakony"
+    type: complex
+    note: "część wrocławskich szpitalników im pomaga, inne zakony nic o nich nie wiedzą"
+    faction: zakony
+  - with: "Rycerze-rabusie"
+    type: enemy
+    note: "ścierają się na drogach Śląska, jak w walce z Haynem von Czirne"
+    faction: rycerze-rabusie
+
+history:
+  circa: |
+    Czarni Jeźdźcy nie mają historycznego odpowiednika. To autorski oddział Sapkowskiego, osadzony na Śląsku w latach wojen husyckich, w służbie biskupa wrocławskiego.
+  timeline: []
+  sources: []
+
+booksVsHistory: |
+  Historia nie zna Roty Śmierci ani Sensenberga jako gniazda templariuszy. Z dziejów pochodzą jedynie biskup Konrad i wrocławski konwent szpitalników, w którym powieść osadza donosicieli bractwa.
+
+whatSapkowskiDoes: |
+  Sapkowski łączy średniowieczną tradycję orientalnych asasynów odurzonych haszyszem z biblijnym obrazem strachu nocnego z Psalmu 90, tworząc z Czarnych Jeźdźców elitarny szwadron śmierci na politycznych usługach Kościoła. Zamiast mitycznych demonów z ludowych podań pokazuje jednak bezwzględny, ludzki mechanizm terroru, który za pomocą narkotyków, sieci donosów i strachu ukrywa polityczne mordy oraz porachunki pod maską nadprzyrodzonej grozy i religijnego fanatyzmu.

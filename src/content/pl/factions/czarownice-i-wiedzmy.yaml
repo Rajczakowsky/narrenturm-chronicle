@@ -1,0 +1,110 @@
+banner:
+  overline: "Środowisko magiczne i zielarskie · Śląsk i okolice"
+  name: "Czarownice i wiedźmy"
+  otherNames:
+    - "bonae feminae"
+    - "prosta wiedźma"
+    - "baba zielarka"
+    - "leśne wiedźmy"
+    - "leśne czarownice"
+    - "wiejskie babki"
+  role: "Rozproszone zielarki, wieszczki i uczestniczki sabatów działające poza prawem Kościoła."
+  shortLine: "Zioła, wróżby i nocne sabaty na Śląsku."
+  emblem: "Brak wspólnego znaku opisanego w książkach."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Brak jednolitego przywództwa; sabatowi przewodniczy Domina, zwana Staruchą."
+  bases: "Śląskie lasy i góry, m.in. Grochowa Góra."
+  emblem: "Brak wspólnego znaku opisanego w książkach."
+  goal: "Kult Wielkiej Matki i Aradii, zielarstwo, wróżbiarstwo oraz przetrwanie."
+  allies: "Starsze Plemiona na sabatach."
+  enemies: "Kościół i Inkwizycja ścigające czary i heretyckie kulty."
+  firstAppearance: "Tom I, rozdział 10 (na scenie)."
+
+whoTheyAre:
+  heading: "Wiedźmy, zielarki i wieszczki na obrzeżach śląskiego świata."
+  body: |
+    Nie tworzą zwartej organizacji ani armii, lecz luźną sieć kobiet i nielicznych mężczyzn praktykujących magię, ziołolecznictwo oraz wróżbiarstwo na Śląsku. Wychodzą naprzeciw ludzkim lękom i potrzebom — od leczenia chorób i usuwania ciąży po czary miłosne i przepowiednie — a podczas sabatów oddają cześć Wielkiej Matce. W kolejnych tomach pojawiają się na obrzeżach głównych wydarzeń, ścigane przez Inkwizycję.
+
+road:
+  - tome: I
+    panel: "Zielarki i wieszczki, u których bohaterowie szukają wróżb oraz magicznego schronienia."
+    summary: "Reynevan i Szarlej trafiają do leśnych wiedźm po wróżbę, a podczas sabatu Mabon na Grochowej Górze spotykają liczne czarownice."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Krzyżowcy rozpoznają Reynevana w locie na sabat i postanawiają donieść Świętemu Oficjum."
+  - tome: II
+    panel: "Środowisko wspomniane przy śledztwach Inkwizycji oraz obecne w klasztornym wątku."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Torturowana zielarka obciąża Adelę, leśne wiedźmy goszczą w Gdziemierzu, a opatka w Białym Kościele wyjawia kult Aradii."
+  - tome: III
+    panel: "Ścigane przez Inkwizycję znachorki i wróżki działające w cieniu wojny."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Biskup rozwiązuje konwent w Białym Kościele, babki boją się leczyć ze strachu przed stosem, a na Raduni wiedźmy rzucają czary miłosne."
+
+goalsAndMethods:
+  heading: |
+    Ziele. Wróżba.
+    *Sabat.*
+  goals:
+    - title: "Kult Wielkiej Matki"
+      text: "Praktykowanie kultu Wielkiej Matki i Aradii w oczekiwaniu na zapowiadane przemiany."
+    - title: "Przetrwanie w ukryciu"
+      text: "Ukrywanie się przed Inkwizycją oraz świadczenie usług leczniczych, wróżbiarskich i magicznych."
+  methods:
+    - title: "Zioła i wróżby"
+      text: "Warzenie odwarów, usuwanie ciąż, wróżenie z dymu i ziół oraz rzucanie uroków miłosnych."
+    - title: "Loty na sabat"
+      text: "Loty na miotłach, ożogach i ławkach dzięki maści lotnej, na nocne sabaty."
+  arms: "Czarny spiczasty kapelusz i zielony wełniany szal; na sabacie miotły zdobione wstążkami i złote sierpy."
+
+whoYoullMeet:
+  - name: "Rudowłosa (bona femina)"
+    role: "główna wiedźma z leśnego kręgu i przewodniczka na sabat"
+    tomes: [I]
+  - name: "Jagna"
+    role: "towarzyszka rudowłosej wiedźmy obecna przy wróżbach i sabacie"
+    tomes: [I]
+  - name: "Eliszka"
+    role: "młoda wieszczka pijąca ziołowe odwary do przepowiedni"
+    tomes: [I]
+  - name: "Domina (Starucha)"
+    portrait: characters/domina/portrait
+    role: "główna czarownica i kapłanka przewodnicząca sabatowi na Grochowej Górze"
+    tomes: [I]
+  - name: "Opatka z Białego Kościoła"
+    role: "przełożona klarysek praktykująca białą magię aradyjską"
+    tomes: [II]
+
+relations:
+  - with: "Kościół i Inkwizycja"
+    type: enemy
+    note: "ścigają czarownice i ich kulty"
+    faction: kosciol-i-inkwizycja
+  - with: "Starsze Plemiona"
+    type: ally
+    note: "wspólnie uczestniczą w sabatach i dzielą się magią"
+
+history:
+  circa: |
+    Kręgi wiedźm i zielarek w trylogii są środowiskiem fikcyjnym. Powieść nie wiąże ich z udokumentowanym śląskim kultem ani z datowaną osią dziejów.
+  timeline: []
+  sources: []
+
+booksVsHistory: |
+  Sabaty, loty na miotłach i kult Wielkiej Matki należą do magicznej warstwy powieści. Notatka nie podaje historycznego odpowiednika tego środowiska.
+
+whatSapkowskiDoes: |
+  Autor nie zbiera wiedźm w zakon ani armię. Pokazuje luźną sieć zielarek i wieszczek, które leczą, wróżą i schodzą się na sabat, podczas gdy Kościół ściga je na obrzeżach głównej wojny.

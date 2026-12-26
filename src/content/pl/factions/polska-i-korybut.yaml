@@ -1,0 +1,184 @@
+banner:
+  overline: "Królestwo i stronnictwa · Polska, Litwa i Czechy"
+  name: "Polska i Korybut"
+  otherNames:
+    - "Królestwo Polskie"
+    - "stronnictwo Korybuta"
+    - "wywołańcy i banici"
+  role: "Królestwo Polskie oraz polsko-litewscy ochotnicy balansujący między Rzymem a husyckimi Czechami."
+  shortLine: "Dyplomacja Jagiełły, ambicje Korybuta i gra przeciw Krzyżakom."
+  emblem: "Chorągwie z polskimi herbami rycerskimi, m.in. Nałęcz i Habdank."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Władysław Jagiełło, Witold, Zygmunt Korybutowicz, Zbigniew Oleśnicki."
+  bases: "Kraków oraz czasowo Praga i Morawy."
+  emblem: "Polskie herby rycerskie na chorągwiach i tarczach, m.in. Nałęcz i Habdank."
+  goal: "Katolicka monarchia szachująca Krzyżaków i Luksemburczyka; ochotnicy wspierają Czechów."
+  allies: "Wielkie Księstwo Litewskie oraz nieoficjalnie ugrupowania husyckie w Czechach."
+  enemies: "Zakon Krzyżacki i Zygmunt Luksemburski."
+  firstAppearance: "Tom I, Prolog (wspomniana); na scenie: Tom I, rozdział 3 (Zawisza Czarny)."
+
+whoTheyAre:
+  heading: "Królestwo na rozdrożu między krucjatą a grą o Czechy."
+  body: |
+    Frakcja obejmuje oficjalną politykę Korony Polskiej i Wielkiego Księstwa Litewskiego pod rządami króla Władysława Jagiełły oraz wewnętrznie podzielone elity krakowskie. Drugim jej filarem jest bratanek królewski Zygmunt Korybutowicz wraz z polskimi rycerzami i najemnikami walczącymi w Czechach i na Morawach.
+
+    Kraków oficjalnie odmawia przyjęcia czeskiej korony i zachowuje pozory neutralności, ale realnie traktuje husyckie Czechy jako przeciwwagę dla Zakonu Krzyżackiego i Zygmunta Luksemburskiego. Część panów i rycerzy zaciąga się wprost do husytów, podczas gdy stronnictwo biskupa Oleśnickiego zwalcza krajową herezję.
+
+    W pierwszym tomie polskie stronnictwa poznajemy z relacji posłów i dyplomatów; w kolejnych tomach Polska i Korybut stają się pełnoprawnymi graczami wojen śląsko-czeskich.
+
+quote:
+  text: "Kto w Polszcze rządzi? Bo przecie nie król Władysław, starzec zgrzybiały, który nawet własną żoną rządzić nie zdoła."
+  ref: "Narrenturm, rozdz. 22"
+
+road:
+  - tome: I
+    panel: "Dwuznaczna neutralność Krakowa, misja Korybuta i tarcia z Ligą Zygmunta."
+    summary: "Już na początku trylogii powraca historia z lat 1420–1424, gdy Jagiełło odmówił czeskiej korony, a Korybutowicz ruszył do Pragi jako namiestnik, by potem wrócić tam wbrew królowi jako banita. Zawisza Czarny z Garbowa wyjaśnia Reynevanowi, że król Władysław nie wesprze antyhusyckiej krucjaty, bo potrzebuje wojsk na Krzyżaków. Jednocześnie polscy kondotierzy, tacy jak Dobko Puchała czy Fedor z Ostroga, walczą u boku Czechów na Morawach."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Na naradzie w Dębowcu biskup Zbigniew Oleśnicki odpiera zarzuty Krzyżaków i stronników Zygmunta o polską pomoc dla husytów, powołując się na świętopietrze i królewskie edykty."
+  - tome: II
+    panel: "Dyplomacja między Krakowem a Pragą oraz udział polskich rot w polu."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Uwięzienie Korybuta szkodzi sprawie polskiej, a próba jego odbicia podczas puczu Hynka z Kolsztejna upada. Wyszek Raczyński wiezie poselstwo do Pieskowej Skały, polskie chorągwie walczą na Śląsku, a Zawisza ginie pod Golubacem."
+  - tome: III
+    panel: "Rozgrywki polityczne na pograniczu oraz dylematy polskiej polityki zagranicznej."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Korybut i Puchała trzymają z Odr Bramę Morawską, gdzie posłowie z Piotrem Szafrańcem oferują Prokopowi sojusz przeciw Krzyżakom. Biskup Oleśnicki po napadzie na Jasną Górę sam tnie ikonę, by zatrzymać interwencję na Śląsku. Korybut wraca na Litwę, a Jagiełło zawiera przymierze w Pabianicach."
+
+branches:
+  - name: "Korona Polska i obóz biskupio-dworski"
+    description: "Oficjalne czynniki państwowe i kościelne w Krakowie z królem Władysławem Jagiełłą, prymasem Wojciechem Jastrzębcem oraz biskupem Zbigniewem Oleśnickim na czele."
+    roleInPlot: "Prowadzą ostrożną grę dyplomatyczną między Rzymem, Luksemburczykiem a Czechami, pilnując granic przed Krzyżakami."
+  - name: "Stronnictwo prohusyckie w Polsce"
+    description: "Małopolscy możnowładcy i rycerze, tacy jak Spytek z Melsztyna, dążący do zbliżenia z Pragą przeciw Zakonowi i wpływom kościelnym."
+    roleInPlot: "Podtrzymują tajne kontakty z Czechami i zabiegają o zmianę kursu polskiej polityki zagranicznej."
+  - name: "Zygmunt Korybutowicz i polscy zaciężni"
+    description: "Oddziały polskich ochotników i weteranów Grunwaldu walczące w Czechach, na Morawach i Śląsku u boku husytów lub pod wodzą Korybuta."
+    roleInPlot: "Stanowią realną siłę zbrojną w polu, kontrolują szlaki na Morawach i uczestniczą w głównych kampaniach."
+
+goalsAndMethods:
+  heading: |
+    Krzyżacy. Czechy.
+    *Racja stanu.*
+  goals:
+    - title: "Szachowanie Zakonu"
+      text: "Szachowanie Zakonu Krzyżackiego i Zygmunta Luksemburskiego bez otwartego zrywania z papiestwem."
+    - title: "Korona czeska"
+      text: "Osobiste ambicje Korybutowicza i Witolda dotyczące korony czeskiej oraz wpływów na Śląsku."
+    - title: "Herezja w kraju"
+      text: "Zwalczanie wpływów husyckich w kraju przez obóz biskupa Oleśnickiego przy jednoczesnym hamowaniu wpływów Rzeszy."
+  methods:
+    - title: "Tajne poselstwa"
+      text: "Tajna dyplomacja i nieoficjalne poselstwa utrzymujące łączność z Pragą i Taborem mimo edyktów granicznych."
+    - title: "Edykty i świętopietrze"
+      text: "Wydawanie królewskich edyktów, w tym wieluńskiego, i płacenie świętopietrza jako osłona przed zarzutami Rzymu."
+    - title: "Roty ochotnicze"
+      text: "Bezpośredni udział oddziałów ochotniczych w rejzach na Morawy i Śląsk."
+  arms: "Ciężka i lekka jazda rycerska z chorągwiami i tarczami herbowymi, m.in. Nałęcz i Habdank; miecze i kopie."
+
+whoYoullMeet:
+  - name: "Władysław Jagiełło"
+    portrait: characters/jagiello/portrait
+    role: "król Polski, balansujący między Czechami a Zakonem Krzyżackim"
+    tomes: [I, II, III]
+  - name: "Zbigniew Oleśnicki"
+    role: "biskup krakowski, przeciwnik husytyzmu i obrońca polskiej racji stanu"
+    tomes: [I, III]
+  - name: "Zygmunt Korybutowicz"
+    portrait: characters/korybut/portrait
+    role: "bratanek Jagiełły, niedoszły król Czech i wódz polskich zaciężnych"
+    tomes: [I, II, III]
+  - name: "Zawisza Czarny z Garbowa"
+    portrait: characters/zawisza/portrait
+    role: "słynny polski rycerz i dyplomata w służbie króla"
+    tomes: [I, II]
+  - name: "Dobiesław (Dobko) Puchała"
+    role: "weteran Grunwaldu, wódz polskich rot sprzymierzonych z Taborem"
+    tomes: [I, II, III]
+  - name: "Fedor (Fedko) z Ostroga"
+    role: "ruski kniaź i awanturnik walczący u boku husytów"
+    tomes: [I, II, III]
+  - name: "Wyszek Raczyński"
+    role: "polski rycerz w służbie Rohacza z Dube i poseł do Polski"
+    tomes: [I, II, III]
+  - name: "Piotr Szafraniec z Pieskowej Skały"
+    role: "podkomorzy krakowski, przywódca stronnictwa proczeskiego w Polsce"
+    tomes: [II, III]
+  - name: "Spytek z Melsztyna"
+    role: "wojewodzic krakowski i zwolennik konfederacji rycerskiej"
+    tomes: [I, III]
+  - name: "Mikołaj Kornicz Siestrzeniec"
+    role: "burgrabia będziński pośredniczący w rozmowach z Taborem"
+    tomes: [III]
+  - name: "Andrzej z Bnina"
+    role: "sekretarz królewski i wysłannik Oleśnickiego do Wrocławia"
+    tomes: [III]
+  - name: "Władysław z Oporowa"
+    role: "podkanclerzy koronny uczestniczący w poselstwie do Odr"
+    tomes: [III]
+
+relations:
+  - with: "Husyci"
+    type: complex
+    note: "oficjalnie zwalczani edyktami, lecz wspierani przez ochotników i dyplomację przeciw Krzyżakom"
+    faction: husyci
+  - with: "Krzyżowcy i Liga Zygmunta"
+    type: complex
+    note: "spory o wyrok wrocławski, brak polskiej krucjaty i groźby rozbioru Polski"
+    faction: krzyzowcy-i-liga-zygmunta
+  - with: "Zakony"
+    type: enemy
+    note: "główny rywal to Zakon Krzyżacki, przeciw któremu Polska wykorzystuje czeską kartę"
+    faction: zakony
+  - with: "Książęta śląscy"
+    type: complex
+    note: "rywalizacja o wpływy na Górnym Śląsku obok prób zbliżenia dynastycznego"
+    faction: ksiazeta-slascy
+
+history:
+  circa: |
+    Około 1425: Po odmowie przyjęcia korony czeskiej przez Władysława Jagiełłę w 1420 roku i wyprawach Zygmunta Korybutowicza do Pragi w latach 1422 i 1424 Polska lawirowała między papiestwem a Czechami. Król wydał w 1424 roku edykt wieluński przeciw husytyzmowi i odwołał Korybuta, lecz w kraju ścierały się obóz katolicki biskupa Zbigniewa Oleśnickiego ze stronnictwem proczeskich możnowładców, a polscy ochotnicy dalej walczyli w Czechach.
+  timeline:
+    - year: "1420"
+      text: "Poselstwo husyckie oferuje polskiemu królowi Władysławowi Jagielle koronę Czech. Król odmawia."
+    - year: "1422–1424"
+      text: "Zygmunt Korybutowicz dwukrotnie wyprawia się do Pragi jako namiestnik Witolda i Jagiełły, a następnie na własną rękę. W 1424 roku Jagiełło ogłasza edykt wieluński."
+    - year: "1427–1428"
+      text: "Korybut zostaje uwięziony w Czechach pod zarzutem układów z katolikami. W maju 1428 roku Zawisza Czarny ginie pod Golubacem."
+    - year: "Wielkanoc 1430"
+      text: "Napad na klasztor na Jasnej Górze, z udziałem Fedora Ostrogskiego i polskich rycerzy, oraz zrabowanie i uszkodzenie obrazu."
+    - year: "1432–1433"
+      text: "Przymierze polsko-husyckie w Pabianicach i wspólna wyprawa wojsk polskich oraz Sierotek Jana Czapka z San do Nowej Marchii i na Pomorze."
+    - year: "1435–1437"
+      text: "Korybut ginie po stronie Świdrygiełły pod Wiłkomierzem w 1435 roku, a Wyszek Raczyński zostaje powieszony w Pradze razem z Janem Rohaczem z Dube w 1437 roku."
+  sources:
+    - name: "Jan Długosz, Annales seu cronicae incliti Regni Poloniae"
+      note: "kronika, ks. XI, lata 1413–1430 i 1431–1444"
+    - name: "Ewa Maleczyńska, Ruch husycki w Czechach i w Polsce"
+      note: "Książka i Wiedza, Warszawa 1959"
+    - name: "Wikipedia, Zygmunt Korybutowicz"
+      url: "https://pl.wikipedia.org/wiki/Zygmunt_Korybutowicz"
+      note: "źródło wtórne"
+    - name: "Encyclopaedia Britannica, Władysław II Jagiełło"
+      url: "https://www.britannica.com/biography/Wladyslaw-II-Jagiello"
+      note: "źródło wtórne"
+
+booksVsHistory: |
+  Sapkowski wiernie odtwarza dylematy polskiej polityki zagranicznej: edykt wieluński, unikanie krucjat dla szachowania Krzyżaków oraz rolę Szafrańców, Spytka z Melsztyna, Zawiszy Czarnego i Korybuta. W polu występują też realne nazwiska polskich dowódców w Czechach.
+
+whatSapkowskiDoes: |
+  Polska i Korybut służą w trylogii za dowód, że w wielkiej polityce interes państwa i gra o wpływy wygrywają z religijną ideologią. Katolicka monarchia Jagiełły potrafi potępiać husytyzm na papierze, a zarazem posługiwać się czeskim straszakiem przeciw Zakonowi Krzyżackiemu. Z kolei postać Zygmunta Korybutowicza, księcia rozdartego między ambicjami stryjów a nieufnością Czechów, pokazuje cenę politycznych półśrodków.

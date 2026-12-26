@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import CastStrip from "../../components/astro/CastStrip.astro";
 import MediaFrame from "../../components/astro/MediaFrame.astro";
 import Prose from "../../components/astro/Prose.astro";
+import QuoteBreak from "../../components/astro/QuoteBreak.astro";
 import SpoilerLatch from "../../components/astro/SpoilerLatch.astro";
 import TomePanel from "../../components/astro/TomePanel.astro";
 import { ui } from "../../i18n/pl";
@@ -232,21 +233,11 @@ const following =
     </div>
   </section>
 
-  <section
-    class="break b1"
-    aria-label={person.quote.speaker ?? person.banner.name}
-  >
-    <MediaFrame media={quoteMedia} />
-    <div class="wrap">
-      <blockquote class="quote">
-        <p>„{person.quote.text}”</p>
-        <cite>
-          {person.quote.speaker}
-          {person.quote.ref && <span class="ref">{person.quote.ref}</span>}
-        </cite>
-      </blockquote>
-    </div>
-  </section>
+  <QuoteBreak
+    quote={person.quote}
+    media={quoteMedia}
+    label={person.quote.speaker ?? person.banner.name}
+  />
 
   <section class="journey band" id="journey" aria-labelledby="journey-title">
     <div class="wrap">

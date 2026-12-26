@@ -102,57 +102,6 @@ export function entryHref(entry: CollectionEntry<CollectionName>): string {
   return hrefFor(entry.collection, entry.id);
 }
 
-/** Other entries that point at this id. Dangling references still match on id. */
-export async function backlinks(id: string): Promise<CollectionEntry<CollectionName>[]> {
-  const found: CollectionEntry<CollectionName>[] = [];
-  const seen = new Set<string>();
-
-  const add = (entry: CollectionEntry<CollectionName>) => {
-    const key = `${entry.collection}:${entry.id}`;
-    if (entry.id === id || seen.has(key)) return;
-    seen.add(key);
-    found.push(entry);
-  };
-
-  const pointsAt = (value: unknown) => refId(value) === id;
-
-  for (const book of await getCollection('books')) {
-    const data = book.data;
-    const hit =
-      data.inThisBook.characters.some((item) => pointsAt(item.character)) ||
-      data.inThisBook.places.some((item) => pointsAt(item.place)) ||
-      data.inThisBook.battles.some((item) => pointsAt(item.battle)) ||
-      data.inThisBook.factions.some((item) => pointsAt(item.faction)) ||
-      (data.nextVolume ? pointsAt(data.nextVolume.book) : false);
-    if (hit) add(book);
-  }
-
-  for (const place of await getCollection('places')) {
-    if (place.data.whoYoullMeet?.some((item) => pointsAt(item.character))) add(place);
-  }
-
-  for (const battle of await getCollection('battles')) {
-    if (pointsAt(battle.data.banner.place)) add(battle);
-  }
-
-  for (const faction of await getCollection('factions')) {
-    const hit =
-      faction.data.whoYoullMeet?.some((item) => pointsAt(item.person)) ||
-      faction.data.relations?.some((item) => pointsAt(item.faction));
-    if (hit) add(faction);
-  }
-
-  for (const card of await getCollection('whos-who')) {
-    if (card.data.related?.some((item) => pointsAt(item))) add(card);
-  }
-
-  for (const character of await getCollection('characters')) {
-    if (character.data.relations?.some((item) => pointsAt(item.faction))) add(character);
-  }
-
-  return found;
-}
-
 export function paragraphs(text: string | undefined): string[] {
   if (!text) return [];
   return text

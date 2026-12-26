@@ -1,0 +1,33 @@
+---
+import MediaFrame from './MediaFrame.astro';
+
+/**
+ * Full-width quote banner (`section.break.b1`) used by the character, place,
+ * faction and book detail pages.
+ */
+interface Props {
+  quote: { text: string; speaker?: string; ref?: string };
+  media: { key: string; alt: string };
+  /** Accessible name of the section; defaults to the speaker. */
+  label?: string;
+}
+
+const { quote, media, label } = Astro.props;
+---
+
+<section class="break b1" aria-label={label ?? quote.speaker}>
+  <MediaFrame media={media} />
+  <div class="wrap">
+    <blockquote class="quote">
+      <p>„{quote.text}”</p>
+      {
+        (quote.speaker || quote.ref) && (
+          <cite>
+            {quote.speaker}
+            {quote.ref && <span class="ref">{quote.ref}</span>}
+          </cite>
+        )
+      }
+    </blockquote>
+  </div>
+</section>

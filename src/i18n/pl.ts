@@ -244,6 +244,23 @@ export const ui = {
     previousPerson: 'Poprzednia osoba',
     nextPerson: 'Następna osoba',
     openPerson: 'Otwórz postać',
+    indexHeroAlt: 'Baner strony Postaci',
+    indexRole:
+      'Medycy i heretycy, biskupi i raubritterzy, czarownice i szpiedzy: ludzie Trylogii husyckiej, zebrani według kręgów, w których się obracają.',
+    restOfCast: 'Reszta obsady',
+    restTitle: 'Nie każdy potrzebuje strony.',
+    restBody:
+      'Postacie drugoplanowe mają krótkie hasło, z portretem i akapitem, na jednej wspólnej stronie, pogrupowane według kręgów. Kliknij portret poniżej, by trafić do jego hasła.',
+    openWhosWhoQuoted: 'Otwórz „Kto jest kim”',
+    featuredLabel: 'Wyróżniona postać',
+    fullFigureAlt: 'cała postać',
+    readEntry: 'Przeczytaj hasło w „Kto jest kim”',
+    previousPortraits: 'Poprzednie portrety',
+    nextPortraits: 'Następne portrety',
+    scrollSideways: 'przewijane w bok',
+    mentionOnly: 'tylko wzmianka',
+    inWhosWho: 'W „Kto jest kim”',
+    otherPeople: 'Pozostałe postaci',
   },
   whosWho: {
     indexTitle: 'Kto jest kim',

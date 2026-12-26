@@ -9,6 +9,7 @@ import {
   sidePennant,
   sortBattlesChronologically,
 } from '../../lib/battles';
+import MediaFrame from '../../components/astro/MediaFrame.astro';
 import { battleMedia, resolveMediaSrc } from '../../lib/media';
 
 const battles = sortBattlesChronologically(await getCollection('battles'));
@@ -26,7 +27,12 @@ function firstSrc(...keys: (string | undefined)[]): string | null {
 
 const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
 
-const heroSrc = firstSrc('site/bitwy-hero', 'battles/hero');
+/** First key whose image resolves; null means the plain gradient, never placeholder text. */
+function firstKey(...keys: string[]): string | null {
+  return keys.find((key) => resolveMediaSrc(key)) ?? null;
+}
+
+const heroKey = firstKey('site/bitwy-hero', 'battles/hero');
 
 function plural(n: number, one: string, few: string, many: string): string {
   if (n === 1) return one;
@@ -106,9 +112,15 @@ for (const battle of battles) {
 
 <BaseLayout title={ui.battle.indexTitle} description={ui.battle.indexLead}>
   <section class="hero bhero" aria-labelledby="bitwy-title">
-    <div class="hero-bg" aria-hidden="true" style={bg(heroSrc)}></div>
+    {
+      heroKey && (
+        <div class="hero-bg" data-px="0.12" aria-hidden="true">
+          <MediaFrame media={{ key: heroKey, alt: '' }} wide />
+        </div>
+      )
+    }
     <div class="wrap hero-in">
-      <p class="kicker boxed">{ui.battle.indexKicker}</p>
+      <p class="kicker">{ui.battle.indexKicker}</p>
       <h1 class="display" id="bitwy-title">{ui.battle.indexTitle}</h1>
       <p class="alias">{countLabel}</p>
       <p class="role">{ui.battle.indexLead}</p>
@@ -154,7 +166,7 @@ for (const battle of battles) {
     {
       groups.map((group) => (
         <section class="wargrp" id={`g-${group.id}`} aria-labelledby={`gh-${group.id}`}>
-          <div class="wrap ghead">
+          <div class="wrap ghead reveal">
             <p class="label">
               {ui.battle.groupsLabel} {group.id} · {group.copy.years}
             </p>
@@ -169,13 +181,18 @@ for (const battle of battles) {
 
           {group.blocks.map((block) =>
             block.kind === 'band' ? (
-              <section class="bband" id={block.item.id} data-battle={block.item.id} aria-labelledby={`bh-${block.item.id}`}>
-                <div class="px" aria-hidden="true" style={bg(block.item.art)} />
+              <section class="bband reveal" id={block.item.id} data-battle={block.item.id} aria-labelledby={`bh-${block.item.id}`}>
+                <a
+                  class="battle-hit"
+                  href={block.item.href}
+                  aria-label={`${ui.battle.openBattle}: ${block.item.name}`}
+                ></a>
+                <div class="px" data-px="0.12" aria-hidden="true" style={bg(block.item.art)} />
                 <div class="wrap bin">
                   <div class="bl">
                     <p class="bk-kick"><span class="dt">{block.item.date}</span></p>
                     <h3 id={`bh-${block.item.id}`}>
-                      <a href={block.item.href}>{block.item.name}</a>
+                      <span>{block.item.name}</span>
                     </h3>
                     <p class="bout">{block.item.result}</p>
                     <p class="bhist">
@@ -196,9 +213,9 @@ for (const battle of battles) {
                       <span class="fid">{block.item.label}</span>
                     </div>
                     <div class="bact">
-                      <a class="link" href={block.item.href}>
+                      <span class="link">
                         {ui.battle.openBattle} <span aria-hidden="true">→</span>
-                      </a>
+                      </span>
                     </div>
                   </div>
                   <div class="bs">
@@ -352,6 +369,34 @@ for (const battle of battles) {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
+
+  // Gentle parallax on the hero and band images, as in battles-panels.html.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layers = Array.from(document.querySelectorAll<HTMLElement>('[data-px]'));
+  if (!reduce && layers.length > 0) {
+    let pxTicking = false;
+    const move = () => {
+      pxTicking = false;
+      const vh = window.innerHeight;
+      layers.forEach((layer) => {
+        const parent = layer.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > vh + 200) return;
+        const centre = rect.top + rect.height / 2 - vh / 2;
+        const speed = Number.parseFloat(layer.dataset.px ?? '0') || 0;
+        layer.style.transform = `translate3d(0, ${(-centre * speed).toFixed(1)}px, 0)`;
+      });
+    };
+    const request = () => {
+      if (pxTicking) return;
+      pxTicking = true;
+      requestAnimationFrame(move);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    move();
+  }
 </script>
 
 <style>
@@ -366,12 +411,40 @@ for (const battle of battles) {
 
   .bhero .hero-bg {
     position: absolute;
-    inset: 0;
+    inset: -4% 0;
     z-index: -2;
-    background-position: 60% 45%;
-    background-size: cover;
-    background-repeat: no-repeat;
-    filter: brightness(1.05) contrast(1.05);
+    will-change: transform;
+  }
+
+  .bhero .hero-bg :global(.media-slot) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .bhero .hero-bg :global(.frame) {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .bhero .hero-bg :global(.frame img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 60% 45%;
+    filter: brightness(1.15) contrast(1.05);
+  }
+
+  .bhero .hero-bg :global(.media-fallback) {
+    display: none;
   }
 
   .hero.bhero::before {
@@ -384,25 +457,8 @@ for (const battle of battles) {
     padding: calc(var(--header-height) + 4rem) 0 clamp(6rem, 14vh, 9rem);
   }
 
-  .bhero .kicker.boxed {
-    display: inline-flex;
-    flex-wrap: wrap;
-    margin: 0 0 1.4rem;
-    padding: 0.42rem 0.95rem;
-    background: color-mix(in srgb, var(--surface-deep) 78%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent);
-    box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.55),
-      0 8px 24px rgba(0, 0, 0, 0.45);
-    color: var(--accent-gold-bright);
-  }
-
-  .bhero .kicker.boxed::before {
-    content: none;
-  }
-
   .hero.bhero .display {
-    font-size: clamp(3.8rem, 12vw, 11rem);
+    font-size: clamp(4.2rem, 12.4vw, 12rem);
     margin: 0 0 1.2rem;
   }
 
@@ -633,12 +689,54 @@ for (const battle of battles) {
 
   .bband .px {
     position: absolute;
-    inset: 0;
+    inset: -10% 0;
     z-index: -2;
     background-position: 50% 50%;
     background-size: cover;
     background-repeat: no-repeat;
-    filter: brightness(1.05);
+    filter: brightness(1.12);
+    will-change: transform;
+    transition: filter 0.5s;
+  }
+
+  /* Whole-band link, as on Nysa in battles-panels.html. */
+  .battle-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .battle-hit:focus-visible {
+    outline: 2px solid var(--accent-gold-bright);
+    outline-offset: -5px;
+  }
+
+  .bband:hover .px {
+    filter: brightness(1.22);
+  }
+
+  .bband:hover .bl h3 span,
+  .bband:has(.battle-hit:focus-visible) .bl h3 span {
+    color: var(--accent-gold-bright);
+  }
+
+  .bband:hover .link,
+  .bband:has(.battle-hit:focus-visible) .link {
+    border-color: var(--accent-gold-bright);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bhero .hero-bg,
+    .bband .px {
+      transform: none !important;
+      will-change: auto;
+    }
+
+    .bband .px {
+      inset: 0;
+    }
   }
 
   .bband::before {
@@ -694,12 +792,12 @@ for (const battle of battles) {
     text-shadow: 0 6px 40px rgba(0, 0, 0, 0.6);
   }
 
-  .bl h3 a {
+  .bl h3 span {
     color: var(--ink-cream);
     text-decoration: none;
   }
 
-  .bl h3 a:hover {
+  .bband:hover .bl h3 span {
     color: var(--accent-gold-bright);
   }
 

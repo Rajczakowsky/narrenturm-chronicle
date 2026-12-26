@@ -145,10 +145,8 @@ history:
       text: "Powołanie trybunału inkwizycyjnego dla diecezji wrocławskiej."
     - year: "1428"
       text: "Bitwa pod Nysą i najazd husycki na dobra biskupie."
-      spoilerScope: II
     - year: "1433"
       text: "Udział delegacji śląskiej na soborze w Bazylei."
-      spoilerScope: III
     - year: "1447"
       text: "Śmierć biskupa Konrada z Oleśnicy na zamku w Jelczu."
   sources:

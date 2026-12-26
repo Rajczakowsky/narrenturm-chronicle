@@ -35,7 +35,7 @@ whoTheyAre:
     Dla katolickich sąsiadów na Śląsku i w Rzeszy pozostają groźnymi heretykami, podczas gdy sami nazywają siebie „prawowiernymi”, „dobrymi Czechami” i „bożymi bojownikami”. W Narrenturmie stanowią groźną siłę zza granicy, natomiast w tomach II i III stają się głównym środowiskiem działań wojennych, politycznych oraz wywiadowczych, w które wplątują się bohaterowie trylogii.
 
 quote:
-  text: "Należy mówić: „prawowierni”, „dobrzy Czesi” lub „boży bojownicy”."
+  text: "Należy mówić: »prawowierni«, »dobrzy Czesi« lub »boży bojownicy«."
   speaker: "Oldrzych Halada"
   ref: "Narrenturm, rozdz. 29"
 
@@ -172,18 +172,14 @@ history:
       text: "Zwycięstwo Prokopa Holého nad krzyżowcami pod Ústí nad Labem."
     - year: "1427–1428"
       text: "Odparcie krucjaty pod Tachovem oraz zwycięskie rejzy na Śląsk pod Nysą i Starym Wielisławiem."
-      spoilerScope: II
     - year: "1429–1430"
       text: "Wielka Rejza w Rzeszy oraz zdobycie i spalenie Bolesławca 18 czerwca 1429."
-      spoilerScope: III
     - year: "1431–1433"
       text: "Klęska krucjaty pod Domažlicami, sobór w Bazylei i wyprawa Sierotek nad Bałtyk."
     - year: "30 maja 1434"
       text: "Klęska Taboru i Sierotek pod Lipanami z rąk kalikstynów i katolików; śmierć Prokopa Holého."
-      spoilerScope: III
     - year: "1436–1437"
       text: "Kompaktaty, wjazd cesarza Zygmunta do Pragi i stracenie Jana Roháča po upadku Sionu."
-      spoilerScope: III
   sources:
     - name: "Prokop Holý – Wikipedie"
       url: "https://cs.wikipedia.org/wiki/Prokop_Hol%C3%BD"
@@ -199,7 +195,7 @@ history:
       note: "źródło wtórne"
 
 booksVsHistory: |
-  Sapkowski wiernie oddaje strukturę wewnętrzną husytów, podział na Tabor, Sierotki i prażan, taktykę wagenburga, uzbrojenie oraz przebieg głównych bitew i rejz od Nysy po Lipany. Na użytek fabuły dopisuje rozbudowaną, tajną siatkę wywiadowczą na Śląsku (kryptonim Vogelsang z Flutkiem, Urbanem Hornem i Tybaldem Raabe), fikcyjnych dowódców niższego szczebla jak Brazda z Klinsztejna oraz udział Reynevana, Szarleja i Samsona w historycznych starciach, takich jak kamienieckie opactwo, Stary Wielisław czy Lipany.
+  Sapkowski wiernie oddaje strukturę wewnętrzną husytów, podział na Tabor, Sierotki i prażan, taktykę wagenburga, uzbrojenie oraz przebieg głównych bitew i rejz od Nysy po Lipany. Na użytek fabuły dopisuje rozbudowaną, tajną siatkę wywiadowczą na Śląsku (kryptonim Vogelsang z Flutkiem, Urbanem Hornem i Tybaldem Raabe), fikcyjnych dowódców niższego szczebla jak Brazda z Klinsztejna oraz udział Reynevana, Szarleja i Samsona w historycznych starciach, w najważniejszych kampaniach na Śląsku i w Czechach.
 
 mythVsBook: |
   W potocznym odbiorze wszystkich husytów utożsamia się z radykalnymi „taborytami” albo z nagością i rozpustą adamitów-pikartów. Powieść wyraźnie to prostuje: rozróżnia Tabor, Sierotki i prażan oraz przypomina, że Jan Żiżka wytępił pikartów w Klokotach w 1421 roku.

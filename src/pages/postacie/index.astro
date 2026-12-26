@@ -207,13 +207,12 @@ const whosWhoHref = '/kto-jest-kim';
 <BaseLayout title={ui.character.indexTitle} description={ui.character.indexLead}>
   <div class="chars">
     <section class="hero chero ixhero" aria-labelledby="h1">
-      <MediaFrame media={{ key: 'characters/hero', alt: 'Baner strony Postaci' }} wide />
+      <MediaFrame media={{ key: 'characters/hero', alt: ui.character.indexHeroAlt }} wide />
       <div class="wrap hero-in">
         <p class="kicker">{ui.whosWho.kicker}</p>
         <h1 id="h1" class="display">{ui.character.indexTitle}</h1>
         <p class="role">
-          Medycy i heretycy, biskupi i raubritterzy, czarownice i szpiedzy: ludzie Trylogii husyckiej, zebrani według
-          kręgów, w których się obracają.
+          {ui.character.indexRole}
         </p>
         <p class="alias">{ui.whosWho.countPeople}: {total} · {ui.whosWho.countCircles}: {circleCount}</p>
       </div>
@@ -242,16 +241,13 @@ const whosWhoHref = '/kto-jest-kim';
     <section class="whoband" id="whos-who" aria-label={ui.nav.whosWho}>
       <div class="wrap whoin">
         <div>
-          <p class="label">Reszta obsady</p>
+          <p class="label">{ui.character.restOfCast}</p>
           <hr class="rule" />
-          <h2>Nie każdy potrzebuje strony.</h2>
-          <p>
-            Postacie drugoplanowe mają krótkie hasło, z portretem i akapitem, na jednej wspólnej stronie, pogrupowane
-            według kręgów. Kliknij portret poniżej, by trafić do jego hasła.
-          </p>
+          <h2>{ui.character.restTitle}</h2>
+          <p>{ui.character.restBody}</p>
         </div>
         <a class="btn" href={whosWhoHref}>
-          Otwórz „Kto jest kim” <span aria-hidden="true">→</span>
+          {ui.character.openWhosWhoQuoted} <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
@@ -285,7 +281,7 @@ const whosWhoHref = '/kto-jest-kim';
                         <img
                           class="fimg"
                           src={group.figure}
-                          alt={`${featured.name}, cała postać`}
+                          alt={`${featured.name}, ${ui.character.fullFigureAlt}`}
                           loading="lazy"
                           decoding="async"
                           onerror="this.classList.add('missing')"
@@ -293,12 +289,12 @@ const whosWhoHref = '/kto-jest-kim';
                       ) : null}
                     </div>
                     <div class="fcap">
-                      <p class="label">Wyróżniona postać</p>
+                      <p class="label">{ui.character.featuredLabel}</p>
                       <h3>{featured.name}</h3>
                       {featured.otherNames.length > 0 && <p class="falias">{featured.otherNames.join(' · ')}</p>}
                       <p class="frole">{featured.role}</p>
                       <span class="link">
-                        {featured.kind === 'who' ? 'Przeczytaj hasło w „Kto jest kim”' : 'Otwórz stronę'}{' '}
+                        {featured.kind === 'who' ? ui.character.readEntry : ui.openPage}{' '}
                         <span aria-hidden="true">→</span>
                       </span>
                     </div>
@@ -310,16 +306,16 @@ const whosWhoHref = '/kto-jest-kim';
             <div class="wrap shead">
               <p class="label">{ui.whosWho.circleLabel}</p>
               <div class="arrows">
-                <button type="button" data-prev aria-label="Poprzednie portrety">
+                <button type="button" data-prev aria-label={ui.character.previousPortraits}>
                   ←
                 </button>
-                <button type="button" data-next aria-label="Następne portrety">
+                <button type="button" data-next aria-label={ui.character.nextPortraits}>
                   →
                 </button>
               </div>
             </div>
 
-            <ul class="cstrip" data-scroller role="region" aria-label={`${group.title}, przewijane w bok`} tabindex="0">
+            <ul class="cstrip" data-scroller role="region" aria-label={`${group.title}, ${ui.character.scrollSideways}`} tabindex="0">
               {group.cards.map((person) => {
                 const src = resolveMediaSrc(person.portrait);
                 return (
@@ -347,14 +343,14 @@ const whosWhoHref = '/kto-jest-kim';
                               <span aria-hidden="true">{chip.tome}</span>
                               <span class="sr-only">
                                 {ui.tome[chip.tome]}
-                                {chip.dim ? ' – tylko wzmianka' : ''}
+                                {chip.dim ? ` – ${ui.character.mentionOnly}` : ''}
                               </span>
                             </span>
                           ))}
                         </div>
                         {person.kind === 'who' && (
                           <span class="whotag">
-                            W „Kto jest kim” <span aria-hidden="true">→</span>
+                            {ui.character.inWhosWho} <span aria-hidden="true">→</span>
                           </span>
                         )}
                       </div>
@@ -372,9 +368,9 @@ const whosWhoHref = '/kto-jest-kim';
       unplaced.length > 0 && (
         <section class="circle" id="c-other" data-circle-strip aria-labelledby="t-other">
           <div class="wrap shead">
-            <h2 class="label" id="t-other">Pozostałe postaci</h2>
+            <h2 class="label" id="t-other">{ui.character.otherPeople}</h2>
           </div>
-          <ul class="cstrip" data-scroller role="region" aria-label="Pozostałe postaci, przewijane w bok" tabindex="0">
+          <ul class="cstrip" data-scroller role="region" aria-label={`${ui.character.otherPeople}, ${ui.character.scrollSideways}`} tabindex="0">
             {unplaced.map((person) => {
               const src = resolveMediaSrc(person.portrait);
               return (

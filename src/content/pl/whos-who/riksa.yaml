@@ -1,0 +1,24 @@
+name: "Riksa Cartafil de Fonseca"
+circle: hussites
+otherNames:
+  - "Rixa"
+  - "Rixa Fonseco"
+idline: "Tajna agentka z własnymi celami."
+historical: false
+summary: "Riksa Cartafil de Fonseca to tajna agentka, która pojawia się w tomie trzecim. Bystra, cięta w języku i nieustraszona, pomaga Reynevanowi w poszukiwaniach Jutty, a on nigdy do końca nie wie, po czyjej jest stronie."
+tomes: [III]
+books:
+  - tome: III
+    text: |
+      Riksa uosabia zakulisową politykę wokół wojen husyckich, w której pomoc zawsze ma swoją cenę. Najpierw wyciąga Reynevana z tłumu zebranego przy inkwizycji, obiecując wieści o Jutcie, i odtąd jest jego przewodniczką i wspólniczką z konieczności. Jest Żydówką i swobodnie porusza się w żydowskich gminach: w Jaworze oznajmia nieufnemu rabinowi: „Noszę pierścień cadyka Chalafty”, i jest tam, gdy napad na żydowską dzielnicę kończy się golemem. W sporze czy w walce dorównuje każdemu i nie pozwala, by uczucia stawały jej na drodze. Gdy Reynevan ma informację, której potrzebuje, na przykład gdzie Prokop przeprawi się przez Muldę, żąda jej, a on pyta ją wprost, komu naprawdę służy. Na wpół żartem mówi, że w gruncie rzeczy chce tylko spokojnej kuchni i przyzwoitego męża, Żyda.
+
+      Odpowiedź przychodzi późno: pracuje dla polskiej korony. Po napadzie na Jasną Górę prosi prymasa Polski o jedną cichą amnestię, dla więźnia Lelowa, a Szarlej mówi Reynevanowi, że swoją wolność zawdzięcza jej informacjom i znajomościom.
+refs:
+  - "LP 12–15, 17–19, 22"
+related:
+  - korybut
+  - jutta-de-apolda
+  - reynevan
+  - golem
+  - prokop-goly
+  - szarlej

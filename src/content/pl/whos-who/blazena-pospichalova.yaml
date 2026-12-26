@@ -1,0 +1,23 @@
+name: "Blažena Pospíchalová"
+circle: companions
+otherNames:
+  - "Blażena Pospichalova"
+idline: "Praska wdowa i gospodyni."
+historical: false
+summary: "Blažena Pospíchalová to poczciwa wdowa z Pragi, gospodyni Reynevana i Samsona, a przez jakiś czas kochanka Reynevana. Ciepła, szczera i praktyczna, daje grupie dom i bez ceregieli przyjmuje milczącą Marketę Samsona."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Blažena to zwykła dobroć pośrodku wojny. Jest wdową około trzydziestki, ma dom na rogu ulicy Świętego Szczepana i Na Rybniczku w Pradze, gdzie Reynevan i Samson wynajmują izby. Jest otwarcie, komicznie bezpośrednia. Patrzy na Reynevana tak długo, że ten udaje, iż nie rozumie; gdy pewnej nocy wkrada się do domu i protestuje, że kocha inną, każe mu kochać, kogo chce, i wciąga go do swojej izby. Powtarza się to, a śniadania lokatorów robią się zadziwiająco obfitsze. Gdy Samson przyprowadza jej Marketę, dziewczynę, która nie chce powiedzieć ani słowa, ani podać nazwiska, Blažena przyjmuje ją, bo — jak mówi narrator — ma dobre serce; Szarlej dla pewności dokłada 120 groszy i obiecuje więcej. Dla grupy jej dom jest jedynym stałym punktem, domem, i miejscem, gdzie Samson może bezpiecznie zostawić dziewczynę, którą kocha.
+  - tome: III
+    text: |
+      W tomie trzecim domownicy przenieśli się do odziedziczonego przez Blaženę domu w Rapotinie koło Szumperku, a jej uwaga zwraca się całkowicie ku Szarlejowi; lecą iskry, a Reynevan, choć kocha Juttę, czuje ukłucie w swojej dumie. Gdy Marketa krzyczy w kościele w Szumperku, to Blažena ją przytrzymuje.
+refs:
+  - "BB 1–2, 4, 7"
+  - "LP 5, 19"
+related:
+  - marketa
+  - samson
+  - szarlej
+  - reynevan

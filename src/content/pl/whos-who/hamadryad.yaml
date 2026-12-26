@@ -1,0 +1,16 @@
+name: "Hamadriada"
+circle: magic
+idline: "Duch drzewa na sabacie."
+historical: false
+summary: "Hamadriada to duch drzewa na sabacie czarownic w tomie pierwszym. Nieśmiała i łagodna, przez część nocy trzyma się Reynevana: jeden z małych, dziwnych cudów jego pierwszego prawdziwego zetknięcia ze światem magii."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Hamadriada uosabia łagodniejszą stronę dawnej magii: duchy natury, które nie są ani dobre, ani złe, tylko inne. Na sabacie mija Reynevana, a później, razem z nucącym alpem, wspina się na palce, by szepnąć mu coś do ucha, po czym kryje się za jego plecami. On uważa ją za nieśmiałą, ale może pomocną, i pozwala jej zostać blisko. W ostatniej scenie nocy hamadriadę, która zamieniła się w drzewko, ścina czarny rycerz, a drzewo krzyczy i tryska sokiem. Tekst nie mówi, czy to ta sama, ale ta chwila pokazuje, jak kruchy jest ten ukryty świat, gdy nadchodzi przemoc. Dla Reynevana to część ceny sabatu: zachwyt, a potem groza, tej samej nocy.
+refs:
+  - "N 25"
+related:
+  - domina
+  - red-witch
+  - reynevan

@@ -1,0 +1,19 @@
+name: "Stork z Gorgowic"
+circle: thugs-robbers
+otherNames:
+  - "Stork z Gorgowice"
+idline: "Rycerz, który został najemnym zbirem."
+historical: false
+summary: "Stork z Gorgowic to rycerz z dobrego rodu, który stoczył się do roli najemnego zbira w bandzie Kunza Aulocka. Okrutny i nieskruszony, pomaga ścigać Reynevana przez tom pierwszy."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Stork uosabia upadłego rycerza: człowieka urodzonego do kodeksu rycerskiego, który używa swojej pozycji tylko jako osłony dla zbrodni. Aulock przedstawia go pojmanemu Reynevanowi, mówiąc, że pan Stork „całkiem niedawno popełnił pospołu z druhami na jednej opolskiej mieszczce uczynek, za który, gdy schwyca, kleszczami szarpią i kołem łamią”, i każe podziwiać, jak godnie swój los znosi; ten żart mówi czytelnikowi wszystko, co trzeba. Stork jedzie z Aulockiem i Walterem de Barby w pościgu Sterczów i lubi nową broń. W ostatniej zasadzce strzela z handkanony, trafia konia zamiast jeźdźca, do którego celował, i narzeka na nowoczesne wynalazki. Gdy ludzie Bolka Wołoszka wycinają bandę, Stork jako jedyny jeszcze oddycha. Bolko, dziedzic Opola, doskonale wie, kim on jest, i każe go utopić w przydrożnej kałuży. To surowa sprawiedliwość tamtych czasów i nikt w tej scenie go nie żałuje.
+refs:
+  - "N 2, 5, 8, 10–11, 13, 18–21"
+related:
+  - kunz-aulock
+  - walter-de-barby
+  - bolko-woloszek
+  - reynevan

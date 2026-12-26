@@ -1,0 +1,23 @@
+name: "Buko von Krossig"
+circle: thugs-robbers
+otherNames:
+  - "Buko z Krossig"
+idline: "Śląski raubritter."
+historical: false
+summary: "Buko von Krossig to osławiony śląski raubritter: krzykliwy, brutalny i chciwy. Reynevan i Szarlej trafiają do jego bandy, a porwanie córki wielkiego pana wciąga ich w jeden z najdzikszych fragmentów tomu pierwszego."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Buko uosabia raubritterów, rycerzy, którzy w bezprawnym Śląsku lat dwudziestych XV wieku żyli z rabunku. Jest sławny z ograbienia kustosza głogowskiej kolegiaty i przygląda się Szarlejowi, jakby mogli się już kiedyś spotkać. Przyjmuje obu do swojej bandy i przywozi ich na Bodak, który nazywa swoim patrimonium; w rzeczywistości zamek przypadł jego matce, Formozie von Pannewitz, jako posag i to ona jest jego panią dożywotnio. Banda uprowadza dla okupu Katarzynę, córkę potężnego Jana Bibersteina. Formoza mówi synowi, że Biberstein nigdy nie zapłaci i straszliwie się zemści, a czarownik bandy podsuwa, żeby Buko po prostu ożenił się z dziewczyną. Dla Reynevana, który wiele zawdzięcza brance, Buko jest przeszkodą, którą trzeba przechytrzyć, a pobyt na Bodaku kończy się bójką i ucieczką.
+  - tome: II
+    text: "W tomie drugim jego nazwisko pada jeszcze tylko raz, wśród wrogów, którzy mogą chcieć śmierci Reynevana."
+refs:
+  - "N 15, 17–18, 22–24, 26, 28–29"
+  - "BB 12"
+related:
+  - paszko-rymbaba
+  - kunz-aulock
+  - szarlej
+  - reynevan
+  - katarzyna-biberstein

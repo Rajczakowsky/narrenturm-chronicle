@@ -1,0 +1,27 @@
+name: "Dzierżka de Wirsing"
+circle: hussites
+otherNames:
+  - "Dzierżka Zbylutowa"
+idline: "Hodowczyni koni, która daje schronienie ściganym."
+historical: false
+summary: "Dzierżka de Wirsing to wdowa, która prowadzi najlepszą stadninę na Śląsku: bystra kobieta interesu i cicha przyjaciółka husytów. Krewniaczka Reynevana i stara przyjaciółka Szarleja, daje rozsądne rady i schronienie ludziom w ucieczce."
+tomes: [I, II, III]
+books:
+  - tome: I
+    text: |
+      Dzierżka uosabia praktycznych Ślązaków, którzy popierali husytów z własnych powodów i naprawdę przy tym ryzykowali. Jest wdową po Zbylucie z Szarady, wróciła do własnego nazwiska i sama prowadzi swój handel, z własnymi zbrojnymi. Reynevan spotyka ją, gdy jej jeźdźcy rozpędzają motłoch, a Szarlej wita ją jak starą przyjaciółkę. Nazywa Reynevana krewniakiem, ale mu nie schlebia. Ostrzega go przed rozpoczynaniem wróżdy i wątpi, by jego brata zabili Sterczowie, wskazując raczej na dziwną zarazę, która zabiera kupców. Jest hojna i trzeźwa, nigdy sentymentalna, i zna wszystkich.
+  - tome: II
+    text: |
+      W tomie drugim robi po cichu to, co umie najlepiej: jej posiadłość daje schronienie ściganym, a ona przyjmuje Elenczę, dziewczynę uratowaną przez Reynevana, i próbuje przywrócić ją do życia.
+  - tome: III
+    text: |
+      W tomie trzecim strach ją dopada. Gdy Czarni Jeźdźcy mordują kupców, którzy handlowali z Czechami, porzuca ten handel i kupuje sobie bezpieczeństwo datkami na katedrę i na krucjatę. Mimo to jeźdźcy napadają nocą na jej dom, a ona przeżywa, ranna. Zatrzymuje przy sobie Elenczę, która nosi teraz nazwisko Elencza de Wirsing.
+refs:
+  - "N 11, 13–14, 18, 21, 25"
+  - "BB 5, 7, 21–22"
+  - "LP 1–2, 10, 13, 22–24"
+related:
+  - elencza
+  - the-black-riders
+  - szarlej
+  - reynevan

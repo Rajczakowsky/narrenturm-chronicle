@@ -1,0 +1,21 @@
+name: "Wolfher Stercza"
+circle: thugs-robbers
+idline: "Brat Sterczów, który prowadzi pościg."
+historical: false
+summary: "Wolfher Stercza to brat rycerza, którego żonę uwiódł Reynevan. Chłodniejszy i sprytniejszy od swoich porywczych braci, przez większą część tomu pierwszego prowadzi rodowy pościg za Reynevanem przez cały Śląsk."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Wolfher uosabia wróżdę: kodeks rodowego honoru, który zamienia jeden romans w polowanie na człowieka. Gdy bracia Sterczowie przyłapują Reynevana z Adelą w Oleśnicy, Wolfher jako jedyny nie traci głowy. Powstrzymuje braci na dziedzińcu augustianów i obiecuje wolniejszą zemstę. Gdy w pościgu ginie najmłodszy brat, Niklas, rodzina obwinia Reynevana, a Wolfher przejmuje dowodzenie pościgiem. Wypytuje karczmarzy i rycerzy i płaci za wieści, podczas gdy rodzina najmuje zawodowców, takich jak Kunz Aulock, żeby go schwytali. Jest nieustępliwy, a dla niego chodzi o dobre imię rodu równie mocno jak o brata. Pod koniec tomu pierwszego pościg się odwraca: Wolfher leży ranny pod husyckim wozem i prosi Reynevana, by go dobił, a Reynevan odmawia.
+  - tome: II
+    text: |
+      W tomie drugim mąż Adeli, Gelfrad, mówi Reynevanowi, że wie, iż nie jest on winien śmierci Niklasa, i że oszczędzając Wolfhera, uchronił rodzinę przed utratą dwóch braci zamiast jednego.
+refs:
+  - "N 1–3, 8, 10–11, 16–18, 20, 26, 29"
+  - "BB 12"
+  - "LP 13"
+related:
+  - kunz-aulock
+  - adela
+  - reynevan

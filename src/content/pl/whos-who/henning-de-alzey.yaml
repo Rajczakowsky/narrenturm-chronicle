@@ -1,0 +1,18 @@
+name: "Henning de Alzey"
+circle: church
+idline: "Rycerz joannitów z Marchii Brandenburskiej."
+historical: false
+summary: "Ponury joannita przybyły w 1429 roku do Wrocławia w poczcie czterystu ciężkozbrojnych rycerzy z Marchii Brandenburskiej. Nosi w sobie osobistą gorycz po stracie dwóch braci poległych pod Nysą i pod Drahimiem."
+tomes: [III]
+books:
+  - tome: III
+    text: |
+      W Lux perpetua Henning de Alzey pojawia się wyłącznie w jednej scenie, podczas uczty wydanej we Wrocławiu przez biskupa Konrada dla mistrza brandenburskich joannitów Baltazara von Schliebena oraz komandora Swobnicy Mikołaja von Thierbacha. Wysuwając żuchwę, wtóruje ślubom zakonnym i warczy toast na pohybel husytom — jako brat poległego pod Nysą komtura Dytmara de Alzey oraz drugiego brata, Dytryka, który zginął pod Drahimiem w walce z Polakami.
+history: |
+  Brak w źródłach historycznych notatnika potwierdzenia dla postaci Henninga de Alzey i jego brata Dytmara; w powieści służy jako literacki łącznik między posiłkami z Marchii a stratami zakonu pod Nysą.
+note: "Postać z pojedynczej sceny w Lux perpetua, domykająca wątek poległego pod Nysą komtura Dytmara de Alzey."
+refs:
+  - "LP 10"
+related:
+  - biskup-konrad
+  - puta-castolovice

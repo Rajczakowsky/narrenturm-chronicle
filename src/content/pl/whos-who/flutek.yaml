@@ -1,0 +1,26 @@
+name: "Flutek"
+circle: hussites
+otherNames:
+  - "Bohuchval Neplach"
+  - "Bohuchwał"
+idline: "Szef tajnej służby Taboru."
+historical: false
+summary: "Flutek, którego prawdziwe nazwisko brzmi Bohuchval Neplach, kieruje husyckim wywiadem dla Żiżki, a potem dla Prokopa. Bystry, zimny i nigdy do końca szczery, jest szefem Reynevana od wywiadu: człowiekiem, który wysyła go z niebezpiecznymi zadaniami i trzyma go w garści."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Flutek uosabia ukrytą stronę rewolucji: wojnę donosicieli, podwójnych agentów i kłamstw, która toczy się za bitwami. Jego rozkazy wykonuje się natychmiast, na pytanie o moralność odpowiada, odmawiając nicejskie wyznanie wiary, i nikt nie wie, skąd się wziął. Plotka czyni go Żydem oszczędzonym w Chomutovie, kupcem z Pilzna, dominikaninem uratowanym przez Żiżkę albo czasławskim proboszczem; Reynevan wybiera proboszcza, z powodu jego kłamliwości, dwulicowości oraz potwornego egoizmu i chciwości. Ich relacja jest służbowa, z niewielkim zaufaniem po obu stronach. Flutek oskarża Reynevana o kłamstwo, ceni go jako medyka i jako agenta znającego Śląsk i odsyła go tam z misjami dla sprawy. Jest mu też coś winien: Reynevan kiedyś uwolnił go od straszliwego bólu. Flutek spłaca dług we własnej walucie, informacji, i mówi Reynevanowi, że Katarzyna Biberstein urodziła mu syna.
+  - tome: III
+    text: |
+      W tomie trzecim Flutek podejrzewa Reynevana o zdradę i każe Urbanowi Hornowi sprowadzić go do Pragi; chciałby zrobić z niego podwójnego agenta, a Jutta byłaby środkiem nacisku. Potem znika. Szarlej donosi, że umarł śmiercią naturalną, z uśmiechem, i że jego miejsce zajął Haszek Sykora, choć później mówi się wprost, że zabiła go trucizna.
+refs:
+  - "BB 1–2, 4–7, 12, 15–16, 19, 23"
+  - "LP 4–6, 8"
+related:
+  - prokop-goly
+  - zizka
+  - katarzyna-biberstein
+  - reynevan
+  - urban-horn
+  - szarlej

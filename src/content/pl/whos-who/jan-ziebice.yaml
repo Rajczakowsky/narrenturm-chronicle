@@ -1,0 +1,30 @@
+name: "Jan Ziębicki"
+circle: dukes
+idline: "Książę Piastów ziębickich."
+historical: true
+summary: "Książę Jan ziębicki był prawdziwym śląskim Piastem, panem małego, ubogiego księstwa, który chce, by jego dwór wyglądał nowocześnie i po europejsku. W trylogii jest kochankiem i protektorem Adeli, a przez to osobistym wrogiem Reynevana: próżny, słaby i chwiejny między stronami."
+tomes: [I, II]
+books:
+  - tome: I
+    text: |
+      Jan to modny Piast trylogii: książę zbyt ubogi na Europę, za którą goni, który za dewizę obiera sobie „nowoczesność. I europejskość” i urządza turnieje, na które ledwie go stać. Próżny i słaby, chce uchodzić za europejskiego księcia, podczas gdy jego małe księstwo tkwi między Cesarstwem a husytami, i waha się, nieużyteczny dla żadnej ze stron. Dla fabuły liczy się jako kochanek i protektor Adeli, a więc jako osobisty wróg Reynevana: człowiek, który stoi między Reynevanem a kobietą, której romans puścił całą historię w ruch.
+  - tome: II
+    text: |
+      Gdy planowane małżeństwo z Anką, córką Puty z Czastolovic, czyni Adelę problemem, oskarża się ją o czary i znajduje powieszoną w celi; Jan chciał ją tylko nastraszyć i nikt nie zostaje ukarany. Reynevan przysięga, że książę będzie wiedział, za co umiera. Pod Starym Wielisławiem szarża księcia na wozowy tabor Sierotek załamuje się; on ucieka, a Reynevan zabija go, gdy ten błaga o okup, 27 grudnia 1428 roku.
+history: |
+  Jan I ziębicki (niem. Münsterberg), urodzony między około 1370 a 1390 rokiem, był ostatnim męskim Piastem swojej linii. Od 1410 rządził małym, ubogim śląskim księstwem, najpierw wspólnie z bratem, potem sam, jako lennik Luksemburgów, i nie zostawił dzieci.
+
+  27 grudnia 1428 pod Starym Wielisławiem koło Kłodzka poprowadził czołową szarżę na wozowy tabor Sierotek. Atak załamał się, a on zginął. Wraz z nim wygasła linia Piastów ziębickich, a księstwo przeszło na koronę czeską, która zastawiła je najpierw Pucie z Czastolovic.
+note: |
+  Turniej, Adela i planowane małżeństwo są pomysłem Sapkowskiego.
+
+  Data, miejsce i nieudana szarża są historyczne; Reynevan jako zabójca to pomysł Sapkowskiego, a w książce książę ucieka, zanim pada.
+refs:
+  - "N 19–20"
+  - "BB 12, 18, 25"
+  - "LP 1"
+related:
+  - adela
+  - bolko-woloszek
+  - reynevan
+  - puta-castolovice

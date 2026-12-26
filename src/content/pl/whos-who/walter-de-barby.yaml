@@ -1,0 +1,21 @@
+name: "Walter de Barby"
+circle: thugs-robbers
+otherNames:
+  - "Walter von Barby"
+idline: "Rozbójnik z bandy Aulocka."
+historical: false
+summary: "Walter de Barby to jeden z najemnych morderców w bandzie Kunza Aulocka, która ściga Reynevana dla rodu Sterczów. Drobny rozbójnik obłożony klątwą biskupa, uosabia ludzi, którzy dopuszczają się przemocy za zapłatę."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      De Barby liczy się mniej jako osoba, a bardziej jako typ: rycerski banita, dla którego rabunek i morderstwo to po prostu praca. Jedzie z Aulockiem i Storkiem z Gorgowic w pościgu Sterczów. Szarlej o nim słyszał i mówi Reynevanowi, że jest obłożony klątwą biskupią za napad na folwark w Ocicach, własność raciborskich panien dominikanek. Szarlej wyciąga też użyteczny wniosek: Aulock, Stork i de Barby to zawodowcy, którzy robią tylko to, za co im zapłacono, a zapłacono im za schwytanie Reynevana żywcem, nie za zabicie jego brata. Morderców Peterlina trzeba więc szukać gdzie indziej. De Barby ginie razem z resztą bandy, gdy spadają na nią ludzie Bolka Wołoszka, a wyrok Bolka nad jego ciałem jest krótki: „jakie życie, taka śmierć”. Zostawia starą matkę we wsi pod Lubinem, bez nikogo, kto by się nią zaopiekował.
+refs:
+  - "N 2, 7–8, 10–11, 13, 16, 19–20"
+related:
+  - kunz-aulock
+  - stork-of-gorgowice
+  - reynevan
+  - szarlej
+  - peterlin
+  - bolko-woloszek

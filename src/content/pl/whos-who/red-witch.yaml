@@ -1,0 +1,19 @@
+name: "Ruda czarownica"
+circle: magic
+otherNames:
+  - "Jagna"
+idline: "Czarownica przy kotle."
+historical: false
+summary: "Czarownica przy kotle to jedna z trzech kobiet, na które Reynevan i Szarlej natrafiają w lesie w tomie pierwszym. Pewna siebie i bezpośrednia, później prowadzi Reynevana na sabacie czarownic. Książka nigdy nie podaje jej imienia."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Uosabia dawną, ukrytą magię wsi, którą Kościół nazywa diabelską, a która okazuje się jak najbardziej żywa. Reynevan i Szarlej znajdują trzy kobiety przy dymiącym kotle obok stosu czaszek. Ona jest środkową z trzech: miesza zioła i mówi w imieniu grupy, choć sama przepowiednia pada z ust najmłodszej. Z dwoma mężczyznami obchodzi się po swojemu, jak ktoś, kto zna swoje rzemiosło i nic im nie jest winien. Spotykają się ponownie na sabacie, gdy Reynevan trafia między czarownice i dziwne istoty, które się tam zebrały. Ona go prowadzi i mówi mu, jak się zachowywać, w tym jak zwracać się do głównej czarownicy: po prostu per „domina”. Nie jest ani złoczyńcą, ani przyjaciółką, lecz przypomnieniem, że magia, którą para się Reynevan, należy do świata z własnymi zasadami i własnymi ludźmi.
+refs:
+  - "N 10, 25"
+related:
+  - domina
+  - hamadryad
+  - reynevan
+  - szarlej

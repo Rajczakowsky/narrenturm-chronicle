@@ -1,0 +1,19 @@
+name: "Golem"
+circle: magic
+idline: "Człowiek z gliny."
+historical: false
+summary: "Golem to człowiek z gliny ożywiony żydowską magią. W tomie drugim jest tylko legendą, która opętała praskiego czarownika."
+tomes: [III]
+books:
+  - tome: II
+    text: |
+      Golem uosabia nadzieję na ochronę w świecie, w którym słabi jej nie mają: sztucznego człowieka stworzonego, by bronić ludzi, którzy nie mogą obronić się sami. W tomie drugim to wciąż opowieść. Reynevan, przeciskając się przez praskie tłumy w stronę kamiennego mostu, wpada na czarownika Radima Tvrdika, który niesie cuchnące wiadro gliny i mułu znad brzegu rzeki. Tvrdika opętała myśl o stworzeniu sztucznego człowieka. Wszyscy wtajemniczeni wiedzą, że jedynego jak dotąd golema zrobił dawno temu praski rabin, z gliny i błota wydobytych z dna Wełtawy. Tylko Tvrdik wierzy, że tajemnica nie tkwiła w ceremoniach i zaklęciach, które są dobrze znane, lecz w pewnej koniunkcji planet działającej na tę glinę. Nie wiedząc, w której, działa metodą prób i błędów, przynosząc glinę tak często, jak się da, i z różnych miejsc, w nadziei, że kiedyś trafi na właściwą partię.
+  - tome: III
+    text: |
+      W tomie trzecim legenda staje się prawdą. W Jaworze, gdy napad na żydowską dzielnicę przełamuje bramę, modlitwa rabina i słowo emet, wypowiedziane przez Tybalda Raabego, wyprowadzają ze ściany postać. Miażdży ona oddział inkwizycji przy bramie i o wschodzie słońca wraca w ścianę.
+refs:
+  - "BB 1, 3"
+  - "LP 12"
+related:
+  - tybald-raabe
+  - wodnik

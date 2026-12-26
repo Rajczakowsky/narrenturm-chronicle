@@ -1,0 +1,31 @@
+name: "Grzegorz Hejncze"
+circle: church
+otherNames:
+  - "Grześ Hejncze"
+idline: "Dominikański inkwizytor wrocławski."
+historical: false
+summary: "Grzegorz Hejncze jest papieskim inkwizytorem wrocławskim i starym kolegą Reynevana jeszcze z praskich studiów. Inteligentny, cierpliwy i bezwzględny, kiedy trzeba, wolałby zwerbować Reynevana na informatora, niż go spalić."
+tomes: [I, II, III]
+books:
+  - tome: I
+    text: |
+      Hejncze uosabia najbystrzejszego wroga husytów po stronie Kościoła: nie fanatyka, lecz metodycznego śledczego, który uważa, że cel uświęci środki. W Pradze był jednym z wesołych kompanów Reynevana z karczm; teraz jest dominikańskim inkwizytorem diecezji wrocławskiej. Gdy Reynevana trzymają w Narrenturmie, wieży waryjatów, Hejncze każe przerwać tortury — i tak, mówi, wróci utykając, skrzywdzony przez Inkwizycję, i nie wzbudzi podejrzeń. Częstuje go śledziem, bo jest post, i stawia wybór: lojalna współpraca i służba, wyjście na wolność i wyjazd do Czech jako informator, albo brat Arnulf, kat. Mówi wprost, gdzie kończy się jego tolerancja. Wiklefa i Husa czytać można, ale radykałów pokroju Żiżki trzeba zmiażdżyć. Ksiąg, nawet heretyckich, nie chciałby palić; broni nie dogmatów, lecz ładu społecznego. Jest też znakomicie poinformowany: każe przekazać ukłony Urbanowi Hornowi pod jego prawdziwym imieniem i zapewnia, że słowa dotrzymuje zawsze. Dla Reynevana to najgroźniejszy rodzaj przeciwnika, bo jest rozumny.
+  - tome: II
+    text: "W tomie drugim dalej tropi husyckich agentów na Śląsku, bywa incognito na stosach i pozostaje rywalem biskupa Konrada."
+  - tome: III
+    text: |
+      W tomie trzecim Inkwizycja, rękami jego diakona Łukasza Bożyczki, trzyma Juttę, by wymusić współpracę Reynevana. Szarlej, pocieszając Reynevana, mówi: „Ten Hejncze to chyba uczciwy facet. I twój znajomy ze studiów...”
+note: |
+  Prawdziwy dominikanin o imieniu Grzegorz Hejncze był inkwizytorem we Wrocławiu od 1461 aż do śmierci w 1483. Sapkowski przesunął go o kilkadziesiąt lat wstecz i uczynił kolegą Reynevana z praskich studiów.
+refs:
+  - "N 14, 28–29"
+  - "BB 5, 12, 15–16, 24–25"
+  - "LP 1–2, 5, 7, 9–10, 12–13, 15"
+related:
+  - lukasz-bozyczko
+  - otto-beess
+  - bishop-konrad
+  - birkart
+  - reynevan
+  - urban-horn
+  - szarlej

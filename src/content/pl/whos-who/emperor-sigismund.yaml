@@ -1,0 +1,37 @@
+name: "Zygmunt Luksemburski"
+circle: dukes
+otherNames:
+  - "Cesarz Zygmunt"
+idline: "Król Węgier i Czech, cesarz."
+historical: true
+summary: "Zygmunt Luksemburski był prawdziwym królem Węgier i Czech, i cesarzem rzymskim. Nigdy nie pojawia się w trylogii, ale to król, którego husyci zdetronizowali, i wróg, z którym wszyscy walczą albo się układają: wojna wokół Reynevana toczy się o jego koronę."
+tomes: []
+books:
+  - tome: I
+    text: |
+      Zygmunt to „Luksemburczyk”, nieobecna siła stojąca za wojną. Husyci ogłosili go zdetronizowanym i zamierzają odebrać to, co sprzedał; śląscy książęta, od których żąda się pieniędzy na walkę, szemrzą, że król powinien bronić swoich poddanych, zamiast siedzieć daleko. W tomie pierwszym Zawisza, który go znał, opowiada Reynevanowi, jak pod Kutną Horą armia króla uciekła w popłochu, gdy Żiżka zastąpił jej drogę.
+  - tome: II
+    text: |
+      Reynevan dowiaduje się później, ile kosztuje służba u niego: pod Golubacem nad Dunajem, mówi Horn, Luksemburczyk „swoim obyczajem” sromotnie uciekł przed Turkami, a Zawisza osłaniał jego odwrót i padł.
+  - tome: III
+    text: |
+      Spryt Zygmunta w Łucku, gdzie oferuje Witoldowi koronę, popycha Jagiełłę ku husytom. W 1433 zostaje koronowany na cesarza w Rzymie, a umiarkowani Czesi wołają teraz o pokój i o niego. Książka kończy się jego wjazdem do Pragi w 1436, wśród wiwatów i przekleństw.
+history: |
+  Zygmunt Luksemburski (1368–1437) liczy się jako król, przeciw któremu toczyła się rewolucja husycka. Król Węgier od 1387 i dziedzic Czech od 1419, gdy zmarł jego brat Wacław IV, został odrzucony przez Czechów, bo pozwolił spalić Jana Husa w Konstancji mimo listu żelaznego. Koronował się w Pradze w lipcu 1420, ale jego krzyżowcy zostali pobici na wzgórzu Witkow, a husyci zdetronizowali go w 1421. Przegrał ponownie pod Kutną Horą (grudzień 1421) i pod Niemieckim Brodem (styczeń 1422).
+
+  Popierana przez niego krucjata z 1431 załamała się pod Domażlicami. Został koronowany na cesarza w Rzymie 31 maja 1433, uznany za króla po kompaktatach bazylejskich z 1436 i wjechał do Pragi 23 sierpnia. Zmarł w Znojmie 9 grudnia 1437, zostawiając tylko córkę, Elżbietę.
+note: |
+  Zygmunt nigdy się nie pojawia; jego klęski, korony i ucieczki są historyczne, charakterystyka jest pomysłem Sapkowskiego, a relacja Zawiszy, naocznego świadka spod Kutnej Hory, jest wymyślona.
+
+  W książce wjeżdża do Pragi w dzień św. Bartłomieja (24 sierpnia); źródła podają 23 sierpnia 1436.
+refs:
+  - "N 3–4, 22"
+  - "BB 3–4, 16, 18, 24"
+  - "LP 7, 21–22"
+related:
+  - konrad-kantner
+  - korybut
+  - reynevan
+  - zawisza
+  - urban-horn
+  - jagiello

@@ -1,0 +1,32 @@
+name: "Zawisza Czarny z Garbowa"
+circle: dukes
+otherNames:
+  - "Zawisza Czarny"
+idline: "Polski rycerz, wzór rycerskości."
+historical: true
+summary: "Zawisza Czarny z Garbowa był prawdziwym polskim rycerzem i dyplomatą, sławnym w całej Europie jako wzór rycerskości. W trylogii jedzie z Reynevanem przez kilka dni w tomie pierwszym: szorstki, znużony światem weteran, który widzi, że pewna epoka się kończy."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Zawisza uosabia dawne rycerstwo, już niemodne. Reynevan spotyka go na śląskiej drodze: rycerza, którego imię jest legendą, szorstkiego, rubasznego człowieka bez złudzeń co do swojej epoki. Mówi Reynevanowi, że wojna bez rycerstwa i rycerskości musi wreszcie przerodzić się w zwykły mord, a w konsekwencji w ludobójstwo, i że nie chciałby tego dożyć. Gdy Reynevan jako medyk łagodzi mu dolegliwości żołądka, Zawisza odpłaca mu radami i lekcjami niedawnej historii i przepowiada: „Oj, nie umrzesz ty, chłopaczku, śmiercią naturalną!”
+  - tome: II
+    text: |
+      Zawisza nie przeżywa książek. W tomie pierwszym nocny stwór ostrzega go przed miejscem zwanym „Gołębi Gród”; w tomie drugim Urban Horn przynosi wieść o jego śmierci pod Golubacem nad Dunajem, gdzie osłaniał odwrót Zygmunta przed Turkami. Plotka głosi, że ścięto mu głowę.
+history: |
+  Zawisza Czarny z Garbowa (ur. między około 1370 a 1379) był najsłynniejszym rycerzem swojej epoki. Polski szlachcic, walczył pod Grunwaldem w 1410, a potem służył Zygmuntowi jako dowódca i dyplomata. Na soborze w Konstancji popierał Jana Husa. W wojnach husyckich został wzięty do niewoli pod Kutną Horą w 1421 i wykupiony. Nie wiadomo, czy przydomek „Czarny” wziął się od jego włosów, czy od zbroi.
+
+  W 1428 zginął podczas oblężenia Golubaca, walcząc dla Zygmunta przeciw Turkom. Źródła różnią się co do tego, czy poległ w bitwie, czy został stracony w niewoli.
+note: |
+  Rozmowa z Reynevanem na drodze i jego uwagi o rycerskości są pomysłem Sapkowskiego; jego sława, służba u Zygmunta i niewola są historyczne.
+
+  Książka umieszcza jego śmierć 28 maja; zwykle podawana data to 12 czerwca 1428.
+refs:
+  - "N prologue, 3–4"
+  - "BB 24"
+  - "LP 9"
+related:
+  - konrad-kantner
+  - reynevan
+  - urban-horn
+  - emperor-sigismund

@@ -1,0 +1,18 @@
+name: "Ulrich von Pack"
+circle: black-riders
+otherNames:
+  - "Ulryk von Pack"
+idline: "Rycerz z Klępiny, ojciec Douce."
+historical: false
+summary: "Ulryk von Pack to śląski rycerz, pan na Klępinie, i ojciec Douce von Pack. Zatroskany i dość bezradny ojciec, w swoich scenach na biskupim dworze próbuje ograniczyć szkody, które wyrządza jego mordercza córka."
+tomes: [III]
+books:
+  - tome: III
+    text: |
+      Ulryk uosabia szanowaną szlachtę, która osłania swoje potwory. Przybywa na dwór biskupa Konrada we Wrocławiu z prośbą, by biskup uciszył proboszcza z Klępiny, który głosi kazania przeciw całemu rodowi Packów, bo Douce zabiła dwóch włóczęgów i wiejskiego przygłupka. To go martwi: nie zabici, lecz skandal. Mówi, że Bóg nie dał mu syna i że natura, powiadają, równowagą stoi — gorzka uwaga o córce, którą dostał zamiast niego. Boi się Birkarta Grellenorta i zgadza się z kapitanami biskupa, że to czarownik, a później skarży się na niego biskupowi; Konrad mówi, że go udobruchał. To drobna postać, ale pokazuje, jak biskupi dwór traktuje zbrodnie dobrze urodzonych: jako zawadę, którą trzeba zatuszować.
+refs:
+  - "LP 7, 10"
+related:
+  - douce-von-pack
+  - bishop-konrad
+  - birkart

@@ -1,0 +1,27 @@
+name: "Notker von Weyrach"
+circle: thugs-robbers
+otherNames:
+  - "Notker Weyrach"
+idline: "Doświadczony raubritter z bandy Buka."
+historical: false
+summary: "Notker von Weyrach to najbardziej doświadczony z raubritterów w bandzie Buka von Krossig. Rozsądny i suchy, jest głosem rozsądku wśród narwańców."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Notker uosabia raubrittera jako rzemieślnika: człowieka, który robi to od lat i nie widzi powodu do dramatów. Mierzy wzrokiem Szarleja ze spokojem kogoś, kto robił to już wiele razy. Na zjeździe raubritterów dokonuje prezentacji i mówi, że z Ekhardem Sulzem nie pojedzie. W bandzie jest tym spokojniejszym głosem: każe Bukowi trochę odpuścić i ma suche, ironiczne słowo dla dzikszych planów innych. Gdy dochodzi do walki, nie oszczędza się. Walczy morgensternem w zasadzce na karetę i w bójce na Bodaku, aż pięści Samsona zmuszają go do schowania się za stosem drewna. Nie jest przyjacielem Reynevana, ale jest jedynym człowiekiem w bandzie, który myśli, zanim zadziała.
+  - tome: II
+    text: |
+      W tomie drugim wychodzi na jaw, że Weyrach przysiągł przed księdzem, iż porywacze traktowali Katarzynę Biberstein z szacunkiem, a jego przysięga służy do wskazania Reynevana jako ojca jej dziecka.
+  - tome: III
+    text: "W tomie trzecim jest już tylko nazwiskiem: Reynevan wspomina, że uciekł ze Śląska."
+refs:
+  - "N 16–18, 21–24"
+  - "BB 13"
+  - "LP 3"
+related:
+  - buko
+  - paszko-rymbaba
+  - samson
+  - szarlej
+  - katarzyna-biberstein

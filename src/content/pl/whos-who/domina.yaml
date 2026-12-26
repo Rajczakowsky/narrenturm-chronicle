@@ -1,0 +1,18 @@
+name: "Domina (Starucha)"
+circle: magic
+otherNames:
+  - "Starucha"
+idline: "Kapłanka sabatu."
+historical: false
+summary: "Domina to główna czarownica i kapłanka sabatu, w którym Reynevan bierze udział w tomie pierwszym. Władcza i niepokojąca, przewodniczy obrzędom tej nocy. Na sabacie nie używa się imion, więc znana jest tylko ze swojego tytułu."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Domina uosabia pogańską moc, która przetrwała pod chrześcijańską powierzchnią Śląska, starszą i dumniejszą niż Kościół, który ją ściga. Reynevan spodziewa się odrażającej starej wiedźmy. Zamiast niej zastaje władczą dojrzałą kobietę, którą porównuje do Medei, Kirke i Herodiady, postać z mitu, a nie wiejską babę. Jest główną czarownicą i kapłanką zgromadzenia, a obrzędy tej nocy należą do niej. Na sabacie nie używa się imion, więc jest po prostu „dominą”, panią, a czarownica, która prowadzi Reynevana, każe mu się tak do niej zwracać. Dla Reynevana, medyka z zamiłowaniem do magii, to spotkanie jest spojrzeniem w świat, w którym jego uczoność niewiele znaczy, a jego bezpieczeństwo zależy od ludzi, których nie rozumie. Pojawia się tylko w tym jednym rozdziale, ale sabat to jedna z wielkich scen „Narrenturmu”.
+refs:
+  - "N 25"
+related:
+  - red-witch
+  - hamadryad
+  - reynevan

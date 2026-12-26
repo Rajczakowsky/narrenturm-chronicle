@@ -1,0 +1,26 @@
+name: "Czarni Jeźdźcy"
+circle: black-riders
+otherNames:
+  - "Rota Śmierci"
+  - "Todesrotte"
+idline: "Rota śmierci Grellenorta."
+historical: false
+summary: "Czarni Jeźdźcy to rota śmierci Birkarta Grellenorta, tajnego wykonawcy woli biskupa: bezimienni mordercy w czerni, którzy zabijają sympatyków husytów na całym Śląsku. Są nocnym postrachem trylogii i polują na Reynevana."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Czarni Jeźdźcy uosabiają terror jako politykę: zabójstwa mające odstraszyć Śląsk od husytów. Wyjeżdżają z zamku Sensenberg, bazy Grellenorta, z okrzykiem „Adsumus”, „jesteśmy tu”, i zabijają na rozkaz: ludzi, którzy handlują z husytami albo im pomagają, i każdego innego, kogo wskaże ich pan. Są bez twarzy z rozmysłem. Nikt nie ma wiedzieć, kim są, a strach, który sieją, wykonuje za nich połowę roboty. W tomie drugim napadają na ludzi Dzierżki de Wirsing i polują na łowców ścigających Reynevana, żeby Grellenort mógł sam dopaść zwierzynę. Dla Reynevana są obliczem wroga, z którym walczy od początku, bo tacy jeźdźcy zabili jego brata Peterlina.
+  - tome: III
+    text: |
+      W tomie trzecim dezerter, Bruno Schilling, wyjawia, że przed walką dostają haszysz i eliksiry, a sam Grellenort przyznaje, że jego rota stała się zbieraniną mętów, na której nie może już polegać.
+refs:
+  - "BB 2, 5, 11–12, 24–25"
+  - "LP 4, 6, 13"
+related:
+  - bruno-schilling
+  - skirfir
+  - birkart
+  - dzierzka-de-wirsing
+  - reynevan
+  - peterlin

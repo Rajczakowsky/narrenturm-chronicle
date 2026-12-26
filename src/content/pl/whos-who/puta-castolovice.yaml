@@ -1,0 +1,33 @@
+name: "Puta z Czastolovic"
+circle: dukes
+idline: "Pan z Czastolovic, starosta kłodzki."
+historical: true
+summary: "Puta III z Czastolovic był prawdziwym czeskim panem, starostą kłodzkim króla Zygmunta i zawziętym wrogiem husytów. W trylogii jest katolickim możnowładcą pogranicza kłodzkiego i członkiem biskupiej rady śląskich panów."
+tomes: [I, II]
+books:
+  - tome: I
+    text: |
+      Puta to twarde pogranicze: czeski katolik, który trzyma Kłodzko dla króla i walczy z husytami. Reynevan widzi go po raz pierwszy na turnieju w Ziębicach, a w tomie pierwszym zasiada w biskupiej radzie śląskich panów i cierpko zauważa, że husyci żyją i mają się świetnie, wbrew temu, co prorokowano po śmierci Żiżki.
+  - tome: II
+    text: |
+      W tomie drugim chce wydać swoją najmłodszą córkę Ankę za księcia Jana, ale nienawidzi skandalu i nie sfinalizuje zaręczyn, dopóki Adela trzyma się Ziębic. Gdy Prokop Goły dochodzi pod Nysę, Puta i biskup Konrad wyruszają w pole z tysiącem stu koni i chłopską piechotą i przegrywają. Widząc, że lewe skrzydło się łamie, Puta zawraca konia i ucieka, bo trzeba ratować Nysę i Śląsk, podczas gdy młody giermek, którego przysiągł chronić, ginie.
+history: |
+  Puta III z Czastolovic (ur. przed 1400) liczy się jako najsilniejszy katolicki pan pogranicza kłodzkiego. Wschodnioczeski szlachcic, który walczył z husytami, w 1422 został starostą kłodzkim króla Zygmunta. W 1424 sprzymierzył się z księciem Janem ziębickim; 13 sierpnia 1427 pobił Jana Czapka z San pod Náchodem; a król, któremu służył jako dyplomata, nadał mu prawo bicia monety w Kłodzku.
+
+  27 grudnia 1428 śląskie wojsko pod wodzą Jana ziębickiego zostało rozbite przez Sierotki pod Starym Wielisławiem, a Jan poległ. 13 sierpnia 1429 Zygmunt zastawił Pucie księstwo ziębickie za 6000 groszy; jego stolicę zajął dopiero we wrześniu 1430.
+
+  W 1434, po Lipanach, otrzymał Kłodzko i Ziębice jako dziedziczne lenno. Zmarł w 1435 (niektóre źródła podają 1434).
+note: |
+  Turniej jest pomysłem Sapkowskiego; władza nad Kłodzkiem i wojna z husytami są prawdziwe.
+
+  Plan małżeństwa z księciem Janem i bitwa w polu pod Nysą są pomysłem Sapkowskiego. Przekazy różnią się co do udziału Puty w bitwie pod Starym Wielisławiem: jeden mówi, że tam walczył, czeskie źródło — że został zaskoczony w Kłodzku i odsiecz przyniósł mu szwagier.
+refs:
+  - "N 14, 19, 22, 27, 29"
+  - "BB 2, 4–5, 12, 17–19, 24–25"
+  - "LP 3, 13"
+related:
+  - jan-ziebice
+  - bishop-konrad
+  - bolko-woloszek
+  - reynevan
+  - prokop-goly

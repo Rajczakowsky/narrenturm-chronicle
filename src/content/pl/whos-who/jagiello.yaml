@@ -1,0 +1,37 @@
+name: "Król Władysław Jagiełło"
+circle: hussites
+otherNames:
+  - "Jagiełło"
+  - "Władysław II"
+idline: "Król Polski."
+historical: true
+summary: "Władysław II Jagiełło był prawdziwym królem Polski (panował od 1386), litewskim poganinem, który został katolickim królem i założycielem dynastii. Nigdy nie pojawia się w trylogii, ale wszyscy spierają się o to, co zrobi: husyci liczą na jego pomoc, Kościół narzeka, że nic przeciw nim nie robi."
+tomes: []
+books:
+  - tome: I
+    text: |
+      Jagiełło to znak zapytania nad całą historią. W tomie pierwszym pewien Czech szydzi z „króla neofity”, który jest jawnym autorem herezji, pozwala swemu bratankowi Korybutowiczowi rządzić w Pradze, a jednak nigdy nie rusza na heretyków.
+  - tome: II
+    text: |
+      Tom drugi wyjaśnia jego dylemat. Edykt wieluński z kwietnia 1424, wymuszony na nim przez biskupa Oleśnickiego, Luksemburczyka i legatów papieskich, czyni herezję zdradą stanu i zakazuje handlu z Czechami, ale groźny jest tylko na papierze, a Czesi wspominają o nim z przymrużeniem oka. Husyci nie przestają liczyć, że Polska do nich przystąpi, a Kościół nie przestaje podejrzewać, że już przystąpiła.
+  - tome: III
+    text: |
+      W tomie trzecim Prokop nazywa go zgrzybiałym starcem, który stoi nad grobem. Oferta korony dla Witolda złożona przez Zygmunta w Łucku doprowadza go do wściekłości i popycha Polskę ku sojuszowi z husytami przeciw zakonowi krzyżackiemu. Książka zamyka jego życie w kilku zdaniach: umiera w Gródku nazajutrz po Lipanach, a tron obejmuje jego dziesięcioletni syn Władysław.
+history: |
+  Władysław II Jagiełło (panował od 1386), wielki książę litewski i — dzięki małżeństwu z królową Jadwigą — król Polski, liczy się tutaj dlatego, że husyci próbowali uczynić go swoim królem. Gdy w 1421 zdetronizowali Zygmunta, czeski sejm zaproponował mu koronę pod warunkiem przyjęcia czterech artykułów; odmówił, a zamiast niego wysunięto Witolda. Korybutowicz, wysłany przez Witolda do Pragi, został odwołany w 1423 po układzie Jagiełły z Zygmuntem w Kieżmarku (30 marca 1423), a w kwietniu 1424 król wydał edykt wieluński przeciw herezji.
+
+  Zmarł 1 czerwca 1434 w Gródku koło Lwowa, miesiąc po Lipanach. Polska nigdy formalnie nie przyłączyła się do husytów, ale w 1433 Sierotki pomaszerowały mu na pomoc przeciw zakonowi krzyżackiemu i dotarły nad Bałtyk.
+note: |
+  Nigdy się nie pojawia. Czeska oferta, edykt wieluński i odwołanie Korybutowicza są historyczne; historycy spierają się, jak poważnie król traktował edykt, a książki przyjmują sceptyczny pogląd.
+
+  Książka datuje jego śmierć na dzień po Lipanach; źródła podają 1 czerwca 1434.
+refs:
+  - "N 3–4, 14, 22"
+  - "BB 1, 4, 16, 18"
+  - "LP 1, 7–11, 21–22"
+related:
+  - emperor-sigismund
+  - korybut
+  - riksa
+  - lukasz-bozyczko
+  - jakub-nadobny

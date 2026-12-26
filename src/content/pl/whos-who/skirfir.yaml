@@ -1,0 +1,24 @@
+name: "Skirfir"
+circle: black-riders
+otherNames:
+  - "Skyrfir"
+  - "Sverg"
+idline: "Alchemik z Sensenbergu."
+historical: false
+summary: "Skirfir to alchemik i czarownik, który pracuje dla Birkarta Grellenorta na zamku Sensenberg. Nigdy nie pojawia się na scenie, ale jego eliksiry i trucizny czynią go jedną z najgroźniejszych ukrytych postaci tomu trzeciego."
+tomes: []
+books:
+  - tome: III
+    text: |
+      Skirfir uosabia mroczną naukę stojącą za potęgą Grellenorta. Jest svergiem, jednym z Longaevi, długowiecznych nieludzkich ras trylogii, i podobno ma ponad sto lat. Wszystko, czego czytelnik się o nim dowiaduje, pochodzi z drugiej ręki. Dezerter Bruno Schilling mówi Urbanowi Hornowi i Reynevanowi, że Skirfir warzy eliksiry z płynnego złota, srebra, ametystu i perły, by wzmocnić magię Grellenorta oraz ciała i umysły jeźdźców; plotka głosi, że to one nie pozwalają Grellenortowi umrzeć. Warzy też trucizny. Celem Grellenorta jest usunąć czołowych husytów w sposób, którego nikt by nie kwestionował, a Reynevan kończy za Schillinga jego zdanie: by każda śmierć wyglądała na śmierć wskutek rany. Kundrie wspomina później Skirfira i jego alchemiczne atanory na Sensenbergu jako źródło takich wywarów.
+
+      Na biskupim dworze Hejncze donosi, że arcybiskup Gunter von Schwarzburg chciał Skirfira męczyć i spalić, a Grellenort go wykradł, by się nim posłużyć, i ta kradzież nadwyręża teraz sojusz Saksonii ze Śląskiem.
+refs:
+  - "LP 6, 10, 13"
+related:
+  - bruno-schilling
+  - kundrie
+  - birkart
+  - urban-horn
+  - reynevan
+  - hejncze

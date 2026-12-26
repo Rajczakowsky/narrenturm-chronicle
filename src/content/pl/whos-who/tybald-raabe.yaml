@@ -1,0 +1,27 @@
+name: "Tybald Raabe"
+circle: hussites
+idline: "Goliard i husycki kurier."
+historical: false
+summary: "Tybald Raabe to wędrowny goliard, śpiewak pieśni, który jest zarazem kurierem husytów. Wesoły, odważny i lojalny, raz po raz pojawia się na drodze Reynevana, zwykle z ostrzeżeniem, kryjówką albo pomocą, gdy jest potrzebna."
+tomes: [I, II, III]
+books:
+  - tome: I
+    text: |
+      Tybald uosabia cichą sieć, która podtrzymywała sprawę husycką w kraju wroga: ludzi, którzy przewozili listy i wieści, wyglądając na nieszkodliwych podróżnych. Reynevan spotyka go po raz pierwszy w karczmie pełnej raubritterów, gdzie Tybald odczytuje cztery artykuły praskie, a potem pomaga Reynevanowi się ukryć. W drodze do Barda jadą razem z orszakiem poborcy podatkowego, a Tybald podaje swoje imię i śpiewa. Gdy raubritterzy później wypytują Reynevana o niego, ten milczy. Ich przyjaźń jest swobodna i niewymuszona: Tybald pomaga, niewiele żądając w zamian. Pod koniec tomu pierwszego jest jednym z tych, dzięki którym udaje się uratować Reynevana. Po aresztowaniu Reynevana odnajduje Samsona i pomaga mu go wytropić, a potem jest wśród husyckich jeźdźców, którzy wyrywają go z Narrenturmu, wieży waryjatów. Okazuje się też dawnym znajomym Urbana Horna.
+  - tome: II
+    text: "W tomie drugim jeździ śląskimi drogami z przyjaciółmi Reynevana, pomaga ustalić, kto zginął w napadzie na orszak poborcy, i szuka jedynej ocalałej, Elenczy."
+  - tome: III
+    text: |
+      W tomie trzecim zostaje zaskoczony przez napad na żydowską dzielnicę w Jaworze, obwinia siebie i wypowiada słowo, które ożywia golema. Później pomaga Riksie dotrzeć do Bolesławca i służy jako husycki poseł we Frankonii.
+refs:
+  - "N 21, 23, 28–29"
+  - "BB 5, 15–16, 21"
+  - "LP 4, 12–13, 17–19"
+related:
+  - golem
+  - szarlej
+  - reynevan
+  - samson
+  - urban-horn
+  - elencza
+  - riksa

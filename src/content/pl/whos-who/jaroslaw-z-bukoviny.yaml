@@ -1,0 +1,26 @@
+name: "Jarosław z Bukoviny"
+circle: hussites
+otherNames:
+  - "Jarosław z Bukowiny"
+idline: "Naczelny wódz wojsk polnych Taboru."
+historical: false
+summary: "Bezwzględny, zaprawiony w bojach dowódca taboryckiej jazdy, który otwarcie rechocze na myśl o rzezi i bez wahania każe zabijać jeńców. Pod Nysą prowadzi szarżę lewego skrzydła, a po bitwie pali Otmuchów i Paczków."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      W Bożych bojownikach Jarosław z Bukoviny służy pod Prokopem Gołym pod Kolínem (gdzie melduje o przybyciu dziesięciu Stentorów Flutka) oraz współdowodzi zimową rejzą na Węgry aż pod Preszburg. W marcu 1428 roku wkracza na Śląsk jako naczelny wódz wojsk polnych Taboru i złorzeczy Bolkowi Wołoszkowi na naradzie w kuźni. Pod Nysą na znak Prokopa rusza z lewego skrzydła do szarży u boku Otíka z Lozy, po czym wraz z Zygmuntem z Vranova pali Otmuchów i Paczków. Pod Chojnowem osobiście kieruje rzezią wyciągniętych z wieży obrońców, a pod Wrocławiem uczestniczy w nocnych rokowaniach ze śląskimi posłami. W dalszej części tomu Urban Horn donosi, że Jarosław z Bukoviny poległ w październiku podczas oblegania Bechyni, a jego miejsce zajął Jakub Kromieszyn.
+  - tome: III
+    text: |
+      W Lux perpetua Prokop Goły wspomina Jarosława z Bukoviny (zapisanego jako Jarosław z Bukowiny) w łaźni w Odrach, wyliczając wodzów Taboru, którzy doznali ran lub od ran zginęli.
+history: |
+  Historyczny Jaroslav z Bukoviny (Jaroslav z Bukoviny) był husyckim dowódcą wojsk polnych, uczestnikiem wypraw z 1428 roku oraz oblężenia Bechyni, podczas którego poległ w październiku 1428 roku. Jego dokładna rola w samej bitwie pod Nysą jest w opracowaniach oceniana jako niepewna.
+note: |
+  Sapkowski zachowuje historyczną datę jego śmierci pod Bechynią w październiku 1428 roku, a w Bożych bojownikach wykorzystuje go do ukazania bezwzględności taboryckich represji wobec śląskich miast.
+refs:
+  - "BB 4, 16–18, 20–21, 24"
+  - "LP 8"
+related:
+  - prokop-goly
+  - jan-bleh
+  - otik-z-lozy

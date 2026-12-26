@@ -1,0 +1,29 @@
+name: "Otík z Lozy"
+circle: hussites
+otherNames:
+  - "Otik z Loży"
+  - "Otik z Łozy"
+  - "Otik z Lozy"
+idline: "Hejtman Nymburka i dowódca jazdy."
+historical: true
+summary: "Doświadczony husycki dowódca jazdy, prowadzący kontyngent z Nymburka w wyprawach Prokopa Gołego. Pod Nysą rozbija joannitów, a w kolejnych kampaniach walczy na Śląsku i w Saksonii."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      W Bożych bojownikach Otik z Loży (raz zapisany przed Nysą jako Otik z Łozy) pojawia się w sztabie pod Kolínem, a w marcu 1428 roku wkracza na Śląsk jako hejtman Nymburka. W bitwie pod Nysą jego nymburscy pancerni szarżują z lewego skrzydła obok Jarosława z Bukoviny, znoszą joannitów w pierwszym uderzeniu, przedzierają się ku Pucie z Czastolovic i bezlitośnie rąbią uciekających. Po bitwie pali Widnawę i zdobywa zamek Jawornik, przydziela swój wóz bojowy na wyprawę agitacyjną do Moczydła, szturmuje Chojnów przez rozbitą Bramę Legnicką i z błyskiem w oku spogląda na Wrocław.
+  - tome: III
+    text: |
+      W Lux perpetua (jako Otik z Lozy) towarzyszy Jakubowi Kromieszynowi podczas zdobycia Bolesławca w czerwcu 1429 roku: to do niego Reynevan próbuje bezskutecznie apelować o powstrzymanie rzezi, a później Otik parska obok śmiejącego się Wacława Cardy na wieść, by nie napadać na Żagań. Podczas Wielkiej Rejzy zimą 1429/1430 roku ponagla konno taboryckich woźniców przeprawiających się przez wezbraną Muldę pod Kössern.
+history: |
+  Historyczny Otík z Lozy (Otík z Lozy) był znanym husyckim dowódcą wojsk miejskich i polnych, poświadczonym m.in. u boku Prokopa Gołego podczas wyprawy na Łużyce w 1429 roku oraz w czerwcu 1432 roku, gdy razem z Janem Czapkiem z San prowadził rokowania rozejmowe na Śląsku po zdobyciu Strzelina i przed upadkiem Oleśnicy.
+note: |
+  Polskie wydania zapisują jego imię bez czeskiego znaku diakrytycznego (Otik z Loży i raz Otik z Łozy w tomie II, Otik z Lozy w tomie III) i pokazują go zawsze na pierwszej linii — od Nysy po przeprawę przez Muldę.
+refs:
+  - "BB 4, 17–18, 21"
+  - "LP 14–15"
+related:
+  - prokop-goly
+  - jan-bleh
+  - jaroslaw-z-bukoviny
+  - jan-capek

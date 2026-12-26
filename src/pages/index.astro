@@ -1,19 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import MediaFrame from '../components/astro/MediaFrame.astro';
-import Prose from '../components/astro/Prose.astro';
-import SectionHead from '../components/astro/SectionHead.astro';
-import SpoilerLatch from '../components/astro/SpoilerLatch.astro';
-import { refId, resolveRef } from '../lib/content';
-import { characterMedia } from '../lib/media';
+import { characterMedia, resolveMediaSrc } from '../lib/media';
 import { ui } from '../i18n/pl';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {
-  bookSlugFromMediaKey,
-  bookTome,
-  sortBooksByTome,
-  sortForthcomingByTome,
-} from '../lib/books';
+import { bookTome, sortBooksByTome } from '../lib/books';
 
 const [bookEntries, characters, whosWho, places, battles, factions] = await Promise.all([
   getCollection('books'),
@@ -25,234 +15,1423 @@ const [bookEntries, characters, whosWho, places, battles, factions] = await Prom
 ]);
 
 const books = sortBooksByTome(bookEntries);
-const bookSlugs = new Set(books.map((book) => book.id));
-const forthcomingBooks = sortForthcomingByTome(
-  ui.home.forthcoming.filter((book) => {
-    const slug = bookSlugFromMediaKey(book.mediaKey);
-    return slug !== null && !bookSlugs.has(slug);
-  }),
-);
 const narrenturm = books.find((book) => book.id === 'narrenturm') ?? books[0];
-const companions = narrenturm
-  ? await Promise.all(
-      narrenturm.data.inThisBook.characters.map(async (item) => ({
-        item,
-        entry: await resolveRef(item.character, 'characters'),
-      })),
-    )
-  : [];
 
-const portraits: Record<string, { key: string; alt: string }> = {
-  reynevan: { key: characterMedia('reynevan', 'portrait'), alt: 'Reynevan' },
-  szarlej: { key: characterMedia('szarlej', 'portrait'), alt: 'Szarlej' },
-  samson: { key: characterMedia('samson', 'half-body'), alt: 'Samson Miodek' },
-};
+/** First resolvable key wins; null means a plain gradient, never placeholder text. */
+function firstSrc(...keys: (string | undefined)[]): string | null {
+  for (const key of keys) {
+    if (!key) continue;
+    const src = resolveMediaSrc(key);
+    if (src) return src;
+  }
+  return null;
+}
 
-const counts = [
-  { n: characters.length, label: ui.home.counts.characters },
-  { n: whosWho.length, label: ui.home.counts.whosWho },
+const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
+
+// Home-specific art keys, with collection art as a fallback where it fits.
+const heroSrc = firstSrc('site/home-hero', narrenturm?.data.heroMedia?.key, 'books/narrenturm-hero');
+const whySrc = firstSrc('site/home-why', 'places/sensenberg/hero');
+
+const bookPanels = ui.home.bookPanels as Record<string, { years: string; mood: string; blurb: string }>;
+
+// Everyone on /postacie: full character pages plus Who's Who cards without a page.
+const pageIds = new Set(characters.map((entry) => entry.id));
+const peopleCount = characters.length + whosWho.filter((entry) => !pageIds.has(entry.id)).length;
+
+const companions = ui.home.companions as Record<
+  string,
+  { line: string; meet: string; portrait: string }
+>;
+const trioOrder = ['reynevan', 'szarlej', 'samson'];
+const trio = trioOrder
+  .map((slug) => {
+    const entry = characters.find((character) => character.id === slug);
+    const copy = companions[slug];
+    if (!entry || !copy) return null;
+    return {
+      slug,
+      name: entry.data.banner.name,
+      line: copy.line,
+      meet: copy.meet,
+      src: firstSrc(characterMedia(slug, copy.portrait), characterMedia(slug, 'portrait')),
+    };
+  })
+  .filter((person) => person !== null);
+
+const authorSrc = firstSrc('characters/sapkowski-portrait', 'characters/sapkowski/portrait');
+
+const olesnica = places.find((place) => place.id === 'olesnica');
+const doors = [
+  {
+    href: '/postacie',
+    title: ui.nav.characters,
+    count: `${peopleCount} ${ui.home.doors.characters.profiles}`,
+    body: ui.home.doors.characters.body,
+    go: ui.home.doors.characters.go,
+    src: firstSrc('site/home-door-characters', 'characters/hero'),
+    pos: '50% 40%',
+  },
+  {
+    href: '/miejsca',
+    title: ui.nav.places,
+    count: `${places.length} ${ui.home.counts.places}`,
+    body: ui.home.doors.places.body,
+    go: ui.home.doors.places.go,
+    src: firstSrc('site/home-door-places', olesnica?.data.banner.media?.key, 'places/olesnica/hero'),
+    pos: '50% 50%',
+  },
+  {
+    href: '/bitwy',
+    title: ui.nav.battles,
+    count: `${battles.length} ${ui.home.counts.battles}`,
+    body: ui.home.doors.battles.body,
+    go: ui.home.doors.battles.go,
+    src: firstSrc('site/home-door-battles', 'battles/hero'),
+    pos: '55% 50%',
+  },
+  {
+    href: '/frakcje',
+    title: ui.nav.factions,
+    count: `${factions.length} ${ui.home.counts.factions}`,
+    body: ui.home.doors.factions.body,
+    go: ui.home.doors.factions.go,
+    src: firstSrc('site/home-door-factions', 'factions/czarni-jezdzcy/hero'),
+    pos: '50% 50%',
+  },
+];
+
+const stats = [
+  { n: peopleCount, label: ui.home.counts.characters },
   { n: places.length, label: ui.home.counts.places },
   { n: battles.length, label: ui.home.counts.battles },
   { n: factions.length, label: ui.home.counts.factions },
 ];
+
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <BaseLayout title={ui.siteName} description={narrenturm?.data.tagline ?? ui.disclaimer}>
-  <section class="hero hhero" id="top" aria-labelledby="home-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">{ui.home.kicker}</p>
-        <h1 class="display" id="home-title">
-          <span>{ui.home.titleLead}</span>
-          <span>{ui.home.titleTail}</span>
-        </h1>
-        {narrenturm && <p class="lead">{narrenturm.data.tagline}</p>}
-        <p>{ui.home.fresh}</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#story">{ui.home.startStory}</a>
-          <a class="btn" href="#explore">{ui.home.exploreWorld}</a>
-        </div>
+  <!-- 1 HERO -->
+  <section class="hero hhero home-hero" id="top" aria-labelledby="home-title">
+    <div class="hero-bg" aria-hidden="true" data-px="0.12" style={bg(heroSrc)}></div>
+    <div class="wrap hero-in">
+      <p class="kicker">{ui.home.kicker}</p>
+      <h1 class="display" id="home-title">
+        <span>{ui.home.titleLead}</span>
+        <span>{ui.home.titleTail}</span>
+      </h1>
+      <p class="hook">{ui.home.hook}</p>
+      <p class="hsub">{ui.home.fresh}</p>
+      <div class="hero-actions hcta">
+        <a class="btn primary" href="#story">{ui.home.startStory}</a>
+        <a class="btn" href="#explore">{ui.home.exploreWorld}</a>
       </div>
-      {
-        narrenturm?.data.heroMedia && (
-          <MediaFrame media={narrenturm.data.heroMedia} wide />
-        )
-      }
     </div>
+    <a class="cue" href="#why"><span>{ui.home.scrollCue}</span><i></i></a>
   </section>
 
-  <section class="section" id="why" aria-labelledby="why-title">
+  <!-- 2 WHAT THIS SITE IS AND WHY -->
+  <section class="sec why" id="why" aria-labelledby="why-title">
+    <div class="px" aria-hidden="true" data-px="0.12" style={bg(whySrc)}></div>
     <div class="wrap">
-      <SectionHead id="why-title" medal="01" label={ui.home.whyLabel} title={ui.home.whyTitle} />
-      <p class="lead">{ui.home.whyLead}</p>
-      <div class="card-grid cols-4">
-        <article class="card">
+      <div class="secthead plain">
+        <div>
+          <p class="label">{ui.home.whyLabel}</p>
+          <hr class="rule" />
+          <h2 class="h2" id="why-title">{ui.home.whyTitleLead} <em>{ui.home.whyTitleEm}</em></h2>
+          <p class="leadp">{ui.home.whyLead}</p>
+        </div>
+      </div>
+      <div class="wgrid">
+        <article class="wtile">
+          <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM6 28v-3a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v3M4 12l4-3 4 3v6M28 12l-4-3-4 3v6"/></svg>
           <h3>{ui.home.tiles.cast}</h3>
           <p>{ui.home.tiles.castBody}</p>
-          <p class="chips">
-            {counts.map((count) => <span class="chip">{count.n} {count.label}</span>)}
-          </p>
+          <div class="wdemo">
+            <p class="wstat">
+              {stats.map((stat) => <span><b>{stat.n}</b>{stat.label}</span>)}
+            </p>
+          </div>
         </article>
-        <article class="card">
+        <article class="wtile">
+          <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16zM16 12.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM6 26L26 6"/></svg>
           <h3>{ui.home.tiles.choice}</h3>
           <p>{ui.home.tiles.choiceBody}</p>
-          <SpoilerLatch label={ui.home.tiles.demoLabel} scope="I">
-            <p>{ui.home.tiles.demoText}</p>
-          </SpoilerLatch>
+          <div class="wdemo">
+            <p class="sdemo" id="home-spoiler-demo" aria-live="polite">
+              {ui.home.tiles.demoBefore} <span class="bl">{ui.home.tiles.demoHidden}</span>.
+            </p>
+            <button type="button" class="sbtn" data-sdemo aria-controls="home-spoiler-demo" aria-pressed="false">
+              {ui.home.tiles.demoToggle}
+            </button>
+          </div>
         </article>
-        <article class="card">
+        <article class="wtile">
+          <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 6h9a2 2 0 0 1 2 2v18a3 3 0 0 0-3-3H5zM27 6h-9a2 2 0 0 0-2 2v18a3 3 0 0 1 3-3h8z"/></svg>
           <h3>{ui.home.tiles.beside}</h3>
           <p>{ui.home.tiles.besideBody}</p>
+          <div class="wdemo">
+            <div class="seg" role="group" aria-label={ui.home.mode.group}>
+              <button type="button" data-home-mode="book" aria-pressed="true">{ui.home.mode.book}</button>
+              <button type="button" data-home-mode="history" aria-pressed="false">{ui.home.mode.history}</button>
+            </div>
+            <span class="sdemo">{ui.home.tiles.besideTry}</span>
+          </div>
         </article>
-        <article class="card">
+        <article class="wtile">
+          <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8h14M11 5v3M7 8c1 5 4 8 8 10M15 8c-1 5-4 8-8 10M17 27l5-12 5 12M18.7 23h6.6"/></svg>
           <h3>{ui.home.tiles.languages}</h3>
           <p>{ui.home.tiles.languagesBody}</p>
+          <div class="wdemo">
+            <div class="seg" role="group" aria-label={ui.lang.group}>
+              <button type="button" aria-pressed="true">{ui.lang.pl}</button>
+              <button type="button" disabled title={ui.lang.enSoon}>{ui.lang.en}</button>
+            </div>
+            <span class="sdemo">{ui.lang.enSoon}</span>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="books" aria-labelledby="books-title">
+  <!-- 3 THE THREE BOOKS -->
+  <section class="sec books" id="books" aria-labelledby="books-title">
     <div class="wrap">
-      <SectionHead id="books-title" medal="02" label={ui.home.trilogyLabel} title={ui.home.trilogyTitle} />
-      <p class="lead">{ui.home.trilogyLead}</p>
-      <div class="card-grid cols-3">
+      <div class="secthead plain">
+        <div>
+          <p class="label">{ui.home.trilogyLabel}</p>
+          <hr class="rule" />
+          <h2 class="h2" id="books-title">{ui.home.trilogyTitleLead} <em>{ui.home.trilogyTitleEm}</em></h2>
+          <p class="leadp">{ui.home.trilogyLead}</p>
+        </div>
+      </div>
+      <div class="bgrid">
         {
-          books.map((book, index) => (
-            <article class="card">
-              {book.data.heroMedia && <MediaFrame media={book.data.heroMedia} wide />}
-              <p class="label">{ui.tome[bookTome(book.id)]} · {book.data.actionSpan}</p>
-              <h3 id={`book-${index}`}>{book.data.title}</h3>
-              {book.data.englishTitle && (
-                <p>{ui.home.englishPrefix}: {book.data.englishTitle}</p>
-              )}
-              <p>{book.data.tagline}</p>
-              <p class="fine">{ui.home.published} {book.data.firstPublished}</p>
-              <a class="btn" href={`/ksiazki/${book.id}`}>{ui.home.openBook}</a>
-            </article>
-          ))
-        }
-        {
-          forthcomingBooks.map((book) => (
-            <article class="card">
-              <MediaFrame media={{ key: book.mediaKey, alt: book.alt }} wide />
-              <p class="label">{book.years}</p>
-              <h3>{book.title}</h3>
-              <p>{ui.home.englishPrefix}: {book.english}</p>
-              <p>{book.mood}</p>
-              <p>{book.blurb}</p>
-              <p class="fine">{book.published}</p>
-              <p class="soon-tag">{ui.soon}</p>
-            </article>
-          ))
+          books.map((book, index) => {
+            const tome = bookTome(book.id);
+            const panel = bookPanels[book.id];
+            const src = firstSrc(book.data.heroMedia?.key, `books/${book.id}/hero`);
+            return (
+              <article class="bpanel" aria-labelledby={`book-${index}`} style={bg(src)}>
+                <span class="bnum" aria-hidden="true">{tome}</span>
+                <div class="bin">
+                  <p class="byears">
+                    {ui.tome[tome]} · {panel?.years ?? book.data.actionSpan}
+                  </p>
+                  <h3 id={`book-${index}`}>{book.data.title}</h3>
+                  {book.data.englishTitle && (
+                    <p class="balt">
+                      {ui.home.englishPrefix}: {book.data.englishTitle}
+                    </p>
+                  )}
+                  {panel?.mood && <p class="bmood">{panel.mood}</p>}
+                  <p class="bblurb">{panel?.blurb ?? book.data.tagline}</p>
+                  <p class="bpub">
+                    {ui.home.published} {book.data.firstPublished}
+                  </p>
+                  <p class="bopen">
+                    <a class="link" href={`/ksiazki/${book.id}`}>
+                      {ui.home.openBook} <span aria-hidden="true">→</span>
+                    </a>
+                  </p>
+                </div>
+              </article>
+            );
+          })
         }
       </div>
     </div>
   </section>
 
-  {
-    narrenturm && (
-      <section class="section" id="story" aria-labelledby="story-title">
-        <div class="wrap grid-2">
-          <div>
-            <SectionHead id="story-title" medal="03" label={ui.home.storyLabel} title={ui.home.storyTitle} />
-            <aside>
-              <p class="label">{ui.home.historyAside}</p>
-              <Prose text={narrenturm.data.about.inRealHistory} />
-            </aside>
-          </div>
-          <div>
-            <Prose text={narrenturm.data.about.body} drop />
-            <p class="label">{ui.home.trailLabel}</p>
-            <ol class="timeline">
-              {ui.home.trail.map((step, index) => (
-                <li>
-                  <p class="num">0{index + 1}</p>
-                  <h3 class="panel-title">{step.title}</h3>
-                  <p>{step.body}</p>
-                </li>
-              ))}
-            </ol>
+  <!-- 4 THE STORY IN A MINUTE -->
+  <section class="sec story" id="story" aria-labelledby="story-title">
+    <div class="wrap sgrid">
+      <div>
+        <p class="label">{ui.home.storyLabel}</p>
+        <hr class="rule" />
+        <h2 class="h2" id="story-title">{ui.home.storyTitleLead} <em>{ui.home.storyTitleEm}</em></h2>
+        <div class="hswitch">
+          <span class="lab">{ui.home.storyCurious}</span>
+          <div class="seg" role="group" aria-label={ui.home.mode.group}>
+            <button type="button" data-home-mode="book" aria-pressed="true">{ui.home.mode.book}</button>
+            <button type="button" data-home-mode="history" aria-pressed="false">{ui.home.mode.history}</button>
           </div>
         </div>
-      </section>
-    )
-  }
-
-  <section class="section" id="trio" aria-labelledby="trio-title">
-    <div class="wrap">
-      <SectionHead id="trio-title" medal="04" label={ui.home.trioLabel} title={ui.home.trioTitle} />
-      <p><a href="/postacie">{ui.home.allCharacters} →</a></p>
-      <ul class="card-grid cols-3">
-        {
-          companions.map(({ item, entry }) => {
-            const slug = refId(item.character);
-            const portrait = slug ? portraits[slug] : undefined;
-            const name =
-              entry?.collection === 'characters' ? entry.data.banner.name : (portrait?.alt ?? item.oneLiner);
-            return (
-              <li class="card">
-                <MediaFrame media={portrait ?? null} />
-                <h3>{entry ? <a href={`/postacie/${entry.id}`}>{name}</a> : name}</h3>
-                <p>{item.oneLiner}</p>
-                {entry && <a href={`/postacie/${entry.id}`}>{ui.home.meet} →</a>}
+        <aside class="realbox hs" aria-label={ui.home.historyAside}>
+          <p class="label">{ui.home.historyAside}</p>
+          <p>{ui.home.historyText}</p>
+        </aside>
+      </div>
+      <div>
+        <div class="sprose">
+          {ui.home.story.map((paragraph, index) => <p class:list={[{ dropcap: index === 0 }]}>{paragraph}</p>)}
+        </div>
+        <p class="trail-t">{ui.home.trailLabel}</p>
+        <ol class="trail" aria-label={ui.home.trailLabel}>
+          {
+            ui.home.trail.map((step, index) => (
+              <li>
+                <span class="num">{pad(index + 1)}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
               </li>
-            );
-          })
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 WHO YOU TRAVEL WITH -->
+  <section class="trio" id="trio" aria-labelledby="trio-title">
+    <div class="wrap">
+      <div class="thead">
+        <div>
+          <p class="label">{ui.home.trioLabel}</p>
+          <hr class="rule" />
+          <h2 class="h3" id="trio-title">{ui.home.trioTitle}</h2>
+        </div>
+        <a class="link" href="/postacie">{ui.home.allCharacters} <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="tgrid">
+        {
+          trio.map((person) => (
+            <li class="tcard">
+              <a href={`/postacie/${person.slug}`}>
+                <div class="tph">
+                  {person.src && (
+                    <img src={person.src} alt={person.name} decoding="async" loading="lazy" onerror="this.classList.add('missing')" />
+                  )}
+                </div>
+                <div>
+                  <h4>{person.name}</h4>
+                  <p>{person.line}</p>
+                  <span class="tmore">{person.meet} →</span>
+                </div>
+              </a>
+            </li>
+          ))
         }
       </ul>
     </div>
   </section>
 
-  <section class="section" id="author" aria-labelledby="author-title">
-    <div class="wrap grid-2">
-      <MediaFrame media={{ key: 'characters/sapkowski-portrait', alt: ui.home.authorPortrait }} />
-      <div>
-        <SectionHead id="author-title" medal="05" label={ui.home.authorLabel} title={ui.home.authorTitle} />
-        <p class="label">{ui.home.authorSub}</p>
-        <p>{ui.home.authorBody}</p>
-        <p class="soon-tag">{ui.home.authorPage}</p>
+  <!-- 6 AUTHOR -->
+  <section class="sec author" id="author" aria-labelledby="author-title">
+    <div class="wrap agrid">
+      <figure class="aport">
+        <div class="aframe" role={authorSrc ? undefined : 'img'} aria-label={authorSrc ? undefined : ui.home.authorPortrait}>
+          {
+            authorSrc ? (
+              <img src={authorSrc} alt={ui.home.authorPortrait} decoding="async" loading="lazy" onerror="this.classList.add('missing')" />
+            ) : (
+              <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="30" r="17"/><path d="M8 100Q10 58 50 54Q90 58 92 100Z"/></svg>
+            )
+          }
+        </div>
+      </figure>
+      <div class="atext">
+        <p class="label">{ui.home.authorLabel}</p>
+        <hr class="rule" />
+        <h2 class="h2" id="author-title">{ui.home.authorTitle}</h2>
+        <p class="asub">{ui.home.authorSub}</p>
+        {ui.home.authorBody.map((paragraph) => <p>{paragraph}</p>)}
+        <dl class="afacts">
+          {
+            ui.home.authorFacts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="apage"><span class="soon">{ui.home.authorPage}</span></p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="explore" aria-labelledby="explore-title">
+  <!-- 7 EXPLORE -->
+  <section class="sec explore" id="explore" aria-labelledby="explore-title">
     <div class="wrap">
-      <SectionHead id="explore-title" medal="06" label={ui.home.exploreLabel} title={ui.home.exploreTitle} />
-      <p class="lead">{ui.home.exploreLead}</p>
-      <div class="card-grid cols-4">
-        <a class="door card" href="/postacie">
-          <p class="num">01 · {characters.length}</p>
-          <h3>{ui.nav.characters}</h3>
-          <p>{ui.home.doors.characters}</p>
-        </a>
-        <a class="door card" href="/miejsca">
-          <p class="num">02 · {places.length}</p>
-          <h3>{ui.nav.places}</h3>
-          <p>{ui.home.doors.places}</p>
-        </a>
-        <a class="door card" href="/bitwy">
-          <p class="num">03 · {battles.length}</p>
-          <h3>{ui.nav.battles}</h3>
-          <p>{ui.home.doors.battles}</p>
-        </a>
-        <a class="door card" href="/frakcje">
-          <p class="num">04 · {factions.length}</p>
-          <h3>{ui.nav.factions}</h3>
-          <p>{ui.home.doors.factions}</p>
-        </a>
+      <div class="secthead plain">
+        <div>
+          <p class="label">{ui.home.exploreLabel}</p>
+          <hr class="rule" />
+          <h2 class="h2" id="explore-title">{ui.home.exploreTitleLead} <em>{ui.home.exploreTitleEm}</em></h2>
+          <p class="leadp">{ui.home.exploreLead}</p>
+        </div>
+      </div>
+      <div class="dgrid">
+        {
+          doors.map((door, index) => (
+            <a class="door" href={door.href} style={`${bg(door.src) ?? ''};--pos:${door.pos}`}>
+              <div class="dtxt">
+                <span class="num">
+                  {pad(index + 1)} · {door.count}
+                </span>
+                <h3>{door.title}</h3>
+                <p>{door.body}</p>
+                <span class="go">{door.go} →</span>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Book / History mode: reveals the "W prawdziwej historii" box, as in the prototype.
+  const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-home-mode]'));
+  const setMode = (mode: string) => {
+    root.dataset.mode = mode;
+    modeButtons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.homeMode === mode ? 'true' : 'false'));
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('mode', mode);
+      history.replaceState(null, '', url);
+    } catch {
+      /* ignore */
+    }
+  };
+  modeButtons.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.homeMode ?? 'book')));
+  setMode(new URLSearchParams(location.search).get('mode') === 'history' ? 'history' : 'book');
+
+  // Spoiler demo on the "Sam wybierasz, ile wiesz" tile (a made-up sentence).
+  document.querySelectorAll<HTMLButtonElement>('[data-sdemo]').forEach((button) => {
+    const box = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!box) return;
+    button.addEventListener('click', () => {
+      const on = !box.classList.contains('on');
+      box.classList.toggle('on', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+
+  // Gentle parallax on the hero and the "why" background.
+  const layers = Array.from(document.querySelectorAll<HTMLElement>('main [data-px]'));
+  if (!reduce && layers.length > 0) {
+    let ticking = false;
+    const move = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      layers.forEach((layer) => {
+        const parent = layer.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > vh + 200) return;
+        const centre = rect.top + rect.height / 2 - vh / 2;
+        const speed = Number.parseFloat(layer.dataset.px ?? '0') || 0;
+        layer.style.transform = `translate3d(0, ${(-centre * speed).toFixed(1)}px, 0)`;
+      });
+    };
+    const request = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(move);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    move();
+  }
+</script>
+
 <style>
-  .card-grid {
-    margin-top: var(--panel-gap);
+  /* Home page, after home-panels.html. Tokens only. */
+  .sec {
+    padding: var(--section-space) 0;
   }
 
-  ul.card-grid {
+  .h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.8rem, 6.6vw, 6.2rem);
+    line-height: 1;
+    color: var(--ink-cream);
+    margin: 1.4rem 0 0;
+    letter-spacing: -0.01em;
+  }
+
+  .h2 em {
+    color: var(--accent-gold-bright);
+    font-style: italic;
+  }
+
+  .leadp {
+    font-style: italic;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    color: var(--ink-muted);
+    margin: 1.4rem 0 0;
+    max-width: 36em;
+    line-height: 1.4;
+  }
+
+  .link {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-gold-dim);
+    padding-bottom: 0.25rem;
+  }
+
+  .link:hover {
+    border-color: var(--accent-gold-bright);
+  }
+
+  /* 1 hero */
+  .hero.home-hero {
+    min-height: min(94vh, 1200px);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 0 4.2rem;
+    background:
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent-ember-deep) 35%, var(--surface-deep)), var(--surface-deep) 75%);
+  }
+
+  .hero.home-hero::before {
+    content: none;
+  }
+
+  .home-hero .hero-bg {
+    position: absolute;
+    inset: -8% 0;
+    z-index: -2;
+    will-change: transform;
+    background-position: center 28%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: brightness(0.88) saturate(0.95);
+  }
+
+  .home-hero .hero-bg::before,
+  .home-hero .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .home-hero .hero-bg::before {
+    background: radial-gradient(ellipse at 50% 57%, var(--surface-deep) 8%, transparent 33%);
+  }
+
+  .home-hero .hero-bg::after {
+    box-shadow: inset 0 0 120px 24px color-mix(in srgb, var(--surface-deep) 65%, transparent);
+  }
+
+  .hero.home-hero::after {
+    box-shadow: inset 0 0 120px 24px color-mix(in srgb, var(--surface-deep) 65%, transparent);
+  }
+
+  .home-hero .hero-in {
+    position: relative;
+    z-index: 2;
+    margin-inline: auto;
+    padding: calc(var(--header-height) + 2rem) 0 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero.home-hero .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.6rem, 9.4vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: 0;
+    margin: 0 0 1.4rem;
+    color: var(--ink-cream);
+    text-shadow:
+      0 2px 0 #3a1208,
+      0 0 28px rgba(0, 0, 0, 0.95),
+      0 14px 36px rgba(0, 0, 0, 0.8),
+      0 0 42px color-mix(in srgb, var(--accent-ember) 28%, transparent);
+  }
+
+  .hero.home-hero .kicker {
+    display: inline-flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: min(36rem, 100%);
+    margin: 0 auto 1.2rem;
+    padding: 0.42rem 0.95rem;
+    background: color-mix(in srgb, var(--surface-deep) 78%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.55),
+      0 8px 24px rgba(0, 0, 0, 0.45);
+    color: var(--accent-gold-bright);
+    text-shadow: 0 1px 2px #000;
+  }
+
+  .hook {
+    text-wrap: balance;
+    font-style: italic;
+    font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+    line-height: 1.22;
+    max-width: 21em;
+    color: var(--ink-cream);
+    margin: 0 auto 1rem;
+    text-shadow:
+      0 2px 12px #000,
+      0 0 24px rgba(0, 0, 0, 0.8);
+  }
+
+  .hsub {
+    font-size: 1.15rem;
+    color: var(--ink-primary);
+    font-style: italic;
+    margin: 0 auto 1.8rem;
+    max-width: 36em;
+    text-shadow: 0 2px 10px #000;
+    text-wrap: balance;
+  }
+
+  .hcta {
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .home-hero .btn {
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    color: var(--accent-gold-bright);
+    background: color-mix(in srgb, var(--surface-base) 55%, transparent);
+    border-color: var(--accent-gold-dim);
+    padding: 1rem 1.5rem;
+    transition:
+      background 0.3s,
+      border-color 0.3s;
+  }
+
+  .home-hero .btn:hover {
+    background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+    border-color: var(--accent-gold);
+  }
+
+  .home-hero .btn.primary {
+    background: linear-gradient(#b8651f, var(--accent-ember-deep));
+    border-color: #c9772b;
+    color: var(--ink-cream);
+  }
+
+  .home-hero .btn.primary:hover {
+    background: linear-gradient(#cf7424, #a02410);
+  }
+
+  /* 2 why */
+  .why {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-top: 1px solid var(--border-hairline-soft);
+    background: var(--surface-base);
+  }
+
+  .why .px {
+    position: absolute;
+    inset: -10% 0;
+    z-index: -2;
+    will-change: transform;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: brightness(0.9);
+  }
+
+  .why::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      var(--surface-base) 0%,
+      color-mix(in srgb, var(--surface-deep) 82%, transparent) 22%,
+      color-mix(in srgb, var(--surface-deep) 86%, transparent) 80%,
+      var(--surface-base) 100%
+    );
+  }
+
+  .wgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.6rem);
+  }
+
+  .wtile {
+    border: 1px solid var(--border-hairline);
+    background: color-mix(in srgb, var(--surface-base) 78%, transparent);
+    backdrop-filter: blur(3px);
+    padding: clamp(1.5rem, 2.6vw, 2.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .wtile .wi {
+    width: 2.6rem;
+    height: 2.6rem;
+    color: var(--accent-gold);
+    flex: none;
+  }
+
+  .wtile h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    line-height: 1.05;
+    color: var(--ink-cream);
+    margin: 0;
+  }
+
+  .wtile p {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--ink-primary);
+  }
+
+  .wdemo {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-hairline-soft);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    min-height: 4.4rem;
+  }
+
+  .wstat {
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    line-height: 1.8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.2rem;
+  }
+
+  .wstat > span {
+    white-space: nowrap;
+  }
+
+  .wstat b {
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-cream);
+    margin-right: 0.3rem;
+  }
+
+  .sdemo {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink-muted);
+  }
+
+  .sdemo .bl {
+    display: inline-block;
+    background: #3a2a1a;
+    color: transparent;
+    border-radius: 2px;
+    user-select: none;
+    padding: 0 0.3em;
+    letter-spacing: 0.1em;
+    transition:
+      background 0.4s,
+      color 0.4s;
+  }
+
+  .sdemo.on .bl {
+    background: transparent;
+    color: var(--ink-cream);
+  }
+
+  .sbtn {
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    background: transparent;
+    border: 1px solid var(--accent-gold-dim);
+    padding: 0.5rem 0.8rem;
+    cursor: pointer;
+  }
+
+  .sbtn:hover {
+    background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+  }
+
+  /* 3 books */
+  .books {
+    border-top: 1px solid var(--border-hairline-soft);
+    background:
+      radial-gradient(ellipse at 15% 100%, rgba(150, 45, 10, 0.14), transparent 55%),
+      var(--surface-raised);
+  }
+
+  .bgrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.8rem);
+  }
+
+  .bpanel {
+    position: relative;
+    min-height: clamp(600px, 86vh, 780px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid var(--accent-gold-dim);
+    box-shadow:
+      inset 0 0 0 7px color-mix(in srgb, var(--surface-base) 92%, transparent),
+      inset 0 0 0 8px var(--border-hairline-soft);
+    background-color: var(--surface-panel);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: background-size 1.6s ease;
+  }
+
+  .bpanel:hover {
+    background-size: 104%;
+  }
+
+  .bpanel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(160deg, color-mix(in srgb, var(--accent-ember-deep) 30%, transparent), transparent 55%),
+      linear-gradient(
+        to top,
+        rgba(8, 4, 2, 0.97) 0%,
+        rgba(8, 4, 2, 0.88) 38%,
+        rgba(8, 4, 2, 0.2) 70%,
+        rgba(8, 4, 2, 0.5) 100%
+      );
+  }
+
+  .bnum {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.7rem;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: clamp(5.5rem, 8vw, 8rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-gold);
+    opacity: 0.8;
+  }
+
+  .bin {
+    padding: clamp(1.8rem, 3vw, 2.6rem);
+  }
+
+  .byears {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin: 0 0 0.8rem;
+  }
+
+  .bpanel h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 3.6vw, 3.4rem);
+    line-height: 1;
+    color: var(--ink-cream);
+    margin: 0 0 0.35rem;
+    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.6);
+  }
+
+  .balt {
+    font-style: italic;
+    color: var(--ink-muted);
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+
+  .bmood {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    margin: 0 0 0.9rem;
+  }
+
+  .bblurb {
+    margin: 0 0 1.2rem;
+    font-size: 1.18rem;
+    line-height: 1.5;
+    color: var(--ink-primary);
+  }
+
+  .bpub {
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+
+  .bopen {
+    margin: 1.1rem 0 0;
+  }
+
+  .bopen .link {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+  }
+
+  /* 4 story */
+  .story {
+    background:
+      radial-gradient(ellipse at 85% 10%, rgba(150, 70, 15, 0.14), transparent 55%),
+      var(--surface-base);
+  }
+
+  .sgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .sgrid > * {
+    min-width: 0;
+  }
+
+  .sgrid > div:first-child {
+    position: sticky;
+    top: calc(var(--header-height) + 2.5rem);
+  }
+
+  .story .h2 {
+    font-size: clamp(2.8rem, 5.6vw, 5.4rem);
+  }
+
+  .sprose p {
+    font-size: clamp(1.3rem, 1.7vw, 1.5rem);
+    line-height: 1.7;
+    margin: 0 0 1.5em;
+    max-width: 36em;
+  }
+
+  .dropcap::first-letter {
+    font-family: var(--font-display);
+    float: left;
+    font-size: 5.6em;
+    line-height: 0.78;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--accent-gold-bright);
+  }
+
+  .trail {
     list-style: none;
+    margin: 2.6rem 0 0;
     padding: 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .trail li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.4rem 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border-hairline-soft);
+  }
+
+  .trail .num {
+    padding-top: 0.3rem;
+  }
+
+  .trail h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1.55rem;
+    line-height: 1.1;
+    margin: 0 0 0.25rem;
+    color: var(--ink-cream);
+  }
+
+  .trail p {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .trail-t {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin: 2.6rem 0 -1.7rem;
+  }
+
+  .realbox {
+    margin-top: 2.4rem;
+    border: 1px solid var(--border-hairline);
+    background: linear-gradient(
+      color-mix(in srgb, var(--accent-gold) 7%, transparent),
+      color-mix(in srgb, var(--accent-gold) 2%, transparent)
+    );
+    padding: clamp(1.3rem, 2.4vw, 2rem);
+  }
+
+  .realbox p {
+    margin: 0.7rem 0 0;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--ink-primary);
+  }
+
+  .realbox p.label {
+    margin: 0;
+  }
+
+  /* Prototype behaviour: the history box only shows in History mode. */
+  :global(html:not([data-mode='history'])) .hs {
+    display: none;
+  }
+
+  :global(html[data-mode='history']) {
+    --accent-gold: #d8c690;
+  }
+
+  .hswitch {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .hswitch span.lab {
+    font-style: italic;
+    color: var(--ink-faint);
+    font-size: 1.05rem;
+  }
+
+  /* 5 trio */
+  .trio {
+    padding: clamp(3.5rem, 9vh, 6rem) 0;
+    border-top: 1px solid var(--border-hairline-soft);
+  }
+
+  .trio .thead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.2rem;
+  }
+
+  .trio .h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    line-height: 1.05;
+    color: var(--ink-cream);
+    margin: 1.1rem 0 0;
+  }
+
+  .tgrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.2rem, 3vw, 3rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tcard a {
+    display: grid;
+    grid-template-columns: clamp(6.5rem, 9vw, 8.5rem) minmax(0, 1fr);
+    gap: 1.3rem;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .tph {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--accent-gold-dim);
+    background: radial-gradient(ellipse at 50% 35%, #2a1a0e, #0c0704 75%);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .tph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 16%;
+    transition: transform 1s;
+  }
+
+  .tph img.missing,
+  .aframe img.missing {
+    display: none;
+  }
+
+  .tcard a:hover .tph {
+    border-color: var(--accent-gold);
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--accent-gold) 28%, transparent);
+  }
+
+  .tcard a:hover .tph img {
+    transform: scale(1.05);
+  }
+
+  .tcard h4 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1.8rem;
+    line-height: 1.05;
+    color: var(--ink-cream);
+    margin: 0 0 0.4rem;
+  }
+
+  .tcard a:hover h4 {
+    color: var(--accent-gold-bright);
+  }
+
+  .tcard p {
+    margin: 0 0 0.7rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .tcard .tmore {
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  /* 6 author */
+  .author {
+    background:
+      radial-gradient(ellipse at 20% 60%, rgba(150, 70, 15, 0.13), transparent 60%),
+      var(--surface-base);
+  }
+
+  .agrid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
+  }
+
+  .agrid > * {
+    min-width: 0;
+  }
+
+  .aport {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .aframe {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--accent-gold-dim);
+    background: radial-gradient(ellipse at 50% 30%, #35230f, #0c0704 78%);
+    box-shadow:
+      inset 0 0 0 6px color-mix(in srgb, var(--surface-base) 90%, transparent),
+      inset 0 0 0 7px var(--border-hairline-soft);
+  }
+
+  .aframe img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .aframe svg {
+    position: absolute;
+    left: 12%;
+    bottom: 0;
+    width: 76%;
+    height: 82%;
+    fill: #4a3420;
+    opacity: 0.95;
+  }
+
+  .asub {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    margin: 1.1rem 0 1.6rem;
+  }
+
+  .atext > p:not(.label):not(.asub) {
+    font-size: clamp(1.25rem, 1.6vw, 1.45rem);
+    line-height: 1.65;
+    margin: 0 0 1.2em;
+    max-width: 34em;
+  }
+
+  .afacts {
+    margin: 2rem 0 0;
+    display: grid;
+  }
+
+  .afacts div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--border-hairline-soft);
+  }
+
+  .afacts dt {
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    padding-top: 0.35rem;
+  }
+
+  .afacts dd {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+
+  .apage {
+    margin-top: 1.8rem;
+  }
+
+  .soon {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border: 1px dashed var(--border-hairline-soft);
+    padding: 0.15rem 0.55rem;
+    white-space: nowrap;
+  }
+
+  /* 7 explore */
+  .explore {
+    border-top: 1px solid var(--border-hairline-soft);
+  }
+
+  .dgrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.8rem, 1.4vw, 1.3rem);
+  }
+
+  .door {
+    position: relative;
+    min-height: clamp(420px, 62vh, 560px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    border: 1px solid var(--accent-gold-dim);
+    text-decoration: none;
+    color: var(--ink-cream);
+    isolation: isolate;
+    background-color: var(--surface-panel);
+    background-image: linear-gradient(160deg, #2a1a0e, #0c0704 75%);
+    background-position: var(--pos, 50% 50%);
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s,
+      background-size 1.4s ease;
+  }
+
+  .door::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgba(8, 4, 2, 0.96) 0%, rgba(8, 4, 2, 0.72) 36%, rgba(8, 4, 2, 0.1) 72%),
+      linear-gradient(to bottom, rgba(8, 4, 2, 0.35), transparent 25%);
+  }
+
+  .door:hover,
+  .door:focus-visible {
+    border-color: var(--accent-gold);
+    box-shadow: 0 10px 34px color-mix(in srgb, var(--accent-gold) 25%, transparent);
+    background-size: 106%;
+  }
+
+  .dtxt {
+    padding: 1.6rem 1.4rem 1.5rem;
+    width: 100%;
+  }
+
+  .dtxt .num {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.7rem;
+  }
+
+  .dtxt h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 2.5vw, 2.5rem);
+    line-height: 1;
+    margin: 0 0 0.6rem;
+  }
+
+  .door:hover h3 {
+    color: var(--accent-gold-bright);
+  }
+
+  .dtxt p {
+    margin: 0 0 1rem;
+    font-size: 1.08rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .dtxt .go {
+    font-family: var(--font-heading);
+    font-size: 0.64rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+  }
+
+  @media (max-width: 980px) {
+    .sgrid > div:first-child {
+      position: static;
+    }
+
+    .sgrid,
+    .agrid {
+      grid-template-columns: 1fr;
+    }
+
+    .bgrid {
+      grid-template-columns: 1fr;
+    }
+
+    .bpanel {
+      min-height: 560px;
+    }
+
+    .tgrid {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+
+    .tcard a {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+
+    .wgrid {
+      grid-template-columns: 1fr;
+    }
+
+    .dgrid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .door {
+      min-height: 380px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .dgrid {
+      grid-template-columns: 1fr;
+    }
+
+    .door {
+      min-height: 300px;
+    }
+
+    .hero.home-hero {
+      min-height: min(88vh, 720px);
+      padding-bottom: 2.6rem;
+    }
+
+    .home-hero .hero-in {
+      padding: calc(var(--header-height) + 1.6rem) 0 4rem;
+    }
+
+    .afacts div {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+
+    .bpanel {
+      min-height: 540px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .why .px {
+      transform: none !important;
+      inset: 0 !important;
+    }
+
+    .bpanel,
+    .door,
+    .tph img {
+      transition: none;
+    }
+
+    .hero.home-hero::after {
+      animation: none !important;
+    }
   }
 </style>

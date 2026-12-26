@@ -60,39 +60,67 @@ export const ui = {
     kicker: 'Przewodnik po Trylogii husyckiej Andrzeja Sapkowskiego',
     titleLead: 'Narrenturm',
     titleTail: 'Chronicle',
+    hook: 'Śląsk, rok 1425. Młody medyk, zakazana miłość i wojna heretyków.',
     fresh: 'Nie znasz jeszcze tych książek? Zacznij tutaj. Ta strona nie zdradza fabuły.',
     startStory: 'Zacznij od opowieści',
     exploreWorld: 'Poznaj ten świat',
+    scrollCue: 'Przewiń',
+    heroAlt: 'Baner strony głównej Narrenturm Chronicle',
     whyLabel: 'Czym jest ta strona i po co',
-    whyTitle: 'Towarzysz w długiej drodze.',
+    whyTitleLead: 'Towarzysz',
+    whyTitleEm: 'w długiej drodze.',
     whyLead:
-      'Trylogia husycka jest długa, ludna i chętnie zostawia rzeczy bez wyjaśnienia. To przewodnik, który trzymasz otwarty obok książki.',
+      'Trylogia husycka jest długa, ludna i chętnie zostawia rzeczy bez wyjaśnienia. Narrenturm Chronicle to przewodnik, który trzymasz otwarty obok książki: kto jest kim, gdzie to się dzieje, co naprawdę się wydarzyło i nic ponad to, o co poprosisz.',
     tiles: {
       cast: 'Wszyscy i wszędzie',
       castBody: 'Postaci, miejsca, bitwy i frakcje, każde z własną stroną i połączone z pozostałymi.',
       choice: 'Sam wybierasz, ile wiesz',
-      choiceBody: 'Czytaj bez obaw. Wyniki późniejszych tomów pozostają ukryte, dopóki sam ich nie odsłonisz.',
-      demoLead: 'Przykład zatrzasku',
-      demoLabel: 'Przykład',
-      demoText: 'Oblężenie kończy się tym, że bramy pozostają zamknięte. To zdanie jest tylko pokazem zatrzasku.',
+      choiceBody: 'Czytaj bez obaw. Wyniki z tomów II i III pozostają ukryte, dopóki sam ich nie odsłonisz.',
+      demoBefore: 'Oblężenie kończy się tym, że',
+      demoHidden: 'bramy pozostają zamknięte',
+      demoToggle: 'Odsłoń / ukryj',
       beside: 'Książka obok historii',
-      besideBody: 'Obok tego, co napisał Sapkowski, stoi to, co naprawdę się wydarzyło.',
+      besideBody:
+        'Przełącz się z tego, co napisał Sapkowski, na to, co naprawdę się wydarzyło, i zobacz, gdzie poszedł za kronikami, a gdzie coś wymyślił.',
+      besideTry: 'Wypróbuj, działa na tej stronie.',
       languages: 'Po polsku',
       languagesBody: 'Na starcie strona jest po polsku. Angielski dojdzie później, bez zmiany układu.',
     },
     counts: {
       characters: 'postaci',
-      whosWho: 'kto jest kim',
       places: 'miejsc',
       battles: 'bitew',
       factions: 'frakcji',
     },
+    mode: { group: 'Tryb', book: 'Książka', history: 'Historia' },
     trilogyLabel: 'Trylogia',
     trilogyTitle: 'Trzy tomy, jedna długa droga.',
-    trilogyLead: 'Wydane po polsku w latach 2002–2006. Najlepiej czytać po kolei.',
+    trilogyTitleLead: 'Trzy tomy,',
+    trilogyTitleEm: 'jedna długa droga.',
+    trilogyLead: 'Wydane po polsku w latach 2002–2006, a po angielsku od 2020 roku. Najlepiej czytać po kolei.',
     openBook: 'Otwórz stronę tomu',
     published: 'Pierwsze wydanie',
     englishPrefix: 'Po angielsku',
+    bookPanels: {
+      narrenturm: {
+        years: '1425',
+        mood: 'Szybka, zabawna i niebezpieczna.',
+        blurb:
+          'Skandal w małym mieście zamienia się w ucieczkę przez Śląsk. Reynevan zyskuje dwóch nietypowych towarzyszy, a wojna, o którą nie prosił, podchodzi coraz bliżej.',
+      },
+      'bozy-bojownicy': {
+        years: '1427–1428',
+        mood: 'Dym, doktryna i wątpliwości.',
+        blurb:
+          'Podróż trwa dalej, dwa lata później. Dawne kłopoty mają długą pamięć, a wojna urosła ponad czyjkolwiek spór.',
+      },
+      'lux-perpetua': {
+        years: '1429–1434, epilog 1437',
+        mood: 'Długie cienie.',
+        blurb:
+          'Podróż wchodzi w swój ostatni etap. Wszystko, co wcześniej wprawiono w ruch, wciąż się toczy, a drogi zostało niewiele.',
+      },
+    },
     forthcoming: [
       {
         numeral: 'II',
@@ -120,8 +148,17 @@ export const ui = {
       },
     ],
     storyLabel: 'Opowieść w minutę',
-    storyTitle: 'Medyk, skandal i wojna.',
+    storyTitleLead: 'Medyk, skandal',
+    storyTitleEm: 'i wojna.',
+    storyCurious: 'Ciekawi cię, co jest prawdziwe?',
+    story: [
+      'Reinmar z Bielawy, zwany Reynevanem, ma dwadzieścia trzy lata. Jest uzdolnionym młodym medykiem, ciągnie go do magii i zbyt łatwo ufa ludziom. W śląskiej Oleśnicy zostaje przyłapany z Adelą von Stercza, żoną rycerza.',
+      'Bracia jej męża chcą jego śmierci, więc Reynevan ucieka. Ale rozwścieczona rodzina to najmniejszy z jego kłopotów. Inkwizycja usłyszała szepty o czarach. Podobno nocą jeżdżą zakapturzeni jeźdźcy w czerni. A za granicą husyci, zwolennicy reformatora Jana Husa, przemieniają spór o wiarę w wojnę, której nikt na Śląsku nie może zignorować.',
+      'To pościg, historia miłosna i czarna komedia na tle wojny, która naprawdę się wydarzyła. Reynevan chce tylko przeżyć i znów zobaczyć ukochaną. Zamiast tego dostaje historię.',
+    ],
     historyAside: 'W prawdziwej historii',
+    historyText:
+      'Wojny husyckie (1419–1434) naprawdę się odbyły. Gdy reformator Jan Hus spłonął na stosie w 1415 roku, jego zwolennicy w Czechach powstali przeciw Kościołowi i Zygmuntowi Luksemburskiemu i odparli pięć wypraw krzyżowych. Reynevan jest postacią zmyśloną. Wielu ludzi wokół niego, jak husycki dowódca Jan Žižka czy biskup wrocławski Konrad, żyło naprawdę.',
     trailLabel: 'Na co się natyka',
     trail: [
       { title: 'Rodzina rycerza', body: 'Bracia jej męża i wendeta.' },
@@ -132,22 +169,59 @@ export const ui = {
     trioLabel: 'Z kim idziesz w drogę',
     trioTitle: 'Medyk, łotr i olbrzym',
     allCharacters: 'Wszystkie postaci',
-    meet: 'Poznaj',
+    companions: {
+      reynevan: {
+        line: 'Medyk w ucieczce: bystry, życzliwy i stanowczo zbyt ufny.',
+        meet: 'Poznaj Reynevana',
+        portrait: 'portrait',
+      },
+      szarlej: {
+        line: 'Oszust o wielu imionach, cynik z ciętym językiem i wprawną ręką do walki.',
+        meet: 'Poznaj Szarleja',
+        portrait: 'portrait',
+      },
+      samson: {
+        line: 'Olbrzym z leśnego opactwa, o nieoczekiwanej znajomości łaciny.',
+        meet: 'Poznaj Samsona',
+        portrait: 'half-body',
+      },
+    },
     authorLabel: 'Autor',
     authorTitle: 'Andrzej Sapkowski',
     authorSub: 'Łódź, 1948 · twórca Wiedźmina',
-    authorBody:
-      'Andrzej Sapkowski to polski pisarz fantasy, twórca Wiedźmina. Trylogia husycka, wydana w latach 2002–2006, to jego fantasy historyczne: opowieść osadzona na Śląsku i w Czechach, w której kronika, zmyśleni bohaterowie i magia dzielą te same strony.',
+    authorBody: [
+      'Andrzej Sapkowski to polski pisarz fantasy, twórca Wiedźmina. Z wykształcenia jest ekonomistą i pracował w handlu zagranicznym, zanim w 1986 roku ukazało się jego pierwsze opowiadanie o Wiedźminie.',
+      'Trylogia husycka, wydana w latach 2002–2006, to jego fantasy historyczne: opowieść osadzona na Śląsku i w Czechach w latach dwudziestych i trzydziestych XV wieku, w której prawdziwa kronika, zmyśleni bohaterowie i spora dawka magii dzielą te same strony.',
+    ],
+    authorFacts: [
+      { label: 'Urodzony', value: '21 czerwca 1948, Łódź' },
+      { label: 'Najbardziej znany z', value: 'Sagi o Wiedźminie, od 1986' },
+      { label: 'Trylogia husycka', value: '2002–2006 · fantasy historyczne' },
+    ],
     authorPage: 'Strona autora wkrótce',
     authorPortrait: 'Portret Andrzeja Sapkowskiego',
     exploreLabel: 'Poznaj ten świat',
-    exploreTitle: 'Dokąd dalej?',
+    exploreTitleLead: 'Dokąd',
+    exploreTitleEm: 'dalej?',
     exploreLead: 'Cztery wejścia. Na każdej stronie sam wybierasz, ile z opowieści odkryjesz.',
     doors: {
-      characters: 'Od Reynevana po ludzi inkwizycji.',
-      places: 'Zamki, miasta i pola bitew wzdłuż drogi.',
-      battles: 'Oblężenia, najazdy i bitwy w polu.',
-      factions: 'Husyci, Kościół, zakapturzeni rycerze: kto przeciw komu.',
+      characters: {
+        profiles: 'profili',
+        body: 'Od Reynevana po ludzi inkwizycji: kim są i kto kogo zna.',
+        go: 'Poznaj obsadę',
+      },
+      places: {
+        body: 'Zamki, miasta i pola bitew, na mapie i wzdłuż drogi Reynevana.',
+        go: 'Otwórz Atlas',
+      },
+      battles: {
+        body: 'Oblężenia, najazdy i bitwy w polu, uporządkowane według wojen.',
+        go: 'Zobacz wojny',
+      },
+      factions: {
+        body: 'Husyci, Kościół, zakapturzeni rycerze i inni: kto przeciw komu.',
+        go: 'Wybierz stronę',
+      },
     },
   },
   book: {

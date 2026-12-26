@@ -414,8 +414,50 @@ export const ui = {
     role: 'Rola',
   },
   battle: {
-    indexTitle: 'Bitwy',
-    indexLead: 'Starcia, które trylogia stawia na scenie albo tylko wspomina.',
+    indexTitle: 'Wojny i bitwy',
+    indexLead:
+      'Każda bitwa, oblężenie i najazd, które Trylogia husycka pokazuje na scenie, pogrupowane według kampanii.',
+    indexKicker: 'Czechy, Śląsk i nie tylko · 1425–1434',
+    countOne: 'bitwa lub oblężenie',
+    countFew: 'bitwy i oblężenia',
+    countMany: 'bitew i oblężeń',
+    keyBar:
+      'Bitwy idą po kolei, od 1425 do 1434 roku, w pięciu kampaniach. Duże panele to bitwy przełomowe, krótsze wiersze to szturmy i oblężenia po drodze. Wynik każdej bitwy jest widoczny od razu.',
+    railLabel: 'Oś czasu bitew, 1425–1434',
+    railIdle: 'Przewiń albo wybierz kropkę',
+    groupsLabel: 'Kampania',
+    groupOne: 'bitwa',
+    groupFew: 'bitwy',
+    groupMany: 'bitew',
+    historyLabel: 'Historia',
+    openBattle: 'Otwórz stronę bitwy',
+    groups: {
+      I: {
+        title: 'Radków i Bardo',
+        years: '1425',
+        lead: 'Pierwsza wyprawa wojenna na scenie trylogii: husyci z Hradca Králové łupią ziemię kłodzką.',
+      },
+      II: {
+        title: 'Oblężenie Kolina',
+        years: '1427',
+        lead: 'Wojna husytów z husytami w Czechach, zanim najazdy przeniosą się na Śląsk.',
+      },
+      III: {
+        title: 'Najazdy śląskie',
+        years: '1428–1429',
+        lead: 'Kampania, na której zbudowano drugi tom: od bitwy pod Nysą po odwet Taboru na Bolesławcu.',
+      },
+      IV: {
+        title: 'Wielka Rejza',
+        years: '1429–1430',
+        lead: 'Zimowa wyprawa połączonych wojsk husyckich w głąb Miśni, Saksonii, Turyngii i Frankonii.',
+      },
+      V: {
+        title: 'Lipany',
+        years: '1434',
+        lead: 'Bratobójcze starcie w epilogu trylogii, które kończy epokę wojen husyckich.',
+      },
+    },
     howTo: 'Jak czytać tę stronę',
     howToBody:
       'Karty pokazują datę i miejsce. Filtr wybiera bitwy z Reynevanem albo bez niego. Wynik bitwy, jeśli rozstrzyga tom, jest za zatrzaskiem.',

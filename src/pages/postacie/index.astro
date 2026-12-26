@@ -207,7 +207,9 @@ const whosWhoHref = '/kto-jest-kim';
 <BaseLayout title={ui.character.indexTitle} description={ui.character.indexLead}>
   <div class="chars">
     <section class="hero chero ixhero" aria-labelledby="h1">
-      <MediaFrame media={{ key: 'characters/hero', alt: ui.character.indexHeroAlt }} wide />
+      <div class="px" data-px="0.12" aria-hidden="true">
+        <MediaFrame media={{ key: 'characters/hero', alt: ui.character.indexHeroAlt }} wide />
+      </div>
       <div class="wrap hero-in">
         <p class="kicker">{ui.whosWho.kicker}</p>
         <h1 id="h1" class="display">{ui.character.indexTitle}</h1>
@@ -263,7 +265,7 @@ const whosWhoHref = '/kto-jest-kim';
               </div>
               <div class="cshade" aria-hidden="true" />
               <div class="wrap cin">
-                <div class="ctxt">
+                <div class="ctxt reveal">
                   <p class="label">
                     <span class="num">{pad(index + 1)}</span> {group.kicker}
                   </p>
@@ -275,7 +277,7 @@ const whosWhoHref = '/kto-jest-kim';
                   </p>
                 </div>
                 {featured && (
-                  <a class="featured" href={featured.href}>
+                  <a class="featured reveal d1" href={featured.href}>
                     <div class="ffig">
                       {group.figure ? (
                         <img
@@ -315,7 +317,7 @@ const whosWhoHref = '/kto-jest-kim';
               </div>
             </div>
 
-            <ul class="cstrip" data-scroller role="region" aria-label={`${group.title}, ${ui.character.scrollSideways}`} tabindex="0">
+            <ul class="cstrip reveal" data-scroller role="region" aria-label={`${group.title}, ${ui.character.scrollSideways}`} tabindex="0">
               {group.cards.map((person) => {
                 const src = resolveMediaSrc(person.portrait);
                 return (
@@ -370,7 +372,7 @@ const whosWhoHref = '/kto-jest-kim';
           <div class="wrap shead">
             <h2 class="label" id="t-other">{ui.character.otherPeople}</h2>
           </div>
-          <ul class="cstrip" data-scroller role="region" aria-label={`${ui.character.otherPeople}, ${ui.character.scrollSideways}`} tabindex="0">
+          <ul class="cstrip reveal" data-scroller role="region" aria-label={`${ui.character.otherPeople}, ${ui.character.scrollSideways}`} tabindex="0">
             {unplaced.map((person) => {
               const src = resolveMediaSrc(person.portrait);
               return (
@@ -498,6 +500,21 @@ const whosWhoHref = '/kto-jest-kim';
   }
   .hero.ixhero :global(.frame img) {
     object-position: 60% 50%;
+  }
+
+  /* Hero parallax layer with overscan, as in the prototype. */
+  .ixhero .px {
+    position: absolute;
+    inset: -8% 0;
+    z-index: 0;
+    will-change: transform;
+  }
+  .ixhero .px :global(.media-slot),
+  .ixhero .px :global(.frame) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    aspect-ratio: auto;
   }
 
   /* Circle index */
@@ -880,6 +897,10 @@ const whosWhoHref = '/kto-jest-kim';
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .ixhero .px {
+      transform: none !important;
+      inset: 0 !important;
+    }
     .cband .px {
       transform: none !important;
       inset: 0 !important;

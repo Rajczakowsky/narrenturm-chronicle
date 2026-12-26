@@ -12,6 +12,12 @@ import SlideRail from '../../components/astro/SlideRail.astro';
 import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  normalizeName,
+  resolveNextBattle,
+  sortBattlesChronologically,
+  stripParenthetical,
+} from '../../lib/battles';
 import { entryHref, resolveRef } from '../../lib/content';
 import { battleMedia, characterMedia, resolveMediaSrc } from '../../lib/media';
 
@@ -39,20 +45,76 @@ const tabTitleLimit = 18;
 
 const place = battle.banner.place ? await resolveRef(battle.banner.place, 'places') : null;
 const characters = await getCollection('characters');
-const characterByName = new Map(characters.map((person) => [person.data.banner.name, person]));
-const figureByName = new Map(battle.whoFought.keyFigures.map((figure) => [figure.name, figure]));
+const whosWho = await getCollection('whos-who');
+
+/** Case-, accent- and punctuation-insensitive key, ignoring parenthetical aliases. */
+function nameKey(value: string): string {
+  return normalizeName(stripParenthetical(value));
+}
+
+interface PersonHit {
+  href: string;
+  portrait?: { key: string; alt: string };
+}
+
+// Character pages win over Who's Who cards when both name the same person.
+const peopleByName = new Map<string, PersonHit>();
+for (const person of whosWho) {
+  peopleByName.set(nameKey(person.data.name), { href: entryHref(person) });
+}
+for (const person of characters) {
+  const hit: PersonHit = {
+    href: entryHref(person),
+    portrait: { key: characterMedia(person.id, 'portrait'), alt: person.data.banner.name },
+  };
+  peopleByName.set(nameKey(person.data.banner.name), hit);
+  for (const alias of person.data.banner.otherNames ?? []) {
+    const key = nameKey(alias);
+    if (key && !peopleByName.has(key)) peopleByName.set(key, hit);
+  }
+}
+
+function findPerson(name: string): PersonHit | undefined {
+  const key = nameKey(name);
+  const exact = peopleByName.get(key);
+  if (exact) return exact;
+  // "Biskup Konrad" vs "Konrad", or a name that adds a title.
+  const partial = [...peopleByName.entries()].filter(
+    ([candidate]) =>
+      candidate.length >= 4 &&
+      key.length >= 4 &&
+      (` ${candidate} `.includes(` ${key} `) || ` ${key} `.includes(` ${candidate} `)),
+  );
+  return partial.length === 1 ? partial[0][1] : undefined;
+}
+
+const figures = battle.whoFought.keyFigures;
+
+/** Exact key first, then a unique whole-word prefix ("Piotr Polak" -> "Piotr Polak z Lichwina"). */
+function findFigure(name: string) {
+  const key = nameKey(name);
+  const exact = figures.find((figure) => nameKey(figure.name) === key);
+  if (exact) return exact;
+  const prefixed = figures.filter((figure) => {
+    const candidate = nameKey(figure.name);
+    return (
+      key.length >= 4 &&
+      candidate.length >= 4 &&
+      (candidate.startsWith(`${key} `) || key.startsWith(`${candidate} `))
+    );
+  });
+  return prefixed.length === 1 ? prefixed[0] : undefined;
+}
 
 function commanderChip(name: string): CommanderChip {
-  const figure = figureByName.get(name);
-  const person = characterByName.get(name);
+  const figure = findFigure(name);
+  const person = findPerson(name) ?? (figure ? findPerson(figure.name) : undefined);
   return {
     name,
     role: figure?.role,
     origin: figure ? (figure.historical ? ui.battle.historical : ui.battle.fictional) : undefined,
-    href: person ? entryHref(person) : undefined,
-    portrait: person
-      ? { key: characterMedia(person.id, 'portrait'), alt: person.data.banner.name }
-      : undefined,
+    href: person?.href,
+    portrait: person?.portrait,
   };
 }
 
@@ -72,9 +134,11 @@ const sides = battle.whoFought.sides.map((side, index) => {
     flag: battleFileReady(flagKey) ? { key: flagKey, alt: side.name } : null,
   };
 });
-const namedCommanders = new Set(battle.whoFought.sides.flatMap((side) => side.commanders));
-const extraFigures = battle.whoFought.keyFigures
-  .filter((figure) => !namedCommanders.has(figure.name))
+const namedFigures = new Set(
+  battle.whoFought.sides.flatMap((side) => side.commanders).map((name) => findFigure(name)),
+);
+const extraFigures = figures
+  .filter((figure) => !namedFigures.has(figure))
   .map((figure) => commanderChip(figure.name));
 
 const heroMedia = battle.heroMedia ?? {
@@ -83,20 +147,12 @@ const heroMedia = battle.heroMedia ?? {
 };
 const heroSpoiler = battle.summary.spoiler;
 
-const battles = await getCollection('battles');
-const nextText = battle.nextBattle?.trim();
-const nextBattle = nextText
-  ? battles.find(
-      (item) => item.id !== entry.id && (item.id === nextText || item.data.banner.name === nextText),
-    )
-  : undefined;
+const orderedBattles = sortBattlesChronologically(await getCollection('battles'));
+const nextBattle = resolveNextBattle(entry, orderedBattles);
 const nextHero = nextBattle
   ? { key: battleMedia(nextBattle.id, 'hero'), alt: nextBattle.data.banner.name }
   : null;
 
-const orderedBattles = [...battles].sort((a, b) =>
-  a.data.banner.name.localeCompare(b.data.banner.name, 'pl'),
-);
 const battleIndex = orderedBattles.findIndex((item) => item.id === entry.id);
 const previousBattle = battleIndex > 0 ? orderedBattles[battleIndex - 1] : undefined;
 const followingBattle =
@@ -399,6 +455,7 @@ const sections = [
     <div class="wrap stack">
       <SectionHead plain id="history-title" label={ui.battle.history} title={ui.battle.history} />
       <p>{battle.history.dateAndPlace}</p>
+      {battle.history.timeline.length > 0 && (
       <SlideRail
         title={ui.battle.timeline}
         regionLabel={ui.battle.timeline}
@@ -420,6 +477,7 @@ const sections = [
           ))
         }
       </SlideRail>
+      )}
       <div class="table-scroll keep-scroll">
         <table class="table">
           <thead>

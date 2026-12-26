@@ -1,108 +1,1097 @@
 ---
 import { getCollection } from 'astro:content';
-import MediaFrame from '../../components/astro/MediaFrame.astro';
-import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  BATTLE_GROUPS,
+  BATTLE_RAIL,
+  FEATURED_BATTLES,
+  sidePennant,
+  sortBattlesChronologically,
+} from '../../lib/battles';
+import { battleMedia, resolveMediaSrc } from '../../lib/media';
 
-const battles = await getCollection('battles');
+const battles = sortBattlesChronologically(await getCollection('battles'));
+const byId = new Map(battles.map((battle) => [battle.id, battle]));
+
+/** First resolvable key wins; null means a plain gradient, never placeholder text. */
+function firstSrc(...keys: (string | undefined)[]): string | null {
+  for (const key of keys) {
+    if (!key) continue;
+    const src = resolveMediaSrc(key);
+    if (src) return src;
+  }
+  return null;
+}
+
+const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
+
+const heroSrc = firstSrc('site/bitwy-hero', 'battles/hero');
+
+function plural(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
+const total = battles.length;
+const countLabel = `${total} ${plural(total, ui.battle.countOne, ui.battle.countFew, ui.battle.countMany)}`;
+
+type Battle = (typeof battles)[number];
+
+function view(battle: Battle) {
+  const data = battle.data;
+  const rail = BATTLE_RAIL[battle.id];
+  const year = rail?.year ?? (data.banner.date.match(/\d{4}/)?.[0] ?? '');
+  return {
+    id: battle.id,
+    href: `/bitwy/${battle.id}`,
+    name: data.banner.name,
+    date: data.banner.date,
+    year,
+    railLabel: rail?.label ?? data.banner.name,
+    label: data.banner.label,
+    result: data.summary.result,
+    history: data.history.dateAndPlace,
+    tomes: data.banner.appearsIn,
+    art: firstSrc(data.heroMedia?.key, battleMedia(battle.id, 'hero')),
+    sides: data.whoFought.sides.slice(0, 2).map((side, index) => ({
+      name: side.name,
+      strength: side.strength,
+      pennant: sidePennant(battle.id, index),
+    })),
+  };
+}
+
+const grouped = new Set<string>();
+const groups = BATTLE_GROUPS.map((group) => {
+  const entries = group.battles.map((id) => byId.get(id)).filter((entry) => entry !== undefined);
+  entries.forEach((entry) => grouped.add(entry.id));
+  const items = entries.map((entry) => ({ ...view(entry), featured: FEATURED_BATTLES.has(entry.id) }));
+  type Item = (typeof items)[number];
+  type Block = { kind: 'band'; item: Item } | { kind: 'rows'; rows: Item[] };
+  // Consecutive compact rows share one list; featured battles are standalone bands.
+  const blocks: Block[] = [];
+  for (const item of items) {
+    const last = blocks[blocks.length - 1];
+    if (item.featured) blocks.push({ kind: 'band', item });
+    else if (last && last.kind === 'rows') last.rows.push(item);
+    else blocks.push({ kind: 'rows', rows: [item] });
+  }
+  return {
+    id: group.id,
+    copy: ui.battle.groups[group.id],
+    items,
+    blocks,
+  };
+}).filter((group) => group.items.length > 0);
+
+// Battles added later but not yet placed in a campaign are listed after the groups.
+const ungrouped = battles.filter((battle) => !grouped.has(battle.id)).map((battle) => ({
+  ...view(battle),
+  featured: false,
+}));
+
+// Rail: one segment per year label, in chronological order.
+const railSegments: { year: string; items: ReturnType<typeof view>[] }[] = [];
+for (const battle of battles) {
+  const item = view(battle);
+  const last = railSegments[railSegments.length - 1];
+  if (last && last.year === item.year) last.items.push(item);
+  else railSegments.push({ year: item.year, items: [item] });
+}
 ---
 
 <BaseLayout title={ui.battle.indexTitle} description={ui.battle.indexLead}>
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">{ui.nav.battles}</p>
-      <h1 class="display">{ui.battle.indexTitle}</h1>
-      <p class="lead">{ui.battle.indexLead}</p>
+  <section class="hero bhero" aria-labelledby="bitwy-title">
+    <div class="hero-bg" aria-hidden="true" style={bg(heroSrc)}></div>
+    <div class="wrap hero-in">
+      <p class="kicker boxed">{ui.battle.indexKicker}</p>
+      <h1 class="display" id="bitwy-title">{ui.battle.indexTitle}</h1>
+      <p class="alias">{countLabel}</p>
+      <p class="role">{ui.battle.indexLead}</p>
     </div>
+    <a class="cue" href="#wars"><span>{ui.home.scrollCue}</span><i></i></a>
   </section>
 
-  <section class="section" id="key" aria-label={ui.battle.howTo}>
-    <div class="wrap panel stack">
+  <section class="keybar" aria-label={ui.battle.howTo}>
+    <div class="wrap keybar-in">
       <p class="label">{ui.battle.howTo}</p>
-      <p>{ui.battle.howToBody}</p>
-      <div class="seg battle-filter" role="group" aria-label={ui.battle.filterGroup}>
-        <button type="button" data-battle-filter="all" aria-pressed="true">{ui.battle.filterAll}</button>
-        <button type="button" data-battle-filter="with" aria-pressed="false">{ui.battle.filterWith}</button>
-        <button type="button" data-battle-filter="without" aria-pressed="false">{ui.battle.filterWithout}</button>
-      </div>
+      <p class="kt">{ui.battle.keyBar}</p>
     </div>
   </section>
 
-  <section class="section" id="list">
-    <div class="wrap stack">
-      <p class="fine" id="battle-filter-empty" hidden>{ui.battle.filterEmpty}</p>
-      {
-        battles.map((battle) => (
-          <article
-            class="panel stack"
-            id={battle.id}
-            data-battle-entry
-            data-on={battle.data.summary.heroPresence ? 'with' : 'without'}
-          >
-            {battle.data.heroMedia && <MediaFrame media={battle.data.heroMedia} wide />}
-            <p class="label">{battle.data.banner.date}</p>
-            <h2 class="panel-title">
-              <a href={`/bitwy/${battle.id}`}>{battle.data.banner.name}</a>
-            </h2>
-            <p>{battle.data.banner.role}</p>
-            <p>{battle.data.summary.place}</p>
-            <p>
-              <span class="label">{ui.battle.datePlace}</span>
-              {battle.data.history.dateAndPlace}
+  <div class="brail" id="brail">
+    <div class="wrap brail-in">
+      <nav class="rs" aria-label={ui.battle.railLabel}>
+        <div class="rt">
+          {
+            railSegments.map((segment) => (
+              <div class="yr" style={`flex:${Math.max(segment.items.length, 1)} 1 0`}>
+                <span class="yl" aria-hidden="true">{segment.year}</span>
+                {segment.items.map((item) => (
+                  <a
+                    class:list={['bd', { mj: FEATURED_BATTLES.has(item.id) }]}
+                    href={`#${item.id}`}
+                    data-rail-dot={item.id}
+                    data-read={`${item.railLabel} · ${item.date}`}
+                    aria-label={`${item.name}, ${item.date}`}
+                    title={`${item.railLabel} · ${item.year}`}
+                  />
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </nav>
+      <p class="rd" id="rail-read" data-idle={ui.battle.railIdle}>{ui.battle.railIdle}</p>
+    </div>
+  </div>
+
+  <div id="wars">
+    {
+      groups.map((group) => (
+        <section class="wargrp" id={`g-${group.id}`} aria-labelledby={`gh-${group.id}`}>
+          <div class="wrap ghead">
+            <p class="label">
+              {ui.battle.groupsLabel} {group.id} · {group.copy.years}
             </p>
-            <ul class="chips">
-              {battle.data.banner.appearsIn.map((item) => (
-                <li>
-                  {ui.tome[item.tome]} · {ui.presence[item.presence]}
+            <hr class="rule" />
+            <h2 class="big" id={`gh-${group.id}`}>{group.copy.title}</h2>
+            <p class="lede">{group.copy.lead}</p>
+            <p class="gcount">
+              {group.items.length}{' '}
+              {plural(group.items.length, ui.battle.groupOne, ui.battle.groupFew, ui.battle.groupMany)}
+            </p>
+          </div>
+
+          {group.blocks.map((block) =>
+            block.kind === 'band' ? (
+              <section class="bband" id={block.item.id} data-battle={block.item.id} aria-labelledby={`bh-${block.item.id}`}>
+                <div class="px" aria-hidden="true" style={bg(block.item.art)} />
+                <div class="wrap bin">
+                  <div class="bl">
+                    <p class="bk-kick"><span class="dt">{block.item.date}</span></p>
+                    <h3 id={`bh-${block.item.id}`}>
+                      <a href={block.item.href}>{block.item.name}</a>
+                    </h3>
+                    <p class="bout">{block.item.result}</p>
+                    <p class="bhist">
+                      <b>{ui.battle.historyLabel}</b>
+                      {block.item.history}
+                    </p>
+                    <div class="btags">
+                      <span class="mchips" aria-label={ui.battle.appearsIn}>
+                        {block.item.tomes.map((tome) => (
+                          <span
+                            class:list={['mchip', { dim: tome.presence === 'mentioned' }]}
+                            title={`${ui.tome[tome.tome]} · ${ui.presence[tome.presence]}`}
+                          >
+                            {tome.tome}
+                          </span>
+                        ))}
+                      </span>
+                      <span class="fid">{block.item.label}</span>
+                    </div>
+                    <div class="bact">
+                      <a class="link" href={block.item.href}>
+                        {ui.battle.openBattle} <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="bs">
+                    {block.item.sides.map((side, sideIndex) => (
+                      <>
+                        {sideIndex === 1 && <span class="vs-b" aria-hidden="true">vs</span>}
+                        <figure class:list={['sidec', sideIndex === 0 ? 'l' : 'r']}>
+                          <div class="emb">
+                            <div
+                              class:list={['flagp', { solid: side.pennant.solid }]}
+                              style={`--c0:${side.pennant.flag[0]};--c1:${side.pennant.flag[1]};--c2:${side.pennant.flag[2]}`}
+                              aria-hidden="true"
+                            >
+                              <svg viewBox="0 0 100 100" set:html={side.pennant.glyph} />
+                            </div>
+                          </div>
+                          <figcaption>
+                            <b>{side.name}</b>
+                            <small>{side.strength}</small>
+                          </figcaption>
+                        </figure>
+                      </>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            ) : (
+              <div class="wrap">
+                <ul class="brows">
+                  {block.rows.map((row) => (
+                    <li class="brow" id={row.id} data-battle={row.id}>
+                      <a class="brow-link" href={row.href} aria-label={`${row.name}: ${ui.battle.openBattle}`}>
+                        <span class:list={['bth', { art: Boolean(row.art) }]} aria-hidden="true">
+                          {row.art && <span class="bth-img" style={bg(row.art)} />}
+                          <span class="yn">{row.year}</span>
+                        </span>
+                        <span class="bmain">
+                          <span class="bn">
+                            {row.name}
+                            <span class="mchips" aria-label={ui.battle.appearsIn}>
+                              {row.tomes.map((tome) => (
+                                <span
+                                  class:list={['mchip', { dim: tome.presence === 'mentioned' }]}
+                                  title={`${ui.tome[tome.tome]} · ${ui.presence[tome.presence]}`}
+                                >
+                                  {tome.tome}
+                                </span>
+                              ))}
+                            </span>
+                          </span>
+                          <span class="bdd">{row.date}</span>
+                        </span>
+                        <span class="bo">{row.result}</span>
+                        <span class="brr" aria-hidden="true">→</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+          )}
+        </section>
+      ))
+    }
+
+    {
+      ungrouped.length > 0 && (
+        <section class="wargrp" aria-label={ui.nav.battles}>
+          <div class="wrap">
+            <ul class="brows">
+              {ungrouped.map((row) => (
+                <li class="brow" id={row.id} data-battle={row.id}>
+                  <a class="brow-link" href={row.href}>
+                    <span class:list={['bth', { art: Boolean(row.art) }]} aria-hidden="true">
+                      {row.art && <span class="bth-img" style={bg(row.art)} />}
+                      <span class="yn">{row.year}</span>
+                    </span>
+                    <span class="bmain">
+                      <span class="bn">{row.name}</span>
+                      <span class="bdd">{row.date}</span>
+                    </span>
+                    <span class="bo">{row.result}</span>
+                    <span class="brr" aria-hidden="true">→</span>
+                  </a>
                 </li>
               ))}
             </ul>
-            {battle.data.summary.spoiler ? (
-              <SpoilerLatch label={battle.data.summary.spoiler.label} scope={battle.data.summary.spoiler.scope}>
-                <p>{battle.data.summary.result}</p>
-              </SpoilerLatch>
-            ) : (
-              <p>{battle.data.summary.result}</p>
-            )}
-          </article>
-        ))
-      }
-    </div>
-  </section>
-  <script is:inline>
-    (function () {
-      var filters = [].slice.call(document.querySelectorAll('[data-battle-filter]'));
-      var entries = [].slice.call(document.querySelectorAll('[data-battle-entry]'));
-      var empty = document.getElementById('battle-filter-empty');
-      function matches(on, filter) {
-        return filter === 'all' || (filter === 'with' && on === 'with') || (filter === 'without' && on === 'without');
-      }
-      function setFilter(filter) {
-        var shown = 0;
-        filters.forEach(function (button) {
-          button.setAttribute('aria-pressed', button.getAttribute('data-battle-filter') === filter ? 'true' : 'false');
-        });
-        entries.forEach(function (entry) {
-          var visible = matches(entry.getAttribute('data-on'), filter);
-          entry.hidden = !visible;
-          if (visible) shown += 1;
-        });
-        if (empty) empty.hidden = shown > 0;
-      }
-      filters.forEach(function (button) {
-        button.addEventListener('click', function () {
-          setFilter(button.getAttribute('data-battle-filter'));
-        });
-      });
-    })();
-  </script>
+          </div>
+        </section>
+      )
+    }
+  </div>
 </BaseLayout>
 
+<script>
+  const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rail-dot]'));
+  const readout = document.getElementById('rail-read');
+  const targets = dots
+    .map((dot) => document.getElementById(dot.dataset.railDot ?? ''))
+    .filter((node): node is HTMLElement => node !== null);
+
+  function setActive(id: string | null) {
+    let activeDot: HTMLAnchorElement | null = null;
+    dots.forEach((dot) => {
+      const on = dot.dataset.railDot === id;
+      dot.classList.toggle('on', on);
+      dot.parentElement?.classList.toggle('on', on || dot.parentElement.classList.contains('on'));
+      if (on) {
+        dot.setAttribute('aria-current', 'true');
+        activeDot = dot;
+      } else {
+        dot.removeAttribute('aria-current');
+      }
+    });
+    document.querySelectorAll('.yr').forEach((segment) => {
+      segment.classList.toggle('on', Boolean(segment.querySelector('.bd.on')));
+    });
+    if (readout) {
+      const text = activeDot ? (activeDot as HTMLAnchorElement).dataset.read : undefined;
+      readout.textContent = text ?? readout.dataset.idle ?? '';
+    }
+    if (activeDot) {
+      const scroller = (activeDot as HTMLAnchorElement).closest('.rs');
+      if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+        const dot = activeDot as HTMLAnchorElement;
+        const left = dot.offsetLeft - scroller.clientWidth / 2;
+        scroller.scrollTo({ left, behavior: 'smooth' });
+      }
+    }
+  }
+
+  function update() {
+    const rail = document.getElementById('brail');
+    const line = (rail?.getBoundingClientRect().bottom ?? 0) + window.innerHeight * 0.25;
+    let current: HTMLElement | null = null;
+    for (const target of targets) {
+      if (target.getBoundingClientRect().top <= line) current = target;
+    }
+    setActive(current?.id ?? null);
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      update();
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+</script>
+
 <style>
-  .battle-filter {
+  /* Hero */
+  .hero.bhero {
+    min-height: 100svh;
+    align-items: flex-end;
+    padding: 0;
+    background:
+      radial-gradient(ellipse at 70% 40%, color-mix(in srgb, var(--accent-ember-deep) 38%, var(--surface-deep)), var(--surface-deep) 78%);
+  }
+
+  .bhero .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-position: 60% 45%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: brightness(1.05) contrast(1.05);
+  }
+
+  .hero.bhero::before {
+    z-index: -1;
+  }
+
+  .bhero .hero-in {
+    position: relative;
+    z-index: 2;
+    padding: calc(var(--header-height) + 4rem) 0 clamp(6rem, 14vh, 9rem);
+  }
+
+  .bhero .kicker.boxed {
+    display: inline-flex;
     flex-wrap: wrap;
-    width: fit-content;
-    max-width: 100%;
+    margin: 0 0 1.4rem;
+    padding: 0.42rem 0.95rem;
+    background: color-mix(in srgb, var(--surface-deep) 78%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.55),
+      0 8px 24px rgba(0, 0, 0, 0.45);
+    color: var(--accent-gold-bright);
+  }
+
+  .bhero .kicker.boxed::before {
+    content: none;
+  }
+
+  .hero.bhero .display {
+    font-size: clamp(3.8rem, 12vw, 11rem);
+    margin: 0 0 1.2rem;
+  }
+
+  .bhero .alias {
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    margin: 0 0 1.2rem;
+  }
+
+  .bhero .role {
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.3vw, 2.1rem);
+    line-height: 1.3;
+    max-width: 34ch;
+    margin: 0;
+    color: var(--ink-primary);
+    text-shadow: 0 2px 12px #000;
+  }
+
+  /* Key bar */
+  .keybar {
+    border-bottom: 1px solid var(--line, rgba(224, 192, 117, 0.34));
+    background: linear-gradient(var(--surface-raised, #100a06), var(--surface-base));
+  }
+
+  .keybar-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem 2.2rem;
+    padding: 1.5rem 0;
+  }
+
+  .keybar .kt {
+    margin: 0;
+    font-style: italic;
+    color: var(--ink-muted);
+    font-size: 1.12rem;
+    max-width: 62ch;
+    line-height: 1.4;
+  }
+
+  /* Timeline rail */
+  .brail {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 40;
+    background: color-mix(in srgb, var(--surface-deep) 96%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(224, 192, 117, 0.34);
+  }
+
+  .brail-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 1.6rem;
+    align-items: center;
+  }
+
+  .rs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.25rem 0 0;
+  }
+
+  .rs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rt {
+    display: flex;
+    min-width: 640px;
+    position: relative;
+    height: 3.3rem;
+  }
+
+  .rt::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1.3rem;
+    height: 1px;
+    background: linear-gradient(90deg, #8a7340, rgba(224, 192, 117, 0.34) 12%, rgba(224, 192, 117, 0.34));
+  }
+
+  .yr {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    padding-top: 0.95rem;
+  }
+
+  .yr::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.05rem;
+    height: 0.5rem;
+    width: 1px;
+    background: rgba(224, 192, 117, 0.34);
+  }
+
+  .yl {
+    position: absolute;
+    left: 0.3rem;
+    bottom: 0.15rem;
+    font-family: var(--font-heading);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint, #9a8b72);
+    transition: color 0.3s;
+    white-space: nowrap;
+  }
+
+  .yr.on .yl {
+    color: var(--accent-gold-bright);
+  }
+
+  .bd {
+    position: relative;
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    border: 1px solid var(--accent-gold);
+    background: #8a7340;
+    transition:
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .bd.mj {
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-top: -0.12rem;
+    background: var(--surface-deep);
+    border-width: 2px;
+  }
+
+  .bd::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .bd.on,
+  .bd.mj.on {
+    background: var(--accent-gold-bright);
+    border-color: var(--accent-gold-bright);
+    box-shadow: 0 0 0 4px rgba(243, 221, 154, 0.22);
+  }
+
+  .rd {
+    margin: 0;
+    font-style: italic;
+    color: var(--ink-primary);
+    font-size: 1.02rem;
+    line-height: 1.25;
+    text-align: right;
+    min-height: 2.6em;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  /* Groups */
+  .ghead {
+    padding: clamp(4rem, 10vh, 7rem) 0 clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .wargrp:nth-of-type(odd) .ghead {
+    background: radial-gradient(ellipse at 85% 20%, rgba(150, 70, 15, 0.14), transparent 55%);
+  }
+
+  .ghead .rule {
+    height: 1px;
+    border: 0;
+    margin: 1.1rem 0 0;
+    background: linear-gradient(to right, #8a7340, rgba(224, 192, 117, 0.16) 60%, transparent);
+  }
+
+  .ghead .big {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 6.6vw, 6.2rem);
+    line-height: 0.98;
+    color: var(--ink-cream);
+    margin: 1.6rem 0 0;
+    letter-spacing: -0.01em;
+    max-width: 13em;
+  }
+
+  .ghead .lede {
+    margin: 1.6rem 0 0;
+    font-style: italic;
+    font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+    color: var(--ink-muted);
+    max-width: 36em;
+  }
+
+  .gcount {
+    margin: 1.4rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-faint, #9a8b72);
+  }
+
+  /* Featured bands */
+  .bband {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: min(86svh, 800px);
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(224, 192, 117, 0.34);
+    scroll-margin-top: calc(var(--header-height) + 4rem);
+    background:
+      radial-gradient(ellipse at 75% 45%, #2a1d10, #0c0704 75%);
+  }
+
+  .bband .px {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-position: 50% 50%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: brightness(1.05);
+  }
+
+  .bband::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(8, 4, 2, 0.94) 0%, rgba(8, 4, 2, 0.8) 38%, rgba(8, 4, 2, 0.38) 72%, rgba(8, 4, 2, 0.5)),
+      linear-gradient(to bottom, rgba(8, 4, 2, 0.55), transparent 18%, transparent 80%, rgba(8, 4, 2, 0.7));
+  }
+
+  .bin {
+    display: grid;
+    grid-template-columns: minmax(0, 6.4fr) minmax(0, 5.6fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(4rem, 9vh, 6rem);
+  }
+
+  .bk-kick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .bk-kick .dt {
+    color: var(--accent-gold-bright);
+  }
+
+  .bk-kick::before {
+    content: "";
+    width: 2.6rem;
+    height: 1px;
+    background: var(--accent-gold);
+    flex: none;
+  }
+
+  .bl h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 5.4vw, 5.2rem);
+    line-height: 1;
+    margin: 1.1rem 0 1.4rem;
+    letter-spacing: -0.01em;
+    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .bl h3 a {
+    color: var(--ink-cream);
+    text-decoration: none;
+  }
+
+  .bl h3 a:hover {
+    color: var(--accent-gold-bright);
+  }
+
+  .bout {
+    margin: 0 0 1rem;
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+    line-height: 1.45;
+    max-width: 32em;
+    color: var(--ink-primary);
+  }
+
+  .bhist {
+    margin: 0.2rem 0 1rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    font-size: 1.12rem;
+    max-width: 38em;
+    line-height: 1.45;
+  }
+
+  .bhist b {
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-style: normal;
+    color: var(--accent-gold);
+    margin-right: 0.6rem;
+  }
+
+  .btags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1rem;
+    align-items: center;
+    margin: 1.4rem 0;
+  }
+
+  .mchips {
+    display: inline-flex;
+    gap: 0.3rem;
+    vertical-align: middle;
+  }
+
+  .mchip {
+    font-family: var(--font-heading);
+    font-size: 0.58rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid #8a7340;
+    border-radius: 50%;
+    color: var(--accent-gold-bright);
+  }
+
+  .mchip.dim {
+    opacity: 0.45;
+    border-style: dashed;
+  }
+
+  .fid {
+    font-family: var(--font-heading);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint, #9a8b72);
+  }
+
+  .bact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.6rem;
+    align-items: center;
+  }
+
+  .link {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    text-decoration: none;
+    border-bottom: 1px solid #8a7340;
+    padding-bottom: 0.25rem;
+  }
+
+  .link:hover {
+    border-color: var(--accent-gold-bright);
+  }
+
+  .bs {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: clamp(0.8rem, 2vw, 1.8rem);
+    align-items: center;
+    justify-items: center;
+  }
+
+  .bs::before {
+    content: "";
+    position: absolute;
+    inset: -2.5rem -1.5rem -1.5rem;
+    z-index: -1;
+    background: radial-gradient(ellipse at 50% 55%, rgba(8, 4, 2, 0.82) 0%, rgba(8, 4, 2, 0.6) 55%, transparent 80%);
+    pointer-events: none;
+  }
+
+  .sidec {
+    margin: 0;
+    text-align: center;
+    width: 100%;
+    max-width: 14rem;
+  }
+
+  .sidec .emb {
+    aspect-ratio: 3 / 4;
+    width: min(100%, 11rem);
+    margin: 0 auto;
+    border: 1px solid #8a7340;
+    background: radial-gradient(ellipse at 50% 40%, #2a1c10, #0d0905 75%);
+    box-shadow:
+      0 0 0 5px rgba(8, 4, 2, 0.75),
+      0 0 0 6px rgba(224, 192, 117, 0.16),
+      0 24px 50px rgba(0, 0, 0, 0.55);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .flagp {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    width: 66%;
+    clip-path: polygon(0 0, 100% 0, 84% 50%, 100% 100%, 0 100%);
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, var(--c0) 0 34%, var(--c1) 34% 67%, var(--c2) 67% 100%);
+  }
+
+  .flagp svg {
+    width: 56%;
+    height: auto;
+    margin-left: -8%;
+    fill: var(--ink-cream);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  }
+
+  .flagp.solid {
+    background: var(--c0);
+  }
+
+  .flagp.solid svg {
+    fill: #c9992c;
+    stroke: #8a2a12;
+    stroke-width: 3;
+  }
+
+  .sidec.r .emb .flagp {
+    transform: scaleX(-1);
+  }
+
+  .sidec.r .emb .flagp svg {
+    transform: scaleX(-1);
+  }
+
+  .sidec figcaption {
+    margin-top: 1.3rem;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  }
+
+  .sidec b {
+    display: block;
+    font-weight: 500;
+    font-size: 1.3rem;
+    line-height: 1.15;
+    color: var(--ink-cream);
+  }
+
+  .sidec small {
+    display: block;
+    margin-top: 0.45rem;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--ink-primary);
+  }
+
+  .vs-b {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    color: var(--accent-gold-bright);
+    line-height: 1;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    align-self: start;
+    margin-top: 5rem;
+  }
+
+  /* Compact rows */
+  .brows {
+    list-style: none;
+    margin: 0;
+    padding: clamp(1.5rem, 4vh, 2.5rem) 0 clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .brow {
+    border-top: 1px solid rgba(224, 192, 117, 0.16);
+    scroll-margin-top: calc(var(--header-height) + 4rem);
+  }
+
+  .brow:last-child {
+    border-bottom: 1px solid rgba(224, 192, 117, 0.16);
+  }
+
+  .brow-link {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1.05fr) minmax(0, 1.5fr) auto;
+    gap: 1rem 2.2rem;
+    align-items: center;
+    padding: 1.2rem 0;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+
+  .brow-link:hover .bn {
+    color: var(--accent-gold-bright);
+  }
+
+  .brow-link:hover .brr {
+    transform: translateX(4px);
+  }
+
+  .bth {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid #8a7340;
+    background: radial-gradient(ellipse at 50% 40%, #2b1d10, #140c07);
+    display: grid;
+    place-items: center;
+  }
+
+  .bth-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bth .yn {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-body);
+    font-size: 2rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-gold);
+    opacity: 0.8;
+  }
+
+  .bth.art .yn {
+    -webkit-text-stroke: 1px var(--ink-cream);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    opacity: 0.95;
+    align-self: end;
+    margin-bottom: 0.4rem;
+  }
+
+  .bth.art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 4, 2, 0.7), transparent 60%);
+  }
+
+  .bmain {
+    display: block;
+  }
+
+  .bn {
+    margin: 0 0 0.3rem;
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 1.65rem;
+    line-height: 1.1;
+    color: var(--ink-cream);
+    transition: color 0.3s;
+  }
+
+  .bdd {
+    display: block;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint, #9a8b72);
+    line-height: 1.6;
+  }
+
+  .bo {
+    display: block;
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.42;
+    color: var(--ink-muted);
+  }
+
+  .brr {
+    font-size: 1.6rem;
+    color: var(--accent-gold-bright);
+    transition: transform 0.3s;
+    padding-right: 0.4rem;
+  }
+
+  @media (max-width: 1100px) {
+    .brow-link {
+      grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1.3fr) auto;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .bin {
+      grid-template-columns: 1fr;
+    }
+
+    .bband {
+      min-height: 0;
+    }
+
+    .bband::before {
+      background: linear-gradient(to bottom, rgba(8, 4, 2, 0.9) 0%, rgba(8, 4, 2, 0.72) 50%, rgba(8, 4, 2, 0.95) 100%);
+    }
+
+    .bs {
+      margin-top: 1rem;
+    }
+
+    .vs-b {
+      margin-top: 3rem;
+    }
+
+    .hero.bhero::before {
+      background: linear-gradient(to top, rgba(8, 4, 2, 0.96) 0%, rgba(8, 4, 2, 0.75) 45%, rgba(8, 4, 2, 0.2) 80%);
+    }
+
+    .brail-in {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .rd {
+      text-align: left;
+      justify-content: flex-start;
+      min-height: 0;
+      padding: 0.1rem 0 0.55rem;
+      font-size: 0.98rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .brow-link {
+      grid-template-columns: 5.6rem minmax(0, 1fr) auto;
+      gap: 0.7rem 1rem;
+    }
+
+    .bo {
+      grid-column: 1 / -1;
+    }
+
+    .bn {
+      font-size: 1.4rem;
+    }
+
+    .bth .yn {
+      font-size: 1.5rem;
+    }
+
+    .sidec .emb {
+      width: min(100%, 8.4rem);
+    }
+
+    .sidec b {
+      font-size: 1.1rem;
+    }
+
+    .sidec small {
+      font-size: 0.92rem;
+    }
   }
 </style>

@@ -908,7 +908,7 @@ html.js .reveal.d3 {
 }
 
 .hero.chero .role {
-  max-width: 30ch;
+  max-width: 50ch;
   margin: 0 0 2.2rem;
   font-style: italic;
   font-size: var(--type-lead);

@@ -129,12 +129,15 @@ const sections = [
       <div class="chips" aria-label={ui.character.appearsIn}>
         <span class="lab">{ui.character.appearsIn}</span>
         {faction.banner.appearsIn.map((item) => (
-          <span class="tag">
-            {ui.tome[item.tome]} · {ui.presence[item.presence]}
+          <span
+            class:list={['chip', { dim: item.presence === 'mentioned' }]}
+            title={`${ui.tome[item.tome]} · ${ui.presence[item.presence]}`}
+          >
+            {item.tome}
           </span>
         ))}
+        <span class="realtag">{faction.banner.shortLine}</span>
       </div>
-      <p class="alias">{faction.banner.shortLine}</p>
     </div>
     <a class="cue" href="#identity">
       <span>{ui.character.scroll}</span>

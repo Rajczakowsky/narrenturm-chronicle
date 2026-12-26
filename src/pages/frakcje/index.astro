@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { factionMedia } from '../../lib/media';
 
 const factions = await getCollection('factions');
 ---
@@ -42,7 +43,10 @@ const factions = await getCollection('factions');
       {
         factions.map((faction) => (
           <article class="panel grid-2" id={faction.id}>
-            {faction.data.heroMedia && <MediaFrame media={faction.data.heroMedia} wide />}
+            <MediaFrame
+              media={faction.data.heroMedia ?? { key: factionMedia(faction.id, 'hero'), alt: faction.data.banner.name }}
+              wide
+            />
             <div>
               <p class="label">{faction.data.banner.overline}</p>
               <h2 class="panel-title">

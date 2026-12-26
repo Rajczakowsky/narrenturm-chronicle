@@ -2,13 +2,13 @@
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
-import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
 import { entryHref, entryTitle, refId, resolveRef } from '../../lib/content';
 import { characterMedia } from '../../lib/media';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 type Circle = keyof typeof ui.whosWho.circles;
+type Tome = 'I' | 'II' | 'III';
 
 /** Canonical circle order, matching the prototype tabs. */
 const CIRCLES: Circle[] = [
@@ -20,6 +20,7 @@ const CIRCLES: Circle[] = [
   'black-riders',
   'magic',
 ];
+const ALL_TOMES: Tome[] = ['I', 'II', 'III'];
 
 const collator = new Intl.Collator('pl');
 const cards = (await getCollection('whos-who')).sort((a, b) =>
@@ -35,27 +36,27 @@ const groups = CIRCLES.map((circle) => ({
 const panels = await Promise.all(
   cards.map(async (card) => {
     const data = card.data;
-    const gated = !data.tomes.includes('I');
-    const gateTome: 'II' | 'III' = data.tomes.includes('II') ? 'II' : 'III';
-    const openBooks = data.books.filter((book) => book.tome === 'I');
-    const laterBooks = data.books.filter((book) => book.tome !== 'I');
+    const books = [...data.books].sort((a, b) => ALL_TOMES.indexOf(a.tome) - ALL_TOMES.indexOf(b.tome));
+    const hasLater = books.some((book) => book.tome !== 'I');
+    const historical = data.historical ?? Boolean(data.history);
+    const hasHistory = Boolean(data.history || data.note);
     const related = await Promise.all(
       (data.related ?? []).map(async (ref) => {
         const linked = await resolveRef(ref, ['characters', 'whos-who', 'places', 'battles', 'factions']);
         return linked
-          ? { href: entryHref(linked), title: entryTitle(linked), gated: linked.collection === 'whos-who' && !linked.data.tomes.includes('I') }
-          : { href: undefined, title: refId(ref) ?? '', gated: false };
+          ? { href: entryHref(linked), title: entryTitle(linked) }
+          : { href: undefined, title: refId(ref) ?? '' };
       }),
     );
     return {
       card,
       data,
-      gated,
-      gateTome,
-      openBooks,
-      laterBooks,
+      books,
+      hasLater,
+      historical,
+      hasHistory,
+      expandable: books.length > 0 || hasHistory,
       related,
-      hasLater: laterBooks.length > 0,
       portrait: data.portrait ?? characterMedia(card.id, 'portrait'),
       search: [data.name, ...(data.otherNames ?? []), data.idline].join(' '),
     };
@@ -69,7 +70,7 @@ let number = 0;
 ---
 
 <BaseLayout title={ui.whosWho.indexTitle} description={ui.whosWho.indexLead}>
-  <div class="ww" id="whos-who" data-sp="0">
+  <div class="ww" id="whos-who">
     <section class="hero chero whero" aria-labelledby="h1">
       <MediaFrame media={{ key: 'whos-who/hero', alt: ui.whosWho.heroAlt }} wide />
       <div class="wrap hero-in">
@@ -104,10 +105,6 @@ let number = 0;
         >
           {ui.whosWho.showing}: {total} {ui.whosWho.people}
         </p>
-        <button type="button" class="spbtn" data-sp-toggle aria-pressed="false">
-          <span class="off">{ui.whosWho.showLater}</span>
-          <span class="on">{ui.whosWho.hideLater}</span>
-        </button>
       </div>
     </div>
 
@@ -155,27 +152,24 @@ let number = 0;
               {group.cards.map((card) => {
                 const panel = panelById.get(card.id)!;
                 number += 1;
+                const detailId = `${card.id}-more`;
                 return (
                   <article
-                    class:list={['wpanel', { gated: panel.gated }]}
+                    class="wpanel"
                     id={card.id}
                     data-circle={panel.data.circle}
                     data-search={panel.search}
-                    data-gate={panel.gated ? panel.gateTome : undefined}
                     tabindex="-1"
                   >
                     <div class="wp-fig">
                       <MediaFrame media={{ key: panel.portrait, alt: `${panel.data.name}, ${ui.whosWho.portraitAlt}` }} />
-                      {panel.gated && (
-                        <span class="lockbadge" aria-hidden="true">{ui.whosWho.lockBadge[panel.gateTome]}</span>
-                      )}
                     </div>
                     <div class="wp-body">
                       <div class="wp-head">
                         <p class="label wp-circ">
                           <span class="num">{String(number).padStart(2, '0')}</span> {group.label}
                         </p>
-                        <h3>
+                        <h3 class="wp-name">
                           {panel.data.name}
                           {panel.data.otherNames && panel.data.otherNames.length > 0 && (
                             <span class="wp-alias">{panel.data.otherNames.join(' · ')}</span>
@@ -184,97 +178,134 @@ let number = 0;
                         <p class="wp-role">{panel.data.idline}</p>
                         <div class="wp-chips">
                           <span class="lab">{ui.whosWho.appearsIn}</span>
-                          <ul class="chips" aria-label={ui.whosWho.appearsIn}>
-                            {panel.data.tomes.map((tome) => <li>{ui.tome[tome]}</li>)}
+                          <ul class="tomes" aria-label={ui.whosWho.appearsIn}>
+                            {ALL_TOMES.map((tome) => {
+                              const on = panel.data.tomes.includes(tome);
+                              return (
+                                <li class:list={['tchip', { dim: !on }]} title={ui.tome[tome]}>
+                                  <span aria-hidden="true">{tome}</span>
+                                  <span class="sr-only">{ui.tome[tome]}{on ? '' : ' – nie występuje'}</span>
+                                </li>
+                              );
+                            })}
                           </ul>
+                          {panel.historical && (
+                            <span class="hist-mark" title={ui.whosWho.historicalPerson}>
+                              <span class="hseal" aria-hidden="true">H</span>
+                              <span class="hist-lab">{ui.whosWho.historical}</span>
+                            </span>
+                          )}
                         </div>
                       </div>
 
                       <div class="wp-rest">
                         <div class="wp-text">
                           <Prose text={panel.data.summary} />
-                          {panel.openBooks.map((book) => (
-                            <div class="wp-book">
-                              <Prose text={book.text} />
-                              {book.spoiler && (
-                                <SpoilerLatch label={book.spoiler.label} scope={book.spoiler.scope}>
-                                  <Prose text={book.spoiler.text} />
-                                </SpoilerLatch>
-                              )}
-                            </div>
-                          ))}
                         </div>
-
-                        {panel.hasLater && (
-                          <div class="wp-later sp">
-                            <span class="lt">{ui.whosWho.laterInBooks}</span>
-                            {panel.laterBooks.map((book) => (
-                              <div class="wp-book">
-                                <p class="label wp-tome">{ui.tome[book.tome]}</p>
-                                <Prose text={book.text} />
-                                {book.spoiler && (
-                                  <div class="wp-spoiler">
-                                    <p class="spoil-kicker">{ui.spoiler.kicker} · {ui.spoiler.scope[book.spoiler.scope]}</p>
-                                    <Prose text={book.spoiler.text} />
-                                  </div>
-                                )}
-                              </div>
-                            ))}
-                          </div>
-                        )}
-
-                        {panel.hasLater && (
-                          <p class="wp-later-tag sp-lockonly">
+                        {panel.expandable && (
+                          <p class="wp-more">
                             <button
                               type="button"
-                              class="lbtn"
-                              data-card-reveal
-                              aria-pressed="false"
-                              data-show={ui.whosWho.revealCard}
-                              data-hide={ui.whosWho.hideCard}
+                              class="xbtn"
+                              data-expand
+                              aria-expanded="false"
+                              aria-controls={detailId}
+                              data-open={panel.hasLater ? ui.whosWho.expandLater : ui.whosWho.expand}
+                              data-close={ui.whosWho.collapse}
                             >
-                              {ui.whosWho.revealCard}
+                              <span data-expand-label>{panel.hasLater ? ui.whosWho.expandLater : ui.whosWho.expand}</span>
+                              <span class="chev" aria-hidden="true"></span>
                             </button>
                           </p>
                         )}
+                      </div>
 
-                        {panel.related.length > 0 && (
-                          <p class="wp-see">
-                            <span class="label">{ui.whosWho.seeAlso}</span>
-                            {panel.related.map((item) =>
-                              item.href ? (
-                                <a href={item.href} class:list={[{ sp: item.gated }]}>{item.title}</a>
-                              ) : (
-                                <span class="soon">{item.title}</span>
-                              ),
-                            )}
-                          </p>
-                        )}
+                      {panel.expandable && (
+                        <div class="wp-detail" id={detailId} data-detail hidden>
+                          <div class="wk" data-pane-active="books">
+                            <div class="wk-tl" role="tablist" aria-label={panel.data.name}>
+                              <button
+                                type="button"
+                                role="tab"
+                                id={`${card.id}-tb`}
+                                data-pane="books"
+                                aria-selected="true"
+                                aria-controls={`${card.id}-books`}
+                              >
+                                {ui.whosWho.inBooks}
+                              </button>
+                              {panel.hasHistory && (
+                                <button
+                                  type="button"
+                                  role="tab"
+                                  id={`${card.id}-th`}
+                                  data-pane="history"
+                                  aria-selected="false"
+                                  tabindex="-1"
+                                  aria-controls={`${card.id}-history`}
+                                >
+                                  {ui.whosWho.inHistory}
+                                </button>
+                              )}
+                            </div>
 
-                        {(panel.data.history || panel.data.note) && (
-                          <div class="wp-extra">
-                            {panel.data.history && (
-                              <div class="wp-note">
-                                <p class="label">{ui.whosWho.inHistory}</p>
-                                <Prose text={panel.data.history} />
-                              </div>
-                            )}
-                            {panel.data.note && (
-                              <div class="wp-note">
-                                <p class="label">{ui.whosWho.note}</p>
-                                <Prose text={panel.data.note} />
-                              </div>
+                            <section
+                              class="wk-pane"
+                              id={`${card.id}-books`}
+                              data-pane="books"
+                              role="tabpanel"
+                              aria-labelledby={`${card.id}-tb`}
+                            >
+                              {panel.books.map((book, index) => (
+                                <div class:list={['wk-book', { 'wk-g': index > 0 }]}>
+                                  {index > 0 && <span class="lt">{ui.tome[book.tome]}</span>}
+                                  <Prose text={book.text} />
+                                  {book.spoiler && <Prose text={book.spoiler.text} />}
+                                </div>
+                              ))}
+
+                              {panel.related.length > 0 && (
+                                <p class="wp-see">
+                                  <span class="label">{ui.whosWho.seeAlso}</span>
+                                  {panel.related.map((item) =>
+                                    item.href ? <a href={item.href}>{item.title}</a> : <span class="soon">{item.title}</span>,
+                                  )}
+                                </p>
+                              )}
+
+                              {panel.data.refs && panel.data.refs.length > 0 && (
+                                <p class="wp-refs">
+                                  <span class="sr-only">{ui.whosWho.refs}: </span>
+                                  {panel.data.refs.join(' · ')}
+                                </p>
+                              )}
+                            </section>
+
+                            {panel.hasHistory && (
+                              <section
+                                class="wk-pane"
+                                id={`${card.id}-history`}
+                                data-pane="history"
+                                role="tabpanel"
+                                aria-labelledby={`${card.id}-th`}
+                                hidden
+                              >
+                                {panel.data.history && (
+                                  <div class="wk-book">
+                                    <Prose text={panel.data.history} />
+                                  </div>
+                                )}
+                                {panel.data.note && (
+                                  <div class="wk-note">
+                                    <span class="lt">{ui.whosWho.booksVsHistory}</span>
+                                    <Prose text={panel.data.note} />
+                                  </div>
+                                )}
+                              </section>
                             )}
                           </div>
-                        )}
-
-                        {panel.data.refs && panel.data.refs.length > 0 && (
-                          <p class="wp-refs">
-                            <span class="sr-only">{ui.whosWho.refs}: </span>
-                            {panel.data.refs.join(' · ')}
-                          </p>
-                        )}
-                      </div>
+                        </div>
+                      )}
                     </div>
                   </article>
                 );
@@ -315,39 +346,52 @@ let number = 0;
     }
     panels.forEach(function (p) { p.dataset.nn = norm(p.dataset.search); });
 
-    function globalOn() { return root.getAttribute('data-sp') === '1'; }
-
-    function syncCardButtons() {
-      root.querySelectorAll('[data-card-reveal]').forEach(function (b) {
-        var card = b.closest('.wpanel');
-        var open = globalOn() || (card && card.classList.contains('is-open'));
-        b.setAttribute('aria-pressed', open ? 'true' : 'false');
-        b.textContent = open ? b.dataset.hide : b.dataset.show;
-      });
+    // ---- Per-card expand / collapse (the button is the spoiler gate)
+    function setExpanded(card, open) {
+      var btn = card.querySelector('[data-expand]');
+      var detail = card.querySelector('[data-detail]');
+      if (!btn || !detail) return;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      detail.hidden = !open;
+      var label = btn.querySelector('[data-expand-label]');
+      if (label) label.textContent = open ? btn.dataset.close : btn.dataset.open;
     }
-
-    function setSp(on) {
-      root.setAttribute('data-sp', on ? '1' : '0');
-      if (!on) panels.forEach(function (p) { p.classList.remove('is-open'); });
-      root.querySelectorAll('[data-sp-toggle]').forEach(function (b) {
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      syncCardButtons();
-    }
-
-    root.querySelectorAll('[data-sp-toggle]').forEach(function (b) {
-      b.addEventListener('click', function () { setSp(!globalOn()); });
-    });
-    root.querySelectorAll('[data-card-reveal]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var card = b.closest('.wpanel');
-        if (!card) return;
-        if (globalOn()) { setSp(false); return; }
-        card.classList.toggle('is-open');
-        syncCardButtons();
+    root.querySelectorAll('[data-expand]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.wpanel');
+        if (card) setExpanded(card, btn.getAttribute('aria-expanded') !== 'true');
       });
     });
 
+    // ---- Per-card "W książkach" / "W historii" tabs
+    function selectPane(wk, pane) {
+      wk.setAttribute('data-pane-active', pane);
+      var buttons = Array.prototype.slice.call(wk.querySelectorAll('.wk-tl [role="tab"]'));
+      buttons.forEach(function (b) {
+        var on = b.dataset.pane === pane;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      Array.prototype.slice.call(wk.querySelectorAll('.wk-pane')).forEach(function (p) {
+        p.hidden = p.dataset.pane !== pane;
+      });
+    }
+    root.querySelectorAll('.wk').forEach(function (wk) {
+      var buttons = Array.prototype.slice.call(wk.querySelectorAll('.wk-tl [role="tab"]'));
+      buttons.forEach(function (b, i) {
+        b.addEventListener('click', function () { selectPane(wk, b.dataset.pane); });
+        b.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d || buttons.length < 2) return;
+          e.preventDefault();
+          var n = buttons[(i + d + buttons.length) % buttons.length];
+          n.focus();
+          selectPane(wk, n.dataset.pane);
+        });
+      });
+    });
+
+    // ---- Circle tabs + search
     function apply() {
       var q = norm(qi.value.trim());
       var shown = 0;
@@ -406,6 +450,7 @@ let number = 0;
       return null;
     }
 
+    // Deep links never force a card open: spoilers stay behind ROZWIŃ.
     function route(initial) {
       var h = '';
       try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
@@ -449,10 +494,13 @@ let number = 0;
     qi.addEventListener('input', function () { if (qi.value.trim()) cur = 'all'; show(cur); });
     qi.addEventListener('keydown', function (e) { if (e.key === 'Escape' && qi.value) { qi.value = ''; show(cur); } });
 
-    // Same-page "see also" links to another card: route even if the hash is unchanged.
-    root.querySelectorAll('.wp-see a[href^="#"]').forEach(function (a) {
+    root.querySelectorAll('.wp-see a[href*="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
-        var id = a.getAttribute('href').slice(1);
+        var href = a.getAttribute('href') || '';
+        var hashAt = href.indexOf('#');
+        var path = href.slice(0, hashAt);
+        if (path && path !== location.pathname && path !== location.pathname.replace(/\/$/, '')) return;
+        var id = href.slice(hashAt + 1);
         if (!findPanel(id)) return;
         e.preventDefault();
         try { history.pushState(null, '', location.pathname + location.search + '#' + id); } catch (x) {}
@@ -462,19 +510,13 @@ let number = 0;
 
     window.addEventListener('hashchange', function () { route(false); });
     show('all');
-    syncCardButtons();
     route(true);
   })();
 </script>
 
 <style>
-  /* Who's Who single page, laid out after whos-who-panels.html on site tokens. */
+  /* Who's Who single page, polished after the expanded-card prototype. */
   .ww :global([hidden]) { display: none !important; }
-
-  /* Spoilers: hidden unless the global switch is on or the card was opened on its own. */
-  .ww[data-sp="0"] .wpanel:not(.is-open) .sp { display: none !important; }
-  .ww[data-sp="1"] .sp-lockonly,
-  .ww[data-sp="0"] .wpanel.is-open .sp-lockonly { display: none !important; }
 
   .whero { min-height: min(66svh, 640px); }
   .hero.whero .alias {
@@ -528,22 +570,6 @@ let number = 0;
     color: var(--ink-faint);
     margin: 0;
   }
-  .spbtn {
-    font-family: var(--font-heading);
-    font-size: 0.66rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent-gold-bright);
-    background: color-mix(in srgb, var(--surface-base) 55%, transparent);
-    border: 1px solid var(--accent-gold-dim);
-    padding: 0.8rem 1.1rem;
-    cursor: pointer;
-  }
-  .spbtn:hover { background: color-mix(in srgb, var(--accent-gold) 12%, transparent); }
-  .spbtn[aria-pressed="true"] { border-color: var(--accent-spoiler); color: var(--accent-spoiler); }
-  .spbtn .on { display: none; }
-  .spbtn[aria-pressed="true"] .on { display: inline; }
-  .spbtn[aria-pressed="true"] .off { display: none; }
 
   /* Sticky circle tabs */
   .wtabs {
@@ -624,23 +650,31 @@ let number = 0;
     padding: clamp(1.4rem, 2.6vw, 2.2rem);
     margin: 0 0 1.6rem;
     border: 1px solid var(--border-hairline-soft);
-    background: linear-gradient(100deg, color-mix(in srgb, var(--accent-gold) 7%, transparent), color-mix(in srgb, var(--accent-gold) 1.5%, transparent) 55%, transparent);
+    background: linear-gradient(100deg, color-mix(in srgb, var(--accent-gold) 6%, transparent), color-mix(in srgb, var(--accent-gold) 1.5%, transparent) 55%, transparent);
     scroll-margin-top: calc(var(--header-height) + 4.6rem);
     transition: border-color 0.5s, box-shadow 0.5s;
   }
   .wpanel:focus { outline: none; }
   .wpanel:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
   .wp-fig { position: relative; align-self: start; }
-  .wp-fig :global(.frame) { border-color: var(--accent-gold-dim); }
+  .wp-fig :global(.frame) { aspect-ratio: 3 / 4; border-color: var(--accent-gold-dim); }
   .wp-fig :global(.frame img) { object-position: 50% 18%; }
   .wp-body { min-width: 0; }
-  .wp-circ { display: flex; gap: 0.7rem; align-items: baseline; margin: 0 0 0.5rem; color: var(--accent-gold); }
-  .wp-body h3 {
+  .wp-circ {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+    margin: 0 0 0.6rem;
+    color: var(--accent-gold-dim);
+    letter-spacing: 0.26em;
+  }
+  .wp-circ .num { color: var(--accent-gold); }
+  .wp-name {
     font-family: var(--font-body);
     font-weight: 500;
     font-size: clamp(2.1rem, 3.6vw, 3.3rem);
     line-height: 1;
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.55rem;
     color: var(--ink-cream);
   }
   .wp-alias {
@@ -650,63 +684,135 @@ let number = 0;
     font-size: 0.5em;
     color: var(--ink-muted);
   }
-  .wp-role { font-style: italic; color: var(--ink-muted); margin: 0 0 1rem; font-size: 1.2rem; line-height: 1.35; }
-  .wp-chips { display: flex; gap: 0.6rem; align-items: center; margin: 0 0 1.2rem; flex-wrap: wrap; }
+  .wp-role { font-style: italic; color: var(--ink-muted); margin: 0 0 1.1rem; font-size: 1.2rem; line-height: 1.35; }
+
+  /* Metadata row: tome circles + historical seal */
+  .wp-chips { display: flex; gap: 0.55rem; align-items: center; margin: 0 0 1.3rem; flex-wrap: wrap; }
   .wp-chips .lab {
     font-family: var(--font-heading);
     font-size: 0.58rem;
     letter-spacing: 0.22em;
     color: var(--ink-faint);
     text-transform: uppercase;
-    margin-right: 0.2rem;
+    margin-right: 0.25rem;
   }
-  .wp-chips .chips { margin: 0; }
-  .wp-text { font-size: clamp(1.18rem, 1.45vw, 1.36rem); line-height: 1.62; margin: 0 0 1rem; max-width: 42em; }
-  .wp-book + .wp-book { margin-top: 0.8rem; }
-  .wp-tome { margin: 0 0 0.3rem; }
-  .wp-later {
-    font-size: clamp(1.1rem, 1.3vw, 1.24rem);
-    line-height: 1.58;
-    margin: 0 0 1rem;
-    max-width: 42em;
-    padding-left: 1rem;
-    border-left: 2px solid var(--border-spoiler);
-    color: var(--ink-primary);
+  .tomes { list-style: none; display: flex; gap: 0.4rem; margin: 0; padding: 0; }
+  .tchip {
+    font-family: var(--font-heading);
+    font-size: 0.66rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent-gold-dim);
+    border-radius: 50%;
+    color: var(--accent-gold-bright);
+    line-height: 1;
   }
-  .wp-later .lt {
+  .tchip.dim { opacity: 0.4; border-style: dashed; color: var(--ink-muted); }
+  .hist-mark { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: 0.45rem; }
+  .hseal {
+    width: 1.9rem;
+    height: 1.9rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.72rem;
+    color: var(--accent-gold-bright);
+    background: radial-gradient(circle at 38% 32%, #c44a22 0%, var(--accent-ember-deep) 55%, #5a120c 100%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-gold) 55%, transparent), 0 1px 4px rgba(0, 0, 0, 0.5);
+    line-height: 1;
+  }
+  .hist-lab {
+    font-family: var(--font-heading);
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .wp-text { font-size: clamp(1.18rem, 1.45vw, 1.36rem); line-height: 1.62; margin: 0 0 1.2rem; max-width: 44em; }
+  .wp-text :global(.prose p:last-child) { margin-bottom: 0; }
+
+  /* Expand / collapse button */
+  .wp-more { margin: 0; }
+  .xbtn {
+    display: inline-flex;
+    gap: 0.75rem;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    background: color-mix(in srgb, var(--surface-base) 55%, transparent);
+    border: 1px solid var(--accent-gold-dim);
+    padding: 0.8rem 1.1rem;
+    cursor: pointer;
+  }
+  .xbtn:hover { background: color-mix(in srgb, var(--accent-gold) 12%, transparent); }
+  .xbtn:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+  .xbtn .chev {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translate(-2px, -2px);
+    transition: transform 0.25s;
+  }
+  .xbtn[aria-expanded="true"] .chev { transform: rotate(-135deg) translate(-2px, -2px); }
+
+  /* Expanded area */
+  .wp-detail {
+    margin-top: 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border-hairline-soft);
+    max-width: 46em;
+  }
+  .wk-tl {
+    display: flex;
+    gap: 1.6rem;
+    border-bottom: 1px solid var(--border-hairline-soft);
+    margin-bottom: 1.3rem;
+  }
+  .wk-tl button {
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.7rem 0;
+    margin-bottom: -1px;
+    cursor: pointer;
+  }
+  .wk-tl button:hover { color: var(--accent-gold-bright); }
+  .wk-tl button[aria-selected="true"] { color: var(--accent-gold-bright); border-bottom-color: var(--accent-gold); }
+  .wk-tl button:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+
+  .wk-book { font-size: clamp(1.12rem, 1.35vw, 1.26rem); line-height: 1.62; margin: 0 0 1.1rem; color: var(--ink-primary); }
+  .wk-book + .wk-book { margin-top: 1.2rem; }
+  .wk-g { padding-left: 1rem; border-left: 2px solid var(--border-spoiler); }
+  .wk-g :global(.prose p:last-child) { margin-bottom: 0; }
+  .lt {
     display: block;
     font-family: var(--font-heading);
     font-size: 0.58rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--accent-spoiler);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
   }
-  .wp-spoiler { margin-top: 0.6rem; }
-  .spoil-kicker {
-    font-family: var(--font-heading);
-    font-size: var(--type-caption);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent-spoiler);
-    margin: 0 0 0.3rem;
-  }
-  .wp-later-tag { margin: 0 0 1rem; }
-  .lbtn {
-    font-family: var(--font-heading);
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent-spoiler);
-    background: transparent;
-    border: 1px solid color-mix(in srgb, var(--accent-spoiler) 45%, transparent);
-    padding: 0.45rem 0.8rem;
-    cursor: pointer;
-  }
-  .lbtn:hover { background: color-mix(in srgb, var(--accent-spoiler) 10%, transparent); }
+  .wk-note { margin: 1.3rem 0 0.4rem; padding-left: 1rem; border-left: 2px solid var(--accent-gold-dim); }
+  .wk-note .lt { color: var(--accent-gold); }
+  .wk-note :global(.prose) { font-size: 1.05rem; line-height: 1.55; font-style: italic; color: var(--ink-muted); }
 
   .wp-see {
-    margin: 0 0 0.5rem;
+    margin: 1.2rem 0 0.5rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.3rem 0.9rem;
@@ -717,22 +823,6 @@ let number = 0;
   .wp-see a { color: var(--accent-gold-bright); text-decoration: none; border-bottom: 1px solid var(--accent-gold-dim); }
   .wp-see a:hover { border-color: var(--accent-gold-bright); }
   .wp-see .soon { color: var(--ink-faint); font-style: italic; }
-
-  .wp-extra {
-    margin: 1.2rem 0 0;
-    display: grid;
-    gap: 1rem;
-    max-width: 46em;
-  }
-  .wp-note {
-    padding: 0.9rem 1.1rem;
-    border: 1px solid var(--border-hairline-soft);
-    background: color-mix(in srgb, var(--surface-raised) 60%, transparent);
-    font-size: 1.08rem;
-    line-height: 1.55;
-    color: var(--ink-muted);
-  }
-  .wp-note .label { margin: 0 0 0.4rem; font-size: 0.6rem; letter-spacing: 0.22em; }
 
   .wp-refs {
     margin: 0.9rem 0 0;
@@ -749,31 +839,6 @@ let number = 0;
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-
-  /* Locked portraits for Tom II–III-only cards */
-  .lockbadge {
-    display: none;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    font-family: var(--font-heading);
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent-spoiler);
-    border: 1px solid color-mix(in srgb, var(--accent-spoiler) 60%, transparent);
-    background: color-mix(in srgb, var(--surface-base) 78%, transparent);
-    padding: 0.5rem 0.8rem;
-    white-space: nowrap;
-    z-index: 3;
-    pointer-events: none;
-  }
-  .ww[data-sp="0"] .wpanel.gated:not(.is-open) .lockbadge { display: block; }
-  .ww[data-sp="0"] .wpanel.gated:not(.is-open) .wp-fig :global(.frame img) { filter: blur(14px) brightness(0.5); }
-  .ww[data-sp="0"] .wpanel.gated:not(.is-open) {
-    background: linear-gradient(100deg, color-mix(in srgb, var(--accent-spoiler) 5%, transparent), transparent 60%);
   }
 
   /* Arrival highlight */
@@ -800,17 +865,21 @@ let number = 0;
     .wpanel { grid-template-columns: 104px minmax(0, 1fr); gap: 1rem 1.1rem; padding: 1.1rem; }
     .wp-body { display: contents; }
     .wp-head { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; }
-    .wp-rest { grid-column: 1 / -1; }
-    .wp-body h3 { font-size: 1.9rem; }
-    .wp-circ { display: none; }
+    .wp-rest, .wp-detail { grid-column: 1 / -1; }
+    .wp-rest { margin-top: 0.4rem; }
+    .wp-name { font-size: 1.9rem; }
+    .wp-circ { font-size: 0.6rem; }
     .wp-role { font-size: 1.08rem; margin-bottom: 0.6rem; }
     .wp-fig :global(.frame) { box-shadow: none; }
     .wtool { padding-top: 1.4rem; }
     .wsearch { max-width: none; flex-basis: 100%; }
-    .lockbadge { font-size: 0.5rem; padding: 0.35rem 0.45rem; letter-spacing: 0.12em; white-space: normal; text-align: center; max-width: 90%; }
-    .wp-head .wp-chips { margin-bottom: 0; }
+    .wp-chips { gap: 0.4rem; }
+    .tchip, .hseal { width: 1.7rem; height: 1.7rem; }
+    .hist-mark { margin-left: 0.2rem; gap: 0.35rem; }
+    .xbtn { display: flex; justify-content: space-between; width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
     .wpanel.flash { animation: none !important; }
+    .xbtn .chev { transition: none; }
   }
 </style>

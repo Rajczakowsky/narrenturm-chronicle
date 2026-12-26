@@ -187,6 +187,8 @@ const whosWhoSchema = z.object({
   otherNames: z.array(z.string()).optional(),
   /** Optional portrait key override. Defaults to `characters/<slug>/portrait`. */
   portrait: z.string().optional(),
+  /** Real historical person. Falls back to `Boolean(history)` when omitted. */
+  historical: z.boolean().optional(),
   idline: z.string(), // "Hejtman polowy Sierotek · Postać historyczna · Tomy II–III"
   summary: z.string(),
   tomes: z.array(tomeSchema),

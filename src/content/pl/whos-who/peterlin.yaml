@@ -1,0 +1,27 @@
+name: "Peterlin z Bielawy"
+circle: companions
+otherNames:
+  - "Piotr"
+  - "Peterlin von Bielau"
+idline: "Brat Reynevana, sukiennik."
+historical: false
+summary: "Peterlin to starszy brat Reynevana, sukiennik i farbiarz. Gdy zaczyna się historia, jest już zamordowany, a jednak jego śmierć napędza ucieczkę Reynevana i poszukiwanie zabójców: stateczny, szanowany człowiek, którym Reynevan się nie stał."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Peterlin to dorosły w rodzinie. Podczas gdy Reynevan goni za miłością i kłopotami, on zbudował kwitnące przedsiębiorstwo: nowoczesny folusz i farbiarnię, sukno sprzedawane nawet cystersom i pieniądze pożyczane tylko znajomym, na niewielki procent. Szlacheccy krewni jego żony patrzą na niego z góry, bo handluje, choć to jego zarobki pozwalają im udawać panów. Reynevan, uciekając, przychodzi się pożegnać i poprosić brata o błogosławieństwo, i znajduje go już zamordowanego na drodze, prawdopodobnie przez czterech jeźdźców widzianych w pobliżu. Jego wdowa, Gryzelda, obwinia Reynevana i wyrzuca go. Reynevan zostaje na pogrzeb, przysięga zemstę i próbuje wywołać jego ducha. W wizji podczas burzy Peterlin pojawia się ranny, zakazuje zemsty gestem ich ojca i każe mu uciekać. Pod koniec tomu pierwszego Reynevan wie już, że jego brat oddał się sprawie husyckiej, i uznaje, że skoro znał Peterlina, nie może to być zła sprawa.
+  - tome: II
+    text: |
+      Tom drugi pokazuje, jak wiele Reynevan nie wiedział: Peterlin był przekonanym husytą i pośrednikiem głęboko zakonspirowanego husyckiego agenta, który może zaufać Reynevanowi ze względu na jego brata. Jako zabójcę wskazuje się Birkarta Grellenorta, agenta biskupa.
+  - tome: III
+    text: |
+      Peterlin zostaje pomszczony. Jego córka Sybilla wychodzi z tłumu, oznajmia, że jest córką Peterlina, i z bliska strzela do Birkarta Grellenorta, gdy ten pod przybranym nazwiskiem przemawia do tłumu; Grellenort umiera w Odrze.
+refs:
+  - "N 2, 8, 11, 19, 29"
+  - "BB 3, 10, 15"
+  - "LP 4, 23"
+related:
+  - reynevan
+  - birkart
+  - bruno-schilling

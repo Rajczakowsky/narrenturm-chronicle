@@ -1,0 +1,24 @@
+name: "Adela von Stercza"
+circle: companions
+otherNames:
+  - "Adela de Beauvoisin"
+  - "Sterczowa"
+  - "Burgundka"
+idline: "Burgundzka żona śląskiego rycerza."
+historical: false
+summary: "Adela von Stercza jest burgundzką szlachcianką, wydaną za śląskiego rycerza, i tajemną kochanką Reynevana; ich zdemaskowanie puszcza w ruch całą historię. Czarująca i bystra, dba przede wszystkim o własne bezpieczeństwo."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Adela to kochanka, która okazuje się oportunistką. Miała szesnaście lat, gdy Gelfrad von Stercza, śląski rycerz, poślubił ją w Dijon i zabrał do domu; gdy on dochodzi do siebie po ranie z krucjaty, ona schodzi się z Reynevanem w tajemnicy. On myśli, że jest doświadczonym uwodzicielem; to ona uczy jego. Kiedy szwagrowie zastają ich razem, nie ucieka z nim. Wyje, że ją zauroczył: „On mnie zauroczył! Oczarował! To czarownik!” Potem pojawia się na turnieju jako metresa księcia Jana ziębickiego, ogłoszona królową urody i miłości, a gdy Reynevan wykrzykuje ich miłość przed całym dworem, spokojnie mówi: „Nic mnie z nim nie łączy i nigdy nie łączyło.” W jednym zdaniu cała jej natura: ciepła i figlarna, dopóki nic jej to nie kosztuje, zupełnie zimna, gdy zaczyna. Dla Reynevana to najtwardsza lekcja książki i pierwsze ogniwo łańcucha nieszczęść, które potem idą.
+  - tome: II
+    text: |
+      Książę Jan znalazł sposób, by się jej pozbyć, gdy zapragnął przyzwoitego małżeństwa: oskarżono ją o czary i zamknięto w ratuszowej ciemnicy, gdzie znaleziono ją powieszoną. Oficjalna wersja głosiła, że zabił ją diabeł. Reynevan dowiaduje się o tym w tomie drugim i przysięga ją pomścić.
+refs:
+  - "N 1, 19"
+  - "BB 12"
+related:
+  - jan-ziebice
+  - wolfher
+  - reynevan

@@ -1,0 +1,26 @@
+name: "Otto Beess"
+circle: church
+idline: "Wrocławski kanonik i opiekun Reynevana."
+historical: false
+summary: "Otto Beess to kanonik katedry wrocławskiej, który czuwa nad Reynevanem. Przebiegły, suchy i dobrze ustosunkowany, wyciąga Reynevana z kłopotów na początku jego ucieczki i posyła go do Szarleja."
+tomes: [I, III]
+books:
+  - tome: I
+    text: |
+      Beess uosabia porządnego człowieka wewnątrz kościelnej hierarchii: lojalnego wobec niej, patrzącego na nią trzeźwo i gotowego nagiąć jej zasady dla kogoś, na kim mu zależy. Gdy Reynevan ucieka po skandalu z Adelą, Beess bierze go w obroty w Strzelinie, beszta za głupotę i każe mu zniknąć. Daje mu list do przeora karmelitów w Strzegomiu i hasło, i tak Reynevan poznaje Szarleja. Plan jest prosty: Szarlej ma zabrać Reynevana na Węgry, dopóki sprawa nie przycichnie. Beess zna biskupi dwór, szlacheckie rody i plotki, a jego pomoc jest raczej praktyczna niż serdeczna. Chroni Reynevana, naprawdę przy tym ryzykując, a Reynevan nieraz wraca do niego po pomoc.
+  - tome: II
+    text: "W tomie drugim płaci za to: zadenuncjowany biskupowi przez własnego człowieka, ojca Felicjana, popada w niełaskę i traci urząd."
+  - tome: III
+    text: |
+      W tomie trzecim wciąż ma żal do Szarleja, że zabrał Reynevana do husytów zamiast na Węgry. Biskup Konrad wypycha go, uznając go za Polaka. „Nie żaden to Beess”, ogłasza, „lecz Bies”. Przed wyjazdem z Wrocławia składa u Fuggerów dla Reynevana list i sto guldenów.
+refs:
+  - "N 7–10, 14, 20, 23, 27, 29"
+  - "BB 5, 15"
+  - "LP 1–2, 7, 9, 20"
+related:
+  - hejncze
+  - szarlej
+  - reynevan
+  - adela
+  - felicjan
+  - bishop-konrad

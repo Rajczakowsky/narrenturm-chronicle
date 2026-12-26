@@ -1,0 +1,31 @@
+name: "Jan Rokycana"
+circle: hussites
+otherNames:
+  - "Brat Jan"
+idline: "Utrakwistyczny kaznodzieja Pragi."
+historical: true
+summary: "Jan Rokycana był prawdziwym praskim kapłanem i czołowym kaznodzieją utrakwistów, husytów, którzy żądali komunii pod dwiema postaciami. W trylogii Reynevan chodzi słuchać jego kazań w rewolucyjnej Pradze: to przekonujący ideolog, który toleruje zabijanie, gdy wymaga tego sprawa."
+tomes: [II]
+books:
+  - tome: II
+    text: |
+      Rokycana jest głosem praskiej rewolucji. Jest proboszczem kościoła Najświętszej Marii Panny przed Tynem i najsłynniejszym kaznodzieją w mieście, a Reynevan uważa, że jego kazań zawsze warto posłuchać. W tomie drugim wychodzi z ratusza, by ogłosić rozkrzyczanemu tłumowi zwycięstwo pod Tachovem, a w bardziej krwawy dzień miał własną piersią osłonić pojmanych spiskowców przed włóczniami tłumu. Książka go nie idealizuje: toleruje zabijanie, a nawet je aprobuje, ale tylko dla słusznej sprawy i w pewnych granicach. Na co nie pozwala, to bezczeszczenie zwłok. „No, powiedzmy, prawie nigdy” — dodaje narrator.
+  - tome: III
+    text: |
+      Narrator przypisuje mu koniec czeskich nadziei Korybutowicza: Rokycana ujawnił spisek księcia, a w Wielki Czwartek 1427 podburzony przez niego tłum pochwycił Korybutowicza w jego rezydencji.
+history: |
+  Jan Rokycana (ur. około 1390–1396, zm. 1471) liczy się jako człowiek, który przez cztery dziesięciolecia przewodził czeskiemu utrakwizmowi. Kapłan wykształcony w Pradze, wyrósł razem z rewolucją miasta: w czerwcu 1424 pomógł pogodzić Żiżkę z Pragą, a po przewrocie w kwietniu 1427 stanął na czele utrakwistycznego duchowieństwa stolicy. W 1429 został wikariuszem generalnym kościoła utrakwistycznego.
+
+  W 1432 pojechał na sobór bazylejski jako jeden z czołowych członków czeskiej delegacji. Po Lipanach utrakwiści wybrali go arcybiskupem praskim (21 października 1435), ale nigdy nie został zatwierdzony ani konsekrowany; w 1436 stracił parafię tyńską i do 1448 spędził lata w Hradcu Králové.
+note: |
+  Kazania i sceny w Pradze są pomysłem Sapkowskiego; przewrót z 1427 i czołowa rola Rokycany w nim są historyczne.
+
+  Przewrót w Wielki Czwartek jest historyczny; przechwycone listy to wersja książki.
+refs:
+  - "BB 1–2"
+  - "LP 8"
+related:
+  - korybut
+  - prokop-goly
+  - zizka
+  - reynevan

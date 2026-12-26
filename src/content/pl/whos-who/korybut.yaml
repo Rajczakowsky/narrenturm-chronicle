@@ -1,0 +1,32 @@
+name: "Zygmunt Korybutowicz"
+circle: hussites
+otherNames:
+  - "Zygmunt Korybut"
+idline: "Litewski książę, pretendent do czeskiego tronu."
+historical: true
+summary: "Zygmunt Korybutowicz był prawdziwym litewskim księciem, bratankiem polskiego króla, który w latach dwudziestych XV wieku próbował rządzić Czechami w imieniu husytów. W trylogii jest dumnym, upadłym pretendentem, który chce pomocy Reynevana, bo był już blisko korony."
+tomes: [II, III]
+books:
+  - tome: I
+    text: |
+      Korybutowicz uosabia niespełnione marzenie husytów o królu. W tomie pierwszym jest skandalem: polskim księciem, który siedzi w Pradze, podczas gdy jego stryj, król Jagiełło, udaje, że to nie jego sprawa. W tomie drugim marzenie już skwaśniało. Polakom, których przyprowadził, się nie ufa, jego układy z katolickimi panami wyszły na jaw, a Reynevan widzi go tylko przelotnie, na przykład pod Ujściem, gdzie pyta Prokopa Gołego, czy nie czas na chrześcijańskie miłosierdzie.
+  - tome: III
+    text: |
+      W tomie trzecim trzyma dwór w Opawie wśród polskich rycerzy, jako sojusznik Taboru tolerowany z łaski, urażony, że Prokop nie okazuje mu książęcego szacunku. Widzi w Reynevanie użytecznego czarownika i wystawia go na próbę: ma przywołać ducha wróżbity, który odmówił odczytania mu losu. Reynevan, któremu potrzebny jest potężny protektor, przystaje na to. „Królestwo” na Górnym Śląsku nie trwa długo: książęta oleśniccy zdobywają Gliwice podstępem 4 kwietnia 1431, a on wraca na Litwę. Narrator kończy jego historię pod Wiłkomierzem w 1435, gdzie walczy z Polakami.
+history: |
+  Zygmunt Korybutowicz, litewski książę i bratanek króla Jagiełły, liczy się dlatego, że husyci nigdy nie byli bliżej własnego króla. Witold wysłał go do Pragi, dokąd przybył 16 maja 1422 i został uznany za władcę; pomógł zakończyć spór między Żiżką a praskimi utrakwistami, zanim Jagiełło odwołał go w 1423. W 1424 wrócił wbrew woli stryja. Po praskim przewrocie w kwietniu 1427 został uwięziony na zamku Valdsztejn i wydalony w 1428.
+
+  W 1430 przez kilka miesięcy trzymał na Śląsku Gliwice z pomocą miejscowych sojuszników; książęta oleśniccy odbili je 4 kwietnia 1431, a on wrócił na Litwę. Przystał do buntu Świdrygiełły, został ranny i wzięty do niewoli pod Wiłkomierzem 1 września 1435 i wkrótce potem zmarł.
+note: |
+  Jego snobizm, dwór w Opawie i przywoływanie ducha są pomysłem Sapkowskiego. Książka datuje jego wjazd do Pragi na dzień św. Stanisława (8 maja); źródła podają 16 maja 1422.
+
+  Gliwice i Wiłkomierz są historyczne; książka zachowuje jedno i drugie.
+refs:
+  - "N prologue, 3, 22"
+  - "BB 1–2, 4"
+  - "LP 8–9, 11, 20"
+related:
+  - riksa
+  - prokop-goly
+  - reynevan
+  - jagiello

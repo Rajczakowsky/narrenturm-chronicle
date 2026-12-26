@@ -1,0 +1,26 @@
+name: "Łukasz Bożyczko"
+circle: church
+otherNames:
+  - "Diakon od św. Łazarza"
+idline: "Diakon i agent Inkwizycji."
+historical: false
+summary: "Łukasz Bożyczko to polski diakon, który pracuje jako agent wrocławskiej Inkwizycji. Uprzejmy, niepozorny i bardzo dobry w swoim fachu, staje się szantażystą Reynevana: trzyma kobietę, którą Reynevan kocha, i w zamian chce informacji."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Bożyczko uosabia szpiega, który ukrywa się na widoku. Jest diakonem św. Łazarza, służy inkwizytorowi Grzegorzowi Hejncze, donosi o husyckich siatkach na Śląsku i wie o ludziach Urbana Horna więcej, niż by sobie życzyli. Ma dar pojawiania się znikąd. Po walkach pod Ziębicami znajduje Reynevana samego na drodze i całkiem spokojnie mówi mu, że Inkwizycja wzięła Juttę de Apolda pod swoją opiekę, za zgodą jej matki, i że zostanie tam, dopóki nie zostaną spełnione pewne warunki. Nie grozi i nigdy nie podnosi głosu; nie musi. Od tej chwili Reynevan jest z nim związany, a na wszystkim, co Reynevan robi dla husytów, kładzie się cień pytania, czego Bożyczko zażąda następnym razem.
+  - tome: III
+    text: |
+      W tomie trzecim podaje swoją cenę: gdzie Prokop przeprawi się przez Muldę. Gdy dostaje odpowiedź, dotrzymuje słowa jak uczciwy szantażysta i daje Reynevanowi znać, że Jutta jest w klasztorze dominikanek w Cronschwitz; czy odpowiedź była prawdziwa, to inna sprawa. Umiera od rany, która nie była głęboka, i dopiero wtedy okazuje się dobrze zakonspirowanym agentem polskiej korony.
+refs:
+  - "BB 12, 15, 24–25"
+  - "LP 1, 7, 9, 12, 15, 17, 22"
+related:
+  - hejncze
+  - riksa
+  - birkart
+  - jutta-de-apolda
+  - reynevan
+  - urban-horn
+  - prokop-goly

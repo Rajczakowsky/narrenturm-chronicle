@@ -1,0 +1,32 @@
+name: "Konrad Kantner"
+circle: dukes
+otherNames:
+  - "Konrad V Kantner"
+idline: "Książę oleśnicki."
+historical: true
+summary: "Książę Konrad Kantner oleśnicki był prawdziwym śląskim Piastem. W trylogii jest księciem oszalałym na punkcie sokolnictwa, który pozwala Reynevanowi jechać w swoim orszaku, gdy dwa możne rody chcą jego śmierci, i bratem biskupa wrocławskiego, Konrada."
+tomes: [I, III]
+books:
+  - tome: I
+    text: |
+      Kantner to śląski książę starej daty: lubi swoje przyjemności i ma na oku losy swojego rodu. Tak kocha polowanie z sokołami, że finanse Oleśnicy, biskup i polityka mogą poczekać, aż czapla spadnie. Gdy romans Reynevana naprowadza na jego trop Sterczów, Kantner nie chce udawać Piłata. Przez wzgląd na ojca Reynevana, który poległ pod Tannenbergiem u boku brata księcia, i dlatego, że na Śląsku najwyższy czas skończyć z rodowymi wróżdami i żyć „jak przystało na Europejczyków”, pozwala Reynevanowi jechać w swoim orszaku aż do Wrocławia, choć każe mu się nie pchać w oczy. To przysługa, nie przyjaźń.
+  - tome: III
+    text: |
+      W tomie trzecim jest zatroskanym ojcem i dynastą. Przy stole z biskupem narzeka na swoje dzieci, planuje im małżeństwa i marzy o powrocie Piastów na tron w Krakowie. Jego lękiem są husyci: sojusznicy Śląska są zbyt przestraszeni, by pomóc, dowodzi, a księstwo potrzebuje prawdziwego wsparcia. Prosi brata, by przyjął posła od biskupa krakowskiego.
+history: |
+  Konrad V Kantner (ok. 1385 – 10 września 1439), książę oleśnicki, był jednym ze śląskich Piastów, którzy walczyli z husytami. Jego przydomek pochodzi od Kątów Wrocławskich (Kanth). Do 1427 rządził razem z braćmi, potem sam w Oleśnicy; jego starszy brat, Konrad IV Starszy, był biskupem wrocławskim. W 1428 bracia bez powodzenia próbowali powstrzymać husyckie najazdy na Opawę.
+
+  4 kwietnia 1431 książęta oleśniccy odebrali Korybutowiczowi Gliwice. W 1432 husyci przeprawili się przez Odrę i spustoszyli księstwo; 13 września książęta i miasta śląskie zobowiązały się zapłacić husytom 10 000 groszy za opuszczenie miast, które jeszcze trzymali. Zygmunt wynagrodził rodzinę w 1434 Psim Polem i Psarami, a w 1437 jego córka Agnieszka poślubiła Kaspra Schlicka, późniejszego kanclerza cesarskiego.
+note: |
+  Sokolnictwo, przesłuchanie i wróżda ze Sterczami są pomysłem Sapkowskiego; brat księcia, biskup, jego dzieci i jego postawa wobec husytów są historyczne.
+
+  Małżeństwo Agnieszki ze Schlickiem naprawdę się odbyło, w 1437; targi o nie są pomysłem Sapkowskiego.
+refs:
+  - "N 3–5"
+  - "LP 10, 24"
+related:
+  - rudiger-haugwitz
+  - zawisza
+  - bishop-konrad
+  - reynevan
+  - korybut

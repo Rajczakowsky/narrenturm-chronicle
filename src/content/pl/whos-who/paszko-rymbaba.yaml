@@ -1,0 +1,23 @@
+name: "Paszko Pakosławic Rymbaba"
+circle: thugs-robbers
+otherNames:
+  - "Paszko Rymbaba"
+idline: "Polski raubritter z bandy Buka."
+historical: false
+summary: "Paszko Rymbaba to raubritter z bandy Buka von Krossig, hałaśliwy Polak zawsze gotowy do bójki albo do picia. Prostacki, wesoły i prędki do buławy, w tomie pierwszym staje się rozbrykanym kompanem Reynevana i Szarleja."
+tomes: [I, III]
+books:
+  - tome: I
+    text: |
+      Paszko uosabia komiczną stronę raubritterów: człowieka, dla którego rabunek to po prostu to, co robi rycerz bez pieniędzy, i który cieszy się każdą chwilą. Reynevan widzi go po raz pierwszy w samym środku przydrożnej bójki, u boku młodego Kuna von Wittrama, dopóki nie nadjeżdżają jego zakuci w zbroje przyjaciele i jej nie wygrywają. Łapie rzucony młot bojowy, z lubością się nim posługuje, a potem przedstawia się dumnie jako Paszko Pakosławic Rymbaba. Jest dumny ze swojego starego polskiego rodu, głośny i prostacki, z radością gotów do każdej bójki, i bierze udział w napadach bandy, w tym w zasadzce na poborcę podatkowego pod Lutowią. Na Bodaku, pijany, rzuca się Bukowi na szyję i wznosi toast za swoje zaręczyny z porwaną przez bandę panną Biberstein; ona strąca go ze schodów.
+  - tome: III
+    text: |
+      W tomie trzecim wraca jako najemny strażnik w konwoju, który wywozi pojmanego Reynevana z Wrocławia. Rozpoznając go, peszy się i mówi tylko, że zabroniono mu rozmawiać. Gdy konwój zostaje dopędzony, błaga Reynevana, by go wyciągnął, a Reynevan odmawia.
+refs:
+  - "N 16–18, 21–24"
+  - "LP 3"
+related:
+  - buko
+  - katarzyna-biberstein
+  - reynevan
+  - szarlej

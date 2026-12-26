@@ -1,0 +1,31 @@
+name: "Ludwik Oławski"
+circle: dukes
+otherNames:
+  - "Ludwik III oławski"
+idline: "Piastowski książę na Oławie i Niemczy."
+historical: true
+summary: "Piastowski władca Oławy i Niemczy, brat księcia lubińskiego i chojnowskiego Ruprechta. Rozdarty między katolicką koalicją biskupa Konrada a siłą husyckich najazdów, stara się ocalić swoje księstwo poprzez odrębne układy."
+tomes: [I, II, III]
+books:
+  - tome: I
+    text: |
+      W Narrenturm Ludwik pojawia się jedynie we wzmiance podczas narady u biskupa Konrada w stodole w Dębowcu, gdzie biskup wylicza, że wraz z bratem Ruprechtem z Lubina wystawią na krucjatę czterdzieści kopii.
+  - tome: II
+    text: |
+      W Bożych bojownikach Ludwik, książę na Oławie i Niemczy (Ludwik Oławski), nadciąga wraz z bratem Ruprechtem w sukurs biskupowi Konradowi i Pucie z Czastolovic pod Nysę. W bitwie jego rycerze i armigerzy z Oławy stawiają na lewym skrzydle twardy opór Polakom Dobka Puchały i Morawianom Tovaczovskiego, lecz załamują się, gdy Puchała rozwala głowę dowódcy najemników Typranda de Reno. Przed ucieczką spod Nysy Ludwik i Jan Ziębicki kłócą się z Putą o bezczynność króla Zygmunta i postanawiają ratować księstwa układem; Prokop Goły wysyła do nich Horna i Drosselbarta z propozycją wypalnego, dzięki czemu Oława zostaje oszczędzona.
+  - tome: III
+    text: |
+      W Lux perpetua, w styczniu 1429 roku (w dzień Trzech Króli), Ludwik ponownie zawiera z husytami korzystną ugodę: w zamian za oszczędzenie dóbr udziela rannym i chorym Czechom azylu w obu oławskich szpitalach. Dziesięć dni później, w niedzielę 16 stycznia, biskup Konrad wraz z tłumem urządza w mieście rzeź bezbronnych pacjentów; gdy długowłosy książę w haftowanym płaszczu ponuro domaga się rozgrzeszenia za złamanie książęcego słowa honoru, Konrad oświadcza, że przysięga dana heretykom jest nieważna, i na koniu przygląda się kaźni.
+history: |
+  Historyczny Ludwik III oławski (ur. ok. 1399 r.) był śląskim Piastem z linii legnicko-brzeskiej, który rządził Oławą i Niemczą — początkowo z bratem Wacławem (zm. 1423 r.) — i należał do antypolskiego sojuszu książąt z Zygmuntem Luksemburskim. W obliczu realnego zagrożenia pod koniec 1428 roku zawarł z husytami układ, dzięki czemu Oława uniknęła zniszczenia w styczniu 1429 roku. Rządził Oławą i Niemczą aż do śmierci w 1441 roku, pozostawiając księstwo żonie Małgorzacie opolskiej oraz synom Janowi I i Henrykowi X.
+note: |
+  Nie należy go mylić ze starszym kuzynem, Ludwikiem II brzeskim i legnickim (Ludwikiem Brzeskim). Sapkowski wiernie oddaje historyczny układ Ludwika III z husytami z przełomu 1428 i 1429 roku, dopisując dramatyczną scenę jego sporu z biskupem Konradem podczas rzezi w oławskich szpitalach.
+refs:
+  - "N 22"
+  - "BB 17–19, 21–22"
+  - "LP 1"
+related:
+  - biskup-konrad
+  - jan-ziebice
+  - puta-castolovice
+  - bolko-woloszek

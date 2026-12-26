@@ -1,0 +1,20 @@
+name: "Wodnik (utopiec)"
+circle: magic
+otherNames:
+  - "Utopiec"
+idline: "Wodny duch ze Ściborowej Poręby."
+historical: false
+summary: "Wodnik to wodny duch, który w tomie drugim wychodzi z jeziora i zostaje uwięziony w magicznym kręgu. Pojawia się w jednej scenie, ale to, co wie o zmarłych w swoim jeziorze, ma znaczenie dla historii."
+tomes: [II]
+books:
+  - tome: II
+    text: |
+      Wodnik uosabia ludową magię Śląska, potraktowaną w trylogii z humorem: wodnego ducha o zrzędliwym, niemal ludzkim usposobieniu. Wychodzi z jeziorka przy Ściborowej Porębie, ostrożny i czujny, i wchodzi w półkole z piasku usypane przez księdza, którego książka nazywa tylko „żelaznookim”, tajemniczego agenta działającego u boku Tybalda Raabego. Ksiądz zamyka krąg i prosi o rozmowę. Wodnik rechocze, protestuje, że nie miesza się w ludzkie sprawy, i próbuje blefować, ale księdza to nie zwodzi. Chce na kilka chwil pożyczyć jego hevai, świecącą muszlę; obiecuje oddać ją nietkniętą i wypuścić stworzenie. Żona wodnika wynosi muszlę z wody, ksiądz dotrzymuje słowa, a duch mówi mu, ile ciał wrzucono do jego jeziorka po napadzie na orszak poborcy dwa lata wcześniej: szesnaście.
+
+      Ta liczba ma znaczenie: poborca, Stietencron, sześciu strażników, czterech mnichów i czterech pielgrzymów, o jednego za mało. Tym brakującym jest córka Stietencrona, Elencza, więc może przeżyła.
+refs:
+  - "BB 5"
+related:
+  - golem
+  - tybald-raabe
+  - elencza

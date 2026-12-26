@@ -1,0 +1,22 @@
+name: "Kundrie"
+circle: magic
+otherNames:
+  - "Neuphra"
+  - "Neufra"
+idline: "Pradawna wiedźma z Longaevi."
+historical: false
+summary: "Kundrie to pradawna wiedźma z Longaevi, długowiecznych nieludzkich ras, która od wieków żyje w ukryciu we Wrocławiu. Wychowała Birkarta Grellenorta i wciąż nazywa go synkiem; on przychodzi do niej po radę."
+tomes: [III]
+books:
+  - tome: III
+    text: |
+      Kundrie uosabia dawny, nieludzki świat stojący za polityką trylogii i jedyną bliską więź w życiu Grellenorta. Jest neufrą, żywiołaczką, i od około dwustu lat mieszka we Wrocławiu; pamięta bowiem najazd tatarski. Przygarnęła Pomurnika po przytułku, szkole parafialnej i ulicy, a dla niej wciąż jest jej synkiem. Jest uzależniona od aurum potabile, pitnego złota, a on przynosi jej flakon, którego potrzebuje. W zamian daje mu to, czego nie może dać nikt inny: bezceremonialne rady i niebezpieczne dary. Gdy mówi jej, że zamierza schwytać Samsona, którego bierze za istotę z innego świata, i torturować go, aż wyjawi drogę do krainy gwiazd, pyta go sucho, co spodziewa się z tego mieć. Mówi mu też w twarz, że jego Czarni Jeźdźcy to zbieranina mętów, i że musi być zdesperowany.
+
+      Daje mu perferro, truciznę, która wiąże każdego, kto ją przyjmie, dopóki nie zabije go rana od żelaza, i czar, który pokaże mu, gdzie jest Reynevan albo jego dziewczyna, a który może też zabić.
+refs:
+  - "LP 7, 10, 13"
+related:
+  - skirfir
+  - birkart
+  - samson
+  - the-black-riders

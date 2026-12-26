@@ -1,0 +1,31 @@
+name: "Ojciec Felicjan"
+circle: church
+otherNames:
+  - "Hanys Gwisdek"
+  - "Weszka"
+  - "Hans von Gwisdendorff"
+idline: "Ksiądz i zawodowy donosiciel."
+historical: false
+summary: "Ojciec Felicjan to wrocławski ksiądz i zawodowy donosiciel, żarłok i tchórz, który sprzedaje wieści każdemu, kto zapłaci. Służy kanonikowi Beessowi, ale nie jest lojalny wobec nikogo poza własnym apetytem."
+tomes: [I, II, III]
+books:
+  - tome: I
+    text: |
+      Felicjan uosabia drobną korupcję, która smaruje machinę władzy. Jest człowiekiem do wszystkiego kanonika Beessa, gadułą i żarłokiem, który idzie tam, gdzie są pieniądze. W tomie pierwszym jest człowiekiem Beessa na biskupim dworze, a w strzelińskiej karczmie, między kiełbasą a piwem, sprzedaje Reynevanowi za małą sakiewkę wieść o tym, gdzie trzymają Adelę: u klarysek w Ziębicach. Nie ma sprawy ani lojalności, tylko apetyt i strach, i bardzo dobrze umie przeżyć. Nie jest złowrogim intrygantem, tylko małym człowiekiem, który wie, że informacja to waluta, i wydaje ją bez zastanowienia. Dla Reynevana jest użyteczny dokładnie tak długo, jak długo mu się płaci, i niebezpieczny w chwili, gdy ktoś inny zapłaci więcej.
+  - tome: II
+    text: "W tomie drugim dowiadujemy się, że naprawdę nazywa się Hanys Gwisdek, zwany Weszką, i że biskup awansował go za zadenuncjowanie Beessa."
+  - tome: III
+    text: |
+      W tomie trzecim strona Reynevana przyciska go do muru i płaci mu za ustalenie, gdzie Inkwizycja trzyma Juttę. Bierze pieniądze, ale donosi też Grellenortowi, a jego cynk o dziewczynie w stadninie Dzierżki naraża Elenczę na niebezpieczeństwo. Na końcu, już jako Hans von Gwisdendorff i kanonik Świętego Krzyża, drepcze za Grellenortem przez tłum.
+refs:
+  - "N 7–8"
+  - "BB 5"
+  - "LP 1–3, 5, 7, 9–10, 12, 22–23"
+related:
+  - otto-beess
+  - hejncze
+  - birkart
+  - reynevan
+  - adela
+  - dzierzka-de-wirsing
+  - elencza

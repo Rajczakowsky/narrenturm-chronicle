@@ -1,0 +1,27 @@
+name: "Katarzyna Biberstein"
+circle: companions
+otherNames:
+  - "Kasia"
+idline: "Córka pana na Stolzu."
+historical: false
+summary: "Katarzyna Biberstein to córka pana na Stolzu, wychowana pod kloszem młoda szlachcianka, której milczenie o jednej nocy sprawia, że jej ojciec ściga Reynevana. Widzimy ją niemal wyłącznie z zewnątrz: przestraszoną, zapłakaną, raczej przyczynę jego kłopotów niż postać, która działa."
+tomes: []
+books:
+  - tome: I
+    text: |
+      Katarzyna jest córką Jana Bibersteina, pana na zamku Stolz, z rodu zbyt potężnego, by Kościół czy książę chcieli mu się narazić. Uosabia niewinnego świadka, którego milczenie drogo kosztuje kogoś innego, i widzimy ją niemal wyłącznie z zewnątrz. W tomie pierwszym Reynevan słyszy, że wpadł jej w oko, i uznaje, że to ona musi być jeźdźcem, którego nazywa Nicolettą, a który raz odciągnął od niego pościg. Później, podróżując z raubritterami, jest przy tym, jak napadają na karetę i znajdują w niej dwie szlachcianki. Po herbie na sakiewce rozpoznaje Katarzynę Biberstein, a rabusie biorą za nią śmielszą z dwóch. Młodszej dziewczyny, która płacze i kuli się w kącie, prawie nie zauważa.
+  - tome: II
+    text: |
+      Tom drugi odwraca tę pomyłkę: kobietą, którą kocha Reynevan, jest Jutta de Apolda, która podawała się za Katarzynę, by osłonić zapłakaną dziewczynę, tę prawdziwą. Katarzyna, która po tamtej nocy zaszła w ciążę, twierdziła, że nic nie pamięta, i nie chciała wskazać ojca; o gwałt oskarżono Reynevana, a ona w czerwcu 1426 urodziła syna, Wita. Gdy Reynevan proponuje, że ją poślubi, jej ojciec go wyśmiewa; Jutta mówi mu później, że ojcem był Wolfram von Pannewitz Młodszy, który nigdy nie odważył się prosić o jej rękę.
+  - tome: III
+    text: |
+      W tomie trzecim Reynevan spotyka Wolframa von Pannewitza i każe mu przysiąc, że ją poślubi; mimochodem rzucona później uwaga mówi, że tak się stało, ku zadowoleniu wszystkich.
+refs:
+  - "N 20–21, 23"
+  - "BB 7, 13–15"
+  - "LP 3, 22"
+related:
+  - jutta-de-apolda
+  - flutek
+  - paszko-rymbaba
+  - reynevan

@@ -1,0 +1,39 @@
+name: "Bolko Wołoszek"
+circle: dukes
+otherNames:
+  - "Bolko V Opolski"
+  - "Bolesław Wołoszek"
+idline: "Książę Piastów opolskich."
+historical: true
+summary: "Bolko V Wołoszek był prawdziwym księciem Piastów opolskich. W trylogii jest dawnym przyjacielem Reynevana z praskich studiów: lekkomyślnym młodym księciem, który raz go ratuje, a potem odsyła w świat."
+tomes: [I, II, III]
+books:
+  - tome: I
+    text: |
+      Bolko to książę, który staje po stronie tego, kto uczyni go większym, a jego wierność przyjacielowi ma granice. On i Reynevan studiowali razem w Pradze, „przy piwie i w bitce”. Gdy Reynevan zostaje pojmany na śląskiej drodze, jeźdźcy Bolka napadają na porywaczy, a on sam przecina mu więzy: kompana ze studiów nie zostawia się w biedzie. Ale nie da mu schronienia. Jego ojciec i stryj wydaliby Reynevana księciu Janowi ziębickiemu, gdyby ten tylko o to poprosił, więc Bolko odprawia go samego z radą, by trzymał się z dala od Ziębic.
+  - tome: II
+    text: |
+      W tomie drugim Reynevan i Urban Horn jadą do niego jako posłowie Prokopa. Bolko, który nienawidzi biskupów, księży i Inkwizycji, słucha mowy Reynevana — „To jest rewolucja, Bolko” — i przyłącza się do husytów; Prokop obiecuje mu odszkodowanie, bo jego nowi sojusznicy przez pomyłkę spalili jego ukochany Głogówek.
+  - tome: III
+    text: |
+      W tomie trzecim on i Korybutowicz dzielą między siebie Górny Śląsk i najeżdżają miasta. Nic z tego nie trwa długo, a pod koniec jest z powrotem w Opolu, tam, gdzie zaczynał.
+history: |
+  Bolko V Wołoszek (ok. 1400 – 29 maja 1460) był Piastem opolskim, który po 1424 rządził z Głogówka i Prudnika.
+
+  Liczy się jako śląski książę, który stanął po stronie husytów. W 1428 wpuścił husytów na swoje ziemie, przyjął cztery artykuły praskie i sekularyzował dobra kościelne. Historycy spierają się, czy działał z przekonania, czy po to, by zagarnąć ziemie i kościelne bogactwa.
+
+  Jego zdobycze nie przetrwały i skończył tam, gdzie zaczynał, w Opolu. W 1458 jako pierwszy śląski książę złożył hołd Jerzemu z Podiebradów, królowi Czech; zmarł w Głogówku 29 maja 1460.
+note: |
+  To, że Bolko studiował w Pradze z Reynevanem, jest pomysłem Sapkowskiego; źródła nie potwierdzają, że tam studiował. Ratunek jest wymyślony.
+
+  Sojusz z husytami i utrata zdobyczy są historyczne; scena z posłami jest pomysłem Sapkowskiego.
+refs:
+  - "N 19–20"
+  - "BB 17, 24"
+  - "LP 9, 20"
+related:
+  - stork-of-gorgowice
+  - jan-ziebice
+  - reynevan
+  - urban-horn
+  - korybut

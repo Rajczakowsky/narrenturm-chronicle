@@ -1,0 +1,24 @@
+name: "Bruno Schilling"
+circle: black-riders
+otherNames:
+  - "Renegat"
+idline: "Dezerter z roty śmierci."
+historical: false
+summary: "Bruno Schilling to były morderca z roty śmierci Birkarta Grellenorta, który zdezerterował — albo tak twierdzi. Jako więzień Urbana Horna daje Reynevanowi pierwszy prawdziwy wgląd w obóz wroga."
+tomes: [III]
+books:
+  - tome: III
+    text: |
+      Schilling uosabia szeregowych Czarnych Jeźdźców: nie demony, tylko najemnych nożowników, przestraszonych i chorych. Reynevan spotyka go po raz pierwszy jako kaszlącego zabójcę, który w lesie próbuje poderżnąć mu gardło, i dowiaduje się od Horna, że był jednym z jeźdźców, którzy zamordowali Peterlina. Horn trzyma go na morawskim Sowińcu i każe przesłuchiwać przez sześć dni. Reynevan sądzi, że wie niewiele, ale to, co wie, jest cenne: życie na Sensenbergu, eliksiry i haszysz, które jeźdźcy dostają przed walką, i alchemik Skirfir, który warzy trucizny mające zabijać husyckich przywódców tak, by wyglądało to na śmierć wskutek rany. Dla Reynevana oznacza to siedzieć przy stole naprzeciw jednego z zabójców brata i słuchać.
+
+      Schilling ucieka, ciężko raniąc przy tym Horna, a kilka rozdziałów później Szarlej go zabija.
+refs:
+  - "LP 4, 6, 9, 11"
+related:
+  - skirfir
+  - the-black-riders
+  - peterlin
+  - urban-horn
+  - szarlej
+  - birkart
+  - reynevan

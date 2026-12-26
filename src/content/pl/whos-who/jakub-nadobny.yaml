@@ -1,0 +1,25 @@
+name: "Jakub Nadobny z Rogowa"
+circle: thugs-robbers
+otherNames:
+  - "Nadobny"
+idline: "Polski rycerz herbu Działosza."
+historical: true
+summary: "Jakub Nadobny z Rogowa był prawdziwym polskim rycerzem i jednym z przywódców napadu na klasztor na Jasnej Górze w 1430 roku. W trylogii jest ponurym, zatwardziałym awanturnikiem, który jedzie z Janem Kuropatwą."
+tomes: [III]
+books:
+  - tome: III
+    text: |
+      Nadobny uosabia polskich rycerzy, którzy zeszli do wojen husyckich, mając już niewiele do stracenia. Po raz pierwszy pojawia się jako współwięzień w wozie, który wywozi Reynevana z Wrocławia, ponuro przekonany, że wiezie ich na szubienicę. Gdy odzyskują wolność, jedzie z Kuropatwą do Oder, by wstąpić na służbę husycką, pije i bije się z polskimi ochotnikami i przystaje do kompanii Fedora Ostrogskiego. W drodze zbywa śmiechem plotki o swoim bracie Hińczy i królowej jako oszczerstwo i mówi, że król Jagiełło uwięził Hińczę w Chęcinach, choć był niewinny. Na Wielkanoc jest jednym z pierwszych na dziedzińcu klasztoru na Jasnej Górze i wybiega z kościoła ze srebrem w obu rękach. Potem zgadza się z Kuropatwą, że muszą jak najszybciej wynieść się z Polski, i tak jak Kuropatwa nie chce pomagać w obdzieraniu obrazu.
+
+      Gdy Reynevan rzuca się na Ostrogskiego za zbezczeszczenie obrazu, Nadobny pierwszy przelewa krew, raniąc go mieczem w biodro.
+history: |
+  Jakub Nadobny z Rogowa, herbu Działosza, jest jednym z dwóch polskich szlachciców, których kronikarz Jan Długosz wymienia jako przywódców wielkanocnego napadu na Jasną Górę w 1430 roku, obok Jana Kuropatwy i księcia Fedora Ostrogskiego; według niego pchnęły ich do tego długi. Krakowski zapis sądowy z 26 maja 1430 pokazuje, że król nakazał poręczenia za Nadobnego, Kuropatwę i trzeciego rycerza, Rogalę z Kozolina, a przez kilka miesięcy trzymano ich w wieży zamku krakowskiego.
+
+  Nadobny nie żył potem długo. Zginął od tatarskiej strzały w sierpniu 1431, podczas oblężenia Łucka przez króla Jagiełłę.
+note: "Napad, jego towarzysze i jego uwięzienie są historyczne. Więzienny wóz, husycka piwnica i napaść na Reynevana są pomysłem Sapkowskiego."
+refs:
+  - "LP 3–4, 11, 21"
+related:
+  - jan-kuropatwa
+  - reynevan
+  - jagiello

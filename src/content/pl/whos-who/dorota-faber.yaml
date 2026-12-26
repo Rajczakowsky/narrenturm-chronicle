@@ -1,0 +1,23 @@
+name: "Dorota Faber"
+circle: companions
+idline: "Prostytutka i wolontariuszka w szpitalu."
+historical: false
+summary: "Dorota Faber to prostytutka z Brzegu, którą Reynevan spotyka na drodze na początku swojej ucieczki. Szczera, wesoła i niczym się nie gorsząca, niczego od nikogo nie żąda."
+tomes: [I, II, III]
+books:
+  - tome: I
+    text: |
+      Dorota uosabia zwykłą przyzwoitość kogoś, kogo świat skreślił. Nie kryje się ze swoim zajęciem i to daje jej szczerość, której brakuje porządnym ludziom wokół niej. Reynevan spotyka ją w tomie pierwszym przy złamanym wozie na moście; jedzie do Strzelina ze starym rabinem. Jest wesoła i bystra; zręcznie powozi wozem, płacąc w ten sposób za przejazd, a gdy jadący z nimi ksiądz prawi kazanie o kobiecej lubieżności, mówi mu, że i on sam nie jest bez grzechu.
+  - tome: II
+    text: |
+      W tomie drugim jest już wolontariuszką w szpitalu w Oławie, siostrą Dorotą dla rannych husytów, i tam jest tą samą osobą: energiczną, nieco surową w tonie, dobrą w czynach. Gdy Reynevan, rozgorączkowany, odzyskuje przytomność, ona drażni się z nim, mówiąc do niego „paniczu Lancelocie”, każe mu leżeć spokojnie, bo w tym stanie nikomu nie pomoże, i zajmuje się jego opatrunkami. Gdy Reynevan i Samson muszą uciekać z Oławy, umożliwiają to znajomi Doroty: dostarczają ubrania i wskazują ukryte wyjście ze szpitala, a ona opłaca strażników przy bramie. Sama nie chce jechać. „To tylko mężczyźni. Umiem się obchodzić” — mówi.
+  - tome: III
+    text: |
+      W tomie trzecim wciąż pielęgnuje chorych w Oławie, zawsze ta spokojna, gdy w styczniu 1429 katolicki motłoch szturmuje szpital. Elencza, ukrywając się przed mordercami, myśli: „Boże, gdzie jest pani Dorota?”; książka nigdy nie mówi, co się z nią stało.
+refs:
+  - "N 6–7"
+  - "BB 22"
+  - "LP 1"
+related:
+  - elencza
+  - reynevan

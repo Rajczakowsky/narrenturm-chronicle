@@ -1,0 +1,20 @@
+name: "Jan Bleh z Tiesznicy"
+circle: hussites
+idline: "Taborycki hejtman."
+historical: false
+summary: "Zacięty, porywczy hejtman taborycki, który dowodzi piechotą wspólnoty domowej i otwarcie raduje się z niszczenia ziem wroga. W bitwie pod Nysą prowadzi czterotysięczny szyk piechoty i daje znak do natarcia."
+tomes: [II]
+books:
+  - tome: II
+    text: |
+      W Bożych bojownikach Jan Bleh z Tiesznicy pojawia się w gronie dowódców Prokopa Gołego pod oblężonym Kolínem, a w marcu 1428 roku wkracza na Śląsk jako hejtman wojsk wspólnoty domowej, śpiewając w marszu i fałszując okropnie. Podczas narady w kuźni szczerzy zęby na myśl o pożodze i mordzie oraz proponuje, by od razu zgnieść zagradzającego drogę Bolka Wołoszka. Pod Nysą dowodzi czterotysięcznym hufem piechoty u boku Zygmunta z Vranova: daje znak do odśpiewania chorału i przyspieszenia kroku, a w obliczu szarży śląskiej jazdy zwiera piechotę w osłoniętego pawężami jeża; później ze swoimi cepnikami bierze udział w szturmie Chojnowa i łakomie spogląda na mury Wrocławia.
+history: |
+  W czeskiej tradycji historycznej taborycki dowódca Jan Bleh z Těšnice (Jan Bleh z Těšnice) pojawia się w źródłach przy okazji późniejszych wypraw u boku Prokopa Gołego, Otíka z Lozy i Wacława Cardy (m.in. podczas jesiennej rejzy na Łużyce w 1429 roku). Opracowanie bitwy pod Nysą określa jego udział w starciu z marca 1428 roku jako niepewny.
+note: |
+  Sapkowski czyni z Jana Bleha wyrazisty typ bezwzględnego, żądnego walki dowódcy taboryckiej piechoty, zestawiając go pod Nysą ze spokojniejszym Zygmuntem z Vranova.
+refs:
+  - "BB 1, 4, 17–18, 21"
+related:
+  - prokop-goly
+  - jaroslaw-z-bukoviny
+  - otik-z-lozy

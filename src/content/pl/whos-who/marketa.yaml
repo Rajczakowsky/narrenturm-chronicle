@@ -1,0 +1,25 @@
+name: "Marketa (Marketka)"
+circle: companions
+otherNames:
+  - "Marketka"
+  - "Markéta"
+idline: "Ocalała adamitka, ukochana Samsona."
+historical: false
+summary: "Marketa jest adamitką, jedną z nielicznych ocalałych ze swojej sekty, którą Samson wygrywa od hazardzisty i zabiera do Pragi. Prawie się nie odzywa i trzyma się tylko Samsona; dla Reynevana i Szarleja jest jedyną rzeczą, z której Samson nie zrezygnuje."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Marketa uosabia to, co wojna zostawia po sobie. Należy do adamitów, radykalnej sekty prześladowanej nawet przez husytów; nieliczne oszczędzone kobiety sprzedawano dalej, a ona stała się własnością właściciela szulerskiej karczmy pod Kolinem, który każe jej tańczyć dla gości. Reynevan widzi dziewczynę, u której miejsce bólu czy wstydu zajęła wielka, bezbrzeżna obojętność i która się nie odzywa. Samson wygrywa ją jednym rzutem kości, a ona reaguje jak dzikie zwierzę: warczy jak kot i chwyta go za nadgarstek. Zabiera ją do Pragi i zostawia u Blaženy Pospíchalovej. Oboje zbliżają się do siebie nie przez słowa, lecz przez wspólne bycie: Samson spędza dni na spacerach z nią i przesiadywaniu nad Wełtawą, trzymając ją za rękę.
+
+      Pod koniec tomu drugiego Samson opuszcza Reynevana i wraca do Pragi, z jej powodu.
+  - tome: III
+    text: |
+      W tomie trzecim ona i Samson są razem w Rapotinie. W kościele w Szumperku, gdy ksiądz mówi o aniele, który odchodzi od Tobiasza, odzywa się po raz pierwszy, krzycząc: „Nie! Nie odchodź! Nie zostawiaj mnie samej!”; o tej godzinie Samson umiera od ran, a po jej twarzy spływają dwie łzy.
+refs:
+  - "BB 6–7, 16, 23"
+  - "LP 5, 19"
+related:
+  - samson
+  - blazena-pospichalova
+  - reynevan

@@ -1,0 +1,27 @@
+name: "Jan Kuropatwa z Łańcuchowa"
+circle: thugs-robbers
+otherNames:
+  - "Kuropatwa"
+idline: "Polski rycerz herbu Szreniawa."
+historical: true
+summary: "Jan Kuropatwa z Łańcuchowa był prawdziwym polskim rycerzem, który brał udział w głośnym napadzie na klasztor na Jasnej Górze w 1430 roku. W trylogii jest junackim polskim ochotnikiem wśród husytów."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Kuropatwa uosabia awanturników, którzy przyłączali się do wojen husyckich dla pieniędzy i emocji, a nie z wiary. Reynevan spotyka go po raz pierwszy w Pradze, gdy pije z innymi polskimi rycerzami, którzy przybyli służyć czeskiej sprawie i spędzają wieczory na kłótniach o biskupa Oleśnickiego i politykę w kraju. Jest pewny siebie, towarzyski i prędki do opinii, na przykład pewien, że Prokop nie ma szans. Wydaje się zwykłym żołnierzem fortuny, miłym kompanem przy kuflu, i nic jeszcze nie zapowiada, jak daleko się posunie. Dla Reynevana jest częścią tła husyckiej Pragi, jednym z wielu cudzoziemców, którzy znaleźli sobie wojnę do prowadzenia. Sapkowski daje tej grupie prawdziwych polskich rycerzy imiona, przekomarzanki i własne kłótnie, a Kuropatwa jest tym, który później liczy się najbardziej.
+  - tome: III
+    text: |
+      W tomie trzecim dzieli z Reynevanem więzienny wóz, a potem jedzie z kompanią Fedora Ostrogskiego. Na Wielkanoc rabują klasztor paulinów na Jasnej Górze. Kuropatwa chce, by święty obraz zostawić w spokoju, ale gdy Reynevan rzuca się na Ostrogskiego za obdarcie obrazu, Kuropatwa wbija mu miecz w ramię i zostawia go na śmierć.
+history: |
+  Jan Kuropatwa z Łańcuchowa, herbu Szreniawa, był jednym z polskich szlachciców stojących za napadem na klasztor paulinów na Jasnej Górze w Częstochowie w Niedzielę Wielkanocną, 16 kwietnia 1430. Kronikarz Jan Długosz podaje, że on i Jakub Nadobny z Rogowa, obaj po uszy w długach, przyłączyli się do księcia Fedora Ostrogskiego i rabusiów z Czech, Moraw i Śląska, i że napastnicy porąbali obraz Czarnej Madonny. Król Władysław Jagiełło kazał ich osadzić w wieży zamku krakowskiego.
+
+  Wypuszczono go po kilku miesiącach i zrobił potem długą karierę w służbie królewskiej: pod koniec lat trzydziestych był podkomorzym lubelskim, później starostą sanockim i chełmskim, a w latach 1455–1459 marszałkiem nadwornym Kazimierza Jagiellończyka. Ostatni raz jest poświadczony po 1462 roku.
+note: "Kuropatwa, Nadobny, Ostrogski i napad są historyczni. Praskie wieczory, więzienny wóz i napaść na Reynevana są pomysłem Sapkowskiego."
+refs:
+  - "BB 1"
+  - "LP 3–4, 11, 21"
+related:
+  - jakub-nadobny
+  - reynevan
+  - riksa

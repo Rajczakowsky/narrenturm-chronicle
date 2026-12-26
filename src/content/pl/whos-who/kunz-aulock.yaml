@@ -1,0 +1,22 @@
+name: "Kunz Aulock"
+circle: thugs-robbers
+otherNames:
+  - "Kyrielejson"
+idline: "Najemny łowca ludzi."
+historical: false
+summary: "Kunz Aulock, zwany Kyrielejsonem, to najemny łowca ludzi, opłacany przez ród Sterczów, by schwytał Reynevana. Spokojny, sprawny i bez skrupułów, on i jego banda są najgroźniejszymi prześladowcami tomu pierwszego."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Aulock uosabia przemoc jako rzemiosło. Pochodzi z porządnej rodziny, ale poluje na ludzi za pieniądze i traktuje to jak każde inne zajęcie. Najęty przez Sterczów, chwyta Reynevana w karczmie i zbywa jego ofertę pieniędzy: „Mnie się kupuje, ale nie przekupuje.” Traci go tylko przez podstęp i pomoc Nicoletty. Jego banda, a w niej Walter de Barby i Stork z Gorgowic, wciąż pojawia się na drogach Śląska. Reynevan wierzy, że to Aulock zamordował jego brata Peterlina, i mówi mu to w twarz; Aulock nazywa to bredniami. W końcu łowca staje się zwierzyną. Aulock napada na Reynevana na leśnej drodze i każe go skrępować jak tobołek, ale ludzie Bolka Wołoszka, dawnego praskiego przyjaciela Reynevana, którzy czyhali na kogoś innego, spadają na bandę. Aulock ginie, a nim minie godzina, pierwszy lis zaczyna obgryzać mu twarz.
+refs:
+  - "N 2, 5, 7–8, 10–11, 13, 15–16, 18–21"
+related:
+  - walter-de-barby
+  - stork-of-gorgowice
+  - wolfher
+  - reynevan
+  - jutta-de-apolda
+  - peterlin
+  - bolko-woloszek

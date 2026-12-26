@@ -1,0 +1,23 @@
+name: "Rüdiger Haugwitz"
+circle: dukes
+otherNames:
+  - "Rudiger Haugwitz"
+idline: "Seneszal oleśnicki."
+historical: false
+summary: "Rüdiger Haugwitz to seneszal księcia Konrada Kantnera oleśnickiego, pomniejszy dworzanin w pierwszych kłopotach Reynevana. Szorstki i niecierpliwy, stoi u boku księcia, gdy romans Reynevana trafia przed jego sąd."
+tomes: [I]
+books:
+  - tome: I
+    text: |
+      Haugwitz uosabia książęcy dwór, przed którym Reynevan musi stanąć na początku swojej ucieczki: możnych, którzy widzą w jego romansie raczej zawadę niż tragedię. Jako seneszal zarządza dworem księcia Konrada Kantnera oleśnickiego i jedzie z księciem na polowanie z sokołami, na którym Reynevan zostaje przed niego przyprowadzony. Gdy odczytuje się skargę na Reynevana, Haugwitz parska gniewnie; nie ma cierpliwości do młodzieńca ani do jego wymówek i wcale tego nie kryje. Przy stole je tyle co trzech kleryków. Nie odgrywa już żadnej roli w historii. Haugwitzowie to liczny ród śląski i inni jego członkowie pojawiają się gdzie indziej w opowieści; to nie ten człowiek.
+  - tome: II
+    text: |
+      Pod Nysą wojskiem biskupa dowodzi najemnik Haugwitz: wydaje komendy piechocie stojącej za pawężami, aż chłopi pierzchają, a jego samego obalają razem z koniem. Książka nie podaje jego imienia, widać tylko baranią głowę na tarczy, więc nie wolno go mylić z Rüdigerem.
+  - tome: III
+    text: |
+      W „Lux perpetua” nazwisko nosi Piotr von Haugwitz, spowiednik konwentu w Cronschwitz i kanonik, zwany później po prostu kanonikiem Haugwitzem. To także inny członek rodu.
+refs:
+  - "N 3"
+related:
+  - konrad-kantner
+  - reynevan

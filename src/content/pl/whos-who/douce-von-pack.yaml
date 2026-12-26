@@ -1,0 +1,23 @@
+name: "Douce von Pack"
+circle: black-riders
+otherNames:
+  - "Packówna"
+idline: "Mordercza młoda szlachcianka."
+historical: false
+summary: "Douce von Pack to młoda szlachcianka, która zabija dla przyjemności. Po raz pierwszy pojawia się jako dziewczyna, która dla sportu poluje na jeńców, a później jeździ z Birkartem Grellenortem; niewielu złoczyńców trylogii budzi taką grozę, bo robi to z taką lekkością."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Douce uosabia okrucieństwo bez powodu: bez sprawy, bez urazy, tylko dla przyjemności. Reynevan widzi to okrucieństwo w najczystszej postaci, gdy jako jeniec zostaje wystawiony na sprzedaż na zamku Ottona de Bergowa. Wjeżdża, mniej więcej piętnastoletnia, siostrzenica rycerza Lutpolda Köckeritza, i prosi o jeńca w prezencie. Wybiera młodego czeladnika, każe mu biec do bramy i przebija go włócznią w plecy, zanim tam dobiegnie, po czym prosi o następnego. Zadurzony rycerz proponuje jej Reynevana. Ratuje go tylko kłótnia między panami: Ulrich von Biberstein przebija wszystkich, by mieć Reynevana dla siebie, a de Bergow po prostu wycofuje go ze sprzedaży. Douce dostaje zamiast niego handlarza niewolników, który sprowadził do zamku szpiega. Ta scena mówi, co trylogia myśli o tym szlacheckim świecie: dziewczyna może polować na ludzi dla sportu i nikt nie nazywa tego zbrodnią.
+  - tome: III
+    text: |
+      W tomie trzecim jest córką Ulryka von Packa z Klępiny i kochanką Grellenorta, z którym jeździ; jedna z postaci nazywa ją absolutnie nieludzką. W walce w wiatraku Szarlej i Riksa zostawiają ją z ramieniem uwięzionym w dębowym trybie przekładni, a Grellenort odjeżdża, gdy ona błaga go: „Nie zostawiaj mnie! Nie zostawiaj! Nie zostawiaj mnie samej!”
+refs:
+  - "BB 9, 12"
+  - "LP 7, 10, 13–15, 18"
+related:
+  - ulrich-von-pack
+  - birkart
+  - szarlej
+  - riksa

@@ -1,0 +1,21 @@
+name: "Haugwitz (spod Nysy)"
+circle: dukes
+otherNames:
+  - "Haubwitz"
+idline: "Dowódca najemników pod Nysą."
+historical: false
+summary: "Najemnik w pełnej zbroi płytowej, który pod Nysą dowodzi biskupią piechotą chłopską stojącą za pawężami. Powieść nie podaje jego imienia, wskazując jedynie nazwisko oraz baranią głowę na tarczy."
+tomes: [II]
+books:
+  - tome: II
+    text: |
+      Pod Nysą w Bożych bojownikach wojskiem pieszym biskupa dowodzi najemnik Haugwitz (w tej samej scenie zapisany też jako Haubwitz) w pełnej zbroi płytowej: cwałuje wzdłuż linii chłopskich pawęży i ryczy do ochrypnięcia, zakazując strzelać przed czasem. Zwłoka okazuje się błędem — gdy husyckie wozy biją z trzystu kroków z taraśnic i kusz, chłopski szyk załamuje się i rzuca do ucieczki pod natarciem piechoty Jana Bleha, a samego Haubwitza, usiłującego powstrzymać swoich ludzi, obalają razem z koniem. Książka nie podaje jego imienia, pokazując jedynie baranią głowę na tarczy, więc nie wolno go mylić z Rüdigerem Haugwitzem z Narrenturm ani kanonikiem Piotrem von Haugwitzem z Lux perpetua.
+history: |
+  Ród Haugwitzów był rzeczywistą, liczną śląską rodziną rycerską pieczętującą się baranią głową, jednak źródła historyczne dotyczące bitwy pod Nysą nie potwierdzają jednoznacznie konkretnego najemnika tego nazwiska na czele biskupiej piechoty.
+note: "Krótka karta uzupełniająca obok hasła Rüdiger Haugwitz, rozdzielająca bezimiennego najemnika spod Nysy od oleśnickiego seneszala."
+refs:
+  - "BB 18"
+related:
+  - rudiger-haugwitz
+  - biskup-konrad
+  - puta-castolovice

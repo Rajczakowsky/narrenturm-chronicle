@@ -1,0 +1,25 @@
+name: "Elencza von Stietencron"
+circle: companions
+otherNames:
+  - "Elencia"
+idline: "Ocalała z rzezi, pielęgniarka w szpitalu."
+historical: false
+summary: "Elencza von Stietencron to młoda szlachcianka, jedyna ocalała z rzezi, w której zginął jej ojciec. To cicha, niestrudzona pielęgniarka, która opiekuje się Reynevanem, gdy ten jest ranny, i kocha go, nigdy niczego nie żądając."
+tomes: [II, III]
+books:
+  - tome: II
+    text: |
+      Elencza uosabia wytrwałość: straciła niemal wszystko i żyje dalej, opiekując się innymi. Po raz pierwszy krzyżuje się z drogą Reynevana w tomie pierwszym, gdy przez dwa dni podróżuje z orszakiem swojego ojca; jest wyraźnie zadurzona, a on jedzie dalej. Wkrótce potem orszak zostaje wyrżnięty. Ginie szesnastu mężczyzn, ona jedna przeżywa i nie chce o tym mówić. Jej krewni giną, gdy husyci palą Bardo, a ona trafia do przytułku w Ziębicach, najpierw zamknięta w sobie i apatyczna, potem pielęgnująca innych chorych i nawet myśląca o zostaniu zakonnicą. W tomie drugim, zapytana, czy wśród morderców był Reynevan, którego znała jako Hagenaua, odpowiada natychmiast, że nie. Pod opieką Dzierżki de Wirsing pracuje od świtu do nocy i odpoczywa tylko na polecenie. W szpitalu w Oławie pielęgnuje Reynevana i Samsona, rannych i rozgorączkowanych.
+
+      Gdy Reynevan i Samson muszą uciekać z Oławy, idzie do aptekarza z hasłem, które daje jej Reynevan, pomaga przywiązać obu rannych do siodeł i przez całą noc jedzie między nimi, podtrzymując ich. „Nie dziękuj” — mówi.
+  - tome: III
+    text: |
+      Modląc się w tajemnicy za Reynevana, zostaje zaskoczona przez szturm motłochu na szpital w Oławie w tomie trzecim; on zabija dominikanina, który ją atakuje, i wyprowadza ją z płonącego miasta na folwark Dzierżki w Skałce. Książka kończy się jego powrotem tam, odmienionym, i odpowiedzią na jej pytanie, czy przyjechał na długo: „Chyba zostanę.”
+refs:
+  - "N 21"
+  - "BB 5, 21–22"
+  - "LP 1, 24"
+related:
+  - dzierzka-de-wirsing
+  - dorota-faber
+  - reynevan

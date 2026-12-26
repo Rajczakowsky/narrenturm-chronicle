@@ -8,8 +8,14 @@ import { refId, resolveRef } from '../lib/content';
 import { characterMedia } from '../lib/media';
 import { ui } from '../i18n/pl';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  bookSlugFromMediaKey,
+  bookTome,
+  sortBooksByTome,
+  sortForthcomingByTome,
+} from '../lib/books';
 
-const [books, characters, whosWho, places, battles, factions] = await Promise.all([
+const [bookEntries, characters, whosWho, places, battles, factions] = await Promise.all([
   getCollection('books'),
   getCollection('characters'),
   getCollection('whos-who'),
@@ -18,6 +24,14 @@ const [books, characters, whosWho, places, battles, factions] = await Promise.al
   getCollection('factions'),
 ]);
 
+const books = sortBooksByTome(bookEntries);
+const bookSlugs = new Set(books.map((book) => book.id));
+const forthcomingBooks = sortForthcomingByTome(
+  ui.home.forthcoming.filter((book) => {
+    const slug = bookSlugFromMediaKey(book.mediaKey);
+    return slug !== null && !bookSlugs.has(slug);
+  }),
+);
 const narrenturm = books.find((book) => book.id === 'narrenturm') ?? books[0];
 const companions = narrenturm
   ? await Promise.all(
@@ -107,7 +121,7 @@ const counts = [
           books.map((book, index) => (
             <article class="card">
               {book.data.heroMedia && <MediaFrame media={book.data.heroMedia} wide />}
-              <p class="label">{ui.tome.I} · {book.data.actionSpan}</p>
+              <p class="label">{ui.tome[bookTome(book.id)]} · {book.data.actionSpan}</p>
               <h3 id={`book-${index}`}>{book.data.title}</h3>
               {book.data.englishTitle && (
                 <p>{ui.home.englishPrefix}: {book.data.englishTitle}</p>
@@ -119,7 +133,7 @@ const counts = [
           ))
         }
         {
-          ui.home.forthcoming.map((book) => (
+          forthcomingBooks.map((book) => (
             <article class="card">
               <MediaFrame media={{ key: book.mediaKey, alt: book.alt }} wide />
               <p class="label">{book.years}</p>

@@ -4,8 +4,20 @@ import MediaFrame from '../../components/astro/MediaFrame.astro';
 import SectionHead from '../../components/astro/SectionHead.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  bookSlugFromMediaKey,
+  sortBooksByTome,
+  sortForthcomingByTome,
+} from '../../lib/books';
 
-const books = await getCollection('books');
+const books = sortBooksByTome(await getCollection('books'));
+const bookSlugs = new Set(books.map((book) => book.id));
+const forthcomingBooks = sortForthcomingByTome(
+  ui.home.forthcoming.filter((book) => {
+    const slug = bookSlugFromMediaKey(book.mediaKey);
+    return slug !== null && !bookSlugs.has(slug);
+  }),
+);
 ---
 
 <BaseLayout title={ui.book.indexTitle} description={ui.book.indexLead}>
@@ -32,7 +44,7 @@ const books = await getCollection('books');
           ))
         }
         {
-          ui.home.forthcoming.map((book) => (
+          forthcomingBooks.map((book) => (
             <article class="card">
               <MediaFrame media={{ key: book.mediaKey, alt: book.alt }} wide />
               <p class="label">{book.years}</p>

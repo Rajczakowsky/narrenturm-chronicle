@@ -115,3 +115,7 @@ nextVolume:
 heroMedia:
   key: books/narrenturm-hero
   alt: "Narrenturm — wieża błaznów"
+
+quote:
+  text: "Miłość, mówi Hans Mein Igel, miłość ocali ci życie."
+  ref: "Narrenturm, rozdz. 8"

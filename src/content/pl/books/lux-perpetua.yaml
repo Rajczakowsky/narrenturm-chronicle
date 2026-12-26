@@ -60,111 +60,147 @@ plotActs:
 inThisBook:
   characters:
     - character: reynevan
+      name: "Reinmar z Bielawy (Reynevan)"
       oneLiner: "Zbieg, medyk i wyklęty heretyk, który przez lata wojny, zdrad i strat szuka ratunku dla Jutty, a na końcu odnajduje własną drogę."
       historical: fictional
     - character: szarlej
+      name: "Szarlej"
       oneLiner: "Cyniczny pragmatyk i dowódca Podpalaczy, który mimo różnic światopoglądowych ratuje Reynevana z opresji i ostatecznie odchodzi ku własnemu życiu."
       historical: fictional
     - character: samson-miodek
+      name: "Samson Miodek"
       oneLiner: "Nadludzko silny olbrzym rozdarty między lojalnością wobec Markety a przyjaźnią."
       historical: fictional
     - character: rixa-cartafila-de-fonseca
+      name: "Rixa Cartafila de Fonseca"
       oneLiner: "Tajemnicza agentka o kocich oczach, powiązana ze środowiskiem wywiadu i żydowskimi kontaktami, która pomaga Reynevanowi szukać Jutty."
       historical: fictional
     - character: birkart-von-grellenort
+      name: "Birkart von Grellenort (Pomurnik)"
       oneLiner: "Czarownik i bezwzględny Oberlandeshauptmann Wrocławia."
       historical: fictional
     - character: jutta-de-apolda
+      name: "Jutta de Apolda"
       oneLiner: "Ukochana Reynevana przerzucana między kolejnymi klasztorami i ścigana przez Pomurnika."
       historical: fictional
     - character: prokop-goly
+      name: "Prokop Goły (Wielki)"
       oneLiner: "Wódz naczelny Taboru prowadzący Wielką Rejzę w głąb Rzeszy."
       historical: historical
     - character: biedrzych-ze-straznicy
+      name: "Biedrzych ze Strażnicy"
       oneLiner: "Orebicki kaznodzieja i director śląskich placówek Taboru, który nie uznaje ugody z cesarzem Zygmuntem."
       historical: historical
     - character: jakub-kromieszyn
+      name: "Jakub Kromieszyn"
       oneLiner: "Bezwzględny hejtman taborycki, który w odwecie za Kratzau urządza rzeź w Bolesławcu."
       historical: historical
     - character: sybilla-z-bielawy
+      name: "Sybilla z Bielawy"
       oneLiner: "Córka zamordowanego Peterlina."
       historical: fictional
   places:
     - place: wroclaw
+      name: "Wrocław"
       role: "Miasto biskupa Konrada, w którym Reynevan zostaje obłożony anatemą i odwiedza kantor Fuggerów"
       chapters: "1–2"
     - place: strzegom
+      name: "Strzegom"
       role: "Miasto oblegane zimą 1429 roku przez Sierotki Jana Královca"
       chapters: "1"
     - place: zamek-sowiniec
+      name: "Zamek Sowiniec"
       role: "Morawska warownia obsadzona przez ludzi Urbana Horna"
       chapters: "6"
     - place: odry
+      name: "Odry"
       role: "Siedziba sztabu Prokopa Gołego i polskich najemników przed wyprawą"
       chapters: "8"
     - place: glogowek
+      name: "Głogówek"
       role: "Dwór Bolka Wołoszka, gdzie w Wielkanoc książę zawiera przymierze z Taborem"
       chapters: "9"
     - place: jawor
+      name: "Jawor"
       role: "Miasto na szlaku poszukiwań Jutty, gdzie bohaterowie szukają wsparcia u miejscowego finansisty"
       chapters: "12"
     - place: boleslawiec
+      name: "Bolesławiec"
       role: "Miasto zdobyte przez Jakuba Kromieszyna w odwecie za Kratzau"
       chapters: "14"
     - place: marienstern
+      name: "Marienstern"
       role: "Klasztor cysterek na Łużycach, pierwszy trop w poszukiwaniach Jutty"
       chapters: "14"
     - place: oschatz
+      name: "Oschatz"
       role: "Saksońskie miasto spalone na początku Wielkiej Rejzy"
       chapters: "15"
     - place: przeprawa-przez-mulde-kossern
+      name: "Przeprawa przez Muldę (Kössern)"
       role: "Miejsce sforsowania rzeki przez Tabor i starcia z Łużyczanami"
       chapters: "15"
     - place: cronschwitz
+      name: "Cronschwitz"
       role: "Klasztor dominikanek w Turyngii, z którego ucieka Jutta"
       chapters: "16"
     - place: plauen
+      name: "Plauen"
       role: "Zdobyty i spalony gród Henryka von Plauena"
       chapters: "17"
     - place: kulmbach-i-zamek-plassenburg
+      name: "Kulmbach i Bayreuth"
       role: "Miasta we Frankonii ogarnięte ogniem podczas zimowej wyprawy"
       chapters: "18"
     - place: cheb
+      name: "Cheb (Eger)"
       role: "Ostatni duży cel oblężniczy przed powrotem armii do Pragi"
       chapters: "19"
     - place: raciborz-i-ziemie-nad-klodnica
+      name: "Racibórz i ziemie nad Kłodnicą"
       role: "Teren działań Podpalaczy Szarleja i dywersji przeciw Fuggerom"
       chapters: "20"
   battles:
     - battle: bitwa-pod-rouvray
+      name: "Bitwa pod Rouvray (śledziowa)"
       note: "Bitwa pod Rouvray (śledziowa) (luty 1429): Starcie konwoju Johna Fastolfa z Francuzami z użyciem szańca z wozów"
       presence: "na scenie (rozdz. 1)"
     - battle: oblezenie-strzegomia
+      name: "Oblężenie Strzegomia"
       note: "Oblężenie Strzegomia (luty 1429): Ostrzał miasta przez Sierotki Jana Královca"
       presence: "na scenie (rozdz. 1)"
     - battle: oblezenie-boleslawca
+      name: "Zdobycie Bolesławca"
       note: "Zdobycie Bolesławca (czerwiec 1429): Odwetowa rzeź mieszczan i ścięcie burmistrza Ottona Arnoldusa"
       presence: "na scenie (rozdz. 14)"
     - battle: wielka-rejza
+      name: "Wielka Rejza i bitwa nad Muldą"
       note: "Wielka Rejza i bitwa nad Muldą (grudzień 1429 – luty 1430): Zimowa kampania Taboru przez Saksonię, Turyngię i Frankonię (Oschatz, Plauen, Kulmbach, Beheimstein, Cheb)"
       presence: "na scenie (rozdz. 15–19)"
     - battle: napad-na-jasna-gore
+      name: "Napad na Jasną Górę"
       note: "Napad na Jasną Górę (Wielkanoc 1430): Zbrojne wtargnięcie grupy Fedora z Ostroga i Jana Kuropatwy oraz uszkodzenie ikony"
       presence: "na scenie (rozdz. 21)"
     - battle: bitwa-pod-domazlicami-i-wyprawa-sierotek-na-prusy
+      name: "Bitwa pod Domažlicami i wyprawa Sierotek na Prusy"
       note: "Bitwa pod Domažlicami (1431) i wyprawa Sierotek na Prusy (1433): Późniejsze triumfy husyckie i sojusz Polski z Janem Czapkiem"
       presence: "wspominane (rozdz. 22)"
     - battle: bitwa-pod-lipanami
+      name: "Bitwa pod Lipanami"
       note: "Bitwa pod Lipanami (30 maja 1434): Rozbicie Taborytów i Sierotek przez koalicję kalikstynów i katolików"
       presence: "na scenie (rozdz. 22)"
   factions:
     - faction: tabor-i-sierotki
+      name: "Tabor i Sierotki"
       short: "Armie polne Prokopa Gołego i Jana Czapka z San, prowadzące dalekie rejzy, lecz z czasem tracące dawny moralny rygor i jedność."
     - faction: kalikstyni-i-ugodowcy-czescy
+      name: "Kalikstyni i ugodowcy czescy"
       short: "Umiarkowane stronnictwo praskie i szlacheckie, gotowe na kompromis z Rzymem i cesarzem Zygmuntem Luksemburskim."
     - faction: kosciol-i-inkwizycja
+      name: "Kościół śląski, Inkwizycja i Czarni Jeźdźcy"
       short: "Biskup Konrad, Grzegorz Hejncze oraz namiestnik Pomurnik, prowadzący bezwzględną wojnę policyjno-magiczną z heretykami."
     - faction: kompania-fuggerow-i-sieci-wywiadowcze
+      name: "Kompania Fuggerów i sieci wywiadowcze"
       short: "Ponadnarodowy kapitał i agenci pokroju Rixy, wykorzystujący wojnę do własnych rozgrywek gospodarczych i politycznych."
 
 historyInThisBook:
@@ -194,3 +230,8 @@ whatKindOfBook:
 heroMedia:
   key: books/lux-perpetua/hero
   alt: "Lux perpetua"
+
+quote:
+  text: "Nadzieja jest zawsze. Nadzieja to światłość wiekuista. Lux perpetua."
+  speaker: "Samson Miodek"
+  ref: "Lux perpetua, rozdz. 19"

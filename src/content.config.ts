@@ -55,6 +55,7 @@ const bookSchema = z.object({
     characters: z.array(
       z.object({
         character: z.string(),
+        name: z.string().optional(),
         oneLiner: z.string(),
         historical: z.enum(['fictional', 'historical', 'uncertain']),
         alsoIn: z.array(tomeSchema).optional(),
@@ -63,6 +64,7 @@ const bookSchema = z.object({
     places: z.array(
       z.object({
         place: z.string(),
+        name: z.string().optional(),
         role: z.string(),
         chapters: z.string().optional(),
       })
@@ -70,6 +72,7 @@ const bookSchema = z.object({
     battles: z.array(
       z.object({
         battle: z.string(),
+        name: z.string().optional(),
         note: z.string(),
         presence: z.string().optional(), // "Reynevan tam jest"
       })
@@ -77,6 +80,7 @@ const bookSchema = z.object({
     factions: z.array(
       z.object({
         faction: z.string(),
+        name: z.string().optional(),
         short: z.string(),
       })
     ),
@@ -102,6 +106,7 @@ const bookSchema = z.object({
     })
     .optional(),
   heroMedia: mediaSlotSchema.optional(),
+  quote: quoteSchema.optional(),
 });
 
 /* ------------------------------------------------------------------ */

@@ -7,6 +7,7 @@ import SectionHead from "../../components/astro/SectionHead.astro";
 import SectionIndex from "../../components/astro/SectionIndex.astro";
 import { ui } from "../../i18n/pl";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { bookTome } from "../../lib/books";
 import { entryHref, entryTitle, refId, resolveRef } from "../../lib/content";
 import { bookMedia, characterMedia } from "../../lib/media";
 
@@ -25,16 +26,7 @@ interface Props {
 const { entry } = Astro.props;
 const book = entry.data;
 const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
-const volumeBySlug = {
-  narrenturm: "I",
-  "bozy-bojownicy": "II",
-  "lux-perpetua": "III",
-} as const;
-const volume = volumeBySlug[entry.id as keyof typeof volumeBySlug];
-
-if (!volume) {
-  throw new Error(`Brak numeru tomu dla książki: ${entry.id}`);
-}
+const volume = bookTome(entry.id);
 
 const [characters, places, battles, factions, nextBook] = await Promise.all([
   Promise.all(
@@ -73,7 +65,7 @@ const sections = [
   { id: "inthis", label: ui.book.inThis },
   { id: "history", label: ui.book.history },
   { id: "why", label: ui.book.kind },
-  { id: "next", label: ui.book.next },
+  ...(book.nextVolume ? [{ id: "next", label: ui.book.next }] : []),
 ];
 
 const kind = [
@@ -86,6 +78,10 @@ const kind = [
 const heroMedia = book.heroMedia ?? {
   key: bookMedia(entry.id, "hero"),
   alt: book.title,
+};
+const quoteMedia = {
+  key: bookMedia(entry.id, "quote"),
+  alt: book.quote?.speaker ?? book.title,
 };
 
 function factParts(text: string): { lead: string; rest: string } {
@@ -111,10 +107,12 @@ const glance = [
 
 const characterCards = characters.map(({ item, entry: person }) => {
   const linked = person?.collection === "characters" ? person : null;
-  const name = linked ? entryTitle(linked) : item.oneLiner;
+  const slug = refId(item.character);
+  const name =
+    item.name ?? (linked ? entryTitle(linked) : (slug ?? ""));
   return {
     name,
-    role: linked ? item.oneLiner : "",
+    role: item.oneLiner,
     mark: ui.book[item.historical],
     href: linked ? entryHref(linked) : undefined,
     tomes: item.alsoIn,
@@ -271,6 +269,25 @@ const tabs = [
       </ol>
     </div>
   </section>
+
+  {
+    book.quote && (
+      <section class="break b1" aria-label={book.quote.speaker ?? book.title}>
+        <MediaFrame media={quoteMedia} />
+        <div class="wrap">
+          <blockquote class="quote">
+            <p>„{book.quote.text}”</p>
+            {(book.quote.speaker || book.quote.ref) && (
+              <cite>
+                {book.quote.speaker}
+                {book.quote.ref && <span class="ref">{book.quote.ref}</span>}
+              </cite>
+            )}
+          </blockquote>
+        </div>
+      </section>
+    )
+  }
 
   <section class="section" id="acts" data-act-rail aria-labelledby="acts-title">
     <div class="wrap">
@@ -452,12 +469,14 @@ const tabs = [
             <li>
               <h3>
                 {place ? (
-                  <a href={entryHref(place)}>{entryTitle(place)}</a>
+                  <a href={entryHref(place)}>
+                    {item.name ?? entryTitle(place)}
+                  </a>
                 ) : (
-                  item.role
+                  item.name ?? refId(item.place) ?? ""
                 )}
               </h3>
-              {place && <p>{item.role}</p>}
+              <p>{item.role}</p>
               {item.chapters && (
                 <p class="fine">
                   {ui.book.chapters}: {item.chapters}
@@ -485,12 +504,14 @@ const tabs = [
             <li>
               <h3>
                 {battle ? (
-                  <a href={entryHref(battle)}>{entryTitle(battle)}</a>
+                  <a href={entryHref(battle)}>
+                    {item.name ?? entryTitle(battle)}
+                  </a>
                 ) : (
-                  item.note
+                  item.name ?? refId(item.battle) ?? ""
                 )}
               </h3>
-              {battle && <p>{item.note}</p>}
+              <p>{item.note}</p>
               {item.presence && <p class="fine">{item.presence}</p>}
             </li>
           ))}
@@ -514,12 +535,14 @@ const tabs = [
             <li class="panel">
               <h3>
                 {faction ? (
-                  <a href={entryHref(faction)}>{entryTitle(faction)}</a>
+                  <a href={entryHref(faction)}>
+                    {item.name ?? entryTitle(faction)}
+                  </a>
                 ) : (
-                  item.short
+                  item.name ?? refId(item.faction) ?? ""
                 )}
               </h3>
-              {faction && <p>{item.short}</p>}
+              <p>{item.short}</p>
             </li>
           ))}
         </ul>
@@ -587,35 +610,37 @@ const tabs = [
     </div>
   </section>
 
-  <section
-    class="nextb"
-    id="next"
-    aria-labelledby={nextTitle ? "next-title" : undefined}
-    aria-label={nextTitle ? undefined : ui.book.next}
-  >
-    {nextHero && (
-      <div class="nextb-media">
-        <MediaFrame media={nextHero} />
-      </div>
-    )}
-    <div class="wrap nextb-copy">
-      <p class="label nextb-kicker">
-        <span>{ui.book.next}</span>
-        {nextBook ? (
-          <a href={`/ksiazki/${nextBook.id}`}>{ui.home.openBook}</a>
-        ) : (
-          <span class="soon-tag">{ui.soon}</span>
-        )}
-      </p>
-      <hr class="rule" />
-      {nextTitle && (
-        <h2 class="nextb-title" id="next-title">
-          {nextTitle}
-        </h2>
+  {book.nextVolume && (
+    <section
+      class="nextb"
+      id="next"
+      aria-labelledby={nextTitle ? "next-title" : undefined}
+      aria-label={nextTitle ? undefined : ui.book.next}
+    >
+      {nextHero && (
+        <div class="nextb-media">
+          <MediaFrame media={nextHero} />
+        </div>
       )}
-      {book.nextVolume && <p class="lead">{book.nextVolume.note}</p>}
-    </div>
-  </section>
+      <div class="wrap nextb-copy">
+        <p class="label nextb-kicker">
+          <span>{ui.book.next}</span>
+          {nextBook ? (
+            <a href={`/ksiazki/${nextBook.id}`}>{ui.home.openBook}</a>
+          ) : (
+            <span class="soon-tag">{ui.soon}</span>
+          )}
+        </p>
+        <hr class="rule" />
+        {nextTitle && (
+          <h2 class="nextb-title" id="next-title">
+            {nextTitle}
+          </h2>
+        )}
+        <p class="lead">{book.nextVolume.note}</p>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <script>

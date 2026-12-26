@@ -60,108 +60,143 @@ plotActs:
 inThisBook:
   characters:
     - character: reynevan
+      name: "Reinmar z Bielawy (Reynevan)"
       oneLiner: "Zbieg i medyk, który w tym tomie zostaje zaprzysiężonym wywiadowcą Taboru i szuka równowagi między lojalnością wobec sprawy a miłością."
       historical: fictional
     - character: szarlej
+      name: "Szarlej"
       oneLiner: "Cyniczny pragmatyk i dowódca dywersji, weteran o bogatej przeszłości, który odnajduje się zarówno w obozie Prokopa Gołego, jak i w tajnych akcjach."
       historical: fictional
     - character: samson-miodek
+      name: "Samson Miodek"
       oneLiner: "Nadludzko silny olbrzym o niejasnym pochodzeniu duchowym, szukający w Czechach ratunku dla swej uwięzionej natury i osobistego szczęścia."
       historical: fictional
     - character: prokop-goly
+      name: "Prokop Goły"
       oneLiner: "Naczelny wódz Taboru, były ksiądz i bezwzględny strateg, który prowadzi husycką ofensywę na Śląsk."
       historical: historical
     - character: bohuchval-neplach
+      name: "Bohuchval Neplach, zwany Flutkiem"
       oneLiner: "Szef wywiadu i kontrwywiadu Taboru na Białej Górze, który werbuje i szantażuje Reynevana."
       historical: uncertain
     - character: jutta-de-apolda
+      name: "Jutta de Apolda"
       oneLiner: "Córka cześnika i ukochana Reynevana, przebywająca w klasztorze klarysek w Białym Kościele."
       historical: fictional
     - character: birkart-von-grellenort
+      name: "Birkart von Grellenort (Pomurnik)"
       oneLiner: "Czarownik i zausznik biskupa Konrada, bezwzględnie polujący na Reynevana i siatkę husyckich szpiegów."
       historical: fictional
     - character: rupilius-slazak
+      name: "Rupilius Ślązak"
       oneLiner: "Sędziwy mistrz magii uwięziony w ciele sługi na zamku Troski, który pomaga Reynevanowi w ucieczce."
       historical: fictional
     - character: jan-ziebicki
+      name: "Jan Ziębicki"
       oneLiner: "Ambitny śląski książę, sojusznik Puty z Czastolovic i biskupa Konrada."
       historical: historical
     - character: jan-kralovec-z-hradku
+      name: "Jan Královec z Hradku"
       oneLiner: "Hejtman Sierotek dowodzący krwawymi szturmami i zimową wyprawą w Kotlinę Kłodzką."
       historical: historical
   places:
     - place: praga
+      name: "Praga"
       role: "Stolica świętująca zwycięstwo pod Tachowem i świadek nieudanego przewrotu"
       chapters: "1"
     - place: kolin
+      name: "Kolín"
       role: "Miasto oblegane przez armię Prokopa Gołego i prażan"
       chapters: "4"
     - place: zamek-troski
+      name: "Zamek Troski"
       role: "Bliźniacze wieże Baba i Panna oraz loch Ottona de Bergowa, do którego trafia Reynevan sprzedany przez Vojtę Jelínka"
       chapters: "9–10"
     - place: biala-gora
+      name: "Biała Góra"
       role: "Kwatera główna i szkoła wywiadu Flutka pod Pragą"
       chapters: "7"
     - place: gdziemierz
+      name: "Gdziemierz"
       role: "Baza wypadowa i gniazdo dywersantów Vogelsangu na Śląsku"
       chapters: "15"
     - place: bialy-kosciol
+      name: "Biały Kościół"
       role: "Klasztor klarysek i schronienie nieprawomyślnych mniszek"
       chapters: "15"
     - place: glogowek
+      name: "Głogówek"
       role: "Siedziba księcia Bolka Wołoszka, cel tajnych rokowań"
       chapters: "17"
     - place: nysa
+      name: "Nysa"
       role: "Biskupie miasto i pole marcowej bitwy"
       chapters: "18"
     - place: klodzko
+      name: "Kłodzko"
       role: "Twierdza Puty z Czastolovic, cel nieudanego szturmu i spisku"
       chapters: "19"
     - place: kamieniec
+      name: "Kamieniec"
       role: "Bogaty klasztor cystersów złupiony przez Sierotki"
       chapters: "20"
     - place: frankenstein
+      name: "Ząbkowice Śląskie (Frankenstein)"
       role: "Miasto zdobyte przez husytów dzięki dywersji przy bramie"
       chapters: "20"
     - place: chojnow
+      name: "Chojnów"
       role: "Gród opuszczony przez księcia Ruprechta i doszczętnie spalony"
       chapters: "21"
     - place: lesnica-zerniki-i-muchobor
+      name: "Leśnica, Żerniki i Muchobór"
       role: "Przeprawa i spalone wsie na przedpolu Wrocławia"
       chapters: "21"
     - place: przelecz-jugowska
+      name: "Przełęcz Jugowska"
       role: "Leśna polana spotkań śląskiej siatki z agentami z Czech"
       chapters: "24"
   battles:
     - battle: bitwa-pod-tachowem-i-strzybrem
+      name: "Bitwa pod Tachowem i Strzybrem"
       note: "Bitwa pod Tachowem i Strzybrem (sierpień 1427): Klęska i ucieczka krzyżowców przed armią Prokopa Gołego"
       presence: "wspominane (rozdz. 1)"
     - battle: proba-przewrotu-w-pradze
+      name: "Próba przewrotu w Pradze"
       note: "Próba przewrotu w Pradze (6 września 1427): Nieudany zamach stanu Hynka z Kolsztejna i Jana Smiřickiego"
       presence: "wspominane / na scenie (rozdz. 2)"
     - battle: oblezenie-kolina
+      name: "Oblężenie Kolína"
       note: "Oblężenie Kolína (od połowy września do grudnia 1427): Trzymiesięczne oblężenie zakończone kapitulacją Diviša Bořka z Miletínka"
       presence: "na scenie (rozdz. 4) i wspominane (rozdz. 16)"
     - battle: bitwa-pod-nysa
+      name: "Bitwa pod Nysą"
       note: "Bitwa pod Nysą (18 marca 1428, in crastino Sancte Gertrudis): Rozgromienie wojsk biskupa Konrada i Puty z Czastolovic przez Tabor"
       presence: "na scenie (rozdz. 18)"
     - battle: szturm-klodzka-zabkowic-slaskich-i-chojnowa
+      name: "Szturm Kłodzka, Ząbkowic Śląskich i Chojnowa"
       note: "Szturm Kłodzka, Ząbkowic Śląskich i Chojnowa (marzec–kwiecień 1428): Krwawy szlak wiosennej wyprawy husyckiej przez Śląsk"
       presence: "na scenie (rozdz. 19–21)"
     - battle: bitwa-pod-kratzau
+      name: "Bitwa pod Kratzau"
       note: "Bitwa pod Kratzau (listopad 1428): Zwycięstwo śląsko-łużyckiej koalicji nad Sierotkami Jana Královca"
       presence: "wspominane (rozdz. 24)"
     - battle: bitwa-pod-starym-wielislawiem
+      name: "Bitwa pod Starym Wielisławiem"
       note: "Bitwa pod Starym Wielisławiem (27 grudnia 1428): Rozbicie śląskiego rycerstwa przez tabor Sierotek i śmierć księcia Jana Ziębickiego"
       presence: "na scenie (rozdz. 25)"
   factions:
     - faction: tabor-i-sierotki
+      name: "Tabor i Sierotki"
       short: "Radykalne armie polne Bożych bojowników pod wodzą Prokopa Gołego i Jana Královca, łączące religijny zapał z bezwzględną taktyką wagenburga."
     - faction: wywiad-taboru
+      name: "Wywiad Taboru (Flutek i Vogelsang)"
       short: "Tajna służba na Białej Górze oraz sieć dywersantów i szpiegów działająca na Śląsku."
     - faction: kosciol-wroclawski-i-ksiazeta-slascy
+      name: "Kościół wrocławski i książęta śląscy"
       short: "Biskup Konrad z Oleśnicy, Puta III z Czastolovic i Jan Ziębicki, próbujący odeprzeć najazdy mimo wewnętrznych podziałów i układów z wrogiem."
     - faction: kosciol-i-inkwizycja
+      name: "Święta Inkwizycja i Czarni Jeźdźcy"
       short: "Papieski inkwizytor Grzegorz Hejncze oraz zakonno-magiczna rota Pomurnika, zwalczające zarówno husytów, jak i śląskie herezje."
 
 historyInThisBook:
@@ -195,3 +230,8 @@ nextVolume:
 heroMedia:
   key: books/bozy-bojownicy/hero
   alt: "Boży bojownicy"
+
+quote:
+  text: "Dlaczego jednak tak jest, że świat zawsze musi odmieniać się wśród rzezi i pożogi? Zawsze, niczym Poppea w mleku, musi celem odnowy kąpać się w krwi?"
+  speaker: "Dzierżka"
+  ref: "Boży bojownicy, rozdz. 21"

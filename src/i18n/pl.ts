@@ -127,7 +127,7 @@ export const ui = {
   },
   book: {
     indexTitle: 'Trylogia',
-    indexLead: 'Tom, który już ma stronę, i dwa, które dopiero powstają.',
+    indexLead: 'Trzy tomy trylogii, każdy z własną stroną.',
     kicker: 'Tom Trylogii husyckiej',
     published: 'Pierwsze wydanie',
     englishEdition: 'Wydanie angielskie',

@@ -163,6 +163,10 @@ const characterSchema = z.object({
     .optional(),
   whatSapkowskiDoes: z.string(),
   heroMedia: mediaSlotSchema.optional(),
+  /** Optional circle for grouping on /postacie (same values as Who's Who `circle`). */
+  circle: z
+    .enum(['companions', 'hussites', 'church', 'dukes', 'thugs-robbers', 'black-riders', 'magic'])
+    .optional(),
   // Backlinks: places, battles, factions that reference this character replace manual lists
 });
 

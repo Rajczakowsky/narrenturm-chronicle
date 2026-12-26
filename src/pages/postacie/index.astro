@@ -1,69 +1,896 @@
 ---
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
-import SectionHead from '../../components/astro/SectionHead.astro';
+import { hrefFor } from '../../lib/content';
+import { characterMedia, resolveMediaSrc } from '../../lib/media';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const characters = await getCollection('characters');
+type Circle = 'companions' | 'hussites' | 'church' | 'dukes' | 'thugs-robbers' | 'black-riders' | 'magic';
+type Tome = 'I' | 'II' | 'III';
+
+const ALL_TOMES: Tome[] = ['I', 'II', 'III'];
+
+/**
+ * Circle panels in prototype order (characters-panels.html). The prototype has six
+ * circles; „Czarni Jeźdźcy” was added later on /kto-jest-kim and slots in before magic,
+ * matching the Who's Who tab order.
+ */
+const CIRCLES: {
+  id: Circle;
+  kicker: string;
+  title: string;
+  line: string;
+  /** Preferred featured person; the first one with an entry wins. */
+  featured: string[];
+  /** Prototype card order; anyone else in the circle follows, A–Z. */
+  order: string[];
+}[] = [
+  {
+    id: 'companions',
+    kicker: 'Droga',
+    title: 'Towarzysze, rodzina i miłości',
+    line: 'Ludzie, którzy wędrują z Reynevanem, i ci, dla których wędruje.',
+    featured: ['reynevan'],
+    order: [
+      'reynevan',
+      'szarlej',
+      'samson',
+      'jutta-de-apolda',
+      'adela',
+      'peterlin',
+      'dorota-faber',
+      'elencza',
+      'katarzyna-biberstein',
+    ],
+  },
+  {
+    id: 'hussites',
+    kicker: 'Boży bojownicy',
+    title: 'Husyci i ich sprzymierzeńcy',
+    line: 'Dowódcy, szpiedzy i kaznodzieje Kielicha, a obok nich strona polsko-litewska.',
+    featured: ['prokop-goly', 'prokop-holy'],
+    order: [
+      'prokop-goly',
+      'prokop-holy',
+      'zizka',
+      'flutek',
+      'urban-horn',
+      'tybald-raabe',
+      'dzierzka-de-wirsing',
+      'jan-capek',
+      'prokupek',
+      'korybut',
+      'riksa',
+    ],
+  },
+  {
+    id: 'church',
+    kicker: 'Mitra i stos',
+    title: 'Kościół i inkwizycja',
+    line: 'Biskup wrocławski, jego inkwizytorzy, jego kanonik i jego ukryta ręka.',
+    featured: ['bishop-konrad', 'biskup-konrad', 'birkart-grellenort', 'hejncze'],
+    order: ['bishop-konrad', 'biskup-konrad', 'birkart-grellenort', 'hejncze', 'otto-beess'],
+  },
+  {
+    id: 'dukes',
+    kicker: 'Korony i zamki',
+    title: 'Książęta, cesarz i rycerze',
+    line: 'Śląscy Piastowie, korona luksemburska nad nimi i rycerz, który jej służył.',
+    featured: ['jan-ziebice'],
+    order: ['jan-ziebice', 'konrad-kantner', 'bolko-woloszek', 'rudiger-haugwitz', 'emperor-sigismund', 'zawisza'],
+  },
+  {
+    id: 'thugs-robbers',
+    kicker: 'Waśń',
+    title: 'Zbiry i rabusie',
+    line: 'Sterczowie, którzy najmują zbirów ścigających Reynevana, i raubritterzy gościńca.',
+    featured: ['wolfher'],
+    order: ['wolfher', 'buko', 'kunz-aulock'],
+  },
+  {
+    id: 'black-riders',
+    kicker: 'Rota śmierci',
+    title: 'Czarni Jeźdźcy',
+    line: 'Skrytobójcy w czerni na usługach biskupa Konrada, nocny postrach trylogii.',
+    featured: ['birkart-grellenort', 'the-black-riders'],
+    order: ['birkart-grellenort', 'the-black-riders'],
+  },
+  {
+    id: 'magic',
+    kicker: 'Poza światłem',
+    title: 'Czarownicy, wiedźmy i duchy',
+    line: 'Czarownice z sabatu, Longaevi i istoty starego świata.',
+    featured: ['red-witch'],
+    order: ['red-witch', 'domina', 'kundrie', 'hamadryad', 'wodnik', 'golem'],
+  },
+];
+
+/** Full character pages without a `circle` yet fall back to the prototype grouping. */
+const CIRCLE_FALLBACK: Record<string, Circle> = {
+  reynevan: 'companions',
+  szarlej: 'companions',
+  samson: 'companions',
+  'jutta-de-apolda': 'companions',
+  'prokop-goly': 'hussites',
+  'prokop-holy': 'hussites',
+  zizka: 'hussites',
+  'urban-horn': 'hussites',
+  'bishop-konrad': 'church',
+  'biskup-konrad': 'church',
+  'birkart-grellenort': 'church',
+};
+
+interface Person {
+  id: string;
+  kind: 'page' | 'who';
+  name: string;
+  otherNames: string[];
+  role: string;
+  tomes: Tome[];
+  circle: Circle | undefined;
+  href: string;
+  portrait: string;
+}
+
+const collator = new Intl.Collator('pl');
+
+const pages: Person[] = (await getCollection('characters')).map((entry) => ({
+  id: entry.id,
+  kind: 'page',
+  name: entry.data.banner.name,
+  otherNames: entry.data.banner.otherNames ?? [],
+  role: entry.data.banner.role,
+  tomes: entry.data.banner.appearsIn,
+  circle: entry.data.circle ?? CIRCLE_FALLBACK[entry.id],
+  href: hrefFor('characters', entry.id),
+  portrait: characterMedia(entry.id, 'portrait'),
+}));
+
+const pageIds = new Set(pages.map((person) => person.id));
+
+const minors: Person[] = (await getCollection('whos-who'))
+  .filter((entry) => !pageIds.has(entry.id))
+  .map((entry) => ({
+    id: entry.id,
+    kind: 'who',
+    name: entry.data.name,
+    otherNames: entry.data.otherNames ?? [],
+    role: entry.data.idline,
+    tomes: entry.data.tomes,
+    circle: entry.data.circle,
+    href: hrefFor('whos-who', entry.id),
+    portrait: entry.data.portrait ?? characterMedia(entry.id, 'portrait'),
+  }));
+
+const people = [...pages, ...minors];
+
+function rank(order: string[], id: string): number {
+  const index = order.indexOf(id);
+  return index === -1 ? order.length : index;
+}
+
+function byPrototypeOrder(order: string[]) {
+  return (a: Person, b: Person) => rank(order, a.id) - rank(order, b.id) || collator.compare(a.name, b.name);
+}
+
+/** Tome chips: listed tomes lit; a mentioned-only person (no tomes) shows all three dimmed. */
+function chips(tomes: Tome[]): { tome: Tome; dim: boolean }[] {
+  if (tomes.length === 0) return ALL_TOMES.map((tome) => ({ tome, dim: true }));
+  return ALL_TOMES.filter((tome) => tomes.includes(tome)).map((tome) => ({ tome, dim: false }));
+}
+
+const knownCircles = new Set<string>(CIRCLES.map((circle) => circle.id));
+const unplaced = people.filter((person) => !person.circle || !knownCircles.has(person.circle));
+
+const groups = CIRCLES.map((circle) => {
+  const members = people.filter((person) => person.circle === circle.id).sort(byPrototypeOrder(circle.order));
+  const featured =
+    circle.featured.map((id) => members.find((person) => person.id === id)).find(Boolean) ??
+    members.find((person) => person.kind === 'page') ??
+    members[0];
+  const cards = featured ? [featured, ...members.filter((person) => person.id !== featured.id)] : members;
+  const figure = featured
+    ? (resolveMediaSrc(characterMedia(featured.id, 'full-body')) ??
+      resolveMediaSrc(characterMedia(featured.id, 'half-body')) ??
+      resolveMediaSrc(featured.portrait))
+    : null;
+  return { ...circle, members, featured, cards, figure };
+}).filter((group) => group.members.length > 0);
+
+const total = people.length;
+const circleCount = groups.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+const whosWhoHref = '/kto-jest-kim';
 ---
 
 <BaseLayout title={ui.character.indexTitle} description={ui.character.indexLead}>
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">{ui.nav.characters}</p>
-      <h1 class="display">{ui.character.indexTitle}</h1>
-      <p class="lead">{ui.character.indexLead}</p>
-    </div>
-  </section>
+  <div class="chars">
+    <section class="hero chero ixhero" aria-labelledby="h1">
+      <MediaFrame media={{ key: 'characters/hero', alt: 'Baner strony Postaci' }} wide />
+      <div class="wrap hero-in">
+        <p class="kicker">{ui.whosWho.kicker}</p>
+        <h1 id="h1" class="display">{ui.character.indexTitle}</h1>
+        <p class="role">
+          Medycy i heretycy, biskupi i raubritterzy, czarownice i szpiedzy: ludzie Trylogii husyckiej, zebrani według
+          kręgów, w których się obracają.
+        </p>
+        <p class="alias">{ui.whosWho.countPeople}: {total} · {ui.whosWho.countCircles}: {circleCount}</p>
+      </div>
+      <a class="cue" href="#index"><span>{ui.character.scroll}</span><i></i></a>
+    </section>
 
-  <section class="section" id="index" aria-labelledby="cast-title">
-    <div class="wrap">
-      <SectionHead id="cast-title" medal="01" label={ui.character.indexTitle} title={ui.character.indexTitle} />
-      <ol class="index-list">
-        {
-          characters.map((character, index) => (
-            <li>
-              <a href={`#${character.id}`}>
-                <span class="num">{String(index + 1).padStart(2, '0')}</span>
-                <span>
-                  <strong>{character.data.banner.name}</strong>
-                  <br />
-                  {character.data.banner.role}
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
+    <section class="cindex" id="index" aria-label={ui.whosWho.circlesNav}>
+      <div class="wrap">
+        <p class="label">{ui.whosWho.circlesNav}</p>
+        <hr class="rule" />
+        <ol>
+          {
+            groups.map((group, index) => (
+              <li>
+                <a href={`#c-${group.id}`}>
+                  <span class="num">{pad(index + 1)}</span>
+                  <span>{group.title}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
 
-  <section class="section" id="whos-who">
-    <div class="wrap panel">
-      <p class="label">{ui.nav.whosWho}</p>
-      <p>{ui.character.whosWhoBand}</p>
-      <a class="btn" href="/kto-jest-kim">{ui.character.openWhosWho}</a>
-    </div>
-  </section>
+    <section class="whoband" id="whos-who" aria-label={ui.nav.whosWho}>
+      <div class="wrap whoin">
+        <div>
+          <p class="label">Reszta obsady</p>
+          <hr class="rule" />
+          <h2>Nie każdy potrzebuje strony.</h2>
+          <p>
+            Postacie drugoplanowe mają krótkie hasło, z portretem i akapitem, na jednej wspólnej stronie, pogrupowane
+            według kręgów. Kliknij portret poniżej, by trafić do jego hasła.
+          </p>
+        </div>
+        <a class="btn" href={whosWhoHref}>
+          Otwórz „Kto jest kim” <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
 
-  <section class="section" id="circle">
-    <div class="wrap card-grid cols-3">
-      {
-        characters.map((character) => (
-          <a class="card" id={character.id} href={`/postacie/${character.id}`}>
-            {character.data.heroMedia && <MediaFrame media={character.data.heroMedia} />}
-            <p class="label">{character.data.banner.overline}</p>
-            <h2 class="panel-title">{character.data.banner.name}</h2>
-            <p>{character.data.banner.role}</p>
-            <ul class="chips">
-              {character.data.banner.appearsIn.map((tome) => (
-                <li>{ui.tome[tome]}</li>
-              ))}
+    {
+      groups.map((group, index) => {
+        const featured = group.featured;
+        return (
+          <section class="circle" id={`c-${group.id}`} data-circle-strip aria-labelledby={`t-${group.id}`}>
+            <div class="cband">
+              <div class="px" data-px="0.14">
+                <MediaFrame media={{ key: `characters/circles/${group.id}`, alt: '' }} wide />
+              </div>
+              <div class="cshade" aria-hidden="true" />
+              <div class="wrap cin">
+                <div class="ctxt">
+                  <p class="label">
+                    <span class="num">{pad(index + 1)}</span> {group.kicker}
+                  </p>
+                  <hr class="rule" />
+                  <h2 id={`t-${group.id}`}>{group.title}</h2>
+                  {group.line && <p class="cline">{group.line}</p>}
+                  <p class="count">
+                    {ui.whosWho.countPeople}: {group.members.length}
+                  </p>
+                </div>
+                {featured && (
+                  <a class="featured" href={featured.href}>
+                    <div class="ffig">
+                      {group.figure ? (
+                        <img
+                          class="fimg"
+                          src={group.figure}
+                          alt={`${featured.name}, cała postać`}
+                          loading="lazy"
+                          decoding="async"
+                          onerror="this.classList.add('missing')"
+                        />
+                      ) : null}
+                    </div>
+                    <div class="fcap">
+                      <p class="label">Wyróżniona postać</p>
+                      <h3>{featured.name}</h3>
+                      {featured.otherNames.length > 0 && <p class="falias">{featured.otherNames.join(' · ')}</p>}
+                      <p class="frole">{featured.role}</p>
+                      <span class="link">
+                        {featured.kind === 'who' ? 'Przeczytaj hasło w „Kto jest kim”' : 'Otwórz stronę'}{' '}
+                        <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div class="wrap shead">
+              <p class="label">{ui.whosWho.circleLabel}</p>
+              <div class="arrows">
+                <button type="button" data-prev aria-label="Poprzednie portrety">
+                  ←
+                </button>
+                <button type="button" data-next aria-label="Następne portrety">
+                  →
+                </button>
+              </div>
+            </div>
+
+            <ul class="cstrip" data-scroller role="region" aria-label={`${group.title}, przewijane w bok`} tabindex="0">
+              {group.cards.map((person) => {
+                const src = resolveMediaSrc(person.portrait);
+                return (
+                  <li class:list={['ccard', { 'feat-card': featured && person.id === featured.id }]} id={person.id}>
+                    <a href={person.href}>
+                      <div class:list={['frame', { 'is-empty': !src }]}>
+                        {src && (
+                          <img
+                            src={src}
+                            alt={`${person.name}, ${ui.whosWho.portraitAlt}`}
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.classList.add('missing')"
+                          />
+                        )}
+                        <span class="sil" aria-hidden="true" />
+                        <span class="vig" aria-hidden="true" />
+                      </div>
+                      <div class="cc-t">
+                        <h4>{person.name}</h4>
+                        <p>{person.role}</p>
+                        <div class="mchips">
+                          {chips(person.tomes).map((chip) => (
+                            <span class:list={['mchip', { dim: chip.dim }]} title={ui.tome[chip.tome]}>
+                              <span aria-hidden="true">{chip.tome}</span>
+                              <span class="sr-only">
+                                {ui.tome[chip.tome]}
+                                {chip.dim ? ' – tylko wzmianka' : ''}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                        {person.kind === 'who' && (
+                          <span class="whotag">
+                            W „Kto jest kim” <span aria-hidden="true">→</span>
+                          </span>
+                        )}
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
-          </a>
-        ))
-      }
-    </div>
-  </section>
+          </section>
+        );
+      })
+    }
+
+    {
+      unplaced.length > 0 && (
+        <section class="circle" id="c-other" data-circle-strip aria-labelledby="t-other">
+          <div class="wrap shead">
+            <h2 class="label" id="t-other">Pozostałe postaci</h2>
+          </div>
+          <ul class="cstrip" data-scroller role="region" aria-label="Pozostałe postaci, przewijane w bok" tabindex="0">
+            {unplaced.map((person) => {
+              const src = resolveMediaSrc(person.portrait);
+              return (
+                <li class="ccard" id={person.id}>
+                  <a href={person.href}>
+                    <div class:list={['frame', { 'is-empty': !src }]}>
+                      {src && (
+                        <img
+                          src={src}
+                          alt={`${person.name}, ${ui.whosWho.portraitAlt}`}
+                          loading="lazy"
+                          decoding="async"
+                          onerror="this.classList.add('missing')"
+                        />
+                      )}
+                      <span class="sil" aria-hidden="true" />
+                      <span class="vig" aria-hidden="true" />
+                    </div>
+                    <div class="cc-t">
+                      <h4>{person.name}</h4>
+                      <p>{person.role}</p>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )
+    }
+  </div>
 </BaseLayout>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-circle-strip]').forEach((section) => {
+    const scroller = section.querySelector<HTMLElement>('[data-scroller]');
+    const prev = section.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = section.querySelector<HTMLButtonElement>('[data-next]');
+    if (!scroller || !prev || !next) return;
+
+    const step = () => {
+      const card = scroller.querySelector<HTMLElement>('.ccard');
+      if (!card) return 240;
+      const gap = Number.parseFloat(getComputedStyle(scroller).columnGap || '0') || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+    const update = () => {
+      prev.disabled = scroller.scrollLeft < 4;
+      next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
+    };
+
+    prev.addEventListener('click', () => scroller.scrollBy({ left: -step() * 2, behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => scroller.scrollBy({ left: step() * 2, behavior: reduce ? 'auto' : 'smooth' }));
+    scroller.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        next.click();
+        event.preventDefault();
+      }
+      if (event.key === 'ArrowLeft') {
+        prev.click();
+        event.preventDefault();
+      }
+    });
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  // Gentle parallax on the circle banners, as in the prototype.
+  const layers = Array.from(document.querySelectorAll<HTMLElement>('.chars [data-px]'));
+  if (!reduce && layers.length > 0) {
+    let ticking = false;
+    const move = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      layers.forEach((layer) => {
+        const parent = layer.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > vh + 200) return;
+        const centre = rect.top + rect.height / 2 - vh / 2;
+        const speed = Number.parseFloat(layer.dataset.px ?? '0') || 0;
+        layer.style.transform = `translate3d(0, ${(-centre * speed).toFixed(1)}px, 0)`;
+      });
+    };
+    const request = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(move);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    move();
+  }
+</script>
+
+<style>
+  /* Characters index, after characters-panels.html. */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .ixhero :global(.media-fallback),
+  .cband :global(.media-fallback) {
+    display: none;
+  }
+  .hero.ixhero .display {
+    font-size: clamp(4.4rem, 12vw, 11.5rem);
+  }
+  .hero.ixhero .role {
+    max-width: 34ch;
+  }
+  .hero.ixhero .alias {
+    font-size: var(--type-label);
+    letter-spacing: 0.24em;
+    color: var(--ink-faint);
+  }
+  .hero.ixhero :global(.frame img) {
+    object-position: 60% 50%;
+  }
+
+  /* Circle index */
+  .cindex {
+    padding: clamp(5rem, 12vh, 8rem) 0 clamp(3rem, 8vh, 5rem);
+  }
+  .cindex ol {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 3rem;
+  }
+  .cindex a {
+    display: flex;
+    gap: 1.2rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border-hairline-soft);
+    text-decoration: none;
+    color: var(--ink-cream);
+    font-size: 1.5rem;
+    transition:
+      color 0.3s,
+      padding 0.3s;
+  }
+  .cindex a:hover,
+  .cindex a:focus-visible {
+    color: var(--accent-gold-bright);
+    padding-left: 0.4rem;
+  }
+  .num {
+    font-family: var(--font-heading);
+    font-size: var(--type-label);
+    letter-spacing: 0.2em;
+    color: var(--accent-gold);
+  }
+
+  /* Who's Who bridge */
+  .whoband {
+    padding: clamp(2.5rem, 6vh, 4rem) 0;
+    border-top: 1px solid var(--border-hairline-soft);
+    border-bottom: 1px solid var(--border-hairline-soft);
+    background:
+      radial-gradient(ellipse at 15% 0%, rgb(from var(--accent-ember-deep) r g b / 22%), transparent 60%),
+      var(--surface-raised);
+  }
+  .whoin {
+    display: flex;
+    gap: 2rem 4rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .whoin > div {
+    max-width: 44rem;
+  }
+  .whoin h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1;
+    margin: 1.1rem 0 0.8rem;
+    color: var(--ink-cream);
+  }
+  .whoin p:not(.label) {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+  .whoband .btn {
+    gap: 0.9rem;
+    padding: 1rem 1.5rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    color: var(--accent-gold-bright);
+    background: color-mix(in srgb, var(--surface-base) 55%, transparent);
+    border-color: var(--accent-gold-dim);
+    transition:
+      background 0.3s,
+      border-color 0.3s;
+  }
+  .whoband .btn:hover {
+    background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+    border-color: var(--accent-gold);
+  }
+
+  /* Circle banner */
+  .circle {
+    padding-bottom: clamp(7rem, 16vh, 12rem);
+  }
+  .cband {
+    position: relative;
+    min-height: min(100svh, 980px);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    isolation: isolate;
+    border-top: 1px solid var(--border-hairline-soft);
+    border-bottom: 1px solid var(--border-hairline-soft);
+    background:
+      radial-gradient(ellipse at 75% 40%, var(--surface-glow), transparent 60%),
+      var(--surface-base);
+  }
+  .cband .px {
+    position: absolute;
+    inset: -8% 0;
+    z-index: -2;
+    will-change: transform;
+  }
+  .cband .px :global(.media-slot),
+  .cband .px :global(.frame) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    aspect-ratio: auto;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .cband .px :global(.frame img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(1.05) contrast(1.05);
+  }
+  .cshade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(from var(--surface-deep) r g b / 93%) 0%,
+        rgb(from var(--surface-deep) r g b / 72%) 34%,
+        rgb(from var(--surface-deep) r g b / 15%) 60%,
+        rgb(from var(--surface-deep) r g b / 35%) 100%
+      ),
+      linear-gradient(to top, rgb(from var(--surface-deep) r g b / 95%), transparent 40%),
+      linear-gradient(to bottom, rgb(from var(--surface-deep) r g b / 70%), transparent 25%);
+  }
+  .cin {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 3rem;
+    align-items: end;
+    padding: calc(var(--header-height) + 5rem) 0 0;
+  }
+  .ctxt {
+    align-self: center;
+    padding-bottom: 4rem;
+  }
+  .ctxt h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(3rem, 7.4vw, 7rem);
+    line-height: 0.95;
+    color: var(--ink-cream);
+    margin: 1.6rem 0 1.4rem;
+    text-shadow: 0 6px 40px rgb(0 0 0 / 60%);
+  }
+  .cline {
+    font-style: italic;
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+    line-height: 1.35;
+    max-width: 32ch;
+    margin: 0 0 1.6rem;
+    color: var(--ink-primary);
+  }
+  .count {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+
+  /* Featured figure */
+  .featured {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    text-decoration: none;
+    color: var(--ink-cream);
+    min-height: 72vh;
+  }
+  .ffig {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 460px);
+    height: 100%;
+  }
+  .fimg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    -webkit-mask-image:
+      linear-gradient(to top, transparent 0, #000 28%, #000 85%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to top, transparent 0, #000 28%, #000 85%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%);
+    mask-composite: intersect;
+    transition:
+      transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.6s;
+  }
+  .fimg.missing {
+    display: none;
+  }
+  .featured:is(:hover, :focus-visible) .fimg {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+  }
+  .featured:is(:hover, :focus-visible) .ffig {
+    filter: drop-shadow(0 0 24px rgb(from var(--accent-gold) r g b / 45%));
+  }
+  .featured:is(:hover, :focus-visible) .frole {
+    color: var(--ink-primary);
+  }
+  .featured:is(:hover, :focus-visible) h3 {
+    color: var(--accent-gold-bright);
+  }
+  .fcap {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 360px);
+    margin-right: auto;
+    padding: 1.6rem 1.6rem 3rem;
+    background: linear-gradient(to top, rgb(from var(--surface-deep) r g b / 95%) 40%, transparent);
+  }
+  .fcap h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1;
+    margin: 0.8rem 0 0.5rem;
+    transition: color 0.3s;
+  }
+  .falias {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    margin: 0 0 0.7rem;
+  }
+  .frole {
+    font-style: italic;
+    color: var(--ink-muted);
+    margin: 0 0 1.2rem;
+    line-height: 1.35;
+    transition: color 0.3s;
+  }
+  .link {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    border-bottom: 1px solid var(--accent-gold-dim);
+    padding-bottom: 0.25rem;
+  }
+  .featured:is(:hover, :focus-visible) .link {
+    border-color: var(--accent-gold-bright);
+  }
+
+  /* Strip head and square arrows, as in the prototype */
+  .shead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: clamp(3rem, 7vh, 4.5rem);
+    margin-bottom: 1.6rem;
+  }
+  .shead .arrows button {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0;
+    background: transparent;
+    font-size: 1.1rem;
+  }
+
+  /* Cards */
+  .cc-t h4 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    margin: 0 0 0.35rem;
+    color: var(--ink-cream);
+  }
+  .cc-t p {
+    margin: 0 0 0.7rem;
+    font-size: 1.02rem;
+    line-height: 1.35;
+    color: var(--ink-faint);
+    font-style: italic;
+    transition: color 0.3s;
+  }
+  .ccard a:is(:hover, :focus-visible) .cc-t p {
+    color: var(--ink-primary);
+  }
+  .mchips {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .mchip {
+    position: relative;
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent-gold-dim);
+    border-radius: 50%;
+    color: var(--accent-gold-bright);
+  }
+  .mchip.dim {
+    opacity: 0.4;
+    border-style: dashed;
+  }
+  .feat-card .frame {
+    border-color: var(--accent-gold);
+  }
+  .ccard {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+
+  @media (max-width: 980px) {
+    .cindex ol {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cband {
+      min-height: 0;
+    }
+    .cin {
+      grid-template-columns: 1fr;
+      padding-top: calc(var(--header-height) + 3rem);
+      gap: 0;
+    }
+    .ctxt {
+      padding-bottom: 1rem;
+    }
+    .featured {
+      min-height: 70vh;
+    }
+    .ffig {
+      width: 100%;
+      left: 0;
+      right: 0;
+    }
+    .fcap {
+      width: 100%;
+    }
+    .cshade {
+      background: linear-gradient(
+        to bottom,
+        rgb(from var(--surface-deep) r g b / 90%) 0%,
+        rgb(from var(--surface-deep) r g b / 55%) 40%,
+        rgb(from var(--surface-deep) r g b / 30%) 60%,
+        rgb(from var(--surface-deep) r g b / 95%) 100%
+      );
+    }
+  }
+  @media (max-width: 560px) {
+    .cindex ol {
+      grid-template-columns: 1fr;
+    }
+    .shead .arrows {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cband .px {
+      transform: none !important;
+      inset: 0 !important;
+    }
+    .ccard a:is(:hover, :focus-visible) .frame img,
+    .featured:is(:hover, :focus-visible) .fimg {
+      transform: none;
+    }
+  }
+</style>

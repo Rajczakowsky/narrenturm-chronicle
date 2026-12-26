@@ -1,0 +1,115 @@
+banner:
+  overline: "Zgromadzenia rycerskie i mnisze · Śląsk, Czechy i Polska"
+  name: "Zakony"
+  otherNames:
+    - "bracia od świętego Dominika"
+    - "Bracia Predykanci"
+    - "Bracia Mniejsi"
+    - "franciszkanie"
+    - "szpitalnicy Najświętszej Panny"
+    - "Krzyżacy"
+    - "szpitalnicy cum Cruce et Stella"
+  role: "Zakony rycerskie, żebracze i kontemplacyjne pełniące służbę zbrojną, inkwizycyjną, szpitalną i kronikarską."
+  shortLine: "Miecze krzyżowe, habity, szpitale i klasztorne mury."
+  emblem: "Zróżnicowane habity i znaki: m.in. podwójny krzyż bożogrobców oraz czerwony krzyż z gwiazdą."
+  appearsIn:
+    - tome: I
+      presence: on-scene
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: on-scene
+
+inShort:
+  leaders: "Brak jednego; osobni przeorzy, opaci i komandorzy, m.in. Dytmar de Alzey i Gotfryd Rodenberg."
+  bases: "Komandorie (Mała Oleśnica), klasztory (Strzegom, Dębowiec, św. Maciej) i szpitale."
+  emblem: "Habity zakonne, podwójny krzyż bożogrobców i czerwony krzyż z gwiazdą."
+  goal: "Katolicyzm; opieka duszpasterska, lecznictwo, walka z herezją oraz zbrojna obrona wiary."
+  allies: "Kościół rzymski, Liga Zygmunta oraz książęta śląscy."
+  enemies: "Husyci (szczególnie taboryci i Sierotki) oraz Królestwo Polskie wobec Krzyżaków."
+  firstAppearance: "Tom I, Prolog (wspomniana); na scenie: Tom I, rozdział 3 (Jan Nejedly)."
+
+whoTheyAre:
+  heading: "Rycerze, kaznodzieje i szpitalnicy między ołtarzem a wojną."
+  body: |
+    W Trylogii husyckiej „zakony” nie tworzą jednej frakcji, lecz mozaikę odrębnych wspólnot: rycerskich (joannici, Krzyżacy, krzyżowcy z Czerwoną Gwiazdą), żebraczych (dominikanie, franciszkanie, karmelici) oraz mniszych i kanoniczych (cystersi, benedyktyni, augustianie, bożogrobcy, klaryski). W pierwszym tomie stanowią zaplecze Inkwizycji, szpitale, więzienia i źródło krucjatowego wsparcia, a w kolejnych — cel husyckich najazdów oraz ośrodki oporu lub schronienia.
+
+road:
+  - tome: I
+    panel: "Klasztory służą jako azyle, więzienia i punkty narad, a rycerze zakonni wspierają Ligę."
+    summary: "Klasztor karmelitów w Strzegomiu działa jako dom demerytów, bożogrobcy strzegą Narrenturmu, a wójt krzyżacki radzi w Dębowcu."
+  - tome: II
+    panel: "Zakony rycerskie stają w polu, a klasztory ponoszą ciężar najazdów."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Joannici z Ruprechtem Lubińskim walczą pod Nysą, a Sierotki niszczą Kamieniec i konwent dominikanów."
+  - tome: III
+    panel: "Posiłki rycerskie wspierają Śląsk, podczas gdy konwenty zmagają się z wojną i dyplomacją."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Na Śląsk przybywa 400 joannitów, konwent w Białym Kościele zostaje rozwiązany, a Ostrogski łupi Jasną Górę."
+
+goalsAndMethods:
+  heading: |
+    Herezja. Szpital.
+    *Komandoria.*
+  goals:
+    - title: "Walka z herezją"
+      text: "Zwalczanie herezji przez dominikanów w Świętym Oficjum oraz zbrojna obrona katolicyzmu przez zakony rycerskie."
+    - title: "Szpitale i reguła"
+      text: "Prowadzenie szpitali, domów pokuty dla kleru oraz zachowanie majątków i reguł zakonnych."
+  methods:
+    - title: "Inkwizycja i szpitale"
+      text: "Działalność inkwizycyjna, szpitale, zamknięte domy demerytów oraz opieka nad więźniami Oficjum."
+    - title: "Zbrojne komandorie"
+      text: "Wystawianie zbrojnych komandorii i udział w naradach politycznych obozu katolickiego."
+
+whoYoullMeet:
+  - name: "Jan Nejedly z Vysoke"
+    role: "czeski dominikanin, wygnany przeor od św. Klemensa w Pradze"
+    tomes: [I]
+  - name: "Gotfryd Rodenberg"
+    role: "wójt krzyżacki z Lipy uczestniczący w naradzie w Dębowcu"
+    tomes: [I]
+  - name: "Brat Trankwilus"
+    role: "bożogrobiec, mistrz szpitalny i nadzorca Wieży Błaznów"
+    tomes: [I]
+  - name: "Henryk Vogsdorf"
+    role: "przeor augustianów kierujący obroną Kłodzka"
+    tomes: [II]
+  - name: "Baltazar von Schlieben"
+    role: "mistrz marchijskich joannitów wiodący posiłki na Śląsk"
+    tomes: [III]
+
+relations:
+  - with: "Kościół i Inkwizycja"
+    type: ally
+    note: "dominikanie obsadzają Święte Oficjum, a zakony podlegają biskupom i Rzymowi"
+    faction: kosciol-i-inkwizycja
+  - with: "Krzyżowcy i Liga Zygmunta"
+    type: ally
+    note: "Krzyżacy i joannici zasilają krucjaty i narady obozu katolickiego"
+  - with: "Husyci"
+    type: enemy
+    note: "główny cel rabunków, profanacji i egzekucji podczas czeskich najazdów"
+    faction: husyci
+  - with: "Polska i Korybut"
+    type: complex
+    note: "Zakon Krzyżacki pozostaje głównym rywalem militarnym i dyplomatycznym Korony Polskiej"
+
+history:
+  circa: |
+    Około 1425: W Czechach i na Śląsku zakony rycerskie (joannici, Krzyżacy) i mnisze (cystersi, dominikanie, augustianie) tworzyły gęstą sieć bogatych komandorii, opactw i szpitali, stanowiąc główny cel sekularyzacji i najazdów husyckich.
+  timeline: []
+  sources:
+    - name: "Wikipedia, Wojny husyckie"
+      url: "https://pl.wikipedia.org/wiki/Wojny_husyckie"
+      note: "źródło wtórne"
+
+booksVsHistory: |
+  Sapkowski wiernie odtwarza śląską i czeską sieć klasztorów (Kamieniec, Lubiąż, Ołbin, Oybin, Marienstern, Jasna Góra) oraz historycznych dostojników, jak Gotfryd Rodenberg. Fikcją powieściową są natomiast zamek Sensenberg jako spuścizna templariuszy, brat Trankwilus oraz benedyktyn Deodat.
+
+whatSapkowskiDoes: |
+  Autor nie scala zakonów w jedną organizację. Zestawia obok siebie rycerzy zakonnych, kaznodziejów i szpitalników, żeby pokazać, jak habit służy raz inkwizycji i szpitalowi, a raz zbrojnej komandorii.

@@ -18,7 +18,7 @@ summary:
   place: "Stary Wielisław (Kotlina Kłodzka)"
   tome: "Boży bojownicy, rozdz. 25"
   result: "Sierotki rozbijają śląską konnicę; w pościgu ginie książę Jan Ziębicki (BB rozdz. 25)."
-  heroPresence: "Reynevan walczy w szeregach Sierotek; Szarlej i Samson są poza polem bitwy."
+  heroPresence: "Reynevan walczy w szeregach Sierotek; Szarlej i Samson są poza polem bitwy. W pościgu dopada osaczonego Jana Ziębickiego i, odrzucając błagania o okup, przebija księcia rohatyną, po czym pędzi do Ziębic ratować Juttę (BB rozdz. 25)."
   spoiler:
     label: "Tom II"
     scope: II
@@ -33,7 +33,7 @@ whoFought:
       goal: "odeprzeć nocny atak śląskiej jazdy i utrzymać szyk taborowy w Kotlinie Kłodzkiej."
     - name: "Koalicja książąt i miast śląsko-opawskich"
       commanders: ["Jan Ziębicki", "Wacław Opawski", "Mikołaj Zedlitz z Alzenau", "Wawrzyniec von Rohrau", "Tamsz von Tannenfeld", "Hinko Stosz", "Jerzy Zettritz"]
-      strength: "około 1 tysiąca konnych (w tym 300 ciężkozbrojnego rycerstwa: 100 kopii opawskich, 70 biskupich, 150 wrocławian, 150 świdniczan)"
+      strength: "około 1 tysiąca konnych, w tym trzysta koni ciężkozbrojnego rycerstwa (obiecane kontyngenty: 100 kopii opawskich, 70 kopii biskupich, 150 konnych z Wrocławia i 150 koni ze Świdnicy)"
       goal: "rozbić zaskoczeniem kolumnę lub obóz Sierotek przed rozwinięciem obrony."
   keyFigures:
     - name: "Jan Královec z Hradku"
@@ -100,32 +100,32 @@ whoFought:
 phases:
   - title: "Ostrzeżenie i budowa hradby"
     description: "Zamiast wciągnąć Sierotki w zasadzkę w dolinie Ścinawki, Reynevan ostrzega Královca przed tysiącem konnych Jana Ziębickiego. Czesi zatrzymują marsz pod Starym Wielisławiem i jeszcze przed zmierzchem ustawiają czworoboczny wagenburg z dwustu wozów spiętych łańcuchami systemem „koło na koło”, z działami w przerwach oraz bydłem i wozami spyżnymi pośrodku (BB rozdz. 25)."
-    diagramNote: "Sierotki formują kwadratowy wagenburg (po pięćdziesiąt wozów na bok) za rzeczką Wielisławką pod wzgórzem, wysuwając patrole na północ (schemat, bez skali)."
+    diagramNote: "Sierotki formują kwadratowy wagenburg (po pięćdziesiąt wozów na bok) za rzeczką Wielisławką pod wzgórzem, wysuwając patrole na północ."
   - title: "Nocna szarża i mordercza salwa"
     description: "Przekonany, że zaskoczy śpiący obóz, Jan Ziębicki prowadzi przed świtem szarżę przez Schwedeldorf. Ze stu kroków wagenburg otwiera ogień z tysiąca luf, a obie strony podpalają chaty i stogi dla oświetlenia pola. Pierwsza linia jazdy pada, druga tratuje rannych, a trzecia grzęźnie przy wozach w gąszczu pik, cepów i bełtów (BB rozdz. 25)."
-    diagramNote: "Kolumna śląskiej jazdy naciera od północy przez Schwedeldorf na ścianę wagenburga, załamując się przed zaporą wozów i ogniem piechoty (schemat, bez skali)."
+    diagramNote: "Kolumna śląskiej jazdy naciera od północy przez Schwedeldorf na ścianę wagenburga, załamując się przed zaporą wozów i ogniem piechoty."
   - title: "Załamanie i kontratak Sierotek"
     description: "Pierwsza pęka i ucieka chorągiew biskupia Zedlitza i Rohraua, potem z pola schodzi Wacław Opawski. Próba przegrupowania jazdy pod ponowną salwą dział i rusznic kończy się paniczną ucieczką Tannenfelda, Stosza, wrocławian i ziębiczan. Královec otwiera ściany wagenburga i rzuca w pościg jazdę oraz piechotę z cepami (BB rozdz. 25)."
-    diagramNote: "Rozbita jazda śląska cofa się spod wagenburga na północ, a przez otwarte luki w ścianach taboru wypada lekka jazda i piechota Sierotek (schemat, bez skali)."
+    diagramNote: "Rozbita jazda śląska cofa się spod wagenburga na północ, a przez otwarte luki w ścianach taboru wypada lekka jazda i piechota Sierotek."
   - title: "Pościg i śmierć księcia Jana"
-    description: "W bitewnym zamęcie Pomurnik z dziesięcioma Czarnymi Jeźdźcami wypatruje Reynevana, lecz salwa trzech wytoczonych w pole hufnic wybija im konie, a odwód Sierotek dobija jeźdźców. W pościgu ku Schwedeldorfowi Reynevan i Jan Kolda dopadają osaczonego Jana Ziębickiego; Reynevan przebija księcia rohatyną. Ranny Jerzy Zettritz broni się pod wierzbą, aż poddaje się Brazdzie z Klinsztejna (BB rozdz. 25)."
-    diagramNote: "Czeska jazda ściga rozbitków na północ ku Schwedeldorfowi, gdzie ginie Jan Ziębicki, a na miedzy poddaje się Zettritz (schemat, bez skali)."
+    description: "W bitewnym zamęcie Pomurnik z dziesięcioma Czarnymi Jeźdźcami wypatruje Reynevana, lecz salwa trzech wytoczonych w pole hufnic wybija im konie, a odwód Sierotek dobija jeźdźców. W pościgu ku Schwedeldorfowi ginie osaczony książę Jan Ziębicki. Ranny Jerzy Zettritz broni się pod wierzbą, aż poddaje się Brazdzie z Klinsztejna (BB rozdz. 25)."
+    diagramNote: "Czeska jazda ściga rozbitków na północ ku Schwedeldorfowi, gdzie ginie Jan Ziębicki, a na miedzy poddaje się Zettritz."
 
 result: "Sierotki odnoszą miażdżące zwycięstwo; ginie książę Jan Ziębicki (wygasa męska linia Piastów ziębickich), a niedobitki śląskiego rycerstwa idą w rozsypkę (BB rozdz. 25)."
 
 inBooks: |
-  Reynevan, szantażowany przez Jana Ziębickiego losem uwięzionej Jutty, ma wciągnąć Sierotki w zasadzkę w dolinie Ścinawki, lecz wyjawia prawdę Královcowi. Prosi o miejsce na wozie w pierwszej linii, ale hejtman odmawia i zatrzymuje go przy sobie, by ruszył z jazdą. W pościgu pędzi między Salavą a Brazdą, a gdy dopada ugrzęzłego w oparzelisku księcia Jana i jego towarzyszy, odrzuca błagania o okup i dobija go rohatyną, po czym natychmiast gna do Ziębic ratować Juttę (BB rozdz. 25).
+  Reynevan, szantażowany przez Jana Ziębickiego losem uwięzionej Jutty, ma wciągnąć Sierotki w zasadzkę w dolinie Ścinawki, lecz wyjawia prawdę Královcowi. Prosi o miejsce na wozie w pierwszej linii, ale hejtman odmawia i zatrzymuje go przy sobie, by ruszył z jazdą. W pościgu pędzi między Salavą a Brazdą ku miejscu, gdzie ugrzązł w oparzelisku książę Jan ze swoimi towarzyszami (BB rozdz. 25).
 
 quote:
   text: "Wagenburg rozbłysnął ogniem tysiąca luf. I ogłuszającym gruchotem tysiąca wystrzałów. – Wśród kwiku koni, wśród wrzasku, wśród zgiełku i szczęku, ciemności rozjaśnił nagle ogień."
   ref: "BB rozdz. 25"
 
 whatItChanges: |
-  Dla Reynevana bitwa jest momentem osobistej zemsty i odrzucenia zdrady — ratuje Sierotki kosztem bezpieczeństwa Jutty, własnoręcznie zabija Jana Ziębickiego i otwiera nowy etap tułaczki. W skali wojny klęska koalicji łamie opór śląskiego rycerstwa, oddaje Dolny Śląsk pod zimową rejzę Královca i przekreśla plan biskupa Konrada, by po Kratzau przełamać mit niezwyciężoności husytów (BB rozdz. 25).
+  Dla Reynevana bitwa jest momentem odrzucenia zdrady — ostrzega Sierotki kosztem bezpieczeństwa uwięzionej Jutty. W skali wojny klęska koalicji łamie opór śląskiego rycerstwa, oddaje Dolny Śląsk pod zimową rejzę Královca i przekreśla plan biskupa Konrada, by po Kratzau przełamać mit niezwyciężoności husytów (BB rozdz. 25).
 
 aftermath:
   - when: "Bezpośrednio po bitwie"
-    text: "Reynevan opuszcza pobojowisko i pędzi do Ziębic, lecz Jutta została już wywieziona przez Inkwizycję"
+    text: "Královec zapowiada, że Sierotki wykorzystają zwycięstwo, bo Śląsk jest na ich łasce"
     ref: "BB rozdz. 25"
   - when: "Grudzień 1428 – luty 1429"
     text: "Královec wykorzystuje zwycięstwo: Sierotki łupią Duszniki, Bystrzycę, Ziębice, Strzelin, Niemczę oraz Henryków i przez ponad dwa miesiące pustoszą Śląsk aż po Strzegom"
@@ -182,8 +182,8 @@ booksVsHistory:
     inHistory: "około 650–700 poległych Ślązaków, w tym Jan Ziębicki"
     verdict: "zgodne"
   - aspect: "udział bohatera"
-    inBooks: "Reynevan ostrzega Sierotki, szarżuje z jazdą i dobija Jana Ziębickiego"
+    inBooks: "Reynevan ostrzega Sierotki przed zasadzką i szarżuje z ich jazdą"
     inHistory: "postać fikcyjna"
     verdict: "książka dodaje"
 
-nextBattle: "Oblężenie Bolesławca, czerwiec 1429, Lux perpetua rozdz. 14 — kolejna scena wojenna trylogii, rozgrywająca się na Śląsku podczas wiosennych działań zbrojnych."
+nextBattle: "oblezenie-boleslawca"

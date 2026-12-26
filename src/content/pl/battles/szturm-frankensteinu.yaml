@@ -85,16 +85,16 @@ whoFought:
 phases:
   - title: "Podstęp pod Bramą Kłodzką"
     description: "Po spaleniu klasztoru w Kamieńcu husyci wdziewają zdarte z cystersów habity. Rzehors, Reynevan, Szarlej i Bisclavret podchodzą pod Bramę Kłodzką jako zbiegli zakonnicy. Gdy Szarlej odśpiewuje żądany kantyk, bożogrobiec każe otworzyć wrota; z ukrytego pod płachtą wozu wyskakują Sierotki, wybijają straż i wpuszczają konnicę oraz piechotę (BB rozdz. 20)."
-    diagramNote: "Grupa w habitach z ukrytym pod płachtą wozem wchodzi przez Bramę Kłodzką od południa i wpuszcza jazdę oraz piechotę Sierotek (schemat, bez skali)."
+    diagramNote: "Grupa w habitach z ukrytym pod płachtą wozem wchodzi przez Bramę Kłodzką od południa i wpuszcza jazdę oraz piechotę Sierotek."
   - title: "Rajd po Bramę Ziębicką"
     description: "Dwudziestoosobowy oddział z Reynevanem, Szarlejem, Samsonem, Bisclavretem, Rzehorsem i Taulerem biegnie ulicą Nową, czyniąc ogłuszający zgiełk kołatkami, trąbami i cymbałem. Przerażeni mieszczanie uciekają ku rynkowi. Przy Dolnołaziennej pada dwóch husytów, lecz pod Bramą Ziębicką napastnicy rozbijają zastraszoną załogę, zrzucają zawory i otwierają wrota armii Královca (BB rozdz. 20)."
-    diagramNote: "Dwudziestu husytów biegnie nowomiejskim podwalem na wschód obok Dolnołaziennej i otwiera Bramę Ziębicką dla jazdy Královca (schemat, bez skali)."
+    diagramNote: "Dwudziestu husytów biegnie nowomiejskim podwalem na wschód obok Dolnołaziennej i otwiera Bramę Ziębicką dla jazdy Královca."
   - title: "Szturm rynku i zamku"
     description: "Sierotki wlewają się ulicą Ziębicką na rynek, gdzie płoną dom opata henrykowskiego, sukiennice, kramy i domy cechowe. Trwa szturm ratusza i rzeź mieszczan w podcieniach, a obrońcy wyrzucani z okien giną na halabardach i sudlicach. Dzwonnica Świętej Anny staje w ogniu, lecz zamek atakowany przez Koldę z Żampachu stawia zacięty opór (BB rozdz. 20)."
-    diagramNote: "Jazda i piechota Královca nacierają ulicą Ziębicką ku rynkowi, a huf Koldy z Żampachu oblega zamek w południowej części miasta (schemat, bez skali)."
+    diagramNote: "Jazda i piechota Královca nacierają ulicą Ziębicką ku rynkowi, a huf Koldy z Żampachu oblega zamek w południowej części miasta."
   - title: "Obrona klasztoru dominikanów"
     description: "Královec kieruje pod klasztor dominikanów piechotę Smila Pulpana i jazdę Mateja Salavy, która jednak rozjeżdża się po uliczkach, zostawiając szturm piechocie. Zakonnicy i mieszczanie bronią się zażarcie, lecz ustępują przed przewagą Sierotek. Ostatni opór stawiają w kruchcie kościoła Podwyższenia Krzyża, gdzie giną niemal wszyscy; pojmanych Jana Budę, przeora Karpentariusza i diakona Andrzeja Kantora okrutnie okaleczają i rzucają w płomienie (BB rozdz. 20)."
-    diagramNote: "Piechota Pulpana spycha obrońców z zabudowań klasztornych do kościoła Podwyższenia Krzyża na północy miasta (schemat, bez skali)."
+    diagramNote: "Piechota Pulpana spycha obrońców z zabudowań klasztornych do kościoła Podwyższenia Krzyża na północy miasta."
 
 result: "Sierotki zdobywają, rabują i palą niemal cały Frankenstein wraz z kościołami farnym i dominikańskim; broni się jedynie zamek, spod którego armia odchodzi na wezwanie Prokopa Gołego (BB rozdz. 20)."
 
@@ -174,6 +174,4 @@ booksVsHistory:
     inHistory: "postacie fikcyjne"
     verdict: "książka dodaje"
 
-nextBattle: |
-  Szturm Chojnowa, sobota przed niedzielą Jubilate 1428, Boży bojownicy rozdz. 21
-  Połączone wojska Taboru i Sierotek ruszają w głąb Dolnego Śląska, podchodząc pod warowny Chojnów.
+nextBattle: "szturm-chojnowa"

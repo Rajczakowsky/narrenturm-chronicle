@@ -176,10 +176,18 @@ inThisBook:
       name: "Bitwa pod Nysą"
       note: "Bitwa pod Nysą (18 marca 1428, in crastino Sancte Gertrudis): Rozgromienie wojsk biskupa Konrada i Puty z Czastolovic przez Tabor"
       presence: "na scenie (rozdz. 18)"
-    - battle: szturm-klodzka-zabkowic-slaskich-i-chojnowa
-      name: "Szturm Kłodzka, Ząbkowic Śląskich i Chojnowa"
-      note: "Szturm Kłodzka, Ząbkowic Śląskich i Chojnowa (marzec–kwiecień 1428): Krwawy szlak wiosennej wyprawy husyckiej przez Śląsk"
-      presence: "na scenie (rozdz. 19–21)"
+    - battle: oblezenie-klodzka
+      name: "Oblężenie Kłodzka"
+      note: "Oblężenie Kłodzka (marzec 1428): Sierotki Jana Královca szturmują miasto, lecz obrońcy odpierają atak"
+      presence: "na scenie (rozdz. 19)"
+    - battle: szturm-frankensteinu
+      name: "Szturm Frankensteinu"
+      note: "Szturm Frankensteinu (Wielki Piątek 1428): Sierotki zdobywają i palą miasto, lecz zamek się broni"
+      presence: "na scenie (rozdz. 20)"
+    - battle: szturm-chojnowa
+      name: "Szturm Chojnowa"
+      note: "Szturm Chojnowa (kwiecień 1428): połączone wojska Taboru i Sierotek zdobywają miasto i mordują mieszkańców"
+      presence: "na scenie (rozdz. 21)"
     - battle: bitwa-pod-kratzau
       name: "Bitwa pod Kratzau"
       note: "Bitwa pod Kratzau (listopad 1428): Zwycięstwo śląsko-łużyckiej koalicji nad Sierotkami Jana Královca"

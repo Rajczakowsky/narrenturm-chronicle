@@ -60,13 +60,13 @@ whoFought:
 phases:
   - title: "Zasadzka na dywersantów"
     description: "Nocą przed szturmem Reynevan, Bisclavret, Szarlej, Samson i altarysta Trutwein idą na ulicę Rzeźniczą przy Furcie Wodnej po olej do bomb zapalających. Wpadają w zasadzkę zbrojnych; po użyciu piorunowego amuletu uciekają kanałem ściekowym do Młynówki i Nysy (BB rozdz. 19)."
-    diagramNote: "Dywersanci wchodzą w bramę na ulicy Rzeźniczej, gdzie otaczają ich napastnicy, po czym grupa cofa się przez kanał pod murami nad Nysę (schemat, bez skali)."
+    diagramNote: "Dywersanci wchodzą w bramę na ulicy Rzeźniczej, gdzie otaczają ich napastnicy, po czym grupa cofa się przez kanał pod murami nad Nysę."
   - title: "Ostrzał i szturm"
     description: "Armia Sierotek otacza gród i ostrzeliwuje mury z dział oraz machin oblężniczych, po czym rusza do szturmu. Oddziały Koldy próbują forsować mury pod Bramą Czeską, a roty Jiry z Rzeczycy atakują odcinek między Bramą Zieloną a Furtą Łazienną (BB rozdz. 19)."
-    diagramNote: "Sierotki pod osłoną tarasów i pawęży nacierają od południa i zachodu na Bramę Czeską oraz mur między Bramą Zieloną a Furtą Łazienną (schemat, bez skali)."
+    diagramNote: "Sierotki pod osłoną tarasów i pawęży nacierają od południa i zachodu na Bramę Czeską oraz mur między Bramą Zieloną a Furtą Łazienną."
   - title: "Odpieranie ataku"
     description: "Obrońcy pod wodzą Puty i przeora Vogsdorfa zasypują wspinających się na drabiny i ostrzewia pociskami, ukropem, smołą i głazami. Ponosząc straty, Královec nakazuje odwrót, a po nieudanej próbie zastraszenia załogi odchodzi spod miasta (BB rozdz. 19)."
-    diagramNote: "Załoga Kłodzka utrzymuje koronę murów i spycha atakujących spod bram, po czym oddziały Jiry i Koldy cofają się ku Zarzeczu i Neulende (schemat, bez skali)."
+    diagramNote: "Załoga Kłodzka utrzymuje koronę murów i spycha atakujących spod bram, po czym oddziały Jiry i Koldy cofają się ku Zarzeczu i Neulende."
 
 result: "Kłodzko odpiera szturm, mimo że ćwierć miasta staje w ogniu; Sierotki wycofują się i ruszają dalej w głąb Śląska (BB rozdz. 19)."
 
@@ -134,6 +134,4 @@ booksVsHistory:
     inHistory: "postać fikcyjna"
     verdict: "książka dodaje"
 
-nextBattle: |
-  Szturm Frankensteinu, Wielki Tydzień 1428, Boży bojownicy rozdz. 20
-  Kolejny cel wiosennej rejzy Sierotek na Śląsku: ufortyfikowany Frankenstein.
+nextBattle: "szturm-frankensteinu"

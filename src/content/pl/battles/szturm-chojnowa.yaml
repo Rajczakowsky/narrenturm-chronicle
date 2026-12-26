@@ -12,7 +12,7 @@ banner:
   label: "Rama historyczna, fikcyjne szczegóły"
 
 summary:
-  date: "sobota przed niedzielą Jubilate"
+  date: "sobota przed niedzielą Jubilate, 1428"
   place: "Chojnów"
   tome: "Boży bojownicy, rozdz. 21"
   result: "Husyci zdobywają i palą miasto oraz mordują mieszkańców (BB rozdz. 21)."
@@ -26,7 +26,7 @@ whoFought:
   heading: "Połączone armie husyckie przeciwko obrońcom Chojnowa"
   sides:
     - name: "Połączone wojska Taboru i Sierotek"
-      commanders: ["Prokop Goły", "Jan Královec", "Jan Bleh", "Jan Zmrzlik", "Otik z Loży", "Tovaczovski", "Dobko Puchała", "Jarosław z Bukoviny"]
+      commanders: ["Prokop Goły", "Jan Královec", "Jan Bleh", "Jan Zmrzlik", "Otik z Lozy", "Tovaczovski", "Dobko Puchała", "Jarosław z Bukoviny"]
       strength: "ponad 1 tys. konnych, 10 tys. piechoty i 300 wozów"
       goal: "zdobyć miasto, zmuszając obrońców do rozciągnięcia sił."
     - name: "Mieszczanie i obrońcy Chojnowa"
@@ -47,17 +47,17 @@ whoFought:
     - name: "Jan Bleh"
       side: "Tabor"
       role: "prowadzi cepników do szturmu"
-      historical: true
+      historical: false
       ref: "BB rozdz. 21"
     - name: "Jan Zmrzlik"
       side: "Tabor"
       role: "dowodzi spieszonymi Czechami"
       historical: true
       ref: "BB rozdz. 21"
-    - name: "Otik z Loży"
+    - name: "Otik z Lozy"
       side: "Tabor"
       role: "dowodzi spieszonymi Czechami"
-      historical: false
+      historical: true
       ref: "BB rozdz. 21"
     - name: "Tovaczovski"
       side: "Tabor"
@@ -72,7 +72,7 @@ whoFought:
     - name: "Jarosław z Bukoviny"
       side: "Tabor"
       role: "jeden z dowódców husyckich"
-      historical: true
+      historical: false
       ref: "BB rozdz. 21"
     - name: "Książę Ruprecht"
       side: "Chojnów"
@@ -83,16 +83,16 @@ whoFought:
 phases:
   - title: "Ucieczka księcia i ostrzał"
     description: "Jeszcze przed atakiem książę Ruprecht ucieka z rycerstwem do Lubina, zostawiając mieszczan samych. Husyci prowadzą kilkugodzinny ostrzał pociskami zapalającymi oraz z kusz, piszczał i taraśnic. Pożary wybuchają na dachach domów i drewnianych hurdycjach na murach. Zmuszeni do gaszenia ognia chojnowianie nie są w stanie utrzymać obrony korony murów (BB rozdz. 21)."
-    diagramNote: "Husyci oblegają miasto od strony Bramy Legnickiej i północnej kurtyny, prowadząc ostrzał w głąb zabudowy (schemat, bez skali)."
+    diagramNote: "Husyci oblegają miasto od strony Bramy Legnickiej i północnej kurtyny, prowadząc ostrzał w głąb zabudowy."
   - title: "Przełamanie Bramy Legnickiej"
-    description: "Taboryci wspinają się na mury po obu stronach Bramy Legnickiej, a Sierotki atakują wzdłuż północnej kurtyny. Podpalona i ostrzelana z bombardy Brama Legnicka pęka, a jej skrzydła walą się w ogniu. Do wyłomu ruszają cepnicy Jana Bleha oraz spieszona jazda Czechów Zmrzlika i Otika z Loży, Morawian Tovaczovskiego i Polaków Puchały (BB rozdz. 21)."
-    diagramNote: "Taboryci wdzierają się przez Bramę Legnicką od strony południowo-wschodniej, a Sierotki forsują północną kurtynę (schemat, bez skali)."
+    description: "Taboryci wspinają się na mury po obu stronach Bramy Legnickiej, a Sierotki atakują wzdłuż północnej kurtyny. Podpalona i ostrzelana z bombardy Brama Legnicka pęka, a jej skrzydła walą się w ogniu. Do wyłomu ruszają cepnicy Jana Bleha oraz spieszona jazda Czechów Zmrzlika i Otika z Lozy, Morawian Tovaczovskiego i Polaków Puchały (BB rozdz. 21)."
+    diagramNote: "Taboryci wdzierają się przez Bramę Legnicką od strony południowo-wschodniej, a Sierotki forsują północną kurtynę."
   - title: "Walka w mieście i wieża"
     description: "Napastnicy wpadają w wąską uliczkę między płonącymi domami, wycinają stawiających opór obrońców i docierają na wydłużony rynek przed kamienny kościół. Sierotki przedzierają się tymczasem przez północny mur do środka grodu. Z wysokiej, osnutej dymem wieży kościelnej obrońcy otwierają ogień i rażą nacierających kulami oraz bełtami (BB rozdz. 21)."
-    diagramNote: "Oddziały z Bramy Legnickiej i Sierotki z północy zbiegają się na wydłużonym rynku pod ostrzałem z wieży kościelnej (schemat, bez skali)."
+    diagramNote: "Oddziały z Bramy Legnickiej i Sierotki z północy zbiegają się na wydłużonym rynku pod ostrzałem z wieży kościelnej."
   - title: "Upadek wieży i rzeź"
     description: "Atakujący kłębią się pod płonącym kościołem, aż w końcu zdobywają wieżę i wywlekają z niej obrońców, w tym kobiety i dzieci. Pod murem Jarosław z Bukoviny daje znak do egzekucji jeńców. Prokop Goły i Jan Královec rozkazują nie dawać nikomu pardonu, wymordować wszystkich mieszkańców i spalić miasto do gołej ziemi (BB rozdz. 21)."
-    diagramNote: "Sierotki i taboryci otaczają kościół na rynku, spędzając pojmanych obrońców pod mur (schemat, bez skali)."
+    diagramNote: "Sierotki i taboryci otaczają kościół na rynku, spędzając pojmanych obrońców pod mur."
 
 result: "Chojnów zostaje zdobyty i spalony do gołej ziemi, a jego mieszkańcy wymordowani (BB rozdz. 21)."
 
@@ -166,4 +166,4 @@ booksVsHistory:
     inHistory: "postacie fikcyjne"
     verdict: "książka dodaje"
 
-nextBattle: "Bitwa pod Starym Wielisławiem, 27 grudnia 1428, Boży bojownicy rozdz. 25 — zimowe starcie śląskiego rycerstwa z wojskiem Sierotek w Kotlinie Kłodzkiej."
+nextBattle: "bitwa-pod-starym-wielislawiem"

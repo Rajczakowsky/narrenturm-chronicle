@@ -42,7 +42,7 @@ whoFought:
     - name: "Otik z Lozy"
       side: "Taboryci"
       role: "jeden z dowódców w sztabie Kromieszyna"
-      historical: false
+      historical: true
       ref: "LP rozdz. 14"
     - name: "Wacław Carda"
       side: "Prażanie"
@@ -58,13 +58,13 @@ whoFought:
 phases:
   - title: "Ostrzał i kapitulacja"
     description: "Ostrzał z bombard milknie, a Reynevan z towarzyszami i Brusem z Klinsztejna wjeżdżają od Bramy Górnej do poddającego się miasta. Szyk Taboru stoi już na rynku wokół ratusza, a poselstwo z burmistrzem Ottonem Arnoldusem oferuje okup (LP rozdz. 14)."
-    diagramNote: "Oddziały Taboru zajmują rynek wokół ratusza za Bramą Górną, a poselstwo miejskie wychodzi przed hejtmana Kromieszyna (schemat, bez skali)."
+    diagramNote: "Oddziały Taboru zajmują rynek wokół ratusza za Bramą Górną, a poselstwo miejskie wychodzi przed hejtmana Kromieszyna."
   - title: "Egzekucja poselstwa"
     description: "Jakub Kromieszyn odrzuca wykup w odwecie za drwiny z murów i klęskę pod Kratzau. Otyłemu księdzu z poselstwa taboryci wbijają obuchami sześciocalowy gwóźdź w potylicę, burmistrza Arnoldusa ścinają toporem na dyszlu, a tuzin rajców zabijają w portalu ratusza (LP rozdz. 14)."
-    diagramNote: "Przed ratuszem na rynku taboryci otaczają i zabijają poselstwo burmistrza, księdza oraz rajców (schemat, bez skali)."
+    diagramNote: "Przed ratuszem na rynku taboryci otaczają i zabijają poselstwo burmistrza, księdza oraz rajców."
   - title: "Rzeź i pożar miasta"
     description: "Na znak Kromieszyna sześć tysięcy taborytów rusza na miasto, mordując ludzi na ulicach i w domach. Rzeź obejmuje świątynie Panny Marii, Mikołaja, Święty Krzyż i Dorotę, a w podpalonym kościele Świętej Jadwigi ginie ponad setka mieszczan i duchownych (LP rozdz. 14)."
-    diagramNote: "Sześć tysięcy bojowników rozlewa się z rynku w ulice miasta i wdziera do kościołów, podkładając ogień pod Świętą Jadwigę (schemat, bez skali)."
+    diagramNote: "Sześć tysięcy bojowników rozlewa się z rynku w ulice miasta i wdziera do kościołów, podkładając ogień pod Świętą Jadwigę."
 
 result: "Bolesławiec zostaje splądrowany, spalony i zalany krwią; giną burmistrz, rajcy, duchowni i tłumy mieszczan, bez pardonu dla nikogo (LP rozdz. 14)."
 
@@ -136,4 +136,4 @@ booksVsHistory:
     inHistory: "postacie fikcyjne"
     verdict: "książka dodaje"
 
-nextBattle: "Wielka Rejza, ok. 13 grudnia 1429 – luty 1430, Lux perpetua rozdz. 15 — zimowa wyprawa połączonych wojsk husyckich w głąb Miśni, Saksonii, Turyngii i Frankonii."
+nextBattle: "wielka-rejza"

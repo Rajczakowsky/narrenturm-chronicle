@@ -20,7 +20,7 @@ summary:
   region: "Morawy (Brama Morawska, prawy brzeg Odry)."
   ruler: "Dobiesław Puchała z Węgrowa (od 1428 r., obraz z książki)."
   tomes: "I (rozdz. 22 — wspomniane), II (rozdz. 21 — wspomniane), III (rozdz. 4, 8, 11, 21 — na scenie i wspomniane)."
-  firstAppearance: "Tom I, rozdz. 22."
+  firstAppearance: "Tom I, rozdz. 22"
   coordinates:
     lat: 49.6625
     lon: 17.8308
@@ -31,7 +31,7 @@ whereLies:
   profile: |
     Odry to ufortyfikowane miasto położone na prawym brzegu Odry, w Bramie Morawskiej — szczerbie między Sudetami a Karpatami na dawnym szlaku handlowym z dorzecza Dunaju nad Odrę i Wisłę. Ponad czworobokiem kamiennych murów miejskich z przysadzistymi basztami wznosi się tu na stromej skale zamek, łączony przez legendę z templariuszami, a nad dachami połyskuje pokryta złotą blachą dzwonnica kościoła farnego.
 
-    W *Narrenturm* oraz *Bożych bojownikach* Odry pojawiają się jedynie w relacjach politycznych i wojskowych jako jedna z morawskich twierdz obsadzonych przez Dobiesława Puchałę i Piotra Polaka. Właściwą sceną stają się dopiero w *Lux perpetua*, gdy zamarły przez wojnę szlak ustępuje miejsca zbrojnemu obozowi pełnemu wozów i bombard.
+    W Narrenturm oraz Bożych bojownikach Odry pojawiają się jedynie w relacjach politycznych i wojskowych jako jedna z morawskich twierdz obsadzonych przez Dobiesława Puchałę i Piotra Polaka. Właściwą sceną stają się dopiero w Lux perpetua, gdy zamarły przez wojnę szlak ustępuje miejsca zbrojnemu obozowi pełnemu wozów i bombard.
 
     Dzięki przymierzu z Janem z Kravarz Puchała kontroluje stąd gościniec cieszyński, przekształcając miasto w centrum werbunku polskich ochotników, główny ośrodek handlu przemycaną bronią oraz miejsce tajnych narad dowódców Taboru.
 
@@ -60,7 +60,6 @@ road:
 
 whoYoullMeet:
   - name: "Dobiesław Puchała z Węgrowa"
-    character: dobieslaw-puchala-z-wegrowa
     role: "dowódca polskiego hufca i pan na Odrach"
     tomes: [III]
     ref: "LP rozdz. 4, 8"
@@ -70,12 +69,12 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 8"
   - name: "Zygmunt Korybutowicz"
-    character: zygmunt-korybutowicz
+    character: korybut
     role: "książę litewski szukający u Reynevana usług magicznych"
     tomes: [III]
     ref: "LP rozdz. 8"
   - name: "Reynevan z Bielawy"
-    character: reynevan-z-bielawy
+    character: reynevan
     role: "lejbmedyk Prokopa biorący udział w naradach i zaciągu"
     tomes: [III]
     ref: "LP rozdz. 8"
@@ -85,17 +84,15 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 8"
   - name: "Samson Miodek"
-    character: samson-miodek
+    character: samson
     role: "towarzyszy Szarlejowi na rynku i przestrzega przed Korybutem"
     tomes: [III]
     ref: "LP rozdz. 8"
   - name: "Biedrzych ze Strażnicy"
-    character: biedrzych-ze-straznicy
     role: "kaznodzieja prowadzący Reynevana z Odr na Śląsk"
     tomes: [III]
     ref: "LP rozdz. 8"
   - name: "Jan Pardus"
-    character: jan-pardus
     role: "młody hejtman zajmujący się kwaterunkiem i naradami"
     tomes: [III]
     ref: "LP rozdz. 8"
@@ -105,7 +102,6 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 8"
   - name: "Fedko z Ostroga, Kuropatwa i Nadobny"
-    character: fedko-z-ostroga-kuropatwa-i-nadobny
     role: "polscy zagonnicy rozmawiający w karczmie o wspólnej wyprawie"
     tomes: [III]
     ref: "LP rozdz. 8"
@@ -115,39 +111,39 @@ events:
     text: "Według relacji w Dębowcu Dobko Puchała i Piotr Polak trzymają Odry, blokując Ołomuniec."
     ref: "N rozdz. 22"
   - date: "Marzec 1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 21"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "W armii pod Nysą krążą wieści o powrocie wojsk na Odry."
   - date: "Wielki Post 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 8"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Prokop Goły, Reynevan, Biedrzych i Pardus wjeżdżają do Odr; narada w łaźni."
   - date: "Wielki Post 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 8"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Reynevan wywołuje dla Korybutowicza widmo Budrysa; Prokop wysyła go na Śląsk."
   - date: "5 kwietnia 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 8"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Reynevan i Urban Horn wracają do Odr na rozmowy z ludźmi Fedka."
   - date: "Kwiecień 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 8"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Po odmowie udziału w rabunku wybucha bójka z bojarami; Reynevan i Horn uciekają."
 
 history:
@@ -191,4 +187,4 @@ booksVsHistory: |
   Sapkowski wiernie oddaje historyczną rolę Odr jako husyckiej twierdzy zdobytej w 1427 roku i obsadzonej od 1428 roku przez Dobiesława Puchałę z Węgrowa oraz Zygmunta Korybutowicza (który przejął gród w 1429 roku). Zgodne z realiami epoki jest także położenie miasta w Bramie Morawskiej między Opawą a Ołomuńcem. Literackim dodatkiem są natomiast narada przywódców Taboru w drewnianej łaźni, seans nekromantyczny z palcem wieszczka Budrysa oraz kwietniowa bójka z ludźmi Fedka z Ostroga.
 
 whatSapkowskiDoes: |
-  Odry działają w *Lux perpetua* jak polityczny i narodowy tygiel rewolucji. Za murami morawskiego grodu stacjonują setki polskich ochotników, litewski książę snuje dynastyczne ambicje, a czeski wódz Taboru chłoszcze się brzozową witką w parnej drewnianej łaźni, planując wielką szachową grę przeciw Jagielle i Witoldowi. Jednocześnie w tamtejszej karczmie wojenny idealizm zderza się z pospolitym rozbojem, ujawniając całą kruchość polsko-husyckiego sojuszu.
+  Odry działają w Lux perpetua jak polityczny i narodowy tygiel rewolucji. Za murami morawskiego grodu stacjonują setki polskich ochotników, litewski książę snuje dynastyczne ambicje, a czeski wódz Taboru chłoszcze się brzozową witką w parnej drewnianej łaźni, planując wielką szachową grę przeciw Jagielle i Witoldowi. Jednocześnie w tamtejszej karczmie wojenny idealizm zderza się z pospolitym rozbojem, ujawniając całą kruchość polsko-husyckiego sojuszu.

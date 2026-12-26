@@ -23,7 +23,7 @@ summary:
   region: "Czechy środkowe, nad rzeką Wełtawą."
   ruler: "Związek Praski i rady miejskie; od 1436 r. król Zygmunt."
   tomes: "I (rozdz. prolog, 3, 29 — wspomniane), II (rozdz. prolog, 1–4, 16, 19 — na scenie i wspomniane), III (rozdz. 5, 6, 13, 14, 19, 20, 22, 23 — na scenie i wspomniane)."
-  firstAppearance: "Tom I, rozdz. prolog."
+  firstAppearance: "Tom I, rozdz. prolog"
   coordinates:
     lat: 50.0878
     lon: 14.4211
@@ -34,9 +34,9 @@ whereLies:
   profile: |
     Praga to historyczna stolica Królestwa Czech po obu brzegach Wełtawy, złożona ze zwartego Starego Miasta z Chramem Tyńskim, Karolinum i Ratuszem Staromiejskim, rozległego Nowego Miasta z Końskim Targiem oraz leżącej za Kamiennym Mostem spalonej Małej Strany, nad którą wznosi się Hrad z katedrą św. Wita. To tutaj bije polityczne i religijne serce Czech doby wojen husyckich.
 
-    W *Narrenturm* miasto pojawia się jedynie we wspomnieniach studenckich lat Reynevana oraz w relacjach o rewolucyjnych przewrotach. Główną sceną staje się w *Bożych bojownikach*, gdy Reynevan pracuje w staromiejskich szpitalach, obraca się w środowisku tajnej kongregacji magów przy aptece „Pod Archaniołem” i zostaje wciągnięty w walkę wywiadów oraz spór między umiarkowanymi a radykałami.
+    W Narrenturm miasto pojawia się jedynie we wspomnieniach studenckich lat Reynevana oraz w relacjach o rewolucyjnych przewrotach. Główną sceną staje się w Bożych bojownikach, gdy Reynevan pracuje w staromiejskich szpitalach, obraca się w środowisku tajnej kongregacji magów przy aptece „Pod Archaniołem” i zostaje wciągnięty w walkę wywiadów oraz spór między umiarkowanymi a radykałami.
 
-    W *Lux perpetua* stolica wraca jako arena zbrojnego rozłamu między Starym a Nowym Miastem oraz sceną późniejszych powrotów Reynevana.
+    W Lux perpetua stolica wraca jako arena zbrojnego rozłamu między Starym a Nowym Miastem oraz sceną późniejszych powrotów Reynevana.
 
 quote:
   text: "Przepłynęli obok mocno poszkodowanego pałacu arcybiskupiego i ruin klasztoru augustianów. A dalej, nad małostrańskim pogorzeliskiem i nad rzeką, imponująco wznosiła się skała Hradczan, dumnie zwieńczona Hradem i strzelistymi wieżami katedry Świętego Wita."
@@ -63,7 +63,7 @@ road:
 
 whoYoullMeet:
   - name: "Reynevan z Bielawy"
-    character: reynevan-z-bielawy
+    character: reynevan
     role: "medyk w hospicjum Bohuslavów, uczestnik narad i bywalec apteki „Pod Archaniołem”"
     tomes: [II, III]
     ref: "BB rozdz. 1–4"
@@ -73,12 +73,12 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 3"
   - name: "Samson Miodek"
-    character: samson-miodek
+    character: samson
     role: "tropi spiskowców i zaprzyjaźnia się z magami „Archanioła”"
     tomes: [II]
     ref: "BB rozdz. 2–4"
   - name: "Bohuchval Neplach (Flutek)"
-    character: bohuchval-neplach-flutek
+    character: flutek
     role: "szef wywiadu Taboru przesłuchujący Reynevana na Staromiejskim Rynku"
     tomes: [II]
     ref: "BB rozdz. 1"
@@ -88,27 +88,22 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 1"
   - name: "Hynek z Kolsztejna i Jan Smiřický"
-    character: hynek-z-kolsztejna-i-jan-smiricky
     role: "dowódcy zbrojnego zamachu na Staromiejski Rynek"
     tomes: [II]
     ref: "BB rozdz. 2"
   - name: "Jan Bezdiechovsky i Edlinger Brehm"
-    character: jan-bezdiechovsky-i-edlinger-brehm
     role: "mistrzowie tajnej kongregacji w aptece „Pod Archaniołem”"
     tomes: [II, III]
     ref: "BB rozdz. 3"
   - name: "Benesz Kejval i Szczepan z Drahotusz"
-    character: benesz-kejval-i-szczepan-z-drahotusz
     role: "aptekarz i bibliotekarz kongregacji przy Sukiennickiej"
     tomes: [II, III]
     ref: "BB rozdz. 3"
   - name: "Svatopluk Fraundinst i Radim Tvrdik"
-    character: svatopluk-fraundinst-i-radim-tvrdik
     role: "lekarz szpitala przy Kamiennym Moście oraz mag kongregacji"
     tomes: [II]
     ref: "BB rozdz. 3"
   - name: "Joszt Dun (Telesma) i Walter von Teggendorf"
-    character: joszt-dun-telesma-i-walter-von-teggendorf
     role: "twórcy talizmanów i bomb z „Archanioła”"
     tomes: [II]
     ref: "BB rozdz. 3"
@@ -121,46 +116,46 @@ events:
     text: "Zygmunt Korybutowicz dwukrotnie wjeżdża do Złotej Pragi jako namiestnik i wywołaniec."
     ref: "N rozdz. prolog, 3"
   - date: "29 sierpnia 1426"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 3"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Fraundinst przyprowadza Reynevana ze szpitala przy Kamiennym Moście do apteki „Pod Archaniołem”."
   - date: "Wielki Czwartek 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 8"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Wykrycie spisku Zygmunta Korybutowicza przez Jana Rokycanę i uwięzienie księcia."
   - date: "4 sierpnia 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 1"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Dzwony i festyn na wieść o zwycięstwie pod Tachowem; mowa Rokycany na Rynku."
   - date: "6 września 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 2"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Pucz Hynka z Kolsztejna i Jana Smiřickiego na Staromiejskim Rynku zostaje rozbity."
   - date: "10 października 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 4"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Reynevan i Samson wyjeżdżają z Pragi przez Bramę Porzyczską w stronę Kolína."
   - date: "1434 i 1436–1437"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 22, 23"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Reynevan odbiera truciznę „Pod Archaniołem”; później cesarz Zygmunt wjeżdża do Pragi i wiesza Rohacza."
 
 history:

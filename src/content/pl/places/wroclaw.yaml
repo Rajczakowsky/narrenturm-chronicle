@@ -21,7 +21,7 @@ summary:
   type: Największe miasto Śląska, stolica biskupstwa i księstwa wrocławskiego.
   region: Dolny Śląsk (nad Odrą i Oławą).
   ruler: "Biskup Konrad z Oleśnicy (namiestnik króla Zygmunta) i rada miejska."
-  tomes: "I (rozdz. 8, 14, 22, 29), II (rozdz. 5, 21, 24), III (rozdz. 1, 2, 7, 10, 23) na scenie."
+  tomes: "I (rozdz. 8, 14, 22, 29 — na scenie), II (rozdz. 5, 21, 24 — na scenie), III (rozdz. 1, 2, 7, 10, 23 — na scenie)."
   firstAppearance: "Tom I, rozdz. 8"
   coordinates:
     lat: 51.1100
@@ -33,9 +33,9 @@ whereLies:
   profile: |
     Wrocław to największe i najbogatsze miasto Śląska, położone na Dolnym Śląsku pośród rozlewisk Odry i Oławy oraz wysp: Ostrowa Tumskiego, Piasku i Wyspy Słodowej. Otoczone potężnymi murami z Bramą Świdnicką i Mikołajską, stanowi centrum handlowe i stolicę diecezji z gotycką katedrą, farami św. Elżbiety i Marii Magdaleny, ratuszem oraz kościołami św. Macieja i św. Wojciecha. Władzę dzielą tu — często w ostrym sporze — rada miejska oraz książę-biskup Konrad z Oleśnicy, cesarski namiestnik Śląska.
 
-    W *Narrenturm* miasto pojawia się jako zaplecze biskupich intryg, siedziba inkwizycji w ratuszowych piwnicach oraz punkt informacyjny w kościele szpitalników św. Macieja. W *Bożych bojownikach* staje się celem pochodu husyckiej armii Prokopa Gołego i miejscem krwawych pokazów siły biskupa.
+    W Narrenturm miasto pojawia się jako zaplecze biskupich intryg, siedziba inkwizycji w ratuszowych piwnicach oraz punkt informacyjny w kościele szpitalników św. Macieja. W Bożych bojownikach staje się celem pochodu husyckiej armii Prokopa Gołego i miejscem krwawych pokazów siły biskupa.
 
-    W *Lux perpetua* Wrocław jest główną areną polityczną na Śląsku — miejscem ogłoszenia anatemy, ryzykownych misji Reynevana i walki o władzę nad miastem.
+    W Lux perpetua Wrocław jest główną areną polityczną na Śląsku — miejscem ogłoszenia anatemy, ryzykownych misji Reynevana i walki o władzę nad miastem.
 
 quote:
   text: "Silny wiatr dął nad Wrocławiem, gnał ciemne chmury od strony Ślęzy, marszczyła się pod podmuchami szarosina woda Odry, kołysały gałęziami wierzby na Wyspie Słodowej, falowały trzcinowiska między starorzeczami."
@@ -82,12 +82,10 @@ whoYoullMeet:
     tomes: [I, III]
     ref: "N/LP rozdz. 8, LP rozdz. 1"
   - name: Gwibert Bancz
-    character: gwibert-bancz
     role: "młody sekretarz biskupa przekazujący tajne donosy na Szewskiej"
     tomes: [I]
     ref: "N rozdz. 14"
   - name: Kuczera von Hunt
-    character: kuczera-von-hunt
     role: "zbrojny ochroniarz biskupa tropiący Reynevana i heretyków"
     tomes: [II, III]
     ref: "BB/LP rozdz. 5, LP rozdz. 2"
@@ -107,7 +105,6 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 7"
   - name: Grajcarek i Rixa Cartafila de Fonseca
-    character: grajcarek-i-rixa-cartafila-de-fonseca
     role: "szpieg i agentka ścierający się w wielkanocnym tłumie"
     tomes: [III]
     ref: "LP rozdz. 1"
@@ -126,36 +123,36 @@ events:
     text: ""
     ref: "BB rozdz. 21"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Biskup Konrad pali ośmiu skazańców za kościołem św. Wojciecha"
   - date: "Maj 1428"
     text: ""
     ref: "BB rozdz. 21"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Tabor podchodzi nad Ślęzę i pali Żerniki oraz Muchobór"
   - date: "Styczeń–luty 1429"
     text: ""
     ref: "LP rozdz. 1"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Biskup rzuca anatemę; Reynevan wraca, wpada i ucieka"
   - date: "Wielkanoc 1429"
     text: ""
     ref: "LP rozdz. 1, 10"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Rixa zabija Grajcarka w procesji na Ostrowie Tumskim"
   - date: "1434–1437"
     text: ""
     ref: "LP rozdz. 1"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Grellenort rządzi miastem; po wojnie Parsifal i Ofka jadą przez Wrocław"
 
 history:
@@ -179,7 +176,7 @@ history:
     - year: "1523–1741"
       text: "Reformacja (1523), Habsburgowie (od 1526), Akademia Leopoldyńska (1702) i przejęcie miasta przez Prusy"
     - year: "1807–1945"
-      text: "Rozbiórka murów (1807–1838), Hala Stulecia (1913), oblężenie *Festung Breslau* (1945) i odbudowa"
+      text: "Rozbiórka murów (1807–1838), Hala Stulecia (1913), oblężenie Festung Breslau (1945) i odbudowa"
   today: "Stolica województwa dolnośląskiego z odbudowanym Starym Miastem, Ratuszem, Ostrowem Tumskim i Halą Stulecia (UNESCO)."
   sources:
     - name: "Historia Wrocławia (Wikipedia pl)"
@@ -199,7 +196,7 @@ history:
       note: "wtórne (budowa barokowa 1728–1739)"
 
 booksVsHistory: |
-  Sapkowski wiernie odtwarza topografię średniowiecznego Wrocławia (Ostrów Tumski, Piasek, Wyspę Słodową, Szewską, Młyńską, kościoły i Bramę Świdnicką), spory rady miejskiej z biskupem Konradem IV Starszym, jego urząd namiestnika od 1422 roku oraz sedycję z 18 lipca 1418 roku (choć w powieści nieco przesuwa liczbę straconych ławników i przyczyny buntu). Historyczne jest też spalenie przedmieść przez husytów w maju 1428 roku bez szturmu na miasto. Literacką fikcją pozostają natomiast dzieje Pomurnika jako *Oberlandeshauptmanna*, Kundrie i akcje Reynevana.
+  Sapkowski wiernie odtwarza topografię średniowiecznego Wrocławia (Ostrów Tumski, Piasek, Wyspę Słodową, Szewską, Młyńską, kościoły i Bramę Świdnicką), spory rady miejskiej z biskupem Konradem IV Starszym, jego urząd namiestnika od 1422 roku oraz sedycję z 18 lipca 1418 roku (choć w powieści nieco przesuwa liczbę straconych ławników i przyczyny buntu). Historyczne jest też spalenie przedmieść przez husytów w maju 1428 roku bez szturmu na miasto. Literacką fikcją pozostają natomiast dzieje Pomurnika jako Oberlandeshauptmanna, Kundrie i akcje Reynevana.
 
 whatSapkowskiDoes: |
   Wrocław jest w trylogii antytezą husyckiej Pragi: miastem o potężnych murach i trzydziestu pięciu świątyniach, które z zewnątrz wygląda jak „oaza w pustyni wojennej destrukcji”, lecz wewnątrz dusi się od tłoku, strachu i powszechnego donosicielstwa. Sapkowski zderza w nim majestat katedry z brutalną grą o władzę — od rywalizacji ratusza z Ostrowem Tumskim po cyniczne rządy Pomurnika, któremu przerażony tłum rzuca pod nogi kwiaty.

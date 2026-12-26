@@ -19,7 +19,7 @@ summary:
   type: Wieś oraz wiejska prepozytura zakonu klarysek strzelińskich.
   region: Śląsk, Księstwo Ziębickie
   ruler: "Jan Ziębicki (obraz z książki); historycznie księstwo ziębickie i klaryski ze Strzelina."
-  tomes: "II (rozdz. 15, 16, 22–24, na scenie), III (rozdz. 1, 16, wspomniane)."
+  tomes: "II (rozdz. 15, 16, 22–24 — na scenie), III (rozdz. 1, 16 — wspomniane)."
   firstAppearance: "Tom II, rozdz. 15"
   coordinates:
     lat: 50.7297
@@ -55,7 +55,7 @@ road:
 
 whoYoullMeet:
   - name: "Reynevan z Bielawy"
-    character: reynevan-z-bielawy
+    character: reynevan
     role: "leczy rany, mieszka z Juttą i poznaje naukę opatki"
     tomes: [II]
     ref: "BB rozdz. 23"
@@ -65,42 +65,38 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 15"
   - name: "Opatka (siostra Jana Ziębickiego)"
-    character: opatka-siostra-jana-ziebickiego
     role: "celebruje mszę, uczy o Trzecim Kościele i uprawia białą magię"
     tomes: [II]
     ref: "BB rozdz. 23"
   - name: "Samson Miodek"
-    character: samson-miodek
+    character: samson
     role: "przybywa z Reynevanem i kuruje się w klasztornej infirmerii"
     tomes: [II]
     ref: "BB rozdz. 22"
   - name: "Elencza Stietencron"
-    character: elencza-stietencron
+    character: elencza
     role: "towarzyszy rannym Reynevanowi i Samsonowi w drodze do furty"
     tomes: [II]
     ref: "BB rozdz. 23"
   - name: "Bisclavret i Rzehors"
-    character: bisclavret-i-rzehors
     role: "czekają przy studni w grangii, wzywając Reynevana do dywersji"
     tomes: [II]
     ref: "BB rozdz. 23"
   - name: "Jan Ziębicki"
-    character: jan-ziebicki
+    character: jan-ziebice
     role: "wkracza ze zbrojnymi na dziedziniec klasztorny"
     tomes: [II]
     ref: "BB rozdz. 24"
   - name: "Birkart von Grellenort (Pomurnik)"
-    character: birkart-von-grellenort-pomurnik
+    character: birkart-grellenort
     role: "przybywa z książęcymi zbrojnymi do klasztoru"
     tomes: [II]
     ref: "BB rozdz. 24"
   - name: "Hyncze Borschnitz i Seiffersdorf"
-    character: hyncze-borschnitz-i-seiffersdorf
     role: "towarzyszą księciu Janowi na terenie klasztoru"
     tomes: [II]
     ref: "BB rozdz. 24"
   - name: "Klaryski i konwersy"
-    character: klaryski-i-konwersy
     role: "zachowują regułę, studiują zakazane księgi i strzegą furty"
     tomes: [II]
     ref: "BB rozdz. 16"
@@ -110,57 +106,57 @@ events:
     text: ""
     ref: "BB rozdz. 16"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Mamun Malevolt wyjawia Reynevanowi, że Biały Kościół to utajony uniwersytet dla wolnomyślicielek"
   - date: "zima 1427/1428"
     text: ""
     ref: "BB rozdz. 16"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Po trzeciej niedzieli Adwentu Reynevan kilka razy jeździ do Białego Kościoła na schadzki z Juttą w przyklasztornym ogrodzie"
   - date: "maj 1428"
     text: ""
     ref: "BB rozdz. 23"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Ranny Reynevan z Samsonem i Elenczą docierają o świcie do klasztoru, gdzie odnajdują Juttę"
   - date: "lato 1428"
     text: ""
     ref: "BB rozdz. 23"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Reynevan odkrywa, że opatka odprawia mszę, czci Wielką Matkę i uprawia białą magię"
   - date: "24 września 1428"
     text: ""
     ref: "BB rozdz. 23"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Bisclavret i Rzehors wzywają Reynevana z przyklasztornej grangii do powrotu na służbę dywersyjną"
   - date: "grudzień 1428"
     text: ""
     ref: "BB rozdz. 24"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Książę Jan Ziębicki i Pomurnik najeżdżają klasztor, palą księgi oraz porywają Juttę i Reynevana"
   - date: "początek 1429"
     text: ""
     ref: "LP rozdz. 1"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Biskup Konrad rozwiązuje konwent, rozsyła klaryski po klasztorach i skazuje opatkę na pokutę"
   - date: "koniec 1429"
     text: ""
     ref: "LP rozdz. 16"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Uwięziona w Cronschwitz Jutta wspomina grudniowy napad na Biały Kościół sprzed roku"
 
 history:

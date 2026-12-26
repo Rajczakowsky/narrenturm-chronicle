@@ -66,7 +66,6 @@ road:
 
 whoYoullMeet:
   - name: "Ambroż z Hradca"
-    character: ambroz-z-hradca
     role: "prowadzi hradeckie Sierotki pod mury i dowodzi szturmem"
     tomes: [I]
     ref: "N rozdz. 29"
@@ -86,19 +85,19 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 29"
   - name: "Elencza von Stietencron"
-    character: elencza-von-stietencron
+    character: elencza
     role: "wspomina miasto po 1425 r. i śni o nim we Wrocławiu"
     tomes: [II, III]
     ref: "BB rozdz. 5, LP rozdz. 1"
 
 events:
   - date: "13 września 1425"
-    text: "Opodal Barda dochodzi do napadu na poborcę podatków"
+    text: ""
     ref: "BB rozdz. 5"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
-      text: "ujawnienie"
+      text: "Opodal Barda dochodzi do napadu na poborcę podatków"
   - date: "Jesień 1425"
     text: "Pielgrzymi i Tybald Raabe zmierzają ku Górze Bardzkiej, gdzie znów ma płakać Madonna"
     ref: "N rozdz. 21"
@@ -106,17 +105,33 @@ events:
     text: "Husyci Ambroża zdobywają, łupią i palą Bardo po spaleniu dziewięciu więźniów przed murami"
     ref: "N rozdz. 29"
   - date: "Wiosna 1428"
-    text: "Uciekinierzy z kłodzkiego podgrodzia Rybaki mają kierować się na północ ku Bardu"
+    text: ""
     ref: "BB rozdz. 20"
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Uciekinierzy z kłodzkiego podgrodzia Rybaki mają kierować się na północ ku Bardu"
   - date: "Wiosna 1428"
-    text: "Sierotki Královca idące od Kłodzka palą Bardo po raz wtóry"
+    text: ""
     ref: "BB rozdz. 20"
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Sierotki Královca idące od Kłodzka palą Bardo po raz wtóry"
   - date: "Grudzień 1428"
-    text: "Reynevan mija spalone Bardo, przeprawia się przez Nysę i jedzie w Kotlinę Kłodzką"
+    text: ""
     ref: "BB rozdz. 25"
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Reynevan mija spalone Bardo, przeprawia się przez Nysę i jedzie w Kotlinę Kłodzką"
   - date: "Luty 1429"
-    text: "Sierotki Královca w odwrocie spod Strzegomia maszerują do Czech traktem przez Bardo"
+    text: ""
     ref: "LP rozdz. 1"
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Sierotki Královca w odwrocie spod Strzegomia maszerują do Czech traktem przez Bardo"
 
 history:
   circa: |

@@ -19,7 +19,7 @@ summary:
   type: Zamek na dwóch bazaltowych kominach wulkanicznych.
   region: Podkarkonosze, Pogórze Jiczińskie (okolice Turnova).
   ruler: "Otto de Bergow (Otto IV Młodszy z Bergova)."
-  tomes: "II (na scenie, rozdz. 3, 6–11, 23), III (wspomniane, rozdz. 3)."
+  tomes: "II (rozdz. 3, 6–11, 23 — na scenie), III (rozdz. 3 — wspomniane)."
   firstAppearance: "Tom II, rozdz. 3"
   coordinates:
     lat: 50.5163
@@ -31,7 +31,7 @@ whereLies:
   profile: |
     Zamek Troski wznosi się na samotnej, dwurogiej skale wulkanicznego bazaltu na Pogórzu Jiczińskim, w pobliżu Turnova i Jiczyna oraz uczęszczanego gościńca z Pragi do Żytawy. Wzniesiona przez Czeńka z Vartenberka warownia mieści właściwy zamek w siodle między dwoma skalnymi rogami, a na ich szczytach stoją dwie wieże: wyższa, smuklejsza i czwórgranna Panna na wschodzie oraz niższa, pękata i pięcioboka Baba na zachodzie.
 
-    W latach wojen husyckich zamek należy do Ottona de Bergow, zwanego Husytobójcą, stronnika króla Zygmunta i sąsiada bastionów katolickiego landfrydu — Kości, Hrubego Rohozca, Skały i Frydsztejna. Od nieudanego oblężenia taborytów w 1424 roku uchodzi za twierdzę nie do zdobycia i nie do spenetrowania, stanowiąc cierń w boku okolicznych husytów. W *Bożych bojownikach* staje się celem ryzykownej wyprawy Reynevana, a w *Lux perpetua* powraca już tylko w ponurych wspomnieniach.
+    W latach wojen husyckich zamek należy do Ottona de Bergow, zwanego Husytobójcą, stronnika króla Zygmunta i sąsiada bastionów katolickiego landfrydu — Kości, Hrubego Rohozca, Skały i Frydsztejna. Od nieudanego oblężenia taborytów w 1424 roku uchodzi za twierdzę nie do zdobycia i nie do spenetrowania, stanowiąc cierń w boku okolicznych husytów. W Bożych bojownikach staje się celem ryzykownej wyprawy Reynevana, a w Lux perpetua powraca już tylko w ponurych wspomnieniach.
 
 quote:
   text: "Z porosłego rzadkim lasem wzgórza sterczała samotna, dziwaczna, dwuroga skała, jak czarcia głowa, jak sterczące uszy utajonego wilczura. Skała – Reynevan nie wiedział o tym i wiedzieć nie mógł – była stężałą magmą, wynurzonym wylewem wulkanicznego bazaltu."
@@ -60,22 +60,19 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 9"
   - name: "Samson Miodek"
-    character: samson-miodek
+    character: samson
     role: "W przebraniu chłopa przenika na dolny zamek i uwalnia Reynevana."
     tomes: [II]
     ref: "BB rozdz. 10"
   - name: "Otto de Bergow"
-    character: otto-de-bergow
     role: "Pan na Troskach, skazuje Reynevana na śmierć głodową."
     tomes: [II]
     ref: "BB rozdz. 7, 9"
   - name: "Rupilius Ślązak"
-    character: rupilius-slazak
     role: "Magik z Poznania, po śmierci ciała pomaga w ucieczce jako sługa."
     tomes: [II]
     ref: "BB rozdz. 10"
   - name: "Hurkovec (Pryszczaty)"
-    character: hurkovec-pryszczaty
     role: "Dowódca martahuzów przyprowadzający jeńców na przedzamcze."
     tomes: [II]
     ref: "BB rozdz. 9, 10"
@@ -85,70 +82,67 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 9"
   - name: "Lotar von Gersdorf, Hartung von Klux, Lutpold von Köckeritz"
-    character: lotar-von-gersdorf-hartung-von-klux-lutpold-von-kockeritz
     role: "Rycerze Sześciu Miast targujący się o jeńców."
     tomes: [II]
     ref: "BB rozdz. 9"
   - name: "Ulryk von Biberstein i Janko Schaff"
-    character: ulryk-von-biberstein-i-janko-schaff
     role: "Panowie śląscy obecni przy licytacji Reynevana na przedzamczu."
     tomes: [II]
     ref: "BB rozdz. 9"
   - name: "Zbrojni i strażnicy Bergowa"
-    character: zbrojni-i-straznicy-bergowa
     role: "Załoga strzegąca bramy i lochu hladomorny."
     tomes: [II]
     ref: "BB rozdz. 9, 10"
 
 events:
   - date: "1424"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 9"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Taboryci oblegają Troski z katapult i bombard, lecz szturm kończy się niepowodzeniem."
   - date: "Jesień 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 3"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Praski nekromanta Axleben przestrzega Reynevana przed Babą i Panną, wskazując Troski jako kryjówkę Rupiliusa."
   - date: "Jesień 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 8"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Jan Czapek z San odradza wyprawę na niezdobytą twierdzę i wyśmiewa legendy o tajnym przejściu."
   - date: "9 października 1427 (św. Dionizego)"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 9, 10"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Martahuzi pędzą Reynevana na przedzamcze, gdzie Otto de Bergow wtrąca go do hladomorny."
   - date: "2 listopada 1427 (Dzień Zaduszny)"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 10"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Reynevan znajduje kości Rupiliusa; jego duch w ciele sługi i Samson otwierają loch."
   - date: "2 listopada 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 10"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Uciekinierzy schodzą przez izbę tortur do jaskiń i wychodzą ćwierć mili dalej pod osadą Ktová."
   - date: "1429–1434"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 3"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Powracają echa rad Rupiliusa oraz sławy Trosków jako miejsca kaźni wykupywanych utrakwistów."
 
 history:

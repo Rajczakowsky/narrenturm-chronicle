@@ -58,7 +58,7 @@ road:
 
 whoYoullMeet:
   - name: "Reynevan z Bielawy"
-    character: reynevan-z-bielawy
+    character: reynevan
     role: "przybywa z towarzyszami, leczy Schoenfelda i kryje się przed Sterczami"
     tomes: [I]
     ref: "N rozdz. 17"
@@ -68,42 +68,36 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 17"
   - name: "Samson Miodek"
-    character: samson-miodek
+    character: samson
     role: "towarzyszy Reynevanowi i słucha narady w karczmie"
     tomes: [I]
     ref: "N rozdz. 17"
   - name: "Notker von Weyrach"
-    character: notker-von-weyrach
+    character: notker
     role: "wprowadza zbiegów do osady i bierze udział w tingu"
     tomes: [I]
     ref: "N rozdz. 17"
   - name: "Markwart von Stolberg"
-    character: markwart-von-stolberg
     role: "starszy raubritter przewodniczący kromolińskiemu tingowi"
     tomes: [I]
     ref: "N rozdz. 17"
   - name: "Traugott von Barnhelm i pater Hiacynt"
-    character: traugott-von-barnhelm-i-pater-hiacynt
     role: "ogłaszają w karczmie krucjatę przeciw husytom"
     tomes: [I]
     ref: "N rozdz. 17"
   - name: "Ekhard von Sulz"
-    character: ekhard-von-sulz
     role: "domaga się krucjaty i wyzywa Czirnego na samopały"
     tomes: [I]
     ref: "N rozdz. 17, 18"
   - name: "Błażej Poraj Jakubowski i Tybald Raabe"
-    character: blazej-poraj-jakubowski-i-tybald-raabe
     role: "polski rycerz oraz goliard czytający Cztery Artykuły Praskie"
     tomes: [I]
     ref: "N rozdz. 17, 21"
   - name: "Bracia Sterczowie"
-    character: bracia-sterczowie
     role: "Wolfher, Morold i Wittich szukają w osadzie Reynevana"
     tomes: [I]
     ref: "N rozdz. 17, 18"
   - name: "Hayn von Czirne"
-    character: hayn-von-czirne
     role: "pan na Nimmersatt przybywający z Nostitzem i Gaetanim"
     tomes: [I]
     ref: "N rozdz. 18"
@@ -131,10 +125,10 @@ events:
     text: "Hayn von Czirne zabija Ekharda von Sulza w pojedynku na samopały i odjeżdża."
     ref: "N rozdz. 18"
   - date: "Wrzesień 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 5"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Tybald Raabe i Fryczko von Nostitz wspominają Vlkowi wydarzenia z Kromolina sprzed dwóch lat."
 

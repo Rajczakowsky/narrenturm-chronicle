@@ -61,47 +61,39 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 1"
   - name: "Adela von Stercza"
-    character: adela-von-stercza
+    character: adela
     role: "spotyka się potajemnie z Reynevanem w izdebce u augustianów"
     tomes: [I]
     ref: "N rozdz. 1"
   - name: "Nikłaś von Stercza"
-    character: niklas-von-stercza
     role: "najmłodszy z braci, bierze udział w zasadzce na Reynevana"
     tomes: [I]
     ref: "N rozdz. 1"
   - name: "Wolfher, Morold i Wittich Sterczowie"
-    character: wolfher-morold-i-wittich-sterczowie
     role: "biorą udział w zasadzce i pościgu przez miasto"
     tomes: [I]
     ref: "N rozdz. 1"
   - name: "Jencz von Knobelsdorf (Puchacz) i Dieter Haxt"
-    character: jencz-von-knobelsdorf-puchacz-i-dieter-haxt
     role: "towarzyszą braciom Sterczom w napaści pod klasztorem"
     tomes: [I]
     ref: "N rozdz. 1"
   - name: "Przeor Steinkeller"
-    character: przeor-steinkeller
     role: "przeor augustianów napadnięty podczas zajścia w klasztorze"
     tomes: [I]
     ref: "N rozdz. 1"
   - name: "Bartłomiej Sachs"
-    character: bartlomiej-sachs
     role: "burmistrz Oleśnicy przewodniczący wieczornej naradzie w ratuszu"
     tomes: [I]
     ref: "N rozdz. 2"
   - name: "Jakub von Gall"
-    character: jakub-von-gall
     role: "proboszcz kościoła św. Jana Ewangelisty doradzający na naradzie"
     tomes: [I]
     ref: "N rozdz. 2"
   - name: "Jan Hofrichter"
-    character: jan-hofrichter
     role: "bogaty kupiec oleśnicki uczestniczący w obradach rady"
     tomes: [I]
     ref: "N rozdz. 2"
   - name: "Łukasz Frydman"
-    character: lukasz-frydman
     role: "majętny złotnik biorący udział w naradzie magistratu w ratuszu"
     tomes: [I]
     ref: "N rozdz. 2"

@@ -27,7 +27,7 @@ whereLies:
   profile: |
     Kulmbach to miasto w Górnej Frankonii, nad którym na wyniosłym wzgórzu góruje warowny zamek Plassenburg. Położone na szlaku prowadzącym z Hof i Münchbergu ku Bayreuth, stanowi w Rzeszy Niemieckiej ważny punkt na drodze zimowej wyprawy wojsk husyckich w głąb ziem frankońskich.
 
-    W dwóch pierwszych tomach trylogii miejsce to w ogóle się nie pojawia. Dopiero w *Lux perpetua*, w styczniu 1430 roku, okolice Kulmbachu stają się areną działań jednej z kolumn wielkiej rejzy — oddziałów Sierotek dowodzonych przez hejtmanów Jana Koldę z Żampachu i Brazdę Ronovica z Klinsztejna.
+    W dwóch pierwszych tomach trylogii miejsce to w ogóle się nie pojawia. Dopiero w Lux perpetua, w styczniu 1430 roku, okolice Kulmbachu stają się areną działań jednej z kolumn wielkiej rejzy — oddziałów Sierotek dowodzonych przez hejtmanów Jana Koldę z Żampachu i Brazdę Ronovica z Klinsztejna.
 
     Dla losów Reynevana, Szarleja, Samsona i Rixy obóz pod miastem staje się nieoczekiwanym przystankiem w drodze do Bayreuth. Wątek Kulmbachu łączy w trzecim tomie panoramę wojny w Niemczech z osobistymi poszukiwaniami bohaterów oraz zapowiedzią śmiertelnego zagrożenia czyhającego na pobliskich traktach.
 
@@ -66,61 +66,58 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 18"
   - name: Jan Kolda z Żampachu
-    character: jan-kolda-z-zampachu
     role: "hejtman Sierotek w obozie pod Kulmbachem"
     tomes: [III]
     ref: "LP rozdz. 18"
   - name: Brazda Ronovic z Klinsztejna
-    character: brazda-ronovic-z-klinsztejna
     role: "dowódca Sierotek witający Reynevana w obozie"
     tomes: [III]
     ref: "LP rozdz. 18"
   - name: Sierotki
-    character: sierotki
     role: "wojsko polne obozujące pod miastem podczas zimowej rejzy"
     tomes: [III]
     ref: "LP rozdz. 18"
 
 events:
   - date: "Styczeń 1430"
-    text: "Sierotki zdobywają, łupią i palą miasto Kulmbach; zamek Plassenburg odpiera szturmy"
+    text: ""
     ref: "LP rozdz. 18"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Sierotki zdobywają, łupią i palą miasto Kulmbach; zamek Plassenburg odpiera szturmy."
   - date: "Styczeń 1430"
-    text: "Reynevan z towarzyszami próbuje ominąć Kulmbach, lecz wpada na podjazd Sierotek"
+    text: ""
     ref: "LP rozdz. 18"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Reynevan z towarzyszami próbuje ominąć Kulmbach, lecz wpada na podjazd Sierotek."
   - date: "Styczeń 1430"
-    text: "Jan Kolda i Brazda Ronovic witają Reynevana i pokazują trupy Czarnych Jeźdźców"
+    text: ""
     ref: "LP rozdz. 18"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Jan Kolda i Brazda Ronovic witają Reynevana i pokazują trupy Czarnych Jeźdźców."
   - date: "Styczeń 1430"
-    text: "Wysłany z Bayreuth Jakub Dancel rusza traktem na Kulmbach i ginie z rąk Pomurnika"
+    text: ""
     ref: "LP rozdz. 18"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Wysłany z Bayreuth Jakub Dancel rusza traktem na Kulmbach i ginie z rąk Pomurnika."
 
 history:
   circa: "Około 1425: Kulmbach był należącym od 1340 roku do Hohenzollernów miastem w Górnej Frankonii (ok. 1500–2000 mieszkańców), otoczonym kamiennymi murami z XIV wieku i wieżami (Roter Turm, Weißer Turm, Heilingschwertturm), z obronnym kościołem św. Piotra i klasztorem augustianów, nad którym na wyniosłym cyplu górskim górował średniowieczny zamek Plassenburg."
   anachronisms:
-    - "Późnogotycka odbudowa kościoła św. Piotra (*Petrikirche*, po 1439 r.)."
-    - "Basteja artyleryjska *Hohe Bastei* i dzieła obronne zamku Plassenburg (1528–1553)."
-    - "Renesansowy zamek Plassenburg ze „Wspaniałym Dziedzińcem” (*Schöner Hof*) projektu Caspara Vischera (1559–1569, po zniszczeniu w 1554 r.)."
+    - "Późnogotycka odbudowa kościoła św. Piotra (Petrikirche, po 1439 r.)."
+    - "Basteja artyleryjska Hohe Bastei i dzieła obronne zamku Plassenburg (1528–1553)."
+    - "Renesansowy zamek Plassenburg ze „Wspaniałym Dziedzińcem” (Schöner Hof) projektu Caspara Vischera (1559–1569, po zniszczeniu w 1554 r.)."
     - "Rokokowy ratusz miejski (1752) oraz linia kolejowa (1846)."
   timeline:
     - year: "1027–1040"
-      text: "Pierwsza wzmianka o Kulmbachu (*kulma*) w zapisie donacyjnym w Biblii Alkuina na rzecz Kościoła w Bambergu"
+      text: "Pierwsza wzmianka o Kulmbachu (kulma) w zapisie donacyjnym w Biblii Alkuina na rzecz Kościoła w Bambergu"
     - year: "1135 i ok. 1240"
       text: "Pierwsza wzmianka o Plassenburgu (1135); około 1231 r. Kulmbach otrzymuje prawa miejskie, a Otto VIII przenosi zamek na obecny cypel górski"
     - year: "1340"
@@ -158,4 +155,4 @@ booksVsHistory: |
   Sapkowski wiernie oddaje chronologię i przebieg zimowej kampanii w Górnej Frankonii: 31 stycznia 1430 roku wojska husyckie zdobyły i spaliły miasto Kulmbach (wraz z kościołem św. Piotra i klasztorem augustianów), lecz nie zdołały zdobyć zamku Plassenburg. Zgodny ze źródłami jest także postój husyckiego obozu pod miastem na początku lutego 1430 roku. Literackim dodatkiem powieści są przygody Reynevana, Szarleja, Samsona i Rixy w sztabie Sierotek oraz odnalezienie ciał Czarnych Jeźdźców.
 
 whatSapkowskiDoes: |
-  Kulmbach tworzy w *Lux perpetua* sugestywny kontrast między kruchością otwartego miasta a wyniosłą, niezdobytą twierdzą na skale. W tej wojennej scenerii nawet spotkanie ze sprzymierzeńcami z Sierotek nie przynosi bohaterom wytchnienia: zza dymów płonących dachów wyłaniają się ciała poległych Czarnych Jeźdźców, przypominając Reynevanowi, że bezlitosny pościg Inkwizycji i Pomurnika dotarł za nim aż w głąb Niemiec.
+  Kulmbach tworzy w Lux perpetua sugestywny kontrast między kruchością otwartego miasta a wyniosłą, niezdobytą twierdzą na skale. W tej wojennej scenerii nawet spotkanie ze sprzymierzeńcami z Sierotek nie przynosi bohaterom wytchnienia: zza dymów płonących dachów wyłaniają się ciała poległych Czarnych Jeźdźców, przypominając Reynevanowi, że bezlitosny pościg Inkwizycji i Pomurnika dotarł za nim aż w głąb Niemiec.

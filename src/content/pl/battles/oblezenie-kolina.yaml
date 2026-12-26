@@ -1,0 +1,135 @@
+banner:
+  date: "od Podwyższenia Krzyża (połowa września) 1427"
+  overline: "Czechy środkowe, jesień 1427 · Oblężenie po puczu"
+  name: "Oblężenie Kolina"
+  role: "Jesienne oblężenie czeskiego grodu po nieudanym praskim puczu stronników Korybuta."
+  place: kolin
+  appearsIn:
+    - tome: II
+      presence: on-scene
+    - tome: III
+      presence: mentioned
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "od Podwyższenia Krzyża (połowa września) 1427"
+  place: "Kolin nad Łabą"
+  tome: "Boży bojownicy, rozdz. 4"
+  result: "Po osiemdziesięciu czterech dniach Dziwisz Borzek poddaje miasto za wolne wyjście (BB rozdz. 16)."
+  heroPresence: "Reynevan, Szarlej i Samson Miodek przebywają w obozie oblężniczym przy Prokopie Gołym."
+  spoiler:
+    label: "Tom II"
+    scope: II
+    text: "Obecność bohaterów w bitwie."
+
+whoFought:
+  heading: "Tabor, Sierotki i prażanie kontra załoga Kolina"
+  sides:
+    - name: "Połączone wojska Taboru, Sierotek i prażan"
+      commanders: ["Prokop Goły", "Prokupek", "Jan Královec", "Jan Kolda z Żampachu", "Jarosław z Bukoviny", "Jakub Kromieszyn", "Jan Hertvik z Ruszinova"]
+      strength: "brak dokładnej liczby pod Kolinem (wcześniej 12 tysięcy pod Pragą)"
+      goal: "zmusić załogę do poddania i przejąć gród bez niszczenia miasta."
+    - name: "Załoga Kolina"
+      commanders: ["Dziwisz Borzek z Miletinka"]
+      strength: "liczebność niepodana"
+      goal: "utrzymać warowne miasto nad Łabą przeciw armii Prokopa Gołego."
+  keyFigures:
+    - name: "Prokop Goły"
+      side: "oblegający"
+      role: "naczelny sprawca Taboru, dowodzi oblężeniem"
+      historical: true
+      ref: "BB rozdz. 4"
+    - name: "Dziwisz Borzek z Miletinka"
+      side: "Załoga Kolina"
+      role: "dowódca obrony oblężonego Kolina"
+      historical: true
+      ref: "BB rozdz. 4"
+    - name: "Jan Kolda z Żampachu"
+      side: "Sierotki"
+      role: "dowódca jazdy Sierotek pod Kolinem"
+      historical: true
+      ref: "BB rozdz. 4"
+    - name: "Jan Hertvik z Ruszinova"
+      side: "oblegający"
+      role: "jeden z dowódców w obozie oblężniczym"
+      historical: true
+      ref: "BB rozdz. 4"
+
+phases:
+  - title: "Obóz i blokada"
+    description: "Armia Prokopa szybko zajmuje podgrodzie, tworząc główny obóz z szańcem wozów i zagrodą dla koni. Jan Kolda z jazdą objeżdża wsie po obu stronach Łaby, grożąc obcięciem rąk i nóg za dostarczanie żywności do miasta (BB rozdz. 4)."
+    diagramNote: "Wojska husyckie rozkładają główny obóz na podgrodziu za szańcem z wozów, a jazda Koldy odcina drogi po obu brzegach Łaby (schemat, bez skali)."
+  - title: "Ostrzał bez szturmu"
+    description: "Chcąc oszczędzić czeskie miasto, Prokop nie daje rozkazu do szturmu. Z pierwszej linii rowów, ostrokołów i faszyn strzelają bombardy (w tym dwustufuntowa) oraz moździerze, na co załoga Dziwisza Borzka odpowiada kamiennymi kulami z murów (BB rozdz. 4)."
+    diagramNote: "Artyleria za szańcem pierwszej linii prowadzi nękający ostrzał murów Kolina, z których obrońcy odpowiadają ogniem w stronę przedpola (schemat, bez skali)."
+  - title: "Stentorzy i kapitulacja"
+    description: "Prokop kieruje pod mury dziesięciu krzykaczy Neplacha, by nękali załogę i wywoływali córkę Borzka. Po osiemdziesięciu czterech dniach oblężenia, we wtorek przed świętym Tomaszem, Dziwisz Borzek poddaje miasto pod warunkiem swobodnego wyjścia załogi (BB rozdz. 4, 16)."
+    diagramNote: "Krzykacze podchodzą pod mury Kolina, po czym po osiemdziesięciu czterech dniach załoga opuszcza gród na warunkach kapitulacji (schemat, bez skali)."
+
+result: "Po osiemdziesięciu czterech dniach oblężenia Dziwisz Borzek poddaje Kolin Prokopowi Gołemu pod warunkiem swobodnego wyjścia załogi; miasto przechodzi w ręce husytów bez szturmu (BB rozdz. 16)."
+
+inBooks: |
+  Reynevan i Samson przybywają z Pragi do obozu pod Kolinem, gdzie w armii Prokopa służy już Szarlej. Towarzyszą hejtmanowi podczas inspekcji szańców i bombard na podgrodziu, po czym w spichrzu z Prokupkiem i Wyszkiem Raczyńskim Reynevan i Szarlej otrzymują urlop oraz rozkaz przygotowania akcji na Śląsku (BB rozdz. 4).
+
+quote:
+  text: "Działa grzmiały. Oblężenie trwało."
+  ref: "BB rozdz. 4"
+
+whatItChanges: |
+  Długie oblężenie wiąże siły Taboru w Czechach, lecz daje Prokopowi czas na wysłanie Reynevana i Szarleja z misją przygotowawczą na Śląsk — co otwiera główny wątek tomu II i zapowiada późniejszą rejzę (BB rozdz. 4).
+
+aftermath:
+  - when: "Jesień 1427"
+    text: "Rozmowy w spichrzu pod Kolinem wysyłają Reynevana i Szarleja na Śląsk, a Wyszka Raczyńskiego do Polski"
+    ref: "BB rozdz. 4"
+  - when: "Wtorek przed św. Tomaszem 1427"
+    text: "Załoga Dziwisza Borzka opuszcza Kolin na warunkach honorowej kapitulacji; Prokop kieruje siły ku Węgrom"
+    ref: "BB rozdz. 16"
+  - when: "Dzień św. Wincentego 1428"
+    text: "Goliard Tybald Raabe przywozi do Gdziemierza wieść o kapitulacji Kolina po osiemdziesięciu czterech dniach oblężenia"
+    ref: "BB rozdz. 16"
+
+history:
+  dateAndPlace: "Od 14 września do 16 grudnia 1427 roku połączone wojska polne Prokopa Gołego i prażanie oblegały Kolín broniony przez Diviša Bořka z Miletínka, zmuszając go do kapitulacji."
+  timeline: []
+  sources:
+    - name: "Pokus o převrat v Praze (1427)"
+      url: "https://cs.wikipedia.org/wiki/Pokus_o_p%C5%99evrat_v_Praze_(1427)"
+      note: "wtórne"
+    - name: "Diviš Bořek z Miletínka"
+      url: "https://www.e-stredovek.cz/post/divis-borek-z-miletinka/"
+      note: "wtórne"
+    - name: "Diviš Bořek z Miletínka — husitstvi.cz"
+      url: "https://husitstvi.cz/rejstriky/rejstrik-osob/divis-borek-z-miletinka/"
+      note: "wtórne"
+    - name: "Prokop Holý"
+      url: "https://cs.wikipedia.org/wiki/Prokop_Hol%C3%BD"
+      note: "wtórne"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "od Podwyższenia Krzyża (połowa IX) 1427; 84 dni (do wtorku przed św. Tomaszem)"
+    inHistory: "14 września – 16 grudnia 1427 (93 dni, do wtorku przed św. Tomaszem)"
+    verdict: "książka się różni"
+  - aspect: "miejsce"
+    inBooks: "Kolin nad Łabą, podgrodzie"
+    inHistory: "Kolín nad Łabą"
+    verdict: "zgodne"
+  - aspect: "dowódcy"
+    inBooks: "Prokop Goły, Prokupek, Kolda, Hertvik; Dziwisz Borzek"
+    inHistory: "Prokop Holý, Jan Hertvík z Rušinova; Diviš Bořek z Miletínka"
+    verdict: "zgodne"
+  - aspect: "liczebność"
+    inBooks: "brak dokładnej liczby pod Kolinem (12 tys. pod Pragą)"
+    inHistory: "ok. 10 tys. zbrojnych Prokopa Holého z działem Chmelík i prażanie; brak danych o załodze"
+    verdict: "otwarte"
+  - aspect: "wynik"
+    inBooks: "kapitulacja Kolina za wolne wyjście załogi"
+    inHistory: "kapitulacja 16 grudnia za wolne wyjście; Kolín wchodzi do związku Sierotek pod Hertvíkiem"
+    verdict: "zgodne"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan i Samson przybywają do Szarleja w obozie oblężniczym"
+    inHistory: "postacie fikcyjne"
+    verdict: "książka dodaje"
+
+nextBattle: "Bitwa pod Nysą, 18 marca 1428, Boży bojownicy rozdz. 18 — pierwsza wielka bitwa w polu podczas wiosennej wyprawy Taboru na Śląsk."

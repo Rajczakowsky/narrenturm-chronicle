@@ -1,0 +1,139 @@
+banner:
+  date: "czerwiec 1429 (krótko po niedzieli 12 czerwca 1429)"
+  overline: "Dolny Śląsk, czerwiec 1429 · Odwet Taboru"
+  name: "Oblężenie Bolesławca"
+  role: "Krwawa ekspedycja odwetowa Taboru na Dolnym Śląsku w trzecim tomie."
+  place: boleslawiec
+  appearsIn:
+    - tome: II
+      presence: mentioned
+    - tome: III
+      presence: on-scene
+  label: "Rama historyczna, fikcyjne szczegóły"
+
+summary:
+  date: "czerwiec 1429 (LP rozdz. 14)"
+  place: "Bolesławiec nad Bobrem (LP rozdz. 14)"
+  tome: "Lux perpetua, rozdz. 14"
+  result: "Tabor odrzuca okup, zdobywa poddające się miasto, morduje mieszkańców i pali je (LP rozdz. 14)."
+  heroPresence: "Reynevan, Szarlej i Samson przybywają po ostrzale i są świadkami rzezi w mieście (LP rozdz. 14)."
+  spoiler:
+    label: "Tom III"
+    scope: III
+    text: "Obecność bohaterów w bitwie."
+
+whoFought:
+  heading: "Taboryci Jakuba Kromieszyna kontra rada i mieszczanie Bolesławca"
+  sides:
+    - name: "Taboryci i prażanie"
+      commanders: ["Jakub Kromieszyn", "Otik z Lozy", "Mikulasz Sokół z Lamberka", "Wacław Carda", "Brus z Klinsztejna"]
+      strength: "sześć tysięcy bojowników Taboru oraz bombardy"
+      goal: "pomścić klęskę pod Kratzau i złupić dolnośląskie miasto (LP rozdz. 14)."
+    - name: "Miasto Bolesławiec"
+      commanders: ["burmistrz Otto Arnoldus", "rajcy miejscy"]
+      strength: "liczebność załogi i mieszczan niepodana"
+      goal: "ocalić miasto i mieszkańców przed mieczem i ogniem przez poddanie i okup (LP rozdz. 14)."
+  keyFigures:
+    - name: "Jakub Kromieszyn"
+      side: "Taboryci"
+      role: "hejtman dowodzący oblężeniem i rozkazujący rzeź"
+      historical: true
+      ref: "LP rozdz. 14"
+    - name: "Otik z Lozy"
+      side: "Taboryci"
+      role: "jeden z dowódców w sztabie Kromieszyna"
+      historical: false
+      ref: "LP rozdz. 14"
+    - name: "Wacław Carda"
+      side: "Prażanie"
+      role: "dowódca kontyngentu praskiego przy sztabie Kromieszyna"
+      historical: true
+      ref: "LP rozdz. 14"
+    - name: "Otto Arnoldus"
+      side: "Miasto Bolesławiec"
+      role: "burmistrz Bolesławca przewodzący poselstwu kapitulacyjnemu"
+      historical: true
+      ref: "LP rozdz. 14"
+
+phases:
+  - title: "Ostrzał i kapitulacja"
+    description: "Ostrzał z bombard milknie, a Reynevan z towarzyszami i Brusem z Klinsztejna wjeżdżają od Bramy Górnej do poddającego się miasta. Szyk Taboru stoi już na rynku wokół ratusza, a poselstwo z burmistrzem Ottonem Arnoldusem oferuje okup (LP rozdz. 14)."
+    diagramNote: "Oddziały Taboru zajmują rynek wokół ratusza za Bramą Górną, a poselstwo miejskie wychodzi przed hejtmana Kromieszyna (schemat, bez skali)."
+  - title: "Egzekucja poselstwa"
+    description: "Jakub Kromieszyn odrzuca wykup w odwecie za drwiny z murów i klęskę pod Kratzau. Otyłemu księdzu z poselstwa taboryci wbijają obuchami sześciocalowy gwóźdź w potylicę, burmistrza Arnoldusa ścinają toporem na dyszlu, a tuzin rajców zabijają w portalu ratusza (LP rozdz. 14)."
+    diagramNote: "Przed ratuszem na rynku taboryci otaczają i zabijają poselstwo burmistrza, księdza oraz rajców (schemat, bez skali)."
+  - title: "Rzeź i pożar miasta"
+    description: "Na znak Kromieszyna sześć tysięcy taborytów rusza na miasto, mordując ludzi na ulicach i w domach. Rzeź obejmuje świątynie Panny Marii, Mikołaja, Święty Krzyż i Dorotę, a w podpalonym kościele Świętej Jadwigi ginie ponad setka mieszczan i duchownych (LP rozdz. 14)."
+    diagramNote: "Sześć tysięcy bojowników rozlewa się z rynku w ulice miasta i wdziera do kościołów, podkładając ogień pod Świętą Jadwigę (schemat, bez skali)."
+
+result: "Bolesławiec zostaje splądrowany, spalony i zalany krwią; giną burmistrz, rajcy, duchowni i tłumy mieszczan, bez pardonu dla nikogo (LP rozdz. 14)."
+
+inBooks: |
+  Reynevan, Szarlej i Samson jadą do Bolesławca, by przesłuchać burmistrza Arnoldusa w sprawie Jutty. Są bezsilnymi świadkami rzezi: Samson powstrzymuje się od wtrącenia, a Reynevan bezskutecznie prosi Otika z Lozy o ocalenie Arnoldusa. Na ulicy Celnej odnajdują wdowę Wirydę Arnoldusową, po czym przybyła z Piotrem Preischwitzem Rixa pomaga wstrzymać najazd na Żagań (LP rozdz. 14).
+
+quote:
+  text: "Bolesławiec poddawał się. Oferował wykup, byle tylko Tabor ich oszczędził."
+  ref: "LP rozdz. 14"
+
+whatItChanges: |
+  Śmierć Arnoldusa zamyka trop poszukiwań Jutty w Bolesławcu, a pokazowa rzeź w odwecie za Kratzau wyznacza bezwzględny ton trzeciego tomu. Interwencja Piotra Preischwitza u boku Rixy ratuje zarazem księstwo żagańskie przed losem Bolesławca (LP rozdz. 14).
+
+aftermath:
+  - when: "Bezpośrednio po rzezi"
+    text: "Piotr Preischwitz (w towarzystwie Rixy i posła żagańskiego) przekazuje Kromieszynowi sprzeciw Prokopa Gołego wobec najazdu na Żagań, chroniony przez Polskę"
+    ref: "LP rozdz. 14"
+  - when: "24 czerwca 1429"
+    text: "W dzień św. Jana Chrzciciela husyckie gromady na Śląsku łupią klasztory i niszczą bezcenne księgozbiory"
+    ref: "LP rozdz. 15"
+
+history:
+  dateAndPlace: "18 czerwca 1429 r.; husyci podpalili Górną Bramę, wdarli się do Bolesławca, zabili burmistrza Arnolda i proboszcza Johanna von Schweidnitza oraz spalili duchownych u św. Jadwigi."
+  timeline:
+    - year: "18 czerwca 1429"
+      text: "Husyci podpalają Górną Bramę i zdobywają Bolesławiec; niewielki oddział pod wodzą szlachcica z Modłej broni się do klasztoru dominikanów."
+    - year: "18 czerwca 1429"
+      text: "Proboszcz Johann von Schweidnitz ginie od wbitego w głowę żelaznego gwoździa, burmistrz Arnold zostaje ścięty na dyszlu wozu, a księży i zakonników spalono w kaplicy św. Jadwigi."
+    - year: "Po zdobyciu miasta"
+      text: "Kobiety i dzieci zgromadzono przy kościele św. Mikołaja; za ocalenie miasta żądano 900 grzywien (zebrano 600), a mężczyzn uprowadzono jako zakładników do Jaroměřa."
+  sources:
+    - name: "Muzeum Ceramiki w Bolesławcu"
+      url: "https://muzeum.boleslawiec.pl/czarna-niedziela-zdobycie-boleslawca-przez-husytow/"
+      note: "wtórne (Muzeum Ceramiki w Bolesławcu, streszczenie Chronik der Stadt Bunzlau E. Wernickego z 1884 r.)"
+    - name: "Wikipedia — Bolesławiec"
+      url: "https://pl.wikipedia.org/wiki/Boles%C5%82awiec"
+      note: "wtórne (hasło encyklopedyczne, sekcja „Bolesławiec w Koronie Czeskiej”)"
+    - name: "Bunzlau / Siegburg"
+      url: "https://bunzlau.siegburg.de/index.php/2024/07/05/die-katholische-pfarrkirche/"
+      note: "wtórne (reprint przewodnika Hermanna Hoffmanna z 1937 r. o kościołach śląskich i kaplicy św. Jadwigi)"
+
+booksVsHistory:
+  - aspect: "data"
+    inBooks: "czerwiec 1429 (krótko po 12 VI)"
+    inHistory: "18 czerwca 1429"
+    verdict: "zgodne"
+  - aspect: "miejsce"
+    inBooks: "Bolesławiec (Brama Górna, rynek, ratusz, kościoły, ul. Celna)"
+    inHistory: "Bolesławiec (Górna Brama, ratusz, klasztor dominikanów, św. Jadwiga, św. Mikołaj)"
+    verdict: "zgodne"
+  - aspect: "dowódcy"
+    inBooks: "Jakub Kromieszyn, Otik z Lozy, Mikulasz Sokół, Wacław Carda; Otto Arnoldus"
+    inHistory: "brak imiennych dowódców husyckich w kronice lokalnej; szlachcic z Modłej, burmistrz Arnold, proboszcz Johann von Schweidnitz"
+    verdict: "książka dodaje"
+  - aspect: "liczebność"
+    inBooks: "6 tys. bojowników Taboru"
+    inHistory: "brak dokładnych liczb w źródłach"
+    verdict: "książka dodaje"
+  - aspect: "wynik"
+    inBooks: "odrzucenie okupu, rzeź mieszkańców i spalenie kościoła św. Jadwigi"
+    inHistory: "zdobycie miasta, śmierć burmistrza i proboszcza, spalenie duchownych u św. Jadwigi, kontrybucja 900 grzywien"
+    verdict: "zgodne"
+  - aspect: "straty"
+    inBooks: "pardonu nie dawano nikomu; burmistrz ścięty toporem na dyszlu, ksiądz zabity gwoździem"
+    inHistory: "burmistrz ścięty na dyszlu, proboszcz zabity gwoździem; kobiety i dzieci ocalone u św. Mikołaja"
+    verdict: "książka się różni"
+  - aspect: "udział bohatera"
+    inBooks: "Reynevan, Szarlej, Samson i Rixa są świadkami rzezi i odwiedzają Wirydę"
+    inHistory: "postacie fikcyjne"
+    verdict: "książka dodaje"
+
+nextBattle: "Wielka Rejza, ok. 13 grudnia 1429 – luty 1430, Lux perpetua rozdz. 15 — zimowa wyprawa połączonych wojsk husyckich w głąb Miśni, Saksonii, Turyngii i Frankonii."

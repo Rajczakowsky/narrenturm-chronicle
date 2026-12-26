@@ -118,7 +118,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <BaseLayout title={ui.siteName} description={narrenturm?.data.tagline ?? ui.disclaimer}>
   <!-- 1 HERO -->
   <section class="hero hhero" id="top" aria-labelledby="home-title">
-    <MediaFrame media={{ key: heroKey, alt: ui.siteName }} />
+    <MediaFrame media={{ key: heroKey, alt: '' }} />
     <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <p class="kicker">{ui.home.kicker}</p>
@@ -218,7 +218,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
       </div>
       <div class="wgrid">
-        <article class="wtile">
+        <article class="wtile reveal">
           <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM6 28v-3a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v3M4 12l4-3 4 3v6M28 12l-4-3-4 3v6"/></svg>
           <h3>{ui.home.tiles.cast}</h3>
           <p>{ui.home.tiles.castBody}</p>
@@ -228,7 +228,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             </p>
           </div>
         </article>
-        <article class="wtile">
+        <article class="wtile reveal d1">
           <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16zM16 12.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM6 26L26 6"/></svg>
           <h3>{ui.home.tiles.choice}</h3>
           <p>{ui.home.tiles.choiceBody}</p>
@@ -241,7 +241,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             </button>
           </div>
         </article>
-        <article class="wtile">
+        <article class="wtile reveal">
           <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 6h9a2 2 0 0 1 2 2v18a3 3 0 0 0-3-3H5zM27 6h-9a2 2 0 0 0-2 2v18a3 3 0 0 1 3-3h8z"/></svg>
           <h3>{ui.home.tiles.beside}</h3>
           <p>{ui.home.tiles.besideBody}</p>
@@ -253,7 +253,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <span class="sdemo">{ui.home.tiles.besideTry}</span>
           </div>
         </article>
-        <article class="wtile">
+        <article class="wtile reveal d1">
           <svg class="wi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8h14M11 5v3M7 8c1 5 4 8 8 10M15 8c-1 5-4 8-8 10M17 27l5-12 5 12M18.7 23h6.6"/></svg>
           <h3>{ui.home.tiles.languages}</h3>
           <p>{ui.home.tiles.languagesBody}</p>
@@ -287,7 +287,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             const panel = bookPanels[book.id];
             const src = firstSrc(book.data.heroMedia?.key, `books/${book.id}/hero`);
             return (
-              <article class="bpanel" aria-labelledby={`book-${index}`} style={bg(src)}>
+              <article class:list={["bpanel", "reveal", index === 1 && "d1", index === 2 && "d2"]} aria-labelledby={`book-${index}`} style={bg(src)}>
                 <span class="bnum" aria-hidden="true">{tome}</span>
                 <div class="bin">
                   <p class="byears">
@@ -321,7 +321,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- 4 THE STORY IN A MINUTE -->
   <section class="sec story" id="story" aria-labelledby="story-title">
     <div class="wrap sgrid">
-      <div>
+      <div class="reveal">
         <p class="label">{ui.home.storyLabel}</p>
         <hr class="rule" />
         <h2 class="h2" id="story-title">{ui.home.storyTitleLead} <em>{ui.home.storyTitleEm}</em></h2>
@@ -337,7 +337,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <p>{ui.home.historyText}</p>
         </aside>
       </div>
-      <div>
+      <div class="reveal d1">
         <div class="sprose">
           {ui.home.story.map((paragraph, index) => <p class:list={[{ dropcap: index === 0 }]}>{paragraph}</p>)}
         </div>
@@ -362,7 +362,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- 5 WHO YOU TRAVEL WITH -->
   <section class="trio" id="trio" aria-labelledby="trio-title">
     <div class="wrap">
-      <div class="thead">
+      <div class="thead reveal">
         <div>
           <p class="label">{ui.home.trioLabel}</p>
           <hr class="rule" />
@@ -372,8 +372,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
       <ul class="tgrid">
         {
-          trio.map((person) => (
-            <li class="tcard">
+          trio.map((person, index) => (
+            <li class:list={["tcard", "reveal", index === 1 && "d1", index === 2 && "d2"]}>
               <a href={`/postacie/${person.slug}`}>
                 <div class="tph">
                   {person.src && (
@@ -396,7 +396,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- 6 AUTHOR -->
   <section class="sec author" id="author" aria-labelledby="author-title">
     <div class="wrap agrid">
-      <figure class="aport">
+      <figure class="aport reveal">
         <div class="aframe" role={authorSrc ? undefined : 'img'} aria-label={authorSrc ? undefined : ui.home.authorPortrait}>
           {
             authorSrc ? (
@@ -407,7 +407,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           }
         </div>
       </figure>
-      <div class="atext">
+      <div class="atext reveal d1">
         <p class="label">{ui.home.authorLabel}</p>
         <hr class="rule" />
         <h2 class="h2" id="author-title">{ui.home.authorTitle}</h2>
@@ -563,6 +563,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-color: var(--accent-gold-bright);
   }
 
+  /* Full-width fading gold rule under every home section heading, as in home-panels.html. */
+  :is(#why, #books, #story, #trio, #author, #explore) .rule {
+    width: 100%;
+    height: 1px;
+    margin: 1.1rem 0 0;
+    border: 0;
+    background: linear-gradient(to right, var(--accent-gold-dim), var(--border-hairline-soft) 60%, transparent);
+  }
+
   /* 1 hero — shared MediaFrame, home-only motion from home-panels.html */
   .hero.hhero .hero-veil {
     position: absolute;
@@ -570,10 +579,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
     z-index: 1;
     pointer-events: none;
     background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat,
       radial-gradient(ellipse at 20% 10%, color-mix(in srgb, var(--accent-ember) 8%, transparent), transparent 50%),
       radial-gradient(ellipse at 80% 90%, color-mix(in srgb, var(--accent-ember-deep) 20%, transparent), transparent 55%);
     mix-blend-mode: overlay;
+    opacity: 0.34;
     animation: hhero-smoke 28s ease-in-out infinite alternate;
+  }
+
+  /* Decorative painting: no "Obraz w przygotowaniu" placeholder over the hero. */
+  .hero.hhero :global(.media-fallback) {
+    display: none;
   }
 
   .hero.hhero .hero-in {
@@ -705,6 +721,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
     justify-content: center;
   }
 
+  .hcta .btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hcta .btn::before {
+    content: "";
+    position: absolute;
+    top: -80%;
+    bottom: -80%;
+    left: -45%;
+    width: 28%;
+    background: linear-gradient(90deg, transparent, rgba(255, 239, 196, 0.42), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  .hcta .btn:hover::before {
+    left: 125%;
+  }
+
   .hero.hhero .btn {
     font-size: 0.74rem;
     letter-spacing: 0.22em;
@@ -723,13 +761,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .hero.hhero .btn.primary {
-    background: linear-gradient(#b8651f, var(--accent-ember-deep));
+    background: linear-gradient(
+      color-mix(in srgb, var(--accent-ember) 82%, transparent),
+      color-mix(in srgb, var(--accent-ember-deep) 90%, black)
+    );
     border-color: #c9772b;
     color: var(--ink-cream);
+    box-shadow:
+      0 0 24px color-mix(in srgb, var(--accent-ember) 22%, transparent),
+      0 18px 42px color-mix(in srgb, black 45%, transparent);
   }
 
   .hero.hhero .btn.primary:hover {
     background: linear-gradient(#cf7424, #a02410);
+    box-shadow:
+      0 0 32px color-mix(in srgb, var(--accent-ember) 42%, transparent),
+      0 18px 42px color-mix(in srgb, black 45%, transparent);
   }
 
   /* 2 why */
@@ -925,7 +972,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(160deg, color-mix(in srgb, var(--accent-ember-deep) 30%, transparent), transparent 55%),
       linear-gradient(
         to top,
         rgba(8, 4, 2, 0.97) 0%,

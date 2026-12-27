@@ -289,7 +289,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
                       data-id={f.id}
                       tabindex="0"
                       role="button"
-                      aria-pressed="false"
+                      aria-pressed={i === 0 ? 'true' : 'false'}
                       style={`--ac:${look(f.id).ac}`}
                       aria-label={`${f.data.banner.name}: ${ui.faction.showRelations}`}
                     >
@@ -305,10 +305,9 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
             </svg>
           </div>
           <div class="readout reveal d1" aria-live="polite">
-            <p class="idle">{ui.faction.webIdle}</p>
             {
-              factions.map((f) => (
-                <div class="ro" data-for={f.id} hidden>
+              factions.map((f, i) => (
+                <div class:list={['ro', { 'is-active': i === 0 }]} data-for={f.id} aria-hidden={i === 0 ? 'false' : 'true'} inert={i !== 0}>
                   <p class="label" style={`color:${look(f.id).ac}`}>{ui.faction.relations}</p>
                   <h3>{f.data.banner.name}</h3>
                   <ul>
@@ -478,24 +477,20 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     const svg = root.querySelector<SVGSVGElement>('#wheel');
     const nodes = Array.from(root.querySelectorAll<SVGGElement>('#wheel .node'));
     const ros = Array.from(root.querySelectorAll<HTMLElement>('.readout .ro'));
-    const idle = root.querySelector<HTMLElement>('.readout .idle');
+
+    // The first faction (01 Husyci) starts pinned; hover/focus only previews, leaving returns to the pin.
+    const firstId = nodes[0]?.dataset.id ?? null;
+    let pin: string | null = firstId;
 
     function focusF(id: string | null) {
       if (!svg) return;
+      const shown = id ?? pin ?? firstId;
       nodes.forEach((node) => node.setAttribute('aria-pressed', node.dataset.id === pin ? 'true' : 'false'));
-      if (!id) {
-        svg.removeAttribute('data-focus');
-        nodes.forEach((node) => node.classList.remove('hl', 'on'));
-        svg.querySelectorAll('.edge').forEach((edge) => edge.classList.remove('hl'));
-        ros.forEach((ro) => (ro.hidden = true));
-        if (idle) idle.hidden = false;
-        return;
-      }
-      svg.setAttribute('data-focus', id);
-      if (idle) idle.hidden = true;
-      const related = new Set<string>([id]);
+      if (!shown) return;
+      svg.setAttribute('data-focus', shown);
+      const related = new Set<string>([shown]);
       svg.querySelectorAll<SVGPathElement>('.edge').forEach((edge) => {
-        const hit = edge.dataset.a === id || edge.dataset.b === id;
+        const hit = edge.dataset.a === shown || edge.dataset.b === shown;
         edge.classList.toggle('hl', hit);
         if (hit) {
           if (edge.dataset.a) related.add(edge.dataset.a);
@@ -504,12 +499,16 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
       });
       nodes.forEach((node) => {
         node.classList.toggle('hl', related.has(node.dataset.id ?? ''));
-        node.classList.toggle('on', node.dataset.id === id);
+        node.classList.toggle('on', node.dataset.id === shown);
       });
-      ros.forEach((ro) => (ro.hidden = ro.dataset.for !== id));
+      ros.forEach((ro) => {
+        const active = ro.dataset.for === shown;
+        ro.classList.toggle('is-active', active);
+        ro.setAttribute('aria-hidden', active ? 'false' : 'true');
+        ro.toggleAttribute('inert', !active);
+      });
     }
 
-    let pin: string | null = null;
     nodes.forEach((node) => {
       const id = node.dataset.id ?? null;
       node.addEventListener('mouseenter', () => focusF(id));
@@ -517,8 +516,8 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
       node.addEventListener('mouseleave', () => focusF(pin));
       node.addEventListener('blur', () => focusF(pin));
       node.addEventListener('click', () => {
-        pin = pin === id ? null : id;
-        focusF(pin ?? id);
+        if (id) pin = id;
+        focusF(pin);
       });
       node.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -526,12 +525,11 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
           node.dispatchEvent(new MouseEvent('click'));
         }
         if (event.key === 'Escape') {
-          pin = null;
-          focusF(null);
+          focusF(pin);
         }
       });
     });
-    focusF(null);
+    focusF(pin);
 
     const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.fxnav a'));
     if ('IntersectionObserver' in window) {
@@ -618,8 +616,11 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     transition: flex-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .mosaic a:last-child { border-right: 0; }
+  /* Hovered/focused banner opens to roughly half the strip; the other eight narrow but stay labelled. */
+  .mosaic:hover a,
+  .mosaic:has(a:focus-visible) a { flex-grow: 0.7; }
   .mosaic a:hover,
-  .mosaic a:focus-visible { flex-grow: 3.2; }
+  .mosaic:has(a:focus-visible) a:focus-visible { flex-grow: 6.5; }
   .mosaic img {
     position: absolute;
     inset: 0;
@@ -645,8 +646,20 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     color: var(--gold-bright);
     writing-mode: vertical-rl;
     text-transform: uppercase;
-    text-shadow: 0 2px 8px #000;
+    text-shadow: 0 1px 2px #000, 0 0 6px rgba(0, 0, 0, 0.9), 0 2px 10px #000;
     white-space: nowrap;
+  }
+  /* Dark scrim along the top and left edges keeps the vertical label legible on bright skies,
+     collapsed and expanded, without dimming the rest of the artwork. */
+  .mosaic a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(8, 4, 2, 0.78) 0%, rgba(8, 4, 2, 0.45) 22%, transparent 48%),
+      linear-gradient(to right, rgba(8, 4, 2, 0.6) 0%, rgba(8, 4, 2, 0.25) 2.2rem, transparent 4.5rem);
   }
   .mosaic a::after {
     content: "";
@@ -758,8 +771,20 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
   .readout li small { display: block; color: var(--ink-faint); font-style: italic; font-size: 1rem; }
   .readout li a { color: var(--cream); text-decoration: none; }
   .readout li a:hover { color: var(--gold-bright); }
-  .readout .idle { color: var(--ink-dim); font-style: italic; }
-  .readout [hidden] { display: none; }
+  /* All panels share one grid cell, so the box keeps the height of the tallest faction and never jumps. */
+  .readout { display: grid; }
+  .readout .ro {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .readout .ro.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
   .t-ally { background: #8fc27a; }
   .t-enemy { background: #e0614a; }
   .t-mixed { background: #e0b050; }
@@ -964,6 +989,8 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     .findex ol { grid-template-columns: 1fr 1fr; }
     .webgrid { grid-template-columns: 1fr; }
     .readout { min-height: 0; }
+    /* Stacked below the wheel here: drop inactive panels so no blank space is reserved. */
+    .readout .ro:not(.is-active) { display: none; }
     .fb { min-height: 0; }
     .fin { grid-template-columns: 1fr; gap: 2.4rem; padding-top: calc(var(--header-height) + 3.4rem + 2rem); }
     .fb::before { background: linear-gradient(to bottom, rgba(8, 4, 2, 0.9) 0%, rgba(8, 4, 2, 0.72) 45%, rgba(8, 4, 2, 0.95) 100%); }
@@ -980,6 +1007,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     .mosaic .mn { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .readout .ro { transition: none; }
     .fb .px { transform: none !important; inset: 0 !important; }
     .mosaic a,
     .mosaic img { transition: none !important; }

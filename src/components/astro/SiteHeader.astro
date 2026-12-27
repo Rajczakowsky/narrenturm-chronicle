@@ -32,7 +32,11 @@ function current(href: string): boolean {
           ))
         }
         <li><span class="soon-tag">{ui.nav.map}</span></li>
-        <li><span class="soon-tag">{ui.nav.author}</span></li>
+        <li>
+          <a href="/autor" aria-current={current('/autor') ? 'page' : undefined}>
+            {ui.nav.author}
+          </a>
+        </li>
       </ul>
     </nav>
     <div class="tools">

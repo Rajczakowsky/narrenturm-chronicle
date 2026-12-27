@@ -198,7 +198,7 @@ export const ui = {
       { label: 'Najbardziej znany z', value: 'Sagi o Wiedźminie, od 1986' },
       { label: 'Trylogia husycka', value: '2002–2006 · fantasy historyczne' },
     ],
-    authorPage: 'Strona autora wkrótce',
+    authorPage: 'Strona autora →',
     authorPortrait: 'Portret Andrzeja Sapkowskiego',
     exploreLabel: 'Poznaj ten świat',
     exploreTitleLead: 'Dokąd',
@@ -682,6 +682,13 @@ export const footerRoutes: Record<string, FooterDefaults> = {
     pagerLabel: sectionsPager,
     note:
       'Tryb książki: numery rozdziałów według wydań polskich (N, BB) i niemieckiego (LP). Fakty historyczne pochodzą ze źródeł wskazanych na stronach bitew.',
+  },
+  '/autor': {
+    prev: { label: 'Zobacz też', title: '← Wojny i bitwy', href: '/bitwy' },
+    next: { label: 'Na początek', title: 'Strona główna →', href: '/' },
+    pagerLabel: sectionsPager,
+    note:
+      'Fakty o autorze pochodzą z wywiadów i zestawień wskazanych w sekcji Źródła. Cytaty z anglojęzycznych rozmów podano w tłumaczeniu na polski.',
   },
 };
 

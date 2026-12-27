@@ -63,7 +63,7 @@ const trio = trioOrder
   })
   .filter((person) => person !== null);
 
-const authorSrc = firstSrc('characters/sapkowski-portrait', 'characters/sapkowski/portrait');
+const authorSrc = firstSrc('site/sapkowski-portrait', 'characters/sapkowski-portrait', 'characters/sapkowski/portrait');
 
 const olesnica = places.find((place) => place.id === 'olesnica');
 const doors = [
@@ -423,7 +423,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             ))
           }
         </dl>
-        <p class="apage"><span class="soon">{ui.home.authorPage}</span></p>
+        <p class="apage"><a class="btn ghost" href="/autor">{ui.home.authorPage}</a></p>
       </div>
     </div>
   </section>

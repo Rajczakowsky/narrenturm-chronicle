@@ -19,8 +19,8 @@ summary:
   type: Miasto książęce z zamkiem, murami, klasztorami i rotundą.
   region: Dolny Śląsk, dolina Oławy.
   ruler: "Starosta Henryk von Reideburg (obraz z książki); historycznie Piastowie brzescy."
-  tomes: "N rozdz. 6–8 (na scenie), BB rozdz. 5, 19–21, 23 (wspomniane), LP rozdz. 1, 10 (wspomniane)."
-  firstAppearance: "N, rozdz. 6"
+  tomes: "I (rozdz. 6–8 — na scenie), II (rozdz. 5, 19–21, 23 — wspomniane), III (rozdz. 1, 10 — wspomniane)."
+  firstAppearance: "Tom I, rozdz. 6"
   coordinates:
     lat: 50.7822
     lon: 17.0681
@@ -45,12 +45,14 @@ road:
     summary: "W drodze przez Śląsk Reynevan jedzie z księdzem Granciszkiem, Dorotą Faber, rabinem Hiramem i Urbanem Hornem. Pod miastem trafiają na stos trojga skazańców. Na zamku kanonik Otto Beess rozmawia z rabinem o podatku, a Reynevanowi daje konia, trzos i list do Strzegomia. W karczmie chłopak przekupuje jednak ojca Felicjana i rusza ku Ziębicom."
   - tome: II
     panel: "Nazwa miasta wraca w raportach o polityce i marszach wojsk."
+    summary: "W tomie drugim Strzelin jest tylko wspominany — w raportach o polityce i marszach wojsk."
     spoiler:
       label: "Tom II"
       scope: II
       text: "W lutym 1427 roku zawarto tu antyhusycki Związek Strzeliński, później patrycjat ułożył się z husytami, a w mieście krążyły antybiskupie ulotki (BB rozdz. 5)."
   - tome: III
     panel: "Miasto powraca w rozmowach o fiasku sojuszy i stratach wojennych."
+    summary: "W tomie trzecim miasto powraca w rozmowach o fiasku sojuszy i stratach wojennych."
     spoiler:
       label: "Tom III"
       scope: III
@@ -68,7 +70,6 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 7"
   - name: Henryk von Reideburg
-    character: henryk-von-reideburg
     role: "starosta strzeliński nadzorujący egzekucję oraz śledztwo w sprawie pana Barta"
     tomes: [I]
     ref: "N rozdz. 7"
@@ -78,12 +79,10 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 7, 8"
   - name: Hiram ben Eliezer
-    character: hiram-ben-eliezer
     role: "brzeski rabin proszący kanonika o ochronę gminy przed pogromami"
     tomes: [I]
     ref: "N rozdz. 7"
   - name: Ksiądz Filip Granciszek i Dorota Faber
-    character: ksiadz-filip-granciszek-i-dorota-faber
     role: "przywożą Reynevana oraz rabina swoim wozem do miasta"
     tomes: [I]
     ref: "N rozdz. 6, 7"
@@ -93,12 +92,10 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 8"
   - name: Strzelińscy rajcowie, dominikanie i Bracia Mniejsi
-    character: strzelinscy-rajcowie-dominikanie-i-bracia-mniejsi
     role: "uczestniczą w egzekucji oraz naradzie z kanonikiem na zamku"
     tomes: [I]
     ref: "N rozdz. 7"
   - name: Troje skazańców
-    character: troje-skazancow
     role: "dwaj mężczyźni i kobieta spaleni publicznie na stosie za herezję"
     tomes: [I]
     ref: "N rozdz. 7"
@@ -117,25 +114,25 @@ events:
     text: "W strzelińskiej karczmie Reynevan przekupuje ojca Felicjana i jedzie ku Ziębicom"
     ref: "N rozdz. 8"
   - date: "14 lutego 1427"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 5"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "W mieście powstaje antyhusycki Związek Strzeliński książąt, starostów i rad miejskich"
   - date: "1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 21"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Tabor omija miasto dzięki ugodzie patrycjatu; w Strzelinie krążą antybiskupie ulotki"
   - date: "1430"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 1"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Sierotki Jana Královca puszczają Strzelin z dymem podczas najazdu na Śląsk"
 
 history:

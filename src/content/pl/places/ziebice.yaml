@@ -19,7 +19,7 @@ summary:
   type: Stolica księstwa piastowskiego, miasto warowne z zamkiem i klasztorem
   region: Dolny Śląsk, nad rzeką Oławą
   ruler: "Książę Jan Ziębicki (do XII 1428), potem Puta z Častolovic (historycznie od 1429)"
-  tomes: "I (rozdz. 8, 19, 20 — na scenie), II (rozdz. 5, 12, 16, 18, 21, 25 — na scenie), III (rozdz. 12, 16 — wspomniane)"
+  tomes: "I (rozdz. 8, 19, 20 — na scenie), II (rozdz. 5, 12, 16, 18, 21, 25 — na scenie), III (rozdz. 12, 16 — wspomniane)."
   firstAppearance: "Tom I, rozdz. 8"
   coordinates:
     lat: 50.6003
@@ -62,52 +62,52 @@ road:
 
 whoYoullMeet:
   - name: "Jan Ziębicki"
-    character: jan-ziebicki
+    character: jan-ziebice
     role: "Gospodarz turnieju rycerskiego, książę panujący na zamku"
     tomes: [I, II]
     ref: "N rozdz. 19, 20"
   - name: Eufemia
-    character: eufemia
     role: "Starsza siostra księcia, wstrzymuje samosąd nad Reynevanem"
     tomes: [I]
     ref: "N rozdz. 19"
   - name: "Adela von Stercza"
-    character: adela-von-stercza
+    character: adela
     role: "Kochanka księcia Jana i Królowa Urody turnieju"
     tomes: [I, II]
     ref: "N rozdz. 19"
   - name: "Reinmar z Bielawy (Reynevan)"
-    character: reinmar-z-bielawy-reynevan
+    character: reynevan
     role: "Zakrada się na turniej, później pali okoliczne sioła"
     tomes: [I, II]
     ref: "N/BB rozdz. 19, BB rozdz. 21"
-  - name: "Szarlej i Samson Miodek"
-    character: szarlej-i-samson-miodek
-    role: "Towarzyszą Reynevanowi w podróży na ziębicki turniej"
+  - name: Szarlej
+    character: szarlej
+    role: "Towarzyszy Reynevanowi w podróży na ziębicki turniej"
+    tomes: [I]
+    ref: "N rozdz. 19"
+  - name: "Samson Miodek"
+    character: samson
+    role: "Towarzyszy Reynevanowi w podróży na ziębicki turniej"
     tomes: [I]
     ref: "N rozdz. 19"
   - name: "Marszałek Borschnitz"
-    character: marszalek-borschnitz
     role: "Pilnuje uwięzionego Reynevana w zamkowej wieży"
     tomes: [I]
     ref: "N rozdz. 19"
   - name: "Henryk Hackeborn"
-    character: henryk-hackeborn
     role: "Eskortuje związanego Reynevana Bramą Paczkowską ku Stolzowi"
     tomes: [I]
     ref: "N rozdz. 20"
   - name: "Elencza von Stietencron"
-    character: elencza-von-stietencron
+    character: elencza
     role: "Opiekunka chorych w przytułku Serca Jezusowego"
     tomes: [II]
     ref: "BB rozdz. 5"
   - name: "Żelaznooki dominikanin i Tybald Raabe"
-    character: zelaznooki-dominikanin-i-tybald-raabe
     role: "Odwiedzają Elenczę w przytułku za Furtą Tkacką"
     tomes: [II]
     ref: "BB rozdz. 5"
   - name: "Mikołaj Kappitz"
-    character: mikolaj-kappitz
     role: "Opat kamieniecki prowadzący sprawę o czary Adeli"
     tomes: [II]
     ref: "BB rozdz. 12"
@@ -123,39 +123,39 @@ events:
     text: "Reynevan siedzi w wieży, potem jedzie na Stolz"
     ref: "N rozdz. 19, 20"
   - date: "Między 1425 a 1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 12"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Adela ginie w ratuszowej ciemnicy"
   - date: "6 I 1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 16"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Zamach sztyletem na księcia Jana pod kościołem"
   - date: "Jesień 1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 5"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Dominikanin i Raabe odwiedzają Elenczę za Furtą Tkacką"
   - date: "XII 1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 18, 21, 25"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Taboryci żądają wypalnego; Jan ginie pod Wielisławiem"
   - date: "Po XII 1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 1, 12, 16"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Bożyczko wspomina rozkaz, Jutta salę rycerską"
 
 history:

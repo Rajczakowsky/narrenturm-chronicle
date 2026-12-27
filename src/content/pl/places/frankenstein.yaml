@@ -64,7 +64,7 @@ road:
 
 whoYoullMeet:
   - name: "Reynevan z Bielawy"
-    character: reynevan-z-bielawy
+    character: reynevan
     role: "ukrywa się, trafia do Narrenturmu i powraca pod miasto"
     tomes: [I, II]
     ref: "N rozdz. 25, 27, BB rozdz. 20, 24, 25"
@@ -74,22 +74,20 @@ whoYoullMeet:
     tomes: [I, II]
     ref: "N rozdz. 26, BB rozdz. 5, 20, 24, 25"
   - name: "Samson Miodek"
-    character: samson-miodek
+    character: samson
     role: "odnajduje towarzyszy na rynku i powraca w drugim tomie"
     tomes: [I, II]
     ref: "N rozdz. 25, 26, BB rozdz. 24"
   - name: "Brat Trankwilus"
-    character: brat-trankwilus
     role: "bożogrobiec, mistrz szpitalny i nadzorca Wieży Błaznów"
     tomes: [I]
     ref: "N rozdz. 27–29"
   - name: "Mikołaj Koppirnig"
-    character: mikolaj-koppirnig
     role: "wolny mularz i astronom amator osadzony w Narrenturmie"
     tomes: [I]
     ref: "N rozdz. 27"
   - name: "Grzegorz Hejncze"
-    character: grzegorz-hejncze
+    character: hejncze
     role: "inkwizytor przesłuchujący Reynevana w przyklasztornej katowni"
     tomes: [I]
     ref: "N rozdz. 27"
@@ -99,22 +97,18 @@ whoYoullMeet:
     tomes: [I, II]
     ref: "N rozdz. 27, BB rozdz. 25"
   - name: "Andrzej Kantor"
-    character: andrzej-kantor
     role: "diakon od Podwyższenia Świętego Krzyża wydający Reynevana i zabity w szturmie"
     tomes: [I, II]
     ref: "N rozdz. 25, BB rozdz. 5, 20"
   - name: "Żelaznooki ksiądz (Vlk) i Pomurnik"
-    character: zelaznooki-ksiadz-vlk-i-pomurnik
     role: "kolejno odwiedzają Andrzeja Kantora pod klasztorem"
     tomes: [II]
     ref: "BB rozdz. 5"
   - name: "Jan Královec z Hradku"
-    character: jan-kralovec-z-hradku
     role: "hejtman Sierotek dowodzący pod miastem w Wielki Piątek"
     tomes: [II]
     ref: "BB rozdz. 20"
   - name: "Jan Buda i Mikołaj Karpentariusz"
-    character: jan-buda-i-mikolaj-karpentariusz
     role: "dominikanie z miejscowego klasztoru Podwyższenia Świętego Krzyża"
     tomes: [II]
     ref: "BB rozdz. 5"
@@ -133,29 +127,29 @@ events:
     text: ""
     ref: "BB rozdz. 5"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Żelaznooki ksiądz (Vlk) i Pomurnik kolejno odwiedzają Andrzeja Kantora pod kościołem"
   - date: "Wielki Piątek 1428"
     text: ""
     ref: "BB rozdz. 20"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Sierotki palą miasto; Reynevan zabija z kuszy Kantora; zamek odpiera szturm"
   - date: "Jesień–zima 1428"
     text: ""
     ref: "BB rozdz. 25"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Reynevan przejeżdża obok miasta z Hornem, eskortą na Stolz oraz przez Sadlno"
   - date: "Luty 1429–później"
     text: ""
     ref: "LP rozdz. 1, 2, 5, 6"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Sierotki wracają przez Frankenstein; Smil Pulpan umiera po przecięciu karbunkułu, a Reynevan wspomina, że rok temu żelazny grot urwał mu ucho we Frankensteinie"
 
 history:
@@ -196,7 +190,7 @@ history:
       note: "wtórne (Wikipedia pl: wygaśnięcie linii Piastów ziębickich w 1428 r. i rządy Puty III w księstwie ziębickim 1429–1435)"
 
 booksVsHistory: |
-  Sapkowski wiernie oddaje topografię średniowiecznego Frankensteinu nad Budzówką, układ bram oraz wielkopiątkowy najazd husycki z 1428 roku, w którym płonie miasto i fara, lecz broni się zamek. Krzywa Wieża (ówcześnie prosta) i kościół parafialny (historycznie odbudowany dopiero w latach 1444–1453) istniały już jednak przed 1425 rokiem. Fikcyjne są sama Wieża Błaznów (Narrenturm), uwięzienie Reynevana w 1425 roku, udział bohaterów w otwarciu bram oraz rola Andrzeja Kantora jako dawnego donosiciela. Szczegóły ataku omawia strona bitwy *Szturm Frankensteinu*.
+  Sapkowski wiernie oddaje topografię średniowiecznego Frankensteinu nad Budzówką, układ bram oraz wielkopiątkowy najazd husycki z 1428 roku, w którym płonie miasto i fara, lecz broni się zamek. Krzywa Wieża (ówcześnie prosta) i kościół parafialny (historycznie odbudowany dopiero w latach 1444–1453) istniały już jednak przed 1425 rokiem. Fikcyjne są sama Wieża Błaznów (Narrenturm), uwięzienie Reynevana w 1425 roku, udział bohaterów w otwarciu bram oraz rola Andrzeja Kantora jako dawnego donosiciela. Szczegóły ataku omawia strona bitwy Szturm Frankensteinu.
 
 whatSapkowskiDoes: |
   Frankenstein pełni w trylogii funkcję podwójnego zwierciadła wojny i obłędu. W pierwszym tomie to właśnie tu, w szpitalnym Narrenturmie na przedmieściu, zamknięto ludzi myślących zbyt swobodnie lub niewygodnych dla Inkwizycji — czyniąc z Wieży Błaznów metaforę całego świata przedstawionego. W drugim tomie to samo miasto, dotąd bezpieczne za murami, zostaje zdobyte podstępem w przebraniu mnichów i spalone w Wielki Piątek, pokazując, jak wojna religijna pochłania zarówno prześladowców, jak i niewinnych mieszkańców.

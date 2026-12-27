@@ -58,7 +58,6 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 28"
   - name: Brat Trankwilus
-    character: brat-trankwilus
     role: "bożogrobiec, mistrz szpitalny i nadzorca wieży"
     tomes: [I]
     ref: "N rozdz. 27"
@@ -68,32 +67,26 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 27, 29"
   - name: Mikołaj Koppirnig
-    character: mikolaj-koppirnig
     role: "wolny mularz z Frankensteinu i astronom amator"
     tomes: [I]
     ref: "N rozdz. 27"
   - name: Tomasz Alfa
-    character: tomasz-alfa
     role: "rzekomy wynalazca i zbiegły mnich spod filara Alfa"
     tomes: [I]
     ref: "N rozdz. 27"
   - name: Circulos (Circulos Meos)
-    character: circulos-circulos-meos
     role: "starzec kreślący kredą figury i znaki"
     tomes: [I]
     ref: "N rozdz. 27"
   - name: Bonawentura i Institor
-    character: bonawentura-i-institor
     role: "pisarz grodzki i kupiec parający się alchemią"
     tomes: [I]
     ref: "N rozdz. 27"
   - name: Kameduła i Izajasz
-    character: kamedula-i-izajasz
     role: "milczący duchowny oraz młody prorok z celi"
     tomes: [I]
     ref: "N rozdz. 27"
   - name: Grzegorz Hejncze i brat Arnulf
-    character: grzegorz-hejncze-i-brat-arnulf
     role: "inkwizytor i dominikanin prowadzący przesłuchania"
     tomes: [I]
     ref: "N rozdz. 28"

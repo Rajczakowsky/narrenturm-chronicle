@@ -67,12 +67,12 @@ road:
 
 whoYoullMeet:
   - name: "Reynevan z Bielawy"
-    character: reynevan-z-bielawy
+    character: reynevan
     role: "ląduje tu na ławce i schodzi ze stoków o świcie"
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Nikoletta"
-    character: nikoletta
+    character: jutta-de-apolda
     role: "przylatuje z Reynevanem na nocny sabat Mabon"
     tomes: [I]
     ref: "N rozdz. 25"
@@ -82,27 +82,22 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Guślarz z jelenimi rogami"
-    character: guslarz-z-jelenimi-rogami
     role: "kapłan prowadzący zgromadzenie na Kręgu"
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Jagna i rudowłosa wiedźma"
-    character: jagna-i-rudowlosa-wiedzma
     role: "lecą na sabat i uczestniczą w obrzędach na polanie"
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Alp i hamadriada"
-    character: alp-i-hamadriada
     role: "prowadzą Reynevana o świcie w dół zbocza"
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Istota ze Starszego Plemienia"
-    character: istota-ze-starszego-plemienia
     role: "zielonoskóra, o oczach świecących jak fosfor, rozmawia o przemianach"
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Ksiądz z tonsurą"
-    character: ksiadz-z-tonsura
     role: "dyskutuje na sabacie o reformie płynącej z Czech"
     tomes: [I]
     ref: "N rozdz. 25"
@@ -133,15 +128,15 @@ events:
     text: ""
     ref: "BB rozdz. 5"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Szpaczek opowiada ojcu Schlossknechtowi (Vlkowi) o sabacie i starciu ludzi Dzierżki u Grochowej Góry"
   - date: "1429"
     text: ""
     ref: "LP rozdz. 1"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Dzierżka i włóczęga przypominają Reynevanowi wydarzenia z września 1425 r. na Grochowej"
 
 history:

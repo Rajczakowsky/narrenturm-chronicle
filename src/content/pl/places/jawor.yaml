@@ -31,7 +31,7 @@ whereLies:
   profile: |
     Jawor to śląskie miasto położone przy gościńcu jaworskim, na szlaku wiodącym od Świdnicy w stronę Łużyc i Bolesławca. W mieście znajduje się rynek, odchodzące odeń zaułki z gospodami — w tym traktiernia „Pod Słońcem i Księżycem” o wielkim barwnym szyldzie — oraz okolica przy Świętym Marcinie, gdzie bije miejska studnia. Przy uliczce Rzecznej stoi okazały, surowy dom żydowskiego finansisty Maizla Nachmana ben Gamaliela, otoczony murem z arkadowym podsieniem i kutą furtą; w mieście istnieje też bóżnica.
 
-    W *Narrenturm* Jawor w ogóle nie występuje. W *Bożych bojownikach* pojawia się jedynie w relacji karczmarza z Górki jako punkt na trasie husyckich rajdów po Śląsku. Dopiero w *Lux perpetua* staje się ważnym przystankiem w śledztwie Reynevana i Rixy oraz areną napięć między mieszkańcami, obcymi agitatorami a miejscową społecznością żydowską.
+    W Narrenturm Jawor w ogóle nie występuje. W Bożych bojownikach pojawia się jedynie w relacji karczmarza z Górki jako punkt na trasie husyckich rajdów po Śląsku. Dopiero w Lux perpetua staje się ważnym przystankiem w śledztwie Reynevana i Rixy oraz areną napięć między mieszkańcami, obcymi agitatorami a miejscową społecznością żydowską.
 
 quote:
   text: "Ulice Jawora wydawały się dziwnie wyludnione. I ciche. W powietrzu, oprócz zwykłego smrodu gnoju i padliny, wisiało coś nieokreślenie złego, coś, co stawiało sztorcem włosy na karku i pełzało ciarkami po plecach."
@@ -47,7 +47,7 @@ road:
       text: "Karczmarz z Górki mówi, że husyci spod Strzegomia ominęli Jawor bez napaści (BB rozdz. 21)."
   - tome: III
     panel: "Prowokacja w karczmie i wizyta u żydowskiego finansisty."
-    summary: "Reynevan i Rixa Cartafila de Fonseca jadą gościńcem jaworskim, nocując w Rogoźnicy, by rankiem dotrzeć do Jawora po informacje od miejscowego finansisty. W mieście panuje złowroga cisza, a w traktierni „Pod Słońcem i Księżycem” obcy przybysze podburzają tłum przeciwko Żydom."
+    summary: "Reynevan i Riksa Cartafil de Fonseca jadą gościńcem jaworskim, nocując w Rogoźnicy, by rankiem dotrzeć do Jawora po informacje od miejscowego finansisty. W mieście panuje złowroga cisza, a w traktierni „Pod Słońcem i Księżycem” obcy przybysze podburzają tłum przeciwko Żydom."
     spoiler:
       label: "Tom III"
       scope: III
@@ -55,22 +55,20 @@ road:
 
 whoYoullMeet:
   - name: "Reinmar z Bielawy (Reynevan)"
-    character: reinmar-z-bielawy-reynevan
+    character: reynevan
     role: "szuka z Rixą informacji i odwiedza Rzeczną oraz traktiernię"
     tomes: [III]
     ref: "LP rozdz. 12"
-  - name: "Rixa Cartafila de Fonseca"
-    character: rixa-cartafila-de-fonseca
+  - name: "Riksa Cartafil de Fonseca"
+    character: riksa
     role: "prowadzi na Rzeczną i do traktierni „Pod Słońcem i Księżycem”"
     tomes: [III]
     ref: "LP rozdz. 12"
   - name: "Maizl Nachman ben Gamaliel"
-    character: maizl-nachman-ben-gamaliel
     role: "żydowski finansista z Rzecznej, przyjmuje gości"
     tomes: [III]
     ref: "LP rozdz. 12"
   - name: "Schlegelholz"
-    character: schlegelholz
     role: "siwowłosy znajomy Rixy z karczmy „Pod Słońcem i Księżycem”"
     tomes: [III]
     ref: "LP rozdz. 12"
@@ -80,65 +78,63 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 12"
   - name: "Zbiegły cysters z Dobryługu"
-    character: zbiegly-cysters-z-dobrylugu
     role: "ogolony agent magdeburskiej Inkwizycji podburzający tłum w traktierni"
     tomes: [III]
     ref: "LP rozdz. 12"
   - name: "Dwaj obcy agitatorzy"
-    character: dwaj-obcy-agitatorzy
     role: "mężczyzna w łatanym kubraku i kręcony podżegają przeciw Żydom"
     tomes: [III]
     ref: "LP rozdz. 12"
 
 events:
   - date: "ok. 1425–1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 7"
     spoiler:
-      label: "tomy II–III"
-      scope: II
-      text: "Według helweckiego *Amicus Dei* Grellenort prześladował tu czarną magią katarów i beginki."
+      label: "Tom III"
+      scope: III
+      text: "Według helweckiego Amicus Dei Grellenort prześladował tu czarną magią katarów i beginki."
   - date: "1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 21"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Husyci ruszający spod Strzegomia na zachód omijają Jawor bez napaści."
   - date: "początek czerwca 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 12"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Ze studni przy Świętym Marcinie wyłowiono obdarty ze skóry świński łeb."
   - date: "ok. 7 czerwca 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 12"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Reynevan i Rixa odwiedzają Rzeczną, a w traktierni słyszą antyżydowskich agitatorów."
   - date: "ok. 7 czerwca 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 12"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Tłum atakuje dom Maizla Nachmana, lecz zostaje odparty; Rixa łamie trzy palce."
   - date: "12 czerwca 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 12"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Maizl Nachman wskazuje Reynevanowi i Rixie trop prowadzący do Bolesławca."
   - date: "lato 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 13"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Pomurnik rusza z Wrocławia do Jawora na wieść o pojawieniu się Reynevana."
 
 history:
@@ -183,7 +179,7 @@ history:
       note: "wtórne (Żydowski Dolny Śląsk: gmina żydowska 1364–1453 i synagoga)"
 
 booksVsHistory: |
-  Sapkowski wiernie oddaje układ średniowiecznego Jawora na szlaku ku Łużycom i Bolesławcowi oraz fakt, że w 1428 roku husyci ominęli miasto. W samym *Lux perpetua* przypomina pogrom z 1420 roku, lecz w przypisie autorskim przyznaje, że nagiął fakty: historycznie jaworskich Żydów objęto wówczas zakazem pobytu (ostatecznie wypędzono ich zaś w 1453 roku). Fikcyjne są natomiast postać finansisty Maizla Nachmana ben Gamaliela, atak tłumu na dom przy Rzecznej oraz wezwanie golema.
+  Sapkowski wiernie oddaje układ średniowiecznego Jawora na szlaku ku Łużycom i Bolesławcowi oraz fakt, że w 1428 roku husyci ominęli miasto. W samym Lux perpetua przypomina pogrom z 1420 roku, lecz w przypisie autorskim przyznaje, że nagiął fakty: historycznie jaworskich Żydów objęto wówczas zakazem pobytu (ostatecznie wypędzono ich zaś w 1453 roku). Fikcyjne są natomiast postać finansisty Maizla Nachmana ben Gamaliela, atak tłumu na dom przy Rzecznej oraz wezwanie golema.
 
 whatSapkowskiDoes: |
   Jawor nie jest u Sapkowskiego polem bitwy, lecz miastem dusznej, prowokowanej odgórnie nienawiści. Opustoszałe ulice kontrastują z przepełnioną traktiernią „Pod Słońcem i Księżycem”, gdzie obcy przybysze — w tym agent magdeburskiej Inkwizycji — próbują wykorzystać lokalny przypadek zarazy i świński łeb w studni do wywołania pogromu. W samym środku tego zgiełku żydowski dom na Rzecznej staje się paradoksalnym azylem i źródłem wiedzy, łączącym prześladowanych różnych wyznań i prowadzącym fabułę dalej, ku Bolesławcowi.

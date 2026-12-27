@@ -20,7 +20,7 @@ summary:
   region: "Śląsk (Góry Kaczawskie, pas ziemi niczyjej)."
   ruler: "Birkart von Grellenort (Pomurnik) z ramienia biskupa Konrada (obraz z książki)."
   tomes: "I (rozdz. 2 — na scenie), II (rozdz. 12, 24, 25 — na scenie), III (rozdz. 6, 10, 13, 17 — na scenie)."
-  firstAppearance: "Tom I, rozdz. 2."
+  firstAppearance: "Tom I, rozdz. 2"
   coordinates:
     lat: 50.98
     lon: 15.85
@@ -33,7 +33,7 @@ whereLies:
 
     Za murami pozornej ruiny kryje się jednak wysoko sklepiona sala rycerska z bizantyńskimi freskami i okrągłym stołem, gdzie rezyduje Birkart von Grellenort, zwany Pomurnikiem, wraz ze swoimi Czarnymi Jeźdźcami.
 
-    W kolejnych tomach trylogii warownia służy jako zaplecze operacyjne oraz pracownia alchemiczna Roty Śmierci, stając się w *Lux perpetua* celem odwetowej wyprawy.
+    W kolejnych tomach trylogii warownia służy jako zaplecze operacyjne oraz pracownia alchemiczna Roty Śmierci, stając się w Lux perpetua celem odwetowej wyprawy.
 
 quote:
   text: "A czarny na tle rozbłyskującego nieba blok zamku zapłonął nagle jaskrawymi ślepiami okien. Była bowiem wewnątrz pozornej ruiny wielka, wysoko sklepiona sala rycerska."
@@ -60,12 +60,12 @@ road:
 
 whoYoullMeet:
   - name: "Birkart von Grellenort (Pomurnik)"
-    character: birkart-von-grellenort-pomurnik
+    character: birkart-grellenort
     role: "przywódca Czarnych Jeźdźców zwołujący narady w sali rycerskiej"
     tomes: [I, II, III]
     ref: "N rozdz. 2"
   - name: "Czarni Jeźdźcy (Rota Śmierci)"
-    character: czarni-jezdzcy-rota-smierci
+    character: the-black-riders
     role: "zakapturzeni rycerze-asasyni stacjonujący w warowni"
     tomes: [I, II, III]
     ref: "N rozdz. 2"
@@ -80,7 +80,6 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 6"
   - name: "Karzeł z laboratorium"
-    character: karzel-z-laboratorium
     role: "potworny strażnik pracowni alchemicznej broniący jej kwasem"
     tomes: [III]
     ref: "LP rozdz. 13"
@@ -90,17 +89,15 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 13"
   - name: "Grzegorz Hejncze"
-    character: grzegorz-hejncze
+    character: hejncze
     role: "inkwizytor papieski współprowadzący wyprawę na Sensenberg"
     tomes: [III]
     ref: "LP rozdz. 13"
   - name: "Egbert de Kassel"
-    character: egbert-de-kassel
     role: "pan na Kopańcu szturmujący salę rycerską"
     tomes: [III]
     ref: "LP rozdz. 13"
   - name: "Parsifal von Rachenau"
-    character: parsifal-von-rachenau
     role: "młody armiger pilnujący koni w wąwozie podczas szturmu"
     tomes: [III]
     ref: "LP rozdz. 13"
@@ -113,42 +110,42 @@ events:
     text: "Warownię templariuszy przejmują nowi panowie; zamek pustoszeje i obrasta legendami."
     ref: "N rozdz. 2"
   - date: "Po Gromnicznej–Wielkanoc 1425"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 6"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Czarni Jeźdźcy porywają ludzi do prób z trucizną Perferro."
   - date: "Lato 1425"
     text: "W burzową noc Pomurnik zwołuje Jeźdźców i wskazuje Reynevana."
     ref: "N rozdz. 2"
   - date: "Grudzień 1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 24"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Na wezwanie z Raduni dziesięciu Jeźdźców rusza pod Wielisław."
   - date: "Wiosna 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 6"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Bruno Schilling ujawnia Hornowi i Reynevanowi alchemiczne sekrety zamku."
   - date: "Maj 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 13"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Oddział Horna, Hejnczego i de Kassela zdobywa i pali Sensenberg."
   - date: "Styczeń 1430"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 6, 17"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Rixa potwierdza zniszczenie warowni i utratę bazy Grellenorta."
 
 history:

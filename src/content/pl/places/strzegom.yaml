@@ -19,8 +19,8 @@ summary:
   type: Warowne miasto królewskie z komandorią joannitów i podmiejskim karmelem.
   region: Dolny Śląsk (księstwo świdnicko-jaworskie, Przedgórze Sudeckie).
   ruler: "Guncelin von Laasan (obraz z książki; historycznie Korona Czeska)."
-  tomes: "I (rozdz. 7, 9 na scenie), II (rozdz. 17, 21 wspomniane), III (rozdz. 1, 12, 13 na scenie)."
-  firstAppearance: "Tom I, rozdz. 7."
+  tomes: "I (rozdz. 7, 9 — na scenie), II (rozdz. 17, 21 — wspomniane), III (rozdz. 1, 12, 13 — na scenie)."
+  firstAppearance: "Tom I, rozdz. 7"
   coordinates:
     lat: 50.9603
     lon: 16.3467
@@ -31,7 +31,7 @@ whereLies:
   profile: |
     Strzegom leży na Dolnym Śląsku w księstwie świdnicko-jaworskim, na północ od Świdnicy. To ludny, ponad dwutysięczny ośrodek sukiennictwa i rzemiosła, słynący z białego piwa i otoczony murami z Bramą Świdnicką, Jaworską oraz Nową, wzmocnionymi Wieżą Dziobową. Nad ciasnymi uliczkami, takimi jak Tkacka lub Sukiennicza, górują kościół farny i komandoria joannitów. Poza murami, na drodze do Bramy Świdnickiej, stoją joannicki szpital św. Mikołaja oraz klasztor karmelitów służący jako dom demerytów.
 
-    W *Narrenturm* tutaj zaczyna się wspólna droga Reynevana i Szarleja. W *Bożych bojownikach* miasto pojawia się w relacjach wojennych, a w *Lux perpetua* staje się ważną areną trzeciego tomu — najpierw jako cel zimowego oblężenia, później jako miejsce tajnych spotkań.
+    W Narrenturm tutaj zaczyna się wspólna droga Reynevana i Szarleja. W Bożych bojownikach miasto pojawia się w relacjach wojennych, a w Lux perpetua staje się ważną areną trzeciego tomu — najpierw jako cel zimowego oblężenia, później jako miejsce tajnych spotkań.
 
 quote:
   text: "Za nią zaś, za gromadą kucających w cieniu brudnych pątników i pokrytych wrzodami żebraków był już Strzegom, jego wąskie, błotniste, cuchnące i pełne ludzi uliczki."
@@ -68,57 +68,54 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 7"
   - name: Guncelin von Laasan
-    character: guncelin-von-laasan
     role: "pan na zamku i faktyczny władca grodu ścigający zbiegów"
     tomes: [I]
     ref: "N rozdz. 7"
   - name: Wilkosz Lindenau
-    character: wilkosz-lindenau
     role: "ranny giermek przewieziony przez Reynevana pod oblężone miasto"
     tomes: [III]
     ref: "LP rozdz. 1"
   - name: Jan Královec z Hradku
-    character: jan-kralovec-z-hradku
     role: "hejtman Sierotek oblegający Strzegom w lutym 1429 roku"
     tomes: [III]
     ref: "LP rozdz. 1"
   - name: Rixa Cartafila de Fonseca
     character: riksa
-    role: "spotyka się z Reynevanem za schodami *Ezrat Naszim* przy synagodze"
+    role: "spotyka się z Reynevanem za schodami Ezrat Naszim przy synagodze"
     tomes: [III]
     ref: "LP rozdz. 12"
 
 events:
   - date: "1410"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 13"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "W strzegomskim pogromie giną siedemdziesiąt trzy osoby, w tym ojciec Rixy, Samuel ben Gerszom"
   - date: "Lato 1425"
     text: "Reynevan odbiera Szarleja z karmelu; po bójce uciekają Bramą Jaworską"
     ref: "N rozdz. 7"
   - date: "1428"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "BB rozdz. 17, 21"
     spoiler:
-      label: "tomy II–III"
+      label: "Tom II"
       scope: II
       text: "Joannici ze Strzegomia walczą pod Nysą; Czesi odchodzą spod Środy na Strzegom"
   - date: "Luty–12 II 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 1"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Armia Královca ostrzeliwuje mury i farę, po czym zwija oblężenie"
   - date: "Czerwiec 1429"
-    text: "Szczegóły wydarzenia dostępne po odblokowaniu spoilera."
+    text: ""
     ref: "LP rozdz. 12"
     spoiler:
-      label: "tomy II–III"
-      scope: II
+      label: "Tom III"
+      scope: III
       text: "Reynevan i Rixa rozmawiają potajemnie przy synagodze niedaleko Bramy Nowej"
 
 history:
@@ -130,7 +127,7 @@ history:
     - "Hełmu Wieży Targowej (1618) oraz kamiennego wiaduktu i linii kolejowej (od 1856 r.)."
   timeline:
     - year: "1155–1202"
-      text: "Gród kasztelański (*gradice Ztrigom*) w bulli Hadriana IV (1155); kasztelan Imbram przekazuje kościół joannitom, obecnym od 1180 r. (1202)"
+      text: "Gród kasztelański (gradice Ztrigom) w bulli Hadriana IV (1155); kasztelan Imbram przekazuje kościół joannitom, obecnym od 1180 r. (1202)"
     - year: "1242–1299"
       text: "Lokacja na prawie niemieckim za księżnej Anny (1242) oraz budowa pierwszego pierścienia kamiennych murów za Bolka I (1291–1299)"
     - year: "1335–1425"

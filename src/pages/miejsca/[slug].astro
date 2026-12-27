@@ -318,7 +318,7 @@ const sections = [
           place.events.map((event) => (
             <li>
               <span class="ed">{event.date}</span>
-              <span class="et">{event.text}</span>
+              {event.text?.trim() && <span class="et">{event.text}</span>}
               {event.ref && <span class="ref">{event.ref}</span>}
               {event.spoiler && (
                 <SpoilerLatch label={event.spoiler.label} scope={event.spoiler.scope}>
@@ -357,7 +357,7 @@ const sections = [
           <Prose text={place.whatSapkowskiDoes} />
         </div>
       </div>
-      <div class="history-rail">
+      {place.history.timeline.length > 0 && <div class="history-rail">
         <SlideRail
           title={`${place.banner.name} ${ui.place.inHistory}`}
           regionLabel={ui.place.timeline}
@@ -381,7 +381,7 @@ const sections = [
             ))
           }
         </SlideRail>
-      </div>
+      </div>}
       <div class="today">
         <h3 class="history-kicker">{ui.place.today}</h3>
         <Prose text={place.history.today} />

@@ -338,7 +338,7 @@ export const ui = {
   },
   whosWho: {
     indexTitle: 'Kto jest kim',
-    indexLead: 'Krótkie karty osób, które nie mają pełnej strony.',
+    indexLead: 'Wszystkie postaci trylogii w jednym spisie: pełne strony i krótsze karty osób drugoplanowych.',
     books: 'W książkach',
     history: 'Historia',
     note: 'Uwaga',
@@ -365,6 +365,7 @@ export const ui = {
     searchLabel: 'Szukaj po imieniu',
     searchPlaceholder: 'Szukaj po imieniu…',
     expand: 'Rozwiń',
+    fullPage: 'Pełna strona',
     expandLater: 'Rozwiń · Tomy II–III',
     collapse: 'Zwiń',
     inBooks: 'W książkach',

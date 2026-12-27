@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
-import { entryHref, entryTitle, refId, resolveRef } from '../../lib/content';
+import { entryHref, entryTitle, hrefFor, refId, resolveRef } from '../../lib/content';
 import { characterMedia } from '../../lib/media';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -23,48 +23,125 @@ const CIRCLES: Circle[] = [
 const ALL_TOMES: Tome[] = ['I', 'II', 'III'];
 
 const collator = new Intl.Collator('pl');
-const cards = (await getCollection('whos-who')).sort((a, b) =>
-  collator.compare(a.data.name, b.data.name),
+
+/** Full character pages without a circle yet fall back to the /postacie grouping. */
+const CIRCLE_FALLBACK: Record<string, Circle> = {
+  reynevan: 'companions',
+  szarlej: 'companions',
+  samson: 'companions',
+  'jutta-de-apolda': 'companions',
+  'prokop-goly': 'hussites',
+  'urban-horn': 'hussites',
+  'bishop-konrad': 'church',
+  'birkart-grellenort': 'church',
+};
+
+type Book = { tome: Tome; text: string; spoiler?: { text: string } };
+type Related = { href: string | undefined; title: string };
+
+/** One card on /kto-jest-kim, from either a full character page or a Who's Who entry. */
+interface Panel {
+  id: string;
+  /** Set for characters with a full page: the card links to /postacie/<id> instead of expanding. */
+  pageHref: string | undefined;
+  circle: Circle | undefined;
+  name: string;
+  otherNames: string[];
+  role: string;
+  summary: string;
+  tomes: Tome[];
+  historical: boolean;
+  portrait: string;
+  search: string;
+  books: Book[];
+  hasLater: boolean;
+  hasHistory: boolean;
+  expandable: boolean;
+  related: Related[];
+  history: string | undefined;
+  note: string | undefined;
+  refs: string[];
+}
+
+// Full pages win over a Who's Who card with the same slug, so a promoted character never shows twice.
+const pageEntries = await getCollection('characters');
+const pageIds = new Set(pageEntries.map((entry) => entry.id));
+
+const pagePanels: Panel[] = pageEntries.map((entry) => {
+  const { banner } = entry.data;
+  const otherNames = banner.otherNames ?? [];
+  return {
+    id: entry.id,
+    pageHref: hrefFor('characters', entry.id),
+    circle: entry.data.circle ?? CIRCLE_FALLBACK[entry.id],
+    name: banner.name,
+    otherNames,
+    role: banner.role,
+    summary: '',
+    tomes: banner.appearsIn,
+    // Character pages carry no flag; a "W historii" section marks a real historical person.
+    historical: Boolean(entry.data.history),
+    portrait: characterMedia(entry.id, 'portrait'),
+    search: [banner.name, ...otherNames, banner.role].join(' '),
+    books: [],
+    hasLater: false,
+    hasHistory: false,
+    expandable: false,
+    related: [],
+    history: undefined,
+    note: undefined,
+    refs: [],
+  };
+});
+
+const whoPanels: Panel[] = await Promise.all(
+  (await getCollection('whos-who'))
+    .filter((card) => !pageIds.has(card.id))
+    .map(async (card) => {
+      const data = card.data;
+      const books = [...data.books].sort((a, b) => ALL_TOMES.indexOf(a.tome) - ALL_TOMES.indexOf(b.tome));
+      const hasHistory = Boolean(data.history || data.note);
+      const related = await Promise.all(
+        (data.related ?? []).map(async (ref) => {
+          const linked = await resolveRef(ref, ['characters', 'whos-who', 'places', 'battles', 'factions']);
+          return linked
+            ? { href: entryHref(linked), title: entryTitle(linked) }
+            : { href: undefined, title: refId(ref) ?? '' };
+        }),
+      );
+      return {
+        id: card.id,
+        pageHref: undefined,
+        circle: data.circle,
+        name: data.name,
+        otherNames: data.otherNames ?? [],
+        role: data.idline,
+        summary: data.summary,
+        tomes: data.tomes,
+        historical: data.historical ?? Boolean(data.history),
+        portrait: data.portrait ?? characterMedia(card.id, 'portrait'),
+        search: [data.name, ...(data.otherNames ?? []), data.idline].join(' '),
+        books,
+        hasLater: books.some((book) => book.tome !== 'I'),
+        hasHistory,
+        expandable: books.length > 0 || hasHistory,
+        related,
+        history: data.history,
+        note: data.note,
+        refs: data.refs ?? [],
+      };
+    }),
 );
+
+const panels: Panel[] = [...pagePanels, ...whoPanels].sort((a, b) => collator.compare(a.name, b.name));
 
 const groups = CIRCLES.map((circle) => ({
   circle,
   label: ui.whosWho.circles[circle],
-  cards: cards.filter((card) => card.data.circle === circle),
+  cards: panels.filter((card) => card.circle === circle),
 })).filter((group) => group.cards.length > 0);
 
-const panels = await Promise.all(
-  cards.map(async (card) => {
-    const data = card.data;
-    const books = [...data.books].sort((a, b) => ALL_TOMES.indexOf(a.tome) - ALL_TOMES.indexOf(b.tome));
-    const hasLater = books.some((book) => book.tome !== 'I');
-    const historical = data.historical ?? Boolean(data.history);
-    const hasHistory = Boolean(data.history || data.note);
-    const related = await Promise.all(
-      (data.related ?? []).map(async (ref) => {
-        const linked = await resolveRef(ref, ['characters', 'whos-who', 'places', 'battles', 'factions']);
-        return linked
-          ? { href: entryHref(linked), title: entryTitle(linked) }
-          : { href: undefined, title: refId(ref) ?? '' };
-      }),
-    );
-    return {
-      card,
-      data,
-      books,
-      hasLater,
-      historical,
-      hasHistory,
-      expandable: books.length > 0 || hasHistory,
-      related,
-      portrait: data.portrait ?? characterMedia(card.id, 'portrait'),
-      search: [data.name, ...(data.otherNames ?? []), data.idline].join(' '),
-    };
-  }),
-);
-const panelById = new Map(panels.map((panel) => [panel.card.id, panel]));
-
-const total = cards.length;
+const total = panels.length;
 const circleCount = groups.length;
 let number = 0;
 ---
@@ -149,20 +226,26 @@ let number = 0;
               </div>
             </header>
             <div class="wrap wlist">
-              {group.cards.map((card) => {
-                const panel = panelById.get(card.id)!;
+              {group.cards.map((panel) => {
+                const card = panel;
                 number += 1;
                 const detailId = `${card.id}-more`;
                 return (
                   <article
                     class="wpanel"
                     id={card.id}
-                    data-circle={panel.data.circle}
+                    data-circle={panel.circle}
                     data-search={panel.search}
                     tabindex="-1"
                   >
                     <div class="wp-fig">
-                      <MediaFrame media={{ key: panel.portrait, alt: `${panel.data.name}, ${ui.whosWho.portraitAlt}` }} />
+                      {panel.pageHref ? (
+                        <a class="wp-figlink" href={panel.pageHref} tabindex="-1" aria-hidden="true">
+                          <MediaFrame media={{ key: panel.portrait, alt: '' }} />
+                        </a>
+                      ) : (
+                        <MediaFrame media={{ key: panel.portrait, alt: `${panel.name}, ${ui.whosWho.portraitAlt}` }} />
+                      )}
                     </div>
                     <div class="wp-body">
                       <div class="wp-head">
@@ -170,17 +253,17 @@ let number = 0;
                           <span class="num">{String(number).padStart(2, '0')}</span> {group.label}
                         </p>
                         <h3 class="wp-name">
-                          {panel.data.name}
-                          {panel.data.otherNames && panel.data.otherNames.length > 0 && (
-                            <span class="wp-alias">{panel.data.otherNames.join(' · ')}</span>
+                          {panel.pageHref ? <a class="wp-namelink" href={panel.pageHref}>{panel.name}</a> : panel.name}
+                          {panel.otherNames.length > 0 && (
+                            <span class="wp-alias">{panel.otherNames.join(' · ')}</span>
                           )}
                         </h3>
-                        <p class="wp-role">{panel.data.idline}</p>
+                        <p class="wp-role">{panel.role}</p>
                         <div class="wp-chips">
                           <span class="lab">{ui.whosWho.appearsIn}</span>
                           <ul class="tomes" aria-label={ui.whosWho.appearsIn}>
                             {ALL_TOMES.map((tome) => {
-                              const on = panel.data.tomes.includes(tome);
+                              const on = panel.tomes.includes(tome);
                               return (
                                 <li class:list={['tchip', { dim: !on }]} title={ui.tome[tome]}>
                                   <span aria-hidden="true">{tome}</span>
@@ -199,9 +282,19 @@ let number = 0;
                       </div>
 
                       <div class="wp-rest">
-                        <div class="wp-text">
-                          <Prose text={panel.data.summary} />
-                        </div>
+                        {panel.summary && (
+                          <div class="wp-text">
+                            <Prose text={panel.summary} />
+                          </div>
+                        )}
+                        {panel.pageHref && (
+                          <p class="wp-more">
+                            <a class="xbtn xbtn-page" href={panel.pageHref}>
+                              <span>{ui.whosWho.fullPage}</span>
+                              <span class="arr" aria-hidden="true">→</span>
+                            </a>
+                          </p>
+                        )}
                         {panel.expandable && (
                           <p class="wp-more">
                             <button
@@ -223,7 +316,7 @@ let number = 0;
                       {panel.expandable && (
                         <div class="wp-detail" id={detailId} data-detail hidden>
                           <div class="wk" data-pane-active="books">
-                            <div class="wk-tl" role="tablist" aria-label={panel.data.name}>
+                            <div class="wk-tl" role="tablist" aria-label={panel.name}>
                               <button
                                 type="button"
                                 role="tab"
@@ -273,10 +366,10 @@ let number = 0;
                                 </p>
                               )}
 
-                              {panel.data.refs && panel.data.refs.length > 0 && (
+                              {panel.refs.length > 0 && (
                                 <p class="wp-refs">
                                   <span class="sr-only">{ui.whosWho.refs}: </span>
-                                  {panel.data.refs.join(' · ')}
+                                  {panel.refs.join(' · ')}
                                 </p>
                               )}
                             </section>
@@ -290,15 +383,15 @@ let number = 0;
                                 aria-labelledby={`${card.id}-th`}
                                 hidden
                               >
-                                {panel.data.history && (
+                                {panel.history && (
                                   <div class="wk-book">
-                                    <Prose text={panel.data.history} />
+                                    <Prose text={panel.history} />
                                   </div>
                                 )}
-                                {panel.data.note && (
+                                {panel.note && (
                                   <div class="wk-note">
                                     <span class="lt">{ui.whosWho.booksVsHistory}</span>
-                                    <Prose text={panel.data.note} />
+                                    <Prose text={panel.note} />
                                   </div>
                                 )}
                               </section>
@@ -752,6 +845,13 @@ let number = 0;
     padding: 0.8rem 1.1rem;
     cursor: pointer;
   }
+  a.xbtn { text-decoration: none; }
+  .xbtn .arr { font-size: 0.9rem; letter-spacing: 0; line-height: 1; }
+  .wp-figlink { display: block; }
+  .wp-figlink:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+  .wp-namelink { color: inherit; text-decoration: none; }
+  .wp-namelink:hover { color: var(--accent-gold-bright); }
+  .wp-namelink:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
   .xbtn:hover { background: color-mix(in srgb, var(--accent-gold) 12%, transparent); }
   .xbtn:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
   .xbtn .chev {

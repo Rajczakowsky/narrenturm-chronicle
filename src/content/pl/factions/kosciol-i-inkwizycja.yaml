@@ -109,12 +109,12 @@ whoYoullMeet:
     tomes: [I]
   - name: "Łukasz Bożyczko"
     # no person reference — minor figure without a dedicated file
-    portrait: characters/bozyczko/portrait
+    portrait: characters/lukasz-bozyczko/portrait
     role: "diakon i pomocnik inkwizytora Hejnczego"
     tomes: [III]
   - name: "Birkart von Grellenort"
     person: birkart-grellenort
-    portrait: characters/wallcreeper/portrait
+    portrait: characters/birkart-grellenort/portrait
     role: "biskupi zaufany i zausznik"
     tomes: [I, II, III]
 

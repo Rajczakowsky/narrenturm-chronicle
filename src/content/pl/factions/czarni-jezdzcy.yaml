@@ -83,7 +83,7 @@ goalsAndMethods:
 
 whoYoullMeet:
   - name: "Birkart von Grellenort (Pomurnik)"
-    portrait: characters/wallcreeper/portrait
+    portrait: characters/birkart-grellenort/portrait
     role: "metamorf, wódz bractwa i zaufany biskupa"
     tomes: [I, II, III]
   - name: "Skirfir"
@@ -97,7 +97,7 @@ whoYoullMeet:
     role: "wrocławscy zakonnicy przekazujący donosy Grellenortowi"
     tomes: [I, II]
   - name: "Bruno Schilling"
-    portrait: characters/buno-schilling/portrait
+    portrait: characters/bruno-schilling/portrait
     role: "były Czarny Jeździec, uczestnik mordu na Peterlinie, dezerter"
     tomes: [III]
 

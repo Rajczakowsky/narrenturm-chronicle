@@ -98,7 +98,7 @@ whoYoullMeet:
     role: "pan na Nimmersatt, obrońca kupców Fuggerów"
     tomes: [I, II, III]
   - name: "Notker von Weyrach"
-    portrait: characters/notker-von-weyrach/portrait
+    portrait: characters/notker/portrait
     role: "przywódca oddziału spod Lutomi i herold"
     tomes: [I, II]
   - name: "Paszko Pakosławic Rymbaba"

@@ -1,0 +1,47 @@
+banner:
+  overline: "Śląsk, 1429 · Tajna wywiadowczyni"
+  name: Rixa Cartafila de Fonseca
+  otherNames:
+    - "Rixa"
+    - "Anna (imię z chrztu)"
+    - "Rachel / Sara (w żartach)"
+  role: "Niezależna i błyskotliwa agentka wywiadu; tajemnicza opiekunka i sojuszniczka Reynevana."
+  appearsIn: [III]
+
+whoIs: |
+  Rixa Cartafila de Fonseca to wybitnie inteligentna, samodzielna wywiadowczyni działająca na Śląsku, w Czechach, na Łużycach i w Polsce w końcowej fazie wojen husyckich. Wywodzi się z dawnego rodu nadreńskich Żydów z Xanten, którego wielopokoleniowe losy naznaczyły kolejne wygnania i pogromy w Europie Zachodniej, na Śląsku oraz w Krakowie. Choć sama przyszła na świat jako ochrzczone dziecko w mieście nad Wisłą, po ucieczce rodziny powróciła do wiary przodków i dorastała w cieniu śląskich prześladowań w Strzegomiu i Jaworze. To dziedzictwo ukształtowało w niej niezwykły hart ducha, chłodny pragmatyzm oraz rzadką odporność na strach, dzięki którym bez wahania porusza się zarówno wśród dworskich intryg, jak i w zaułkach ogarniętych wojną miast.
+
+  W świecie pełnym religijnego fanatyzmu, donosicielstwa i bezlitosnych rozgrywek wywiadowczych Rixa kieruje się trzeźwą kalkulacją, ciętym dowcipem i własnym kodeksem lojalności. Potrafi znakomicie się maskować, korzysta z rozległej sieci kontaktów oraz wykazuje wyczulenie na zjawiska nadnaturalne, co czyni ją równorzędną partnerką dla ludzi parających się magią. W życiu Reynevana pojawia się jako nieuchwytna wybawicielka i twarda negocjatorka, która strzeże go przed najgroźniejszymi przeciwnikami, a zarazem nieustannie sprawdza jego wierność zasadom. Pod maską cynicznej i bezwzględnej agentki skrywa jednak zmęczenie ciągłym zagrożeniem oraz cichą tęsknotę za spokojnym, zwyczajnym życiem z dala od polityki i stosów.
+
+inShort:
+  fullName: "Rixa Cartafila de Fonseca"
+  origin: "żydowskie; rodzina wywodząca się z Xanten w Nadrenii, sama urodzona w Krakowie, wychowana na Śląsku"
+  traits:
+    - błyskotliwa
+    - odważna
+    - pragmatyczna
+    - odporna na strach
+  occupation: "tajna wywiadowczyni i agentka"
+  firstAppearance: "Lux perpetua, rozdz. 2"
+
+quote:
+  text: "Chcę, powiem im, do końca życia nosić tylko kobiece suknie. Chcę ogień oglądać tylko w kuchennym piecu i bać się tylko tego, że chała upiecze się z zakalcem."
+  speaker: Rixa Cartafila de Fonseca
+  ref: "LP rozdz. 15"
+
+road:
+  - tome: III
+    panel: "Tajemnicza wywiadowczyni osłania Reynevana i pomaga mu szukać ukochanej."
+    summary: "W finałowej części trylogii Rixa wkracza na ścieżkę Reynevana początkowo z ukrycia, wyprowadzając go z opresji i pilnie strzegąc własnej tożsamości oraz mocodawców. Kiedy wreszcie ujawnia się medykowi, proponuje mu układ: natychmiastową pomoc w odnalezieniu uwięzionej Jutty de Apolda w zamian za współpracę i informacje ze środowiska husyckiego. Podczas wspólnej wędrówki przez Śląsk i Łużyce korzysta z kamuflażu, dawnych znajomości oraz własnej sieci wywiadowczej, wyciągając towarzysza z pułapek i wpływając z cienia na decyzje lokalnych władców. Jednocześnie nie ustaje w próbach przejrzenia intencji Reynevana, stopniowo stając się jego zaufaną sojuszniczką."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "W Saksonii zostaje ogłuszona przez Łukasza Bożyczkę i nie zdoła go dopaść, lecz przechwytuje jego wiadomość wskazującą klasztor w Cronschwitz jako miejsce ukrycia Jutty, a następnie u boku Reynevana i jego druhów gromi Czarnych Jeźdźców i rozprawia się z Douce von Pack (LP rozdz. 15, 18). Po latach ujawniona jako szpieg w służbie króla Władysława Jagiełły i prymasa Wojciecha Jastrzębca, podczas rokowań w Łęczycy w grudniu 1433 roku wyjednuje u prymasa cichą amnestię oraz finansuje uwolnienie Reynevana z więzienia w Lelowie (LP rozdz. 22)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski wykorzystuje postać Rixy Cartafila de Fonseca, by ukazać kulisy XV-wiecznej dyplomacji, szpiegostwa i gry informacyjnej toczącej się pod powierzchnią otwartych działań wojennych. Poprzez jej rodzinną kronikę prześladowań, wygnań i pogromów autor wprowadza gorzki, pozbawiony złudzeń komentarz na temat średniowiecznego antysemityzmu oraz mechanizmów zbiorowej nienawiści. Rixa stanowi zarazem wyrazisty typ nowoczesnej, niezależnej bohaterki czynu — kobiety swobodnie poruszającej się w męskim świecie przemocy i polityki, która nie potrzebuje opieki rycerskich obrońców, choć pod pancerzem zawodowej agentki zachowuje bardzo ludzkie pragnienie bezpieczeństwa, domu i zwykłego spokoju.
+
+heroMedia:
+  key: characters/rixa-cartafila-de-fonseca/hero
+  alt: "Rixa Cartafila de Fonseca — tajna wywiadowczyni"
+circle: hussites

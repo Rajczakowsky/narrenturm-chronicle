@@ -1,0 +1,68 @@
+banner:
+  overline: "Śląsk, 1425 · Książę opolski"
+  name: Bolko Wołoszek
+  otherNames:
+    - "Bolesław V Wołoszek"
+    - "Bolesław Wołoszek"
+    - "pan na Głogówku"
+    - "dziedzic Opola i Prudnika"
+  role: "Książę na Głogówku i dziedzic Opola; dawny druh Reynevana z Pragi."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Bolko Wołoszek, syn księcia opolskiego Bolesława IV, pan na Głogówku oraz dziedzic Opola i Prudnika, to młody książę z dynastii Piastów opolskich, którego charakter łączy rycerską dumę z żakowską swobodą. W latach młodości studiuje na uniwersytecie w Pradze, gdzie poznaje Reinmara z Bielawy (Reynevana). W murach uczelni oraz praskich karczmach i zaułkach rodzi się między nimi szorstka, lecz trwała przyjaźń, oparta na wspólnie przeżytych awanturach i studenckiej solidarności. Jako dziedzic jednej z najważniejszych linii śląskich Piastów Bolko porusza się w świecie wielkiej polityki, rodowych ambicji oraz narastających napięć religijnych na pograniczu Śląska, Czech i Polski.
+
+  Wyróżnia się gwałtownym, porywczym usposobieniem, bezpośredniością języka oraz całkowitym lekceważeniem dworskich konwenansów i kościelnych autorytetów. Nie znosi obłudy, świętoszkowatych pouczeń ani narzucania mu woli przez możniejszych sąsiadów czy wrocławskiego biskupa. Jako władca kieruje się trzeźwym, świeckim pragmatyzmem: na pierwszym miejscu stawia własne księstwo, bezpieczeństwo swoich miast i poddanych oraz twarde egzekwowanie książęcego prawa wobec bandytów i gwałcicieli. Choć bywa bezwzględny i samowolny, pod szorstką powierzchownością zachowuje wierność dawnym więziom, udowadniając, że nawet w czasach wojennej zawieruchy nie zapomina o przyjaciołach z czasów studenckich.
+
+inShort:
+  fullName: "Bolko V Wołoszek (Bolesław Wołoszek)"
+  origin: "Śląsk; Piastowie opolscy (syn księcia Bolesława IV)"
+  traits:
+    - porywczy
+    - pragmatyczny
+    - dumny
+    - samowolny
+  occupation: "książę na Głogówku, dziedzic Opola i Prudnika"
+  firstAppearance: "Narrenturm, rozdz. 19"
+
+quote:
+  text: "Nie zostawia się scholara kamrata w biedzie."
+  speaker: Bolko Wołoszek
+  ref: "N rozdz. 20"
+
+road:
+  - tome: I
+    panel: "Młody książę niespodziewanie krzyżuje szlak ściganego medyka."
+    summary: "W pierwszej części trylogii Bolko Wołoszek pojawia się jako młody śląski możnowładca, obracający się w gronie miejscowych panów i książąt, lecz zachowujący wyraźny dystans do ich intryg. Kiedy los ponownie styka go z Reynevanem na śląskich traktach, okazuje się, że dawna praska przyjaźń znaczy dla niego więcej niż polityczne kalkulacje sąsiadów. Bolko jawi się jako niezależny, bezkompromisowy władca, który na własnych ziemiach samowolnie wymierza sprawiedliwość, nie waha się stawiać możnym rycerzom i otwarcie lekceważy gniew ościennych książąt."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Bolko rozbija orszak Kunza Aulocka na drodze do Stolza, przecina więzy Reynevana, a pojmanego Storka z Gorgowic każe utopić w przydrożnej kałuży za gwałt na opolskiej mieszczce, po czym ostrzega druha przed powrotem do Ziębic (N rozdz. 20)."
+  - tome: II
+    panel: "Książę broniący swoich ziem staje przed trudnym wyborem."
+    summary: "W drugim tomie, w obliczu husyckiego najazdu na Śląsk, Bolko staje na czele swoich rycerzy i piechoty, by bronić strategicznych przepraw oraz strzec bezpieczeństwa własnego księstwa. Początkowo zamierza dochować wierności obozowi katolickiemu, jednak wieści o spustoszeniu jego dóbr i odwrocie wojsk biskupich budzą w nim gwałtowny gniew. W krytycznej chwili młody Piast musi rozstrzygnąć, co waży więcej: lojalność wobec biskupa Konrada i kościelnych hierarchów, czy ocalenie własnych miast, poddanych i politycznej przyszłości rodu."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Gdy nad Stradunię docierają wieści o spaleniu Prudnika i Białej oraz wycofaniu się wojsk biskupich, Bolko zabija buzdyganem sprzeciwiającego się duchownego, zawraca oddziały ku Opolu i wchodzi w tajne przymierze z Prokopem Gołym w zamian za obietnicę nabytków terytorialnych (BB rozdz. 17)."
+  - tome: III
+    panel: "Władca Głogówka szuka politycznych korzyści w cieniu wojennych zniszczeń."
+    summary: "W finałowej części trylogii Bolko Wołoszek próbuje podnieść ze zniszczeń swoje ukochane miasto Głogówek, jednocześnie bacznie obserwując zmienny układ sił na Górnym Śląsku. Zasięga nawet rad własnego wróżbity w sprawie przyszłości swojego panowania, lecz nie zamierza biernie czekać na wyroki losu. Jako ambitny polityk szuka sposobności do wzmocnienia pozycji opolskiej linii Piastów kosztem sąsiednich książąt i dawnych rywali. Kiedy do Głogówka przybywają wysłannicy z propozycją formalnego układu, młody władca twardo negocjuje warunki nowego sojuszu."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "W Niedzielę Wielkanocną 1429 roku w Głogówku Bolko ogłasza oficjalne przymierze z Taborem i przyjmuje komunię pod dwiema postaciami z rąk Biedrzycha ze Strażnicy, mimo ciążącej na nim klątwy (LP rozdz. 9). Następnie przyłącza się z artylerią do najazdu na ziemię kozielską, zajmuje Koźle i wspólnie z Zygmuntem Korybutowiczem pustoszy włości swego stryja Bernarda (LP rozdz. 20)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski wykorzystuje postać Bolka Wołoszka jako wyrazisty portret świeckiego, pragmatycznego księcia śląskiego, który w realiach wojen religijnych stawia dobro własnego władztwa i dynastyczne ambicje ponad dogmatyzm duchownych. Autor zestawia jego porywczą, żołnierską naturę oraz dosadny język z obłudą i arogancją kościelnych hierarchów, pokazując, że w XV-wiecznych konfliktach polityczna kalkulacja często brała górę nad wyznaniowymi podziałami. Bolko służy również jako dowód na to, że dawne więzi międzyludzkie i żakowska solidarność z czasów praskich potrafią przetrwać nawet pośród najkrwawszego zamętu epoki.
+
+history: |
+  Bolesław V Wołoszek był księciem z linii Piastów opolskich, synem księcia opolskiego Bolesława IV. Jako młody władca objął rządy nad Głogówkiem i Prudnikiem, wyrastając na jednego z najbardziej niezależnych i wyrazistych książąt Górnego Śląska w burzliwym okresie wojen husyckich.
+
+booksVsHistory: |
+  Andrzej Sapkowski wiernie odtwarza historyczną sylwetkę oraz kluczowe decyzje Bolka V Wołoszka, w tym jego układ z husytami po najeździe na Prudnik i Głogówek, sekularyzację dóbr kościelnych oraz fakt, że książę nie ugiął się przed ekskomuniką aż do śmierci i został pochowany w Głogówku. Epizody z udziałem Reynevana i Szarleja oraz rola książęcego wróżbity stanowią literackie rozwinięcie opowieści.
+
+heroMedia:
+  key: characters/bolko-woloszek/hero
+  alt: "Bolko Wołoszek — książę opolski"
+circle: dukes

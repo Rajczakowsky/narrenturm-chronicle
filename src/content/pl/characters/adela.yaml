@@ -1,0 +1,53 @@
+banner:
+  overline: "Śląsk, 1425 · Burgundzka szlachcianka i kochanka Reynevana"
+  name: Adela von Stercza
+  otherNames:
+    - "Adela de Beauvoisin"
+    - "Adela Sterczowa"
+  role: "Burgundzka szlachcianka, żona Gelfrada von Stercza; pierwsza miłość Reynevana."
+  appearsIn: [I, II]
+
+whoIs: |
+  Adela von Stercza, z domu de Beauvoisin, to młoda szlachcianka pochodząca z Burgundii, która jako szesnastoletnia sierota zostaje wydana przez swoich lekkomyślnych braci za śląskiego rycerza Gelfrada von Stercza i trafia do jego majątku w Heinrichsdorfie pod Ziębicami. Wychowana w kulturze zachodnioeuropejskiej kobieta wnosi w progi śląskich dworów atmosferę dworskiej swobody oraz zmysłowości, wyraźnie odróżniającą ją od miejscowego otoczenia. Podczas przedłużającej się nieobecności męża, który wyruszył na wyprawę krzyżową, jej ścieżki krzyżują się z młodym medykiem Reinmarem z Bielawy (Reynevanem). Między dwojgiem wybucha gwałtowny romans, który staje się główną sprężyną początkowych wydarzeń trylogii i sprowadza na kochanków gniew potężnego rodu Sterczów.
+
+  W powieściowym świecie Adela uosabia zmysłowe oczarowanie oraz pierwszą, niedojrzałą namiętność, której bez reszty ulega porywczy i niedoświadczony Reynevan. Dla młodego lekarza jest ona ucieleśnieniem poetyckiego ideału dwornej miłości, dla którego gotów jest złamać wszelkie prawa boskie i ludzkie oraz narazić własne bezpieczeństwo. Sama Adela patrzy jednak na świat znacznie trzeźwiej niż jej zafascynowany romansami kochanek: kieruje się przede wszystkim własnym temperamentem, potrzebą swobody i dbałością o zachowanie pozycji wśród śląskiego rycerstwa. Jej wybory oraz bezkompromisowa wola przetrwania konfrontują głównego bohatera z brutalną rzeczywistością feudalnych nienawiści, stając się dla niego trudną lekcją o naturze ludzkich uczuć.
+
+inShort:
+  fullName: "Adela von Stercza (z domu de Beauvoisin)"
+  origin: "Burgundia; żona rycerza Gelfrada von Stercza, pana na Heinrichsdorfie"
+  traits:
+    - zmysłowa
+    - dumna
+    - porywcza
+    - dbała o własny los
+  occupation: "szlachcianka"
+  firstAppearance: "Narrenturm, rozdz. 1"
+
+quote:
+  text: "Reynevan... Mon amour... Mój boski chłopcze..."
+  speaker: Adela von Stercza
+  ref: "N rozdz. 1"
+
+road:
+  - tome: I
+    panel: "Burgundzka szlachcianka staje się obiektem niebezpiecznej namiętności młodego medyka."
+    summary: "W pierwszej części trylogii Adela pełni rolę pierwszej miłości i kochanki Reynevana, stanowiąc centrum jego emocjonalnego świata i główną motywację jego początkowych działań. W oczach nieświadomego, porywczego młodzieńca Burgundka uosabia zakazany owoc oraz poetycki ideał, dla którego warto rzucić wyzwanie konwenansom i możnym rodom. Jej obecność uruchamia spiralę śląskiej pogoni, w której zmysłowa gra szybko ustępuje miejsca realnemu zagrożeniu. W miarę jak sytuacja staje się coraz bardziej niebezpieczna, Adela kieruje się przede wszystkim troską o własne bezpieczeństwo i pozycję."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Podczas turnieju w Ziębicach Adela publicznie wyrzeka się Reynevana, oskarżając go o natarczywość i czarną magię, i występuje u boku księcia Jana Ziębickiego jako jego nowa kochanka (N rozdz. 19)."
+  - tome: II
+    panel: "Echo dawnego romansu wciąż kładzie się cieniem na śląskich losach bohaterów."
+    summary: "W drugim tomie Adela nie pojawia się bezpośrednio na scenie, jednak wspomnienie o niej i dawnej namiętności wciąż powraca w rozmowach i myślach bohaterów. W świecie, w którym polityczne sojusze, rodowa duma i książęce ambicje splatają się ze sobą bez litości, losy kobiet zależą od kaprysu możnych oraz bezwzględnych reguł gry o wpływy. Dawna relacja z Burgundką przestaje być jedynie romantycznym epizodem z młodości Reynevana, stając się punktem odniesienia dla moralnych wyborów, gniewu oraz rachunków krzywd, jakie narastają między śląskimi uczestnikami konfliktu."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Nieznajomy czarny rycerz, który okazuje się Gelfradem von Stercza, wyjawia Reynevanowi, że porzucona przez księcia Jana i oskarżona o czary przez opata Mikołaja Kappitza Adela zginęła w ziębickiej ratuszowej ciemnicy: strażnicy ją wykorzystywali, a rano znaleziono ją powieszoną na pasku jednego z nich, co oficjalnie przypisano diabłu (BB rozdz. 12). Później Gelfrad dokonuje w Ziębicach nieudanego zamachu na księcia Jana i zostaje ścięty (BB rozdz. 16)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski wykorzystuje postać Adeli von Stercza do stworzenia wyrazistego kontrastu pomiędzy romantycznym mitem dwornej miłości a brutalną rzeczywistością feudalnego Śląska. Burgundzka szlachcianka służy autorowi jako katalizator dojrzewania Reynevana — jej postać demaskuje młodzieńczy idealizm i poetyckie złudzenia głównego bohatera, zderzając je z chłodnym pragmatyzmem i wolą przetrwania. Adela uosabia również los kobiet w średniowiecznym świecie zdominowanym przez męską przemoc i polityczne układy: staje się przedmiotem rodowych sporów oraz bezwzględnych rozgrywek o władzę. Poprzez jej historię Sapkowski obnaża podwójną moralność epoki, w której zmysłowość i namiętność szybko ustępują miejsca cynicznym kalkulacjom oraz surowym regułom obyczajowym.
+
+heroMedia:
+  key: characters/adela/hero
+  alt: "Adela von Stercza — burgundzka szlachcianka"
+circle: companions

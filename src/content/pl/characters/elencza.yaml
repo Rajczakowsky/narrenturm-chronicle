@@ -1,0 +1,59 @@
+banner:
+  overline: "Śląsk, 1425 · Córka śląskiego rycerza"
+  name: Elencza von Stietencron
+  otherNames:
+    - "Elencza Stietencron"
+  role: "Córka zubożałego śląskiego rycerza; cicha i wierna opiekunka potrzebujących."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Elencza von Stietencron to córka zubożałego śląskiego rycerza Hartwiga von Stietencrona, nosząca rzadkie imię nadane w jej rodzie na pamiątkę księżniczki bytomskiej. Wychowuje się w ubogich domowych włościach pod przemożnym i bezwzględnym wpływem zawistnej, tyranizującej ją macochy oraz jej dwóch synów, skłonnych do pijaństwa i przemocy. Pozbawiona posagu, dworskiej ogłady i śmiałości wielkich dam epoki, dziewczyna jawi się w świecie powieści jako osoba wyciszona, lękliwa, skromna i głęboko powściągliwa. Wyrusza w podróż pod opieką ojca, który pragnie wyrwać ją z toksycznego domu i oddać pod pieczę krewnych z dala od rodzinnych zatargów.
+
+  Mimo życiowej niepozorności i lękliwości Elencza kryje w sobie wyjątkową wrażliwość, pokorę oraz cichą, lecz niewzruszoną siłę ducha. W otoczeniu zdominowanym przez feudalną agresję, męską pychę, okrucieństwo i cynizm zachowuje głęboką ludzką empatię, cnotę oraz całkowitą wolność od żądzy zysku, stanowych ambicji czy pragnienia zemsty. W skomplikowanych dziejach i sercowych zmaganiach Reynevana jej postać staje się wyrazistym, poruszającym przeciwieństwem romantycznego patosu i burzliwych, nierzadko dramatycznych relacji głównego bohatera. Wnosi do powieściowej rzeczywistości autentyczny motyw chrześcijańskiego miłosierdzia, gotowości do niesienia pomocy cierpiącym i pokrzywdzonym oraz cichej, pozbawionej głośnych haseł i rozgłosu ludzkiej dobroci.
+
+inShort:
+  fullName: "Elencza von Stietencron"
+  origin: "Śląsk; córka ubogiego rycerza Hartwiga von Stietencrona"
+  traits:
+    - cicha
+    - skromna
+    - lękliwa
+    - oddana potrzebującym
+  occupation: "szlachcianka, opiekunka chorych"
+  firstAppearance: "Narrenturm, rozdz. 21"
+
+quote:
+  text: "Ja postaram się zapomnieć."
+  speaker: Elencza von Stietencron
+  ref: "BB rozdz. 22"
+
+road:
+  - tome: I
+    panel: "Córka rycerza wędruje śląskim traktem pod opieką ojca."
+    summary: "W pierwszym tomie Elencza towarzyszy swojemu ojcu Hartwigowi w wędrownym orszaku podążającym śląskim gościńcem w stronę Barda. Podczas podróży przez lasy ich drogi krzyżują się z Reynevanem, który początkowo bierze ją z daleka za kogoś innego. Dziewczyna ulega cichemu urokowi młodego medyka, lecz ten, pochłonięty własnymi sprawami i sercowymi uniesieniami, szybko jedzie dalej, zachowując w pamięci jedynie jej tęskne spojrzenie na rozstaniu."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Podczas krwawego napadu raubritterów na orszak pod Ściborową Porębą ojciec Elenczy ginie, a Reynevan widzi w wizji magicznej jej rzekome zwłoki z poderżniętym gardłem na dnie stawu i jest przekonany, że dziewczyna została zamordowana (N rozdz. 23)."
+  - tome: II
+    panel: "Wątek cierpienia w śląskich przytułkach w cieniu wojennej pożogi."
+    summary: "W drugim tomie opowieść kieruje uwagę ku śląskim przytułkom i szpitalom przepełnionym rannymi, chorymi oraz uciekinierami po husyckich najazdach. Pośród wyczerpującej, codziennej pracy przy opatrywaniu pacjentów i zdobywaniu rzadkich lekarstw na plan pierwszy wysuwa się ciche poświęcenie wolontariuszek, które niosą ulgę pokrzywdzonym mimo nienawiści otoczenia. Jednocześnie miejsca te nie dają pełnego schronienia przed pościgiem Inkwizycji oraz brutalnością zbrojnych stron konfliktu."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Okazuje się, że Elencza ocalała z masakry pod Ściborową Porębą oraz z późniejszej rzezi Barda, po czym trafiła do przytułku w Ziębicach; ostrzeżona przez Tybalda Raabego przed Inkwizycją i Pomurnikiem ucieka do Skałki pod opiekę Dzierżki de Wirsing, a w maju 1428 roku jako ochotniczka w oławskim szpitalu Świętego Świerada pielęgnuje rannego Reynevana i Samsona, zdobywa dla nich leki i pomaga im uciec do Białego Kościoła (BB rozdz. 5, 22)."
+  - tome: III
+    panel: "Wierna obecność w chwilach prześladowań i schyłku wojny."
+    summary: "W finałowej części trylogii Elencza towarzyszy głównemu bohaterowi w najtrudniejszych momentach wojennej zawieruchy, religijnej nienawiści i publicznego wykluczenia na Śląsku. Rozdarta między powołaniem do służby potrzebującym a narastającym zagrożeniem, jakie spada na szpitale i dwory, trwa przy Reynevanie z bezinteresowną lojalnością, nie żądając wzajemności. Pośród płonących miast, najazdów i desperackich prób odmiany własnego losu pozostaje symbolem cichej nadziei oraz cierpliwego trwania."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "W noc oławskiego pogromu w styczniu 1429 roku Reynevan ratuje ją z rąk napastników, po czym Elencza wspiera go we Wrocławiu podczas publicznej anatemy i wraca do Skałki u Dzierżki de Wirsing, gdzie przeżywa najazd Czarnych Jeźdźców i pielęgnuje ciężko ranną opiekunkę (LP rozdz. 1). Po próbie przywołania uczucia Reynevana za pomocą czaru z jabłkiem na szczycie Raduni, to właśnie ona wita go na progu Skałki po zakończeniu wojny (LP rozdz. 24)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski wykorzystuje postać Elenczy jako chrześcijańskie i humanistyczne przeciwieństwo niszczycielskiego żywiołu wojen religijnych oraz feudalnej pychy. Podczas gdy hejtmanowie, biskupi i raubritterzy szerzą wokół pożogę i zniszczenie, cicha szlachcianka wybiera nieefektowną służbę przy bezbronnych, rannych i cierpiących. Autor wyraźnie kontrastuje jej skromność, pokorę i bezinteresowność ze zmysłową, roszczeniową Adelą von Stercza oraz idealizowaną, nieosiągalną Juttą de Apolda. Pokazuje w ten sposób, że pośród moralnego upadku i zgliszcz Śląska prawdziwa godność oraz ocalenie nie wynikają z romantycznych uniesień ani wielkich politycznych haseł, lecz z cichej empatii, pokory oraz wierności najprostszym ludzkim wartościom.
+
+heroMedia:
+  key: characters/elencza/hero
+  alt: "Elencza von Stietencron — opiekunka chorych"
+circle: companions

@@ -1,0 +1,60 @@
+banner:
+  overline: "Śląsk, 1425 · Właścicielka stadniny"
+  name: Dzierżka de Wirsing
+  otherNames:
+    - "jejmość Dzierżka Zbylutowa"
+    - "Dzierżka z Wirsingów na Reichwalde"
+  role: "Śląska szlachcianka, handlarka koni i właścicielka stadniny na Skałce; krewna Reynevana."
+  appearsIn: [I, II, III]
+
+whoIs: |
+  Dzierżka de Wirsing, z domu Wirsing na Reichwalde, to śląska szlachcianka i wdowa po Zbylucie z Szarady, która po śmierci męża wraca do panieńskiego nazwiska i samodzielnie obejmuje rządy w majątku. Prowadzi cenioną na całym Śląsku stadninę koni na Skałce pod Wrocławiem, zajmując się hodowlą oraz szeroko zakrojonym handlem wierzchowcami — od ciężkich rumaków bojowych po rasowe ogiery. Z Reynevanem (Reinmarem z Bielawy) łączą ją dawne więzy rodzinne przez koneksje z rodami Zedlitzów i Nostitzów, a jej zmarły małżonek przyjaźnił się ze starszym bratem medyka, Peterlinem z Bielawy. Mimo zawirowań epoki i niechęci ze strony części kupców, którym nie w smak jest samodzielna kobieta robiąca interesy na własny rachunek, Dzierżka cieszy się autorytetem wśród służby, znajomych i sąsiadów.
+
+  Jest kobietą bezpośrednią, szorstką w obyciu i twardo stąpającą po ziemi. Potrafi siarczyście zakląć, krótko trzymać stajennych i bez wahania sięgnąć po broń, gdy sytuacja tego wymaga, a jednocześnie okazuje krewnym oraz potrzebującym głęboką życzliwość i gotowość do pomocy. Zachowuje trzeźwy dystans wobec rycerskich waśni, rodowej zemsty Sterczów i religijnych sporów swojej epoki, wyżej ceniąc własną niezależność, rozsądek oraz bezpieczeństwo najbliższych. W świecie rozdartym przez wojenny chaos, intrygi i prześladowania pozostaje osobą praktyczną i zaradną, która umie trzymać nerwy na wodzy i nie ulega łatwo cudzym złudzeniom.
+
+inShort:
+  fullName: "Dzierżka de Wirsing (de domo Wirsing na Reichwalde, 1. v. Zbylutowa)"
+  origin: "Śląsk, ród Wirsingów na Reichwalde; majątek Skałka pod Wrocławiem"
+  traits:
+    - zaradna
+    - szorstka
+    - odważna
+    - życzliwa
+  occupation: "szlachcianka, handlarka koni, właścicielka stadniny"
+  firstAppearance: "Narrenturm, rozdz. 11"
+
+quote:
+  text: "Gdzie ogiery kastrują — rzekła Dzierżka ze znajomością rzeczy — tam nie zaszkodzi uważać i na własne jajca."
+  speaker: Dzierżka de Wirsing
+  ref: "N rozdz. 11"
+
+road:
+  - tome: I
+    panel: "Przedsiębiorcza krewna wspiera uciekinierów i ostrzega przed śląskim spiskiem."
+    summary: "W pierwszej części trylogii Dzierżka wkracza w losy Reynevana i Szarleja w zajeździe niedaleko świdnickiego traktu, uwalniając ich z kłopotów z najętymi przez siebie chłopami. Udziela im gościny, ostrzega przed pościgiem Sterczów i łowcami nagród, a potrzebującemu wierzchowca Szarlejowi odstępuje na kredyt zgrabnego cisawego konia. Jako daleka powinowata medyka okazuje mu szczere współczucie po stracie brata i jako pierwsza sygnalizuje, że seria tajemniczych zabójstw na Śląsku ma głębsze tło niż zwykły rozbój, radząc uciekinierom trzymać się z dala od głównych dróg."
+    spoiler:
+      label: "Tom I"
+      scope: I
+      text: "Z powodu handlu z Czechami sama staje się celem Czarnych Jeźdźców, którzy rozbijają jej eskortę i tabun w zasadzce pod Bardem koło Potworowa; u podnóża Grochowej Góry ratuje Reynevana przed napastnikiem i odwozi go pod Frankenstein (N rozdz. 25)."
+  - tome: II
+    panel: "Zaradna gospodyni organizuje pomoc dla uchodźców i wspiera Elenczę."
+    summary: "W drugim tomie Dzierżka angażuje się w organizowanie i finansowanie obozu dla uchodźców pod Środą Śląską, dając schronienie ludziom uciekającym przed wojennym spustoszeniem. Mimo tłoku, niedostatku i groźby zarazy zachowuje przytomność umysłu, dbając o porządek w obozie i wysyłając ludzi na drogi po bezpańskie konie dla swojej stadniny. Równocześnie otacza opieką przybyłą pod jej dach Elenczę von Stietencron, starając się pracą i codziennymi obowiązkami wyrwać młodą szlachciankę z głębokiego odrętwienia."
+    spoiler:
+      label: "Tom II"
+      scope: II
+      text: "Gdy pod obóz podchodzą oddziały husyckie, Dzierżka ewakuuje się wraz z Elenczą, a po ustąpieniu wojsk obie wracają na Skałkę, gdzie osiadła dziewczyna odnajduje bezpieczny dom (BB rozdz. 21–22)."
+  - tome: III
+    panel: "Właścicielka Skałki płaci wysoką cenę za wierność bliskim."
+    summary: "W finałowej części trylogii Dzierżka próbuje zabezpieczyć swój majątek i podopiecznych w coraz groźniejszych czasach. Zrywa dawne kontakty handlowe z Czechami i składa hojne datki na Kościół, by odsunąć od siebie podejrzenia oraz uchronić folwark przed zemstą wrogów. Gdy odwiedza ją Reynevan, bez wahania obdarowuje go dobrym wierzchowcem i radą, troszcząc się zarazem o spokój oraz uczucia Elenczy. Jej przywiązanie do prawdy i lojalność wobec tych, których wzięła pod swoją opiekę, zostają wkrótce poddane najcięższej próbie."
+    spoiler:
+      label: "Tom III"
+      scope: III
+      text: "Podczas nocnego najazdu Pomurnika i Czarnych Jeźdźców na Skałkę ukrywa Elenczę w tajnym przejściu i mimo chłosty, spalenia stadniny wraz ze służbą oraz wleczenia za koniem nie wydaje dziewczyny; uratowana przez sąsiedzką odsiecz Tristrama von Rachenau, przeżywa ciężkie rany i odbudowuje majątek (LP rozdz. 10)."
+
+whatSapkowskiDoes: |
+  Andrzej Sapkowski buduje postać Dzierżki de Wirsing jako wzorzec trzeźwej, samodzielnej kobiety, która z powodzeniem utrzymuje swój majątek i pozycję w świecie rządzonym przez mężczyzn, rycerzy i duchownych. Jej jędrny język, przyziemny pragmatyzm oraz brak złudzeń stanowią wyraźną przeciwwagę dla rycerskich gestów i romantycznych uniesień Reynevana. Jednocześnie w jej postawie łączy się chłodna kalkulacja kupca z bezinteresowną solidarnością wobec krewnych, uchodźców i słabszych. Poprzez losy gospodyni ze Skałki autor pokazuje, że w obliczu wojennej przemocy i fanatyzmu nawet ludzie szukający spokoju i neutralności nie mogą pozostać bezpieczni, jeśli odmawiają wydania bliźniego na zgubę.
+
+heroMedia:
+  key: characters/dzierzka-de-wirsing/hero
+  alt: "Dzierżka de Wirsing — właścicielka stadniny na Skałce"
+circle: hussites

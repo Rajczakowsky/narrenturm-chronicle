@@ -586,7 +586,8 @@ function buildMap(members: Item[], featuredId: string | undefined) {
   /* Hero */
   .hero.phero {
     min-height: 100svh;
-    align-items: flex-end;
+    /* Vertically centred like .hero.chero on the other pages. */
+    align-items: center;
     padding: 0;
     background:
       radial-gradient(ellipse at 70% 40%, color-mix(in srgb, var(--accent-ember-deep) 38%, var(--surface-deep)), var(--surface-deep) 78%);
@@ -615,7 +616,8 @@ function buildMap(members: Item[], featuredId: string | undefined) {
   .phero .hero-in {
     position: relative;
     z-index: 2;
-    padding: calc(var(--header-height) + 4rem) 0 clamp(6rem, 14vh, 9rem);
+    /* Same padding as .hero:has(.frame) > .wrap, also when the hero has no image. */
+    padding: calc(var(--header-height) + 4.8rem) 0 clamp(4rem, 9vh, 7rem);
   }
   .hero.phero .display {
     font-size: clamp(5rem, 15vw, 14rem);
@@ -1234,6 +1236,9 @@ function buildMap(members: Item[], featuredId: string | undefined) {
   }
 
   @media (max-width: 1100px) {
+    .hero.phero {
+      align-items: flex-end;
+    }
     .stops {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

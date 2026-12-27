@@ -40,9 +40,7 @@ const bookInfo = TOMES.map((tome) => {
   const book = books.find((b) => b.id === BOOK_SLUG[tome]);
   return {
     tome,
-    slug: BOOK_SLUG[tome],
     title: book?.data.title ?? 'Tom ' + tome,
-    span: book?.data.actionSpan ?? '',
   };
 });
 
@@ -546,27 +544,7 @@ const f = (n: number) => n.toFixed(1);
       <p class="kicker">Śląsk, Czechy i kraje sąsiednie · 1419–1436</p>
       <h1 class="display" id="mapa-title">Droga</h1>
       <p class="role">Droga Reynevana, tom po tomie, a obok niej toczą się prawdziwe wojny husyckie.</p>
-      <p class="mnote">
-        Wybierz tom i idź drogą krok po kroku. Przystanki z własną stroną prowadzą do atlasu. Aby przeglądać miejsca
-        w dowolnej kolejności, użyj <a href="/miejsca">Miejsc</a>.
-      </p>
-      <div class="hbooks" role="group" aria-label="Wybierz tom">
-        {
-          bookInfo.map((b) => (
-            <button type="button" class="hb" data-book-btn={b.tome} aria-pressed={b.tome === 'I' ? 'true' : 'false'}>
-              <span class="hn">{b.tome}</span>
-              <span class="ht">
-                <b>{b.title}</b>
-                <small>
-                  {b.span} · przystanków: {routes[b.tome].length}
-                </small>
-              </span>
-            </button>
-          ))
-        }
-      </div>
     </div>
-    <a class="cue" href="#mapsec"><span>Przewiń do mapy</span><i></i></a>
   </section>
 
   <section class="mapsec" id="mapsec" aria-label="Mapa i oś czasu" data-mapa data-book="I" data-mode="droga" data-kind="s">
@@ -1402,7 +1380,6 @@ const f = (n: number) => n.toFixed(1);
       const bookBtn = t.closest<HTMLElement>('[data-book-btn]');
       if (bookBtn) {
         setBook(bookBtn.dataset.bookBtn as Tome);
-        if (bookBtn.classList.contains('hb')) document.getElementById('mapsec')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
       const modeBtn = t.closest<HTMLElement>('[data-mode-btn]');
@@ -1503,7 +1480,16 @@ const f = (n: number) => n.toFixed(1);
 
 <style>
   /* ---------- Hero ---------- */
-  .mhero { min-height: min(92svh, 52rem); }
+  .mhero.hero:has(.frame) {
+    min-height: clamp(14rem, 32vh, 21rem);
+    align-items: flex-end;
+  }
+  .mhero.hero:has(.frame) > .wrap {
+    padding: calc(var(--header-height) + 1.1rem) 0 1.35rem;
+  }
+  .mhero .kicker { margin-bottom: 0.55rem; }
+  .mhero .display { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+  .mhero .role { margin-top: 0.55rem; }
   .mhero-bg { position: absolute; inset: 0; z-index: -1; }
   .mhero-bg :global(.media-slot) { position: absolute; inset: 0; margin: 0; }
   .mhero-bg :global(.frame) { position: absolute; inset: 0; aspect-ratio: auto; border: 0; box-shadow: none; }
@@ -1516,42 +1502,6 @@ const f = (n: number) => n.toFixed(1);
       linear-gradient(to right, rgba(10, 6, 4, 0.7), transparent 70%);
   }
   .mhero .role { max-width: 40rem; }
-  .mnote { max-width: 40rem; margin: 0.8rem 0 0; color: var(--ink-muted); font-size: var(--type-body); }
-  .mnote a { color: var(--accent-gold-bright); }
-  .hbooks {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.8rem;
-    margin-top: 1.8rem;
-    max-width: 58rem;
-  }
-  .hb {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    text-align: left;
-    padding: 0.8rem 1rem;
-    border: 1px solid var(--border-hairline);
-    background: rgba(10, 6, 4, 0.62);
-    color: var(--ink-primary);
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .hb:hover { border-color: var(--accent-gold); }
-  .hb[aria-pressed="true"] {
-    border-color: var(--accent-gold);
-    background: linear-gradient(rgba(138, 28, 12, 0.55), rgba(40, 14, 6, 0.7));
-  }
-  .hb .hn {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    color: var(--accent-gold);
-    min-width: 2.2rem;
-  }
-  .hb .ht { display: flex; flex-direction: column; gap: 0.15rem; }
-  .hb .ht b { font-family: var(--font-heading); font-weight: 500; letter-spacing: 0.06em; font-size: 1rem; }
-  .hb .ht small { color: var(--ink-muted); font-size: 0.95rem; }
-
   /* ---------- Control bar ---------- */
   .mapsec { scroll-margin-top: var(--header-height); }
   .mbar {
@@ -1885,7 +1835,6 @@ const f = (n: number) => n.toFixed(1);
     .ml-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
     .ml-head .stepper { margin: 0; }
     .mapsvg { min-width: 820px; width: 820px; }
-    .hbooks { grid-template-columns: 1fr; }
     .mhint { margin-left: 0; width: 100%; }
     .bseg .bt { display: none; }
     .mab-in { grid-template-columns: 1fr; }

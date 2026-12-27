@@ -27,37 +27,37 @@ export const PLACE_REGIONS: PlaceRegion[] = [
     id: 'oder',
     featured: 'wroclaw',
     others: ['olesnica'],
-    background: ['factions/kosciol-i-inkwizycja/hero'],
+    background: ['places/region-oder'],
   },
   {
     id: 'west',
     featured: 'sensenberg',
     others: ['swidnica', 'strzegom', 'jawor'],
-    background: [],
+    background: ['places/region-west'],
   },
   {
     id: 'frank',
     featured: 'narrenturm',
     others: ['frankenstein', 'stolz', 'kromolin', 'gora-grochowa', 'zamek-bodak', 'bardo'],
-    background: ['books/narrenturm-hero', 'books/narrenturm/hero'],
+    background: ['places/region-frank'],
   },
   {
     id: 'duchies',
     featured: 'ziebice',
     others: ['strzelin', 'bialy-kosciol'],
-    background: [],
+    background: ['places/region-duchies'],
   },
   {
     id: 'bohemia',
     featured: 'praga',
     others: ['zamek-troski', 'kolin', 'odry', 'lipany'],
-    background: [],
+    background: ['places/region-bohemia'],
   },
   {
     id: 'franconia',
     featured: 'kulmbach-i-zamek-plassenburg',
     others: [],
-    background: [],
+    background: ['places/region-franconia'],
   },
 ];
 

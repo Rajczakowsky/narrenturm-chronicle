@@ -561,6 +561,82 @@ const timeline = defineCollection({
   schema: timelineSchema,
 });
 
+
+/* ------------------------------------------------------------------ */
+/* Standalone pages (e.g. /autor)                                      */
+/* ------------------------------------------------------------------ */
+/** Text may contain inline links written as [label](/route). */
+const richText = z.string();
+
+const authorPageSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  hero: z.object({
+    kicker: z.string(),
+    name: z.string(),
+    subtitle: z.string(),
+    lead: z.string(),
+    banner: mediaSlotSchema,
+    portrait: mediaSlotSchema,
+    facts: z.array(z.object({ label: z.string(), value: z.string() })),
+    cta: z.string(),
+    scroll: z.string(),
+  }),
+  sections: z.array(
+    z.object({
+      id: z.string(),
+      nav: z.string(),
+      label: z.string(),
+      title: z.string(),
+      intro: z.string().optional(),
+      body: richText.optional(),
+      columns: z
+        .object({ year: z.string(), award: z.string(), work: z.string(), result: z.string() })
+        .optional(),
+      groups: z
+        .array(
+          z.object({
+            title: z.string(),
+            rows: z.array(
+              z.object({
+                year: z.string(),
+                award: z.string(),
+                work: z.string(),
+                result: z.string(),
+              })
+            ),
+          })
+        )
+        .optional(),
+      spoilers: z
+        .array(z.object({ scope: tomeSchema, text: richText }))
+        .optional(),
+      quotes: z
+        .array(
+          z.object({
+            text: z.string(),
+            speaker: z.string().optional(),
+            cite: z.string().optional(),
+          })
+        )
+        .optional(),
+      closing: richText.optional(),
+    })
+  ),
+  sourcesSection: z.object({
+    id: z.string(),
+    nav: z.string(),
+    label: z.string(),
+    title: z.string(),
+    items: z.array(sourceSchema),
+  }),
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/pl/pages' }),
+  schema: authorPageSchema,
+});
+
 export const collections = {
   books,
   characters,
@@ -570,4 +646,5 @@ export const collections = {
   factions,
   'map-stops': mapStops,
   timeline,
+  pages,
 };

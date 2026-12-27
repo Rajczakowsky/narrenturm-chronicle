@@ -1,0 +1,214 @@
+title: Andrzej Sapkowski
+description: >-
+  Andrzej Sapkowski, twórca Wiedźmina i autor Trylogii husyckiej: krótka biografia,
+  dlaczego po Geralcie sięgnął po wojny husyckie, jego warsztat i źródła, nagrody
+  oraz audiobooki i plany adaptacji.
+hero:
+  kicker: Autor
+  name: Andrzej Sapkowski
+  subtitle: Pisarz fantasy, ekonomista, tłumacz
+  lead: Twórca Wiedźmina i Trylogii husyckiej o Reynevanie z Bielawy.
+  banner:
+    key: site/writer-wide
+    alt: ""
+  portrait:
+    key: site/sapkowski-portrait
+    alt: Portret Andrzeja Sapkowskiego
+  facts:
+    - label: Urodzony
+      value: 21 czerwca 1948, Łódź
+    - label: Znany z
+      value: Sagi o Wiedźminie i Trylogii husyckiej
+    - label: Trylogia husycka
+      value: 2002 · 2004 · 2006
+  cta: Zacznij tutaj
+  scroll: Przewiń
+
+sections:
+  - id: biografia
+    nav: Biografia
+    label: 1 · Biografia
+    title: Krótka biografia
+    body: |
+      Andrzej Sapkowski urodził się 21 czerwca 1948 roku w Łodzi i z tym miastem związany jest do dziś; w 2008 roku został jego honorowym obywatelem. Ukończył handel zagraniczny na Uniwersytecie Łódzkim i przez ponad dwie dekady pracował w handlu zagranicznym. Literaturę zaczął od przekładów, głównie fantastyki naukowej.
+
+      Przełom przyszedł w 1986 roku, gdy na konkurs miesięcznika „Fantastyka” wysłał opowiadanie „Wiedźmin”. Zdobyło trzecią nagrodę, a jego bohater, Geralt z Rivii, stał się początkiem cyklu opowiadań i sagi, które w latach dziewięćdziesiątych uczyniły Sapkowskiego jednym z najpopularniejszych polskich pisarzy fantasy. Dziś należy on do najczęściej tłumaczonych polskich autorów fantastyki, zaraz po Stanisławie Lemie.
+
+      Po zamknięciu sagi przyszła [Trylogia husycka](/ksiazki): [*Narrenturm*](/ksiazki/narrenturm) (2002), [*Boży bojownicy*](/ksiazki/bozy-bojownicy) (2004) i [*Lux perpetua*](/ksiazki/lux-perpetua) (2006). Jak sam wspominał, pracę nad nią zaczynał już po pięćdziesiątce. Później wydał między innymi osadzoną w realiach wojny radziecko-afgańskiej powieść *Żmija* (2009), a w 2024 roku wrócił do Geralta w *Rozdrożu kruków*.
+
+  - id: trylogia
+    nav: Od Wiedźmina do trylogii
+    label: 2 · Po Wiedźminie
+    title: Od Wiedźmina do Trylogii Husyckiej
+    body: |
+      Kiedy saga o Wiedźminie dobiegała końca, Sapkowski zaplanował powieść z gatunku fantasy historycznej. Receptę opisał w 2007 roku w rozmowie z „Nową Trybuną Opolską”: wziąć burzliwy, mocno zawikłany okres historyczny, wrzucić w ten kocioł bohatera i kazać mu się w nim odnaleźć, sprawdzić i dojrzeć. Wojny husyckie wydały mu się „dostatecznie burzliwe i zawikłane”, a przy tym ciekawe, bo wytyczały dalsze losy Europy. Czeska „herezja” była jedyną przed Lutrem, której Rzym nie zdołał zdławić, a husycka rewolta utorowała drogę reformacji.
+
+      Śląsk pojawił się w tle nie z powodów osobistych. Zapytany, co łączy go z tym regionem, odpowiedział, że nic: tłem trylogii były wojny husyckie, więc akcja musiała toczyć się tam, gdzie się one toczyły. W rozmowie z Joem Abercrombim dla „SciFiNow” (2020) dodał, że wybrał ten okres także dlatego, że nie był wcześniej literacko wyeksploatowany, i że o wojnach husyckich niewiele wiedzą nie tylko czytelnicy na Zachodzie, ale i sami Polacy.
+
+      Inny jest też bohater. Reynevan nie przypomina wojownika pokroju Conana czy Lancelota: to antybohater spoza fantasyowych schematów, romantyk i pechowiec, który raz po raz pakuje się w kłopoty. Sapkowski porównał go do Cugela Sprytnego, „tyle że niespecjalnie sprytnego”, a może nawet do naiwnego Parsifala. Jego przeciwwagą jest Szarlej, typowy łotrzyk z powieści pikarejskiej. Obaj, jak podkreślał autor, służą przede wszystkim fabule.
+
+  - id: warsztat
+    nav: Warsztat i styl
+    label: 3 · Warsztat
+    title: Warsztat, źródła i styl
+    body: |
+      Przygotowania trwały długo. Przed pisaniem Sapkowski często bywał w Czechach, gdzie w księgarniach zastał „obfitość literatury przedmiotu”, od prac bardzo naukowych po popularne. Po lekturze kilku pozycji bardzo poważnych i kilku mniej był już, jak mówił, na wojny husyckie w pełni zdecydowany. W rozmowie z Abercrombim przyznał jednak, że materiału nie było wiele i niełatwo było do niego dotrzeć, a ogromną pomocą służyli mu czeski wydawca Jiří Pilch i czeski tłumacz Standa Komárek. Miejsca, które znał, trafiały do fabuły: po noclegu na zamku w Rogowie wprowadził do niej kanonika Beessa, do którego Rogów należał.
+
+      W przypisach na końcu tomów autor sam odsłania zaplecze swojej pracy. Przy postaci biskupa Konrada trzymał się ściśle kroniki Jana Długosza, choć zmienił wygląd biskupa, bo ten opisany przez kronikarza nie pasował do fabuły. Powołuje się też na opracowania historyków, między innymi na książkę Ewy Maleczyńskiej o ruchu husyckim. Fragmenty „kroniki”, które otwierają rozdziały *Bożych bojowników*, są jego własnym wymysłem i kompilacją, stylizowaną na łacinę Bartoszka z Drahonic, świadka tamtych czasów.
+
+      Styl trylogii łączy powieść łotrzykowską z pastiszem kroniki. Łacina pojawia się w mottach i wtrąceniach: Owidiusz, Seneka, psalmy i średniowieczne hymny. Sapkowski świadomie igra też z anachronizmami i w przypisach sam je wytyka, przekornie odpowiadając purystom, że brak dowodów, iż czegoś nie było, wcale nie oznacza, że tego nie było.
+
+      Trylogia jest miejscami okrutna, ale autor bronił się przed zarzutem epatowania brutalnością: opisywał wojny religijne, pierwsze na taką skalę w Europie, a niemal wszystkie okropieństwa zaczerpnął wprost z kronik i dzieł historycznych. Granicę między historią a fikcją celowo zaciera. Prawdziwe wydarzenia i postacie tworzą tło, fabuła jest zmyśleniem, a pisarz ma prawo do „uzasadnionych domniemań” tam, gdzie źródła milczą.
+
+  - id: nagrody
+    nav: Nagrody
+    label: 4 · Nagrody
+    title: Nagrody i wyróżnienia
+    intro: Najpierw wyróżnienia Trylogii husyckiej, potem najważniejsze nagrody w całej twórczości.
+    columns:
+      year: Rok
+      award: Nagroda
+      work: Za co
+      result: Wynik
+    groups:
+      - title: Trylogia husycka
+        rows:
+          - year: "2002"
+            award: Nagroda im. Janusza A. Zajdla
+            work: "[*Narrenturm*](/ksiazki/narrenturm)"
+            result: laureat
+          - year: 2002 i 2003
+            award: As Empiku (fantastyka polska)
+            work: "[*Narrenturm*](/ksiazki/narrenturm)"
+            result: laureat
+          - year: "2003"
+            award: Nagroda Literacka Nike
+            work: "[*Narrenturm*](/ksiazki/narrenturm)"
+            result: nominacja
+          - year: "2004"
+            award: As Empiku (fantastyka polska)
+            work: "[*Boży bojownicy*](/ksiazki/bozy-bojownicy)"
+            result: laureat
+          - year: "2004"
+            award: Nagroda im. Janusza A. Zajdla
+            work: "[*Boży bojownicy*](/ksiazki/bozy-bojownicy)"
+            result: nominacja
+          - year: "2006"
+            award: As Empiku (fantastyka)
+            work: "[*Lux perpetua*](/ksiazki/lux-perpetua)"
+            result: laureat
+          - year: "2006"
+            award: Nagroda im. Janusza A. Zajdla
+            work: "[*Lux perpetua*](/ksiazki/lux-perpetua)"
+            result: nominacja
+          - year: "2007"
+            award: Nagroda Sfinks (polska powieść roku)
+            work: "[*Lux perpetua*](/ksiazki/lux-perpetua)"
+            result: laureat
+      - title: Najważniejsze wyróżnienia w twórczości
+        rows:
+          - year: 1990–1994
+            award: Nagroda im. Janusza A. Zajdla
+            work: „Mniejsze zło”, „Miecz przeznaczenia”, „W leju po bombie”, *Krew elfów*
+            result: laureat
+          - year: "1997"
+            award: Paszport „Polityki” (literatura)
+            work: całokształt twórczości
+            result: laureat
+          - year: "2008"
+            award: Honorowe obywatelstwo Łodzi
+            work: ""
+            result: wyróżnienie
+          - year: "2009"
+            award: David Gemmell Legend Award
+            work: "*Blood of Elves* (angielskie wydanie *Krwi elfów*)"
+            result: laureat
+          - year: 2012 i 2025
+            award: Medal „Zasłużony Kulturze Gloria Artis”
+            work: srebrny (nadany w 2012), złoty (2025)
+            result: odznaczenie
+          - year: "2016"
+            award: World Fantasy Award za całokształt twórczości
+            work: głównie Saga o Wiedźminie
+            result: laureat
+          - year: "2024"
+            award: Nagroda im. Janusza A. Zajdla
+            work: "*Rozdroże kruków*"
+            result: laureat
+
+  - id: adaptacje
+    nav: Adaptacje
+    label: 5 · Adaptacje
+    title: Adaptacje i audiobooki
+    body: |
+      Trylogia doczekała się dźwiękowej superprodukcji. [*Narrenturm*](/ksiazki/narrenturm) ukazał się w wersji audio w 2009 roku jako wspólne przedsięwzięcie Audioteki, Polskiego Radia i wydawnictwa superNOWA, a kolejne tomy poszły w jego ślady: [*Boży bojownicy*](/ksiazki/bozy-bojownicy) w 2012, a [*Lux perpetua*](/ksiazki/lux-perpetua) w 2013 roku. Nagrania powstały w Teatrze Polskiego Radia, w reżyserii Janusza Kukuły, z muzyką Adama Skorupy. Narratorem jest Krzysztof Gosztyła, w Reynevana wciela się Lesław Żurek, a obok nich występują między innymi Henryk Talar, Magdalena Różczka i Artur Barciś. W nagraniu *Narrenturmu* wzięło udział 112 aktorów. Dziś całość, ponad 70 godzin, jest dostępna w Audiotece, a każdy tom podzielono na dwie części.
+
+      Filmu ani serialu na podstawie trylogii dotąd nie nakręcono. We wrześniu 2025 roku, podczas AMA na Reddicie, zapytany, czy chciałby ekranizacji Trylogii husyckiej, Sapkowski odpowiedział: „Oczywiście. Nie jest wykluczone, że taka adaptacja zostanie zrealizowana. Jednak w tej chwili nie mogę podać żadnych szczegółów”.
+
+      W wywiadzie z 2007 roku autor tłumaczył też, gdzie w dwóch kolejnych tomach pozwolił sobie dopowiedzieć historię. Te uwagi zdradzają przebieg fabuły, dlatego są ukryte.
+    spoilers:
+      - scope: II
+        text: |
+          W [*Bożych bojownikach*](/ksiazki/bozy-bojownicy) zmyślony Reynevan zabija pod historycznym Wielisławiem historycznego księcia ziębickiego, a w 1428 roku Frankenstein (Ząbkowice Śląskie) zostaje zdobyty przez husytów dzięki podstępowi Reynevana i dywersantów przebranych za mnichów. Kroniki tego nie potwierdzają, ale, jak mówił Sapkowski, „przecież mogło tak być!”.
+      - scope: III
+        text: |
+          Napad na klasztor jasnogórski i zniszczenie ikony podczas zdzierania z niej ozdób były w istocie rabunkiem; celowa profanacja to według autora „propagandowa bajeczka”. Skorzystali na niej jednak obaj biskupi i całe stronnictwo antyhusyckie w Polsce. W [*Lux perpetua*](/ksiazki/lux-perpetua) Sapkowski dopowiada, kto za tym stał.
+
+  - id: slowa
+    nav: Własnymi słowami
+    label: 6 · Cytaty
+    title: Własnymi słowami
+    quotes:
+      - text: „Historykom, przy całym szacunku, wara od literatury.”
+        speaker: Andrzej Sapkowski
+        cite: „Nowa Trybuna Opolska”, 2007
+      - text: „Ale przecież mogło tak być! Pisarz ma pełne prawo korzystać z owego «mogło».”
+        speaker: Andrzej Sapkowski
+        cite: „Nowa Trybuna Opolska”, 2007
+      - text: „W mojej książce jest akurat tyle zła i brutalności, ile wymagała fabuła, ani grama więcej.”
+        speaker: Andrzej Sapkowski
+        cite: „Nowa Trybuna Opolska”, 2007
+      - text: „Czeska «herezja» była jedyną – przed Marcinem Lutrem – której Rzym nie zdławił. Bez Husa nie byłoby Lutra.”
+        speaker: Andrzej Sapkowski
+        cite: SciFiNow, 2020, tłum. z ang.
+      - text: „Nasz świat jest jak zepsuty aktor – wciąż odgrywa tę samą rolę, tylko zmienia kostiumy.”
+        speaker: Andrzej Sapkowski
+        cite: SciFiNow, 2020, tłum. z ang.
+    closing: "Zapytany w 2007 roku, dlaczego pożegnał się z Reynevanem, Sapkowski wskazał na plan fabuły, który „wykluczał kontynuację i «dalsze ciągi»”. Trylogia miała pozostać trylogią."
+
+sourcesSection:
+  id: zrodla
+  nav: Źródła
+  label: Źródła
+  title: Źródła
+  items:
+    - name: Danuta Nowicka, „Historykom wara od literatury”, „Nowa Trybuna Opolska”, 17 lutego 2007
+      url: https://nto.pl/historykom-wara-od-literatury/ar/4055429
+    - name: „Conversations With. Andrzej Sapkowski and Joe Abercrombie, Part One”, SciFiNow, 17 grudnia 2020
+      url: https://www.scifinow.co.uk/books/conversations-with-andrzej-sapkowski-and-joe-abercrombie-part-one/
+    - name: „Po Wiedźminie nadchodzi pora na serial na podstawie trylogii husyckiej?”, GRYOnline.pl, 3 października 2025
+      url: https://www.gry-online.pl/newsroom/po-wiedzminie-nadchodzi-pora-na-serial-na-podstawie-trylogii-husy/zf2f06a
+      note: odpowiedź Sapkowskiego z AMA na Reddicie
+    - name: Andrzej Sapkowski – Wikipedia
+      url: https://pl.wikipedia.org/wiki/Andrzej_Sapkowski
+      note: biografia i nagrody
+    - name: Nagroda im. Janusza A. Zajdla – Wikipedia
+      url: https://pl.wikipedia.org/wiki/Nagroda_im._Janusza_A._Zajdla
+      note: laureaci i nominowani
+    - name: Bestsellery Empiku – Wikipedia
+      url: https://pl.wikipedia.org/wiki/Bestsellery_Empiku
+      note: Asy Empiku 2002–2006
+    - name: „Nagroda Sfinksa dla Andrzeja Sapkowskiego”, granice.pl, 2007
+      url: https://www.granice.pl/news/nagroda-sfinksa-dla-andrzeja-sapkowskiego/761
+    - name: Trylogia husycka – Wikipedia
+      url: https://pl.wikipedia.org/wiki/Trylogia_husycka
+      note: audiobooki
+    - name: Trylogia husycka – cykl audiobooków, Audioteka
+      url: https://audioteka.com/pl/cykl/trylogia-husycka/
+    - name: „Narrenturm Andrzeja Sapkowskiego w formacie mp3”, gram.pl, 2009
+      url: https://www.gram.pl/news/2009/09/29/narrenturm-andrzeja-sapkowskiego-w-formacie-mp3.shtml
+    - name: Narrenturm, Boży bojownicy i Lux perpetua (słuchowiska) – Dubbingpedia
+      url: https://dubbingpedia.pl/wiki/Narrenturm
+      note: obsada i daty wydań
+    - name: Przypisy autorskie w polskich wydaniach „Narrenturmu” i „Bożych bojowników”
+      note: superNOWA

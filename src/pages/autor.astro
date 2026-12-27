@@ -1,0 +1,481 @@
+---
+import { getEntry } from 'astro:content';
+import Quote from '../components/astro/Quote.astro';
+import SectionHead from '../components/astro/SectionHead.astro';
+import SectionIndex from '../components/astro/SectionIndex.astro';
+import SpoilerLatch from '../components/astro/SpoilerLatch.astro';
+import { ui } from '../i18n/pl';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { paragraphs } from '../lib/content';
+import { resolveMediaSrc } from '../lib/media';
+
+const entry = await getEntry('pages', 'autor');
+if (!entry) throw new Error('Missing src/content/pl/pages/autor.yaml');
+const page = entry.data;
+const { hero } = page;
+
+const bannerSrc = resolveMediaSrc(hero.banner.key);
+const portraitSrc = resolveMediaSrc(hero.portrait.key);
+
+const sections = [
+  ...page.sections.map((section) => ({ id: section.id, label: section.nav })),
+  { id: page.sourcesSection.id, label: page.sourcesSection.nav },
+];
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Escape text, then turn [label](/route) and *emphasis* into markup. */
+function rich(text: string): string {
+  return escapeHtml(text)
+    .replace(/\[([^\]]+)\]\((\/[^)\s]*|https?:\/\/[^)\s]+)\)/g, (_m, label: string, href: string) => {
+      const external = href.startsWith('http');
+      return `<a href="${href}"${external ? ' rel="noopener"' : ''}>${label}</a>`;
+    })
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+const blocks = (text: string | undefined) => paragraphs(text).map(rich);
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <section class="hero ahero" aria-labelledby="autor-title">
+    <div class="ahero-bg" data-px="0.12" aria-hidden="true">
+      {
+        bannerSrc && (
+          <img src={bannerSrc} alt="" decoding="async" onerror="this.classList.add('missing')" />
+        )
+      }
+    </div>
+    <div class="wrap hero-in ahero-grid">
+      <div class="ahero-text">
+        <p class="kicker">{hero.kicker}</p>
+        <h1 class="display" id="autor-title">{hero.name}</h1>
+        <p class="ahero-sub">{hero.subtitle}</p>
+        <p class="role">{hero.lead}</p>
+        <dl class="meta ahero-facts">
+          {
+            hero.facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="hero-actions">
+          <a class="btn primary" href={`#${page.sections[0]?.id ?? 'biografia'}`}>{hero.cta}</a>
+        </div>
+      </div>
+      <figure class="ahero-portrait">
+        <div class="aframe" role={portraitSrc ? undefined : 'img'} aria-label={portraitSrc ? undefined : hero.portrait.alt}>
+          {
+            portraitSrc ? (
+              <img
+                src={portraitSrc}
+                alt={hero.portrait.alt}
+                decoding="async"
+                onerror="this.classList.add('missing')"
+              />
+            ) : (
+              <span class="media-fallback">{ui.media.missing}</span>
+            )
+          }
+        </div>
+      </figure>
+    </div>
+    <a class="cue" href={`#${page.sections[0]?.id ?? 'biografia'}`}><span>{hero.scroll}</span><i></i></a>
+  </section>
+
+  <SectionIndex items={sections} />
+
+  {
+    page.sections.map((section, index) => (
+      <section class:list={['section', 'autor-sec', { alt: index % 2 === 1 }]} id={section.id} aria-labelledby={`${section.id}-title`}>
+        <div class="wrap">
+          <SectionHead plain id={`${section.id}-title`} label={section.label} title={section.title} />
+
+          {section.body && (
+            <div class:list={['prose', 'autor-prose', { drop: index === 0 }]}>
+              {blocks(section.body).map((html) => <p set:html={html} />)}
+            </div>
+          )}
+
+          {section.groups && section.columns && (
+            <div class="awards">
+              {section.intro && <p class="awards-intro">{section.intro}</p>}
+              {section.groups.map((group) => (
+                <div class="award-group">
+                  <h3 class="award-group-title">{group.title}</h3>
+                  <div class="table-scroll">
+                    <table class="table awards-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">{section.columns?.year}</th>
+                          <th scope="col">{section.columns?.award}</th>
+                          <th scope="col">{section.columns?.work}</th>
+                          <th scope="col">{section.columns?.result}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {group.rows.map((row) => (
+                          <tr>
+                            <td class="yr">{row.year}</td>
+                            <td>{row.award}</td>
+                            <td set:html={rich(row.work)} />
+                            <td class="res">{row.result}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {section.spoilers && section.spoilers.length > 0 && (
+            <div class="autor-spoilers">
+              {section.spoilers.map((spoiler) => (
+                <SpoilerLatch label={ui.spoiler.scope[spoiler.scope]} scope={spoiler.scope}>
+                  <div class="prose">
+                    {blocks(spoiler.text).map((html) => <p set:html={html} />)}
+                  </div>
+                </SpoilerLatch>
+              ))}
+            </div>
+          )}
+
+          {section.quotes && (
+            <div class="autor-quotes">
+              {section.quotes.map((quote) => (
+                <Quote text={quote.text} speaker={quote.speaker} cite={quote.cite} />
+              ))}
+            </div>
+          )}
+
+          {section.closing && (
+            <div class="prose autor-prose closing">
+              {blocks(section.closing).map((html) => <p set:html={html} />)}
+            </div>
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section autor-sec sources-sec" id={page.sourcesSection.id} aria-labelledby="zrodla-title">
+    <div class="wrap">
+      <SectionHead plain id="zrodla-title" label={page.sourcesSection.label} title={page.sourcesSection.title} />
+      <ol class="source-list">
+        {
+          page.sourcesSection.items.map((source) => (
+            <li>
+              {source.url ? (
+                <a href={source.url} rel="noopener">{source.name}</a>
+              ) : (
+                <span>{source.name}</span>
+              )}
+              {source.note && <small> · {source.note}</small>}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Gentle parallax on the hero banner, as on the other full-bleed heroes.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layers = Array.from(document.querySelectorAll<HTMLElement>('.ahero [data-px]'));
+  if (!reduce && layers.length > 0) {
+    let ticking = false;
+    const move = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      layers.forEach((layer) => {
+        const parent = layer.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > vh + 200) return;
+        const centre = rect.top + rect.height / 2 - vh / 2;
+        const speed = Number.parseFloat(layer.dataset.px ?? '0') || 0;
+        layer.style.transform = `translate3d(0, ${(-centre * speed).toFixed(1)}px, 0)`;
+      });
+    };
+    const request = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(move);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    move();
+  }
+</script>
+
+<style>
+  /* Hero: banner behind, text left, framed portrait right (author-panels.html). */
+  .hero.ahero {
+    align-items: center;
+    min-height: 100svh;
+    padding: 0;
+  }
+
+  .ahero-bg {
+    position: absolute;
+    inset: -4% 0;
+    z-index: 0;
+    will-change: transform;
+    background:
+      radial-gradient(ellipse at 70% 40%, color-mix(in srgb, var(--accent-ember-deep) 38%, var(--surface-deep)), var(--surface-deep) 78%);
+  }
+
+  .ahero-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    filter: brightness(0.85) saturate(0.9);
+  }
+
+  .ahero-bg img.missing {
+    display: none;
+  }
+
+  .hero.ahero::before {
+    z-index: 1;
+  }
+
+  .hero.ahero > .wrap.ahero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    padding: calc(var(--header-height) + 4.8rem) 0 clamp(5rem, 11vh, 8rem);
+  }
+
+  .ahero-grid > * {
+    min-width: 0;
+  }
+
+  .hero.ahero .display {
+    margin: 0 0 0.6rem;
+    font-size: clamp(3.2rem, 8vw, 8rem);
+    line-height: 0.95;
+  }
+
+  .ahero-sub {
+    margin: 0 0 1.6rem;
+    font-style: italic;
+    font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+    line-height: 1.2;
+    color: var(--accent-gold-bright);
+  }
+
+  .hero.ahero .role {
+    max-width: 40ch;
+    margin: 0 0 2rem;
+    font-style: italic;
+    font-size: var(--type-lead);
+    line-height: 1.3;
+    color: var(--ink-primary);
+  }
+
+  .ahero-facts {
+    grid-template-columns: repeat(3, minmax(0, max-content));
+    gap: 1rem clamp(1.4rem, 3vw, 2.6rem);
+    margin: 0 0 2.2rem;
+  }
+
+  .ahero-facts dd {
+    color: var(--ink-primary);
+  }
+
+  .ahero-portrait {
+    margin: 0;
+    justify-self: end;
+    width: min(100%, 26rem);
+  }
+
+  .ahero-portrait .aframe {
+    position: relative;
+    padding: 6px;
+    background: var(--surface-base);
+    border: 1px solid var(--border-hairline);
+    box-shadow: 0 30px 60px color-mix(in srgb, var(--surface-deep) 80%, transparent);
+  }
+
+  .ahero-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 18%;
+    outline: 1px solid var(--accent-gold-dim);
+  }
+
+  .ahero-portrait img.missing {
+    display: none;
+  }
+
+  .ahero-portrait .media-fallback {
+    display: none;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .ahero-portrait .aframe:not(:has(img:not(.missing))) .media-fallback {
+    display: grid;
+  }
+
+  /* Sections */
+  .autor-sec.alt {
+    background: color-mix(in srgb, var(--accent-gold) 2.5%, transparent);
+  }
+
+  .autor-prose {
+    max-width: 68ch;
+    font-size: 1.2rem;
+  }
+
+  .autor-prose :global(a),
+  .awards-table :global(a),
+  .autor-spoilers :global(a) {
+    color: var(--accent-gold-bright);
+    text-underline-offset: 0.18em;
+  }
+
+  .autor-spoilers {
+    display: grid;
+    gap: 1rem;
+    max-width: 68ch;
+    margin-top: 2rem;
+  }
+
+  .closing {
+    margin-top: 2.4rem;
+    color: var(--ink-muted);
+  }
+
+  /* Awards */
+  .awards-intro {
+    max-width: 60ch;
+    margin: 0 0 2rem;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  .award-group + .award-group {
+    margin-top: 2.6rem;
+  }
+
+  .award-group-title {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: var(--type-label);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .awards-table {
+    font-size: 1.08rem;
+  }
+
+  .awards-table td {
+    padding: 0.8rem;
+  }
+
+  .awards-table th {
+    padding: 0.8rem;
+  }
+
+  .awards-table td.yr {
+    white-space: nowrap;
+    color: var(--ink-cream);
+  }
+
+  .awards-table td.res {
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  /* Quotes */
+  .autor-quotes {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .autor-quotes :global(blockquote.pull) {
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  .autor-quotes :global(blockquote.pull p) {
+    max-width: 44ch;
+    margin-inline: auto;
+  }
+
+  /* Sources */
+  .source-list {
+    max-width: 72ch;
+    margin: 0;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .source-list li::marker {
+    font-family: var(--font-heading);
+    font-size: var(--type-small);
+    color: var(--accent-gold);
+  }
+
+  .source-list a {
+    color: var(--accent-gold-bright);
+    text-underline-offset: 0.18em;
+  }
+
+  .source-list small {
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 860px) {
+    .hero.ahero > .wrap.ahero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ahero-portrait {
+      justify-self: start;
+      width: min(100%, 18rem);
+      order: -1;
+    }
+
+    .ahero-facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ahero-bg {
+      will-change: auto;
+    }
+  }
+</style>

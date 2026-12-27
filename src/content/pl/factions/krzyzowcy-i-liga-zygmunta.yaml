@@ -116,7 +116,7 @@ whoYoullMeet:
     role: "arcybiskup Trewiru, wódz krucjaty spod Tachowa"
     tomes: [II]
   - name: "Puta z Czastolovic"
-    portrait: characters/puta-of-castolovice/portrait
+    portrait: characters/puta-castolovice/portrait
     role: "starosta kłodzki i dowódca katolickich wypraw"
     tomes: [I, II]
   - name: "Albrecht von Kolditz"

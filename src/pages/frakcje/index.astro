@@ -219,7 +219,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
 
     <section class="findex" id="index" aria-label={ui.faction.indexTitle}>
       <div class="wrap">
-        <div class="mosaic strip">
+        <div class="mosaic">
           {
             bands.map(({ f, data, heroSrc }) => (
               <a href={`#${anchor(f.id)}`} aria-label={data.banner.name} style={`--ac:${look(f.id).ac}`}>
@@ -598,10 +598,12 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
   }
 
   .findex { padding: clamp(5rem, 12vh, 8rem) 0 clamp(3rem, 8vh, 5rem); scroll-margin-top: var(--header-height); }
-  .mosaic.strip {
+  /* No "strip" class here: panels.css .strip is the book panel (min-height 74vh, align-items flex-end). */
+  .mosaic {
     position: relative;
     display: flex;
-    height: 9rem;
+    align-items: stretch;
+    height: clamp(16rem, 42vh, 26rem);
     margin: 0 0 2.4rem;
     border: 1px solid var(--line-soft);
     overflow: hidden;
@@ -966,7 +968,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     .fin { grid-template-columns: 1fr; gap: 2.4rem; padding-top: calc(var(--header-height) + 3.4rem + 2rem); }
     .fb::before { background: linear-gradient(to bottom, rgba(8, 4, 2, 0.9) 0%, rgba(8, 4, 2, 0.72) 45%, rgba(8, 4, 2, 0.95) 100%); }
     .hero.fhero::before { background: linear-gradient(to top, rgba(8, 4, 2, 0.96) 0%, rgba(8, 4, 2, 0.75) 45%, rgba(8, 4, 2, 0.2) 80%); }
-    .mosaic.strip { display: grid; grid-template-columns: repeat(3, 1fr); height: auto; }
+    .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); height: auto; }
     .mosaic a { aspect-ratio: 3 / 4; border-bottom: 1px solid rgba(8, 4, 2, 0.8); }
   }
   @media (max-width: 560px) {

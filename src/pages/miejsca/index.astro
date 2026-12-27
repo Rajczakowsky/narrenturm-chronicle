@@ -93,7 +93,7 @@ const countLabel =
   plural(regionCount, ui.place.countRegionsOne, ui.place.countRegionsFew, ui.place.countRegionsMany);
 
 const heroKey =
-  ['site/miejsca-hero', 'site/places-hero', 'site/home-door-places', placeMedia('sensenberg', 'hero')].find(
+  ['places/hero', 'site/miejsca-hero', 'site/places-hero', 'site/home-door-places', placeMedia('sensenberg', 'hero')].find(
     (key) => resolveMediaSrc(key),
   ) ?? placeMedia('sensenberg', 'hero');
 

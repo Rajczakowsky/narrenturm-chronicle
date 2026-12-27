@@ -1210,6 +1210,7 @@ html.js .reveal.d3 {
   margin: 0;
   padding: 1.4rem clamp(3rem, 7vw, 6rem) 1.4rem 0;
   overflow-x: auto;
+  overflow-y: hidden;
   list-style: none;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
@@ -1871,6 +1872,7 @@ html.js .reveal.d3 {
   margin: 0;
   padding: 0 max(var(--page-gutter), calc((100vw - var(--content-width)) / 2)) 1.5rem;
   overflow-x: auto;
+  overflow-y: hidden;
   list-style: none;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: max(var(--page-gutter), calc((100vw - var(--content-width)) / 2));
@@ -2380,6 +2382,7 @@ html.js .reveal.d3 {
   display: flex;
   margin-top: clamp(1.6rem, 4vh, 3rem);
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }

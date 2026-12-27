@@ -29,6 +29,7 @@ function firstSrc(...keys: (string | undefined)[]): string | null {
 }
 
 const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
+const doorBg = (src: string | null) => (src ? `--door-image: url('${src.replace(/'/g, '%27')}')` : undefined);
 const panelBg = (src: string | null) => (src ? `--panel-image: url('${src.replace(/'/g, '%27')}')` : undefined);
 
 // Home-specific art keys, with collection art as a fallback where it fits.
@@ -164,24 +165,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
             glyph.textContent = letter === ' ' ? '\u00a0' : letter;
             line.appendChild(glyph);
           });
-        });
-        var pointerFrame = 0;
-        var pointerX = 0;
-        var pointerY = 0;
-        homeHero.addEventListener('pointermove', function (event) {
-          var box = homeHero.getBoundingClientRect();
-          pointerX = ((event.clientX - box.left) / box.width - 0.5) * 12;
-          pointerY = ((event.clientY - box.top) / box.height - 0.5) * 8;
-          if (pointerFrame) return;
-          pointerFrame = requestAnimationFrame(function () {
-            homeHero.style.setProperty('--hero-pointer-x', pointerX.toFixed(2) + 'px');
-            homeHero.style.setProperty('--hero-pointer-y', pointerY.toFixed(2) + 'px');
-            pointerFrame = 0;
-          });
-        });
-        homeHero.addEventListener('pointerleave', function () {
-          homeHero.style.setProperty('--hero-pointer-x', '0px');
-          homeHero.style.setProperty('--hero-pointer-y', '0px');
         });
       }
       if (reduce) return;
@@ -436,7 +419,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="dgrid">
         {
           doors.map((door, index) => (
-            <a class="door" href={door.href} style={`${bg(door.src) ?? ''};--pos:${door.pos}`}>
+            <a class="door" href={door.href} style={`${doorBg(door.src) ?? ''};--pos:${door.pos}`}>
               <div class="dtxt">
                 <span class="num">
                   {pad(index + 1)} · {door.count}
@@ -595,9 +578,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       0 0 28px color-mix(in srgb, black 95%, transparent),
       0 14px 36px color-mix(in srgb, black 80%, transparent),
       0 0 42px color-mix(in srgb, var(--accent-ember) 28%, transparent);
-    transform: translate3d(var(--hero-pointer-x), var(--hero-pointer-y), 0) rotateX(0.01deg);
-    transform-style: preserve-3d;
-    transition: transform 0.18s ease-out;
   }
 
   .hero.hhero .display > span {
@@ -1426,8 +1406,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
     background-repeat: no-repeat;
     transition:
       border-color 0.3s,
-      box-shadow 0.3s,
-      background-size 1.4s ease;
+      box-shadow 0.3s;
+  }
+
+  /* Painting on its own layer, always `cover`, so the hover zoom never
+     shrinks a landscape image (a percentage background-size sets width only). */
+  .door::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--door-image);
+    background-position: var(--pos, 50% 50%);
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: transform 1.4s ease;
+  }
+
+  .door:hover::after,
+  .door:focus-visible::after {
+    transform: scale(1.06);
   }
 
   .door::before {
@@ -1444,7 +1442,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .door:focus-visible {
     border-color: var(--accent-gold);
     box-shadow: 0 10px 34px color-mix(in srgb, var(--accent-gold) 25%, transparent);
-    background-size: 106%;
   }
 
   .dtxt {
@@ -1556,7 +1553,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
 
     .bpanel::after,
-    .door,
+    .door::after,
     .tph img {
       transition: none;
     }

@@ -197,8 +197,6 @@ html[data-spoiler-ack='1'] .spoiler-banner {
   --hero-parallax: 0px;
   --hero-content-y: 0px;
   --hero-content-opacity: 1;
-  --hero-pointer-x: 0px;
-  --hero-pointer-y: 0px;
 }
 
 .hero.hhero::before {

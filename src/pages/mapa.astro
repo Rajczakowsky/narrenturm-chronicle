@@ -1,0 +1,1903 @@
+---
+import { getCollection } from 'astro:content';
+import MediaFrame from '../components/astro/MediaFrame.astro';
+import SpoilerLatch from '../components/astro/SpoilerLatch.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { battleMedia, bookMedia, placeMedia } from '../lib/media';
+import {
+  BOOK_FRAMES,
+  BORDERS,
+  CONTEXT_TOWNS,
+  REGION_LABELS,
+  RIDGES,
+  RIVERS,
+  TOMES,
+  inView,
+  kmToUnits,
+  pathFromLatLon,
+  project,
+  ridgeHachures,
+  scaleBarKm,
+  viewBoxAttr,
+  type Tome,
+  type ViewBox,
+} from '../lib/map-projection';
+
+const stopsRaw = await getCollection('map-stops');
+const eventsRaw = await getCollection('timeline');
+const places = await getCollection('places');
+const battles = await getCollection('battles');
+const factions = await getCollection('factions');
+const books = await getCollection('books');
+
+const placeById = new Map(places.map((p) => [p.id, p]));
+const battleIds = new Set(battles.map((b) => b.id));
+const factionById = new Map(factions.map((f) => [f.id, f]));
+
+const BOOK_SLUG: Record<Tome, string> = { I: 'narrenturm', II: 'bozy-bojownicy', III: 'lux-perpetua' };
+const BOOK_ABBR: Record<Tome, string> = { I: 'N', II: 'BB', III: 'LP' };
+const bookInfo = TOMES.map((tome) => {
+  const book = books.find((b) => b.id === BOOK_SLUG[tome]);
+  return {
+    tome,
+    slug: BOOK_SLUG[tome],
+    title: book?.data.title ?? 'Tom ' + tome,
+    span: book?.data.actionSpan ?? '',
+  };
+});
+
+const KIND_LABEL: Record<string, string> = {
+  city: 'Miasto',
+  castle: 'Zamek lub dwór',
+  monastery: 'Klasztor',
+  inn: 'Karczma lub droga',
+  wild: 'Otwarty teren',
+};
+
+const IN_BOOKS: Record<string, string> = {
+  present: 'Reynevan tam jest',
+  nearby: 'W pobliżu w książkach',
+  'off-screen': 'Poza kadrem w książkach',
+};
+
+type Spoiler = { label: string; scope: 'I' | 'II' | 'III' | 'history'; text: string };
+type ImageRef = { key: string; alt: string } | null;
+
+interface RouteStop {
+  key: string;
+  slug: string;
+  book: Tome;
+  order: number;
+  name: string;
+  region?: string;
+  x: number;
+  y: number;
+  approximate: boolean;
+  main: boolean;
+  offRoute: boolean;
+  mentioned: boolean;
+  kindLabel: string;
+  chapter: string;
+  dateLabel: string;
+  sortDate: number;
+  note: string;
+  spoiler?: Spoiler;
+  place?: string;
+  battle?: string;
+  image: ImageRef;
+}
+
+const routes: Record<Tome, RouteStop[]> = { I: [], II: [], III: [] };
+
+for (const entry of stopsRaw) {
+  const d = entry.data;
+  const p = project(d.lat, d.lon);
+  for (const r of d.bookRoutes) {
+    const book = r.book as Tome;
+    let image: ImageRef = null;
+    if (d.place && placeById.has(d.place)) {
+      const place = placeById.get(d.place)!;
+      image = place.data.banner.media ?? { key: placeMedia(d.place, 'hero'), alt: d.name };
+    }
+    routes[book].push({
+      key: book + ':' + entry.id,
+      slug: entry.id,
+      book,
+      order: r.order,
+      name: d.name,
+      region: d.region,
+      x: p.x,
+      y: p.y,
+      approximate: d.approximate,
+      main: r.main,
+      offRoute: r.offRoute ?? false,
+      mentioned: r.presence === 'mentioned',
+      kindLabel: d.kind ? (KIND_LABEL[d.kind] ?? '') : '',
+      chapter: r.chapter,
+      dateLabel: r.dateLabel,
+      sortDate: r.sortDate,
+      note: r.note,
+      spoiler: r.spoiler,
+      place: d.place && placeById.has(d.place) ? d.place : undefined,
+      battle: d.battle && battleIds.has(d.battle) ? d.battle : undefined,
+      image,
+    });
+  }
+}
+for (const t of TOMES) routes[t].sort((a, b) => a.order - b.order);
+
+interface HistEvent {
+  id: string;
+  order: number;
+  title: string;
+  subtitle?: string;
+  dateLabel: string;
+  sortDate: number;
+  summary: string;
+  outcome?: string;
+  spoiler?: Spoiler;
+  x?: number;
+  y?: number;
+  approximate: boolean;
+  offMap: boolean;
+  campaign: boolean;
+  campaignStops: { x: number; y: number }[];
+  place?: string;
+  battle?: string;
+  faction?: string;
+  factionName?: string;
+  inBooks?: string;
+  refs?: string;
+  image: ImageRef;
+}
+
+const stopById = new Map(stopsRaw.map((s) => [s.id, s]));
+
+const events: HistEvent[] = eventsRaw
+  .map((entry) => {
+    const d = entry.data;
+    const hasXY = d.lat !== undefined && d.lon !== undefined && !d.offMap;
+    const p = hasXY ? project(d.lat!, d.lon!) : undefined;
+    let image: ImageRef = null;
+    if (d.battle && battleIds.has(d.battle)) image = { key: battleMedia(d.battle, 'hero'), alt: d.title };
+    else if (d.place && placeById.has(d.place)) {
+      const place = placeById.get(d.place)!;
+      image = place.data.banner.media ?? { key: placeMedia(d.place, 'hero'), alt: d.title };
+    }
+    return {
+      id: entry.id,
+      order: d.order,
+      title: d.title,
+      subtitle: d.subtitle,
+      dateLabel: d.dateLabel,
+      sortDate: d.sortDate,
+      summary: d.summary,
+      outcome: d.outcome,
+      spoiler: d.spoiler,
+      x: p?.x,
+      y: p?.y,
+      approximate: d.approximate ?? false,
+      offMap: d.offMap ?? false,
+      campaign: d.campaign ?? false,
+      campaignStops: (d.stops ?? [])
+        .map((slug) => stopById.get(slug))
+        .filter((s) => s !== undefined)
+        .map((s) => project(s!.data.lat, s!.data.lon)),
+      place: d.place && placeById.has(d.place) ? d.place : undefined,
+      battle: d.battle && battleIds.has(d.battle) ? d.battle : undefined,
+      faction: d.faction && factionById.has(d.faction) ? d.faction : undefined,
+      factionName: d.faction ? factionById.get(d.faction)?.data.banner.name : undefined,
+      inBooks: d.inBooks,
+      refs: d.refs,
+      image,
+    };
+  })
+  .sort((a, b) => a.order - b.order);
+
+const mappedEvents = events.filter((e) => e.x !== undefined && !e.campaign);
+const offMapEvents = events.filter((e) => e.offMap);
+const campaigns = events.filter((e) => e.campaign);
+
+/* ------------------------------------------------------------------ */
+/* Per-book views: marker sizes, label placement, event offsets        */
+/* ------------------------------------------------------------------ */
+
+type Anchor = 'start' | 'end' | 'middle';
+interface Box {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+const hits = (a: Box, b: Box) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+const overlapArea = (a: Box, b: Box) =>
+  Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+
+interface LabelPos {
+  anchor: Anchor;
+  dx: number;
+  dy: number;
+  leader?: { x1: number; y1: number; x2: number; y2: number };
+}
+
+interface StopView extends RouteStop {
+  r: number;
+  label: LabelPos;
+  fontSize: number;
+}
+
+interface EventView {
+  ev: HistEvent;
+  x: number;
+  y: number;
+  r: number;
+  label: LabelPos;
+  fontSize: number;
+}
+
+const CHAR_W = 0.5;
+
+function labelBox(x: number, y: number, l: LabelPos, width: number, size: number): Box {
+  const lx = x + l.dx;
+  const ly = y + l.dy;
+  const x1 = l.anchor === 'start' ? lx : l.anchor === 'end' ? lx - width : lx - width / 2;
+  return { x1: x1 - 2, y1: ly - size * 0.78, x2: x1 + width + 2, y2: ly + size * 0.24 };
+}
+
+function candidateSlots(gap: number, size: number): LabelPos[] {
+  const slots: LabelPos[] = [];
+  const rings = [gap, gap + size * 0.9, gap + size * 1.9, gap + size * 3];
+  rings.forEach((g) => {
+    slots.push(
+      { anchor: 'start', dx: g, dy: size * 0.34 },
+      { anchor: 'end', dx: -g, dy: size * 0.34 },
+      { anchor: 'middle', dx: 0, dy: -g - size * 0.15 },
+      { anchor: 'middle', dx: 0, dy: g + size * 0.95 },
+      { anchor: 'start', dx: g * 0.75, dy: -g * 0.6 },
+      { anchor: 'end', dx: -g * 0.75, dy: -g * 0.6 },
+      { anchor: 'start', dx: g * 0.75, dy: g * 0.8 + size * 0.7 },
+      { anchor: 'end', dx: -g * 0.75, dy: g * 0.8 + size * 0.7 },
+    );
+  });
+  return slots;
+}
+
+interface BookView {
+  tome: Tome;
+  view: ViewBox;
+  u: number;
+  stops: StopView[];
+  events: EventView[];
+  offFrame: HistEvent[];
+  scaleKm: number;
+  scaleUnits: number;
+}
+
+const hachures = ridgeHachures(8);
+
+function buildView(tome: Tome): BookView {
+  const view = BOOK_FRAMES[tome];
+  const u = view.w / 100;
+  const stops = routes[tome];
+
+  const fixed: Box[] = [];
+  const addCentred = (lat: number, lon: number, text: string, size: number, charW: number, spacing = 0) => {
+    const p = project(lat, lon);
+    const w = text.length * size * charW + Math.max(0, text.length - 1) * spacing;
+    fixed.push({ x1: p.x - w / 2 - 0.2 * u, y1: p.y - size * 0.85, x2: p.x + w / 2 + 0.2 * u, y2: p.y + size * 0.3 });
+  };
+  for (const rl of REGION_LABELS) addCentred(rl.lat, rl.lon, rl.name.toLocaleUpperCase('pl'), u * 2.5, 0.62, u * 2.5 * 0.32);
+  for (const rv of RIVERS) addCentred(rv.label.lat, rv.label.lon, rv.name, u * 1.45, 0.5);
+  for (const rg of RIDGES) if (rg.label && rg.name) addCentred(rg.label.lat, rg.label.lon, rg.name, u * 1.35, 0.5);
+  for (const t of CONTEXT_TOWNS) {
+    const p = project(t.lat, t.lon);
+    if (stops.some((s) => Math.hypot(s.x - p.x, s.y - p.y) < 2 * u)) continue;
+    const w = t.name.length * u * 1.3 * 0.5;
+    fixed.push({ x1: p.x + 0.6 * u, y1: p.y - u * 1.1, x2: p.x + 1.0 * u + w, y2: p.y + u * 0.6 });
+  }
+  // Furniture: compass (top right) and scale bar (bottom left).
+  fixed.push({
+    x1: view.x + view.w - 7.5 * u,
+    y1: view.y,
+    x2: view.x + view.w,
+    y2: view.y + 8.5 * u,
+  });
+  fixed.push({
+    x1: view.x,
+    y1: view.y + view.h - 5 * u,
+    x2: view.x + 16 * u,
+    y2: view.y + view.h,
+  });
+
+  type Item = {
+    id: string;
+    x: number;
+    y: number;
+    r: number;
+    text: string;
+    size: number;
+    bold: boolean;
+    priority: number;
+  };
+  const items: Item[] = [];
+  const sized = stops.map((s) => {
+    const r = (s.main ? 1.35 : 0.78) * u;
+    const fontSize = (s.main ? 1.95 : 1.62) * u;
+    items.push({ id: s.key, x: s.x, y: s.y, r: s.approximate ? r + 0.45 * u : r, text: s.name, size: fontSize, bold: s.main, priority: s.main ? 0 : 1 });
+    return { s, r, fontSize };
+  });
+
+  const evViews: EventView[] = [];
+  const offFrame: HistEvent[] = [];
+  for (const ev of mappedEvents) {
+    const px = ev.x!;
+    const py = ev.y!;
+    if (!inView({ x: px, y: py }, view, 1.5 * u)) {
+      offFrame.push(ev);
+      continue;
+    }
+    let x = px;
+    let y = py;
+    const near = stops.find((s) => Math.hypot(s.x - x, s.y - y) < 1.2 * u);
+    if (near) {
+      x += 2.3 * u;
+      y -= 2.3 * u;
+    }
+    evViews.push({ ev, x, y, r: 0.85 * u, label: { anchor: 'start', dx: 1.4 * u, dy: 0.5 * u }, fontSize: 1.5 * u });
+  }
+  for (const c of campaigns) {
+    const pt = { x: c.x!, y: c.y! };
+    if (!inView(pt, view, 1.5 * u)) offFrame.push(c);
+    else evViews.push({ ev: c, x: pt.x, y: pt.y, r: 1.1 * u, label: { anchor: 'middle', dx: 0, dy: -2.2 * u }, fontSize: 1.6 * u });
+  }
+  for (const e of evViews) {
+    items.push({ id: 'e:' + e.ev.id, x: e.x, y: e.y, r: e.r * 1.5, text: e.ev.title, size: e.fontSize, bold: false, priority: 2 });
+  }
+
+  const pinBoxes = items.map((it) => ({ id: it.id, box: { x1: it.x - it.r - 0.2 * u, y1: it.y - it.r - 0.2 * u, x2: it.x + it.r + 0.2 * u, y2: it.y + it.r + 0.2 * u } }));
+  const margin = 0.8 * u;
+
+  type Cand = { slot: LabelPos; box: Box };
+  const cands = new Map<string, Cand[]>();
+  for (const it of items) {
+    const width = it.text.length * it.size * CHAR_W * (it.bold ? 1.12 : 1.04) + 0.3 * u;
+    const list: Cand[] = [];
+    candidateSlots(it.r + 0.5 * u, it.size).forEach((slot) => {
+      const box = labelBox(it.x, it.y, slot, width, it.size);
+      const inside =
+        box.x1 >= view.x + margin && box.x2 <= view.x + view.w - margin && box.y1 >= view.y + margin && box.y2 <= view.y + view.h - margin;
+      if (inside) list.push({ slot, box });
+    });
+    if (list.length === 0) {
+      const slot = { anchor: 'start' as Anchor, dx: it.r + 0.5 * u, dy: it.size * 0.34 };
+      list.push({ slot, box: labelBox(it.x, it.y, slot, width, it.size) });
+    }
+    cands.set(it.id, list);
+  }
+
+  const choice = new Map<string, number>();
+  const costOf = (it: Item, ci: number, ignore?: string) => {
+    const c = cands.get(it.id)![ci]!;
+    let cost = ci * 0.25;
+    for (const pin of pinBoxes) {
+      if (pin.id === it.id) continue;
+      if (hits(c.box, pin.box)) cost += 40 + overlapArea(c.box, pin.box) * 3;
+    }
+    for (const f of fixed) if (hits(c.box, f)) cost += 12 + overlapArea(c.box, f) * 1.5;
+    for (const other of items) {
+      if (other.id === it.id || other.id === ignore) continue;
+      const oc = choice.get(other.id);
+      if (oc === undefined) continue;
+      const ob = cands.get(other.id)![oc]!.box;
+      if (hits(c.box, ob)) cost += 80 + overlapArea(c.box, ob) * 4;
+    }
+    return cost;
+  };
+  const orderItems = [...items].sort((a, b) => a.priority - b.priority);
+  for (const it of orderItems) {
+    const list = cands.get(it.id)!;
+    let best = 0;
+    let bestCost = Infinity;
+    list.forEach((_, ci) => {
+      const c = costOf(it, ci);
+      if (c < bestCost) {
+        bestCost = c;
+        best = ci;
+      }
+    });
+    choice.set(it.id, best);
+  }
+  // Relaxation: revisit every label with the others fixed.
+  for (let iter = 0; iter < 6; iter++) {
+    let changed = false;
+    for (const it of orderItems) {
+      const list = cands.get(it.id)!;
+      let best = choice.get(it.id)!;
+      let bestCost = costOf(it, best);
+      list.forEach((_, ci) => {
+        const c = costOf(it, ci);
+        if (c < bestCost - 1e-9) {
+          bestCost = c;
+          best = ci;
+        }
+      });
+      if (best !== choice.get(it.id)) {
+        choice.set(it.id, best);
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+
+  const labelFor = (it: Item): LabelPos => {
+    const slot = cands.get(it.id)![choice.get(it.id)!]!.slot;
+    const far = Math.hypot(slot.dx, slot.dy) > it.r + it.size * 1.7;
+    let leader: LabelPos['leader'];
+    if (far) {
+      const lx = it.x + slot.dx;
+      const ly = it.y + slot.dy;
+      const tx = slot.anchor === 'start' ? lx - 0.2 * u : slot.anchor === 'end' ? lx + 0.2 * u : lx;
+      const ty = slot.anchor === 'middle' && slot.dy < 0 ? ly + 0.3 * u : slot.anchor === 'middle' ? ly - it.size : ly - it.size * 0.3;
+      const ang = Math.atan2(ty - it.y, tx - it.x);
+      leader = {
+        x1: it.x + Math.cos(ang) * (it.r + 0.2 * u),
+        y1: it.y + Math.sin(ang) * (it.r + 0.2 * u),
+        x2: tx,
+        y2: ty,
+      };
+    }
+    return { ...slot, leader };
+  };
+  const byId = new Map(items.map((it) => [it.id, it]));
+  const result: StopView[] = sized.map(({ s, r, fontSize }) => ({ ...s, r, fontSize, label: labelFor(byId.get(s.key)!) }));
+  for (const e of evViews) e.label = labelFor(byId.get('e:' + e.ev.id)!);
+
+  const scaleKm = scaleBarKm(view);
+  return { tome, view, u, stops: result, events: evViews, offFrame, scaleKm, scaleUnits: kmToUnits(scaleKm) };
+}
+
+const views = TOMES.map(buildView);
+
+/* ------------------------------------------------------------------ */
+/* Timeline axis: years in which the story happens are drawn wider.    */
+/* ------------------------------------------------------------------ */
+const YEAR_WEIGHT: Record<number, number> = {
+  1419: 0.8, 1420: 1, 1421: 0.6, 1422: 0.6, 1423: 0.6, 1424: 0.9, 1425: 4.2, 1426: 0.8, 1427: 1.8,
+  1428: 2.4, 1429: 2.4, 1430: 1.4, 1431: 0.7, 1432: 0.6, 1433: 0.7, 1434: 1.8, 1435: 0.6, 1436: 0.9,
+};
+const YEARS = Object.keys(YEAR_WEIGHT).map(Number);
+const weightTotal = YEARS.reduce((sum, y) => sum + YEAR_WEIGHT[y]!, 0);
+const yearStart: Record<number, number> = {};
+{
+  let acc = 0;
+  for (const y of YEARS) {
+    yearStart[y] = (acc / weightTotal) * 100;
+    acc += YEAR_WEIGHT[y]!;
+  }
+}
+function timePct(t: number): number {
+  const year = Math.min(1436, Math.max(1419, Math.floor(t)));
+  const frac = Math.min(1, Math.max(0, t - year));
+  const w = YEAR_WEIGHT[year]!;
+  return yearStart[year]! + (frac * w * 100) / weightTotal;
+}
+const yearBands = YEARS.map((y) => ({ year: y, left: yearStart[y]!, width: (YEAR_WEIGHT[y]! * 100) / weightTotal }));
+
+function spread(pcts: number[], minGap: number): number[] {
+  const idx = pcts.map((p, i) => ({ p, i })).sort((a, b) => a.p - b.p);
+  const pos = idx.map((o) => o.p);
+  for (let iter = 0; iter < 80; iter++) {
+    let moved = false;
+    for (let i = 1; i < pos.length; i++) {
+      const gap = pos[i]! - pos[i - 1]!;
+      if (gap < minGap - 1e-6) {
+        const push = (minGap - gap) / 2;
+        pos[i - 1] = pos[i - 1]! - push;
+        pos[i] = pos[i]! + push;
+        moved = true;
+      }
+    }
+    if (pos.length && pos[0]! < 0.6) pos[0] = 0.6;
+    if (pos.length && pos[pos.length - 1]! > 99.4) pos[pos.length - 1] = 99.4;
+    if (!moved) break;
+  }
+  const out: number[] = new Array(pcts.length);
+  idx.forEach((o, k) => (out[o.i] = pos[k]!));
+  return out;
+}
+
+const storyDots = TOMES.flatMap((t) => routes[t]);
+const storyPos = spread(storyDots.map((s) => timePct(s.sortDate)), 2.05);
+const storyPlaced = storyDots.map((s, i) => ({ s, left: storyPos[i]! }));
+const eventPos = spread(events.map((e) => timePct(e.sortDate)), 1.7);
+const eventPlaced = events.map((e, i) => ({ e, left: eventPos[i]! }));
+
+const bookBands = TOMES.map((t) => {
+  const ds = routes[t].map((s) => s.sortDate);
+  const a = timePct(Math.min(...ds) - 0.02);
+  const b = timePct(Math.max(...ds) + 0.02);
+  return { tome: t, left: a, width: Math.max(2, b - a) };
+});
+
+const heroKey = bookMedia('narrenturm', 'hero');
+const pad = (n: number) => String(n).padStart(2, '0');
+const chapterRef = (s: RouteStop) => BOOK_ABBR[s.book] + ' rozdz. ' + s.chapter;
+const stopNumber = (s: RouteStop) => (s.offRoute ? '—' : pad(s.order));
+
+const clientData = {
+  routes: Object.fromEntries(
+    TOMES.map((t) => [t, routes[t].map((s) => ({ slug: s.slug, order: s.order, off: s.offRoute, name: s.name }))]),
+  ),
+  events: events.map((e) => ({ id: e.id, order: e.order, title: e.title })),
+};
+
+const f = (n: number) => n.toFixed(1);
+---
+
+<BaseLayout
+  title="Mapa i oś czasu"
+  description="Droga Reynevana tom po tomie na schematycznej mapie Śląska, Czech i krajów sąsiednich, zestawiona z prawdziwymi wydarzeniami wojen husyckich 1419–1436."
+>
+  <section class="hero mhero" aria-labelledby="mapa-title">
+    <div class="mhero-bg" aria-hidden="true">
+      <MediaFrame media={{ key: heroKey, alt: '' }} wide />
+    </div>
+    <div class="wrap hero-in">
+      <p class="kicker">Śląsk, Czechy i kraje sąsiednie · 1419–1436</p>
+      <h1 class="display" id="mapa-title">Droga</h1>
+      <p class="role">Droga Reynevana, tom po tomie, a obok niej toczą się prawdziwe wojny husyckie.</p>
+      <p class="mnote">
+        Wybierz tom i idź drogą krok po kroku. Przystanki z własną stroną prowadzą do atlasu. Aby przeglądać miejsca
+        w dowolnej kolejności, użyj <a href="/miejsca">Miejsc</a>.
+      </p>
+      <div class="hbooks" role="group" aria-label="Wybierz tom">
+        {
+          bookInfo.map((b) => (
+            <button type="button" class="hb" data-book-btn={b.tome} aria-pressed={b.tome === 'I' ? 'true' : 'false'}>
+              <span class="hn">{b.tome}</span>
+              <span class="ht">
+                <b>{b.title}</b>
+                <small>
+                  {b.span} · przystanków: {routes[b.tome].length}
+                </small>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <a class="cue" href="#mapsec"><span>Przewiń do mapy</span><i></i></a>
+  </section>
+
+  <section class="mapsec" id="mapsec" aria-label="Mapa i oś czasu" data-mapa data-book="I" data-mode="droga" data-kind="s">
+    <div class="mbar">
+      <div class="wrap mbar-in">
+        <p class="label" id="mbar-tom">Tom</p>
+        <div class="seg bseg" role="group" aria-labelledby="mbar-tom">
+          {
+            bookInfo.map((b) => (
+              <button type="button" data-book-btn={b.tome} aria-pressed={b.tome === 'I' ? 'true' : 'false'}>
+                <span class="bn">{b.tome}</span>
+                <span class="bt">{b.title}</span>
+              </button>
+            ))
+          }
+        </div>
+        <p class="label" id="mbar-mode">Widok</p>
+        <div class="seg mseg" role="group" aria-labelledby="mbar-mode">
+          <button type="button" data-mode-btn="droga" aria-pressed="true">Droga</button>
+          <button type="button" data-mode-btn="historia" aria-pressed="false">Historia</button>
+        </div>
+        <p class="mhint h-droga">Droga: wyróżniona jest trasa Reynevana, wydarzenia historyczne są przygaszone.</p>
+        <p class="mhint h-historia">Historia: wyróżnione są prawdziwe wydarzenia lat 1419–1436.</p>
+      </div>
+    </div>
+
+    <div class="mstage">
+      <div class="mapcol">
+        <div class="mframe">
+          <div class="mapscroll" tabindex="0" role="region" aria-label="Schematyczna mapa (na małych ekranach przewijana w bok)">
+            {
+              views.map((v) => (
+                <svg
+                  class="mapsvg"
+                  data-view={v.tome}
+                  viewBox={viewBoxAttr(v.view)}
+                  style={'--u:' + v.u.toFixed(3)}
+                  role="group"
+                  aria-label={'Mapa: droga Reynevana, tom ' + v.tome}
+                  data-hidden={v.tome !== 'I' ? 'true' : undefined}
+                >
+                  <defs>
+                    <radialGradient id={'mg-' + v.tome} cx=".5" cy=".5" r=".8">
+                      <stop offset="0" stop-color="#3d2f1c" />
+                      <stop offset=".65" stop-color="#2c2113" />
+                      <stop offset="1" stop-color="#1b140b" />
+                    </radialGradient>
+                    <clipPath id={'clip-' + v.tome}>
+                      <rect x={f(v.view.x)} y={f(v.view.y)} width={f(v.view.w)} height={f(v.view.h)} />
+                    </clipPath>
+                  </defs>
+                  <rect x={f(v.view.x)} y={f(v.view.y)} width={f(v.view.w)} height={f(v.view.h)} fill={'url(#mg-' + v.tome + ')'} />
+
+                  <g class="base" clip-path={'url(#clip-' + v.tome + ')'} aria-hidden="true">
+                    <g class="borders">
+                      {BORDERS.map((b) => (
+                        <path d={pathFromLatLon(b.points)} />
+                      ))}
+                    </g>
+                    <g class="ridges">
+                      {hachures.map((h) => (
+                        <path
+                          d="M-5 3L-2 -3L0 0L2 -4L5 3"
+                          transform={'translate(' + f(h.x) + ' ' + f(h.y) + ') rotate(' + h.rotate.toFixed(1) + ') scale(' + (h.scale * v.u * 0.09).toFixed(3) + ')'}
+                        />
+                      ))}
+                      {RIDGES.filter((r) => r.label && r.name).map((r) => {
+                        const p = project(r.label!.lat, r.label!.lon);
+                        return (
+                          <text class="ridge-name" x={f(p.x)} y={f(p.y)} transform={'rotate(' + r.label!.rotate + ' ' + f(p.x) + ' ' + f(p.y) + ')'} text-anchor="middle">
+                            {r.name}
+                          </text>
+                        );
+                      })}
+                    </g>
+                    <g class="rivers">
+                      {RIVERS.map((r) => (
+                        <path d={pathFromLatLon(r.points)} />
+                      ))}
+                      {RIVERS.map((r) => {
+                        const p = project(r.label.lat, r.label.lon);
+                        return (
+                          <text class="river-name" x={f(p.x)} y={f(p.y)} transform={'rotate(' + r.label.rotate + ' ' + f(p.x) + ' ' + f(p.y) + ')'} text-anchor="middle">
+                            {r.name}
+                          </text>
+                        );
+                      })}
+                    </g>
+                    <g class="regions">
+                      {REGION_LABELS.map((r) => {
+                        const p = project(r.lat, r.lon);
+                        return (
+                          <text x={f(p.x)} y={f(p.y)} text-anchor="middle">
+                            {r.name.toLocaleUpperCase('pl')}
+                          </text>
+                        );
+                      })}
+                    </g>
+                    <g class="ctx">
+                      {CONTEXT_TOWNS.map((t) => {
+                        const p = project(t.lat, t.lon);
+                        const onRoute = v.stops.some((s) => Math.hypot(s.x - p.x, s.y - p.y) < 2 * v.u);
+                        return onRoute ? null : (
+                          <g transform={'translate(' + f(p.x) + ' ' + f(p.y) + ')'}>
+                            <rect x={f(-0.35 * v.u)} y={f(-0.35 * v.u)} width={f(0.7 * v.u)} height={f(0.7 * v.u)} />
+                            <text x={f(0.8 * v.u)} y={f(0.45 * v.u)}>{t.name}</text>
+                          </g>
+                        );
+                      })}
+                    </g>
+                  </g>
+
+                  {campaigns.map((c) =>
+                    v.events.some((e) => e.ev.id === c.id) ? (
+                      <g class="campaign" aria-hidden="true">
+                        <path d={c.campaignStops.map((p, i) => (i === 0 ? 'M' : 'L') + f(p.x) + ' ' + f(p.y)).join(' ')} />
+                      </g>
+                    ) : null,
+                  )}
+
+                  <g class="route" aria-hidden="true">
+                    {(() => {
+                      const pts = v.stops.filter((s) => !s.offRoute);
+                      const line = pts.map((p, i) => (i === 0 ? 'M' : 'L') + f(p.x) + ' ' + f(p.y)).join(' ');
+                      return (
+                        <>
+                          <path class="route-case" d={line} />
+                          <path class="route-all" d={line} />
+                          {pts.map((p, i) =>
+                            i === 0 ? null : (
+                              <path
+                                class="route-walked"
+                                data-order={p.order}
+                                d={'M' + f(pts[i - 1]!.x) + ' ' + f(pts[i - 1]!.y) + ' L' + f(p.x) + ' ' + f(p.y)}
+                              />
+                            ),
+                          )}
+                        </>
+                      );
+                    })()}
+                  </g>
+
+                  <g class="events">
+                    {v.events.map((e) => (
+                      <g
+                        class:list={['evm', { camp: e.ev.campaign, unc: e.ev.approximate }]}
+                        data-kind="e"
+                        data-id={e.ev.id}
+                        data-tip={e.ev.dateLabel + ' · ' + e.ev.title}
+                        transform={'translate(' + f(e.x) + ' ' + f(e.y) + ')'}
+                        tabindex="0"
+                        role="button"
+                        aria-label={'Historia: ' + e.ev.title + ', ' + e.ev.dateLabel}
+                      >
+                        <circle class="hit" r={f(e.r * 2.2)} />
+                        <circle class="halo" r={f(e.r * 2.1)} />
+                        {e.ev.campaign ? (
+                          <circle class="camp-ring" r={f(e.r * 1.6)} />
+                        ) : (
+                          <rect class="dia" x={f(-e.r)} y={f(-e.r)} width={f(e.r * 2)} height={f(e.r * 2)} transform="rotate(45)" />
+                        )}
+                        {e.ev.campaign && <text class="camp-mark" text-anchor="middle" y={f(e.r * 0.5)}>✦</text>}
+                        <text class="elab" x={f(e.label.dx)} y={f(e.label.dy)} text-anchor={e.label.anchor} style={'font-size:' + f(e.fontSize) + 'px'}>
+                          {e.ev.title}
+                        </text>
+                      </g>
+                    ))}
+                  </g>
+
+                  <g class="stops">
+                    {v.stops.map((s) => (
+                      <g
+                        class:list={['stop', s.main ? 'h' : 's', { unc: s.approximate, off: s.offRoute, ment: s.mentioned }]}
+                        data-kind="s"
+                        data-book={s.book}
+                        data-id={s.slug}
+                        data-order={s.order}
+                        data-tip={(s.offRoute ? 'Przed drogą' : 'Przystanek ' + s.order) + ' · ' + s.name}
+                        transform={'translate(' + f(s.x) + ' ' + f(s.y) + ')'}
+                        tabindex="0"
+                        role="button"
+                        aria-label={(s.offRoute ? 'Przed drogą' : 'Przystanek ' + s.order) + ': ' + s.name}
+                      >
+                        {s.label.leader && (
+                          <line class="ll" x1={f(s.label.leader.x1 - s.x)} y1={f(s.label.leader.y1 - s.y)} x2={f(s.label.leader.x2 - s.x)} y2={f(s.label.leader.y2 - s.y)} />
+                        )}
+                        <circle class="hit" r={f(Math.max(s.r * 1.6, 1.9 * v.u))} />
+                        <circle class="halo" r={f(s.r + 0.8 * v.u)} />
+                        {s.approximate && <circle class="approx" r={f(s.r + 0.45 * v.u)} />}
+                        <circle class="dot" r={f(s.r)} />
+                        {s.main && !s.offRoute && (
+                          <text class="no" y={f(s.r * 0.38)} style={'font-size:' + f(s.r * 1.05) + 'px'}>
+                            {s.order}
+                          </text>
+                        )}
+                        <text
+                          class="lab"
+                          x={f(s.label.dx)}
+                          y={f(s.label.dy)}
+                          text-anchor={s.label.anchor}
+                          style={'font-size:' + f(s.fontSize) + 'px'}
+                        >
+                          {s.name}
+                        </text>
+                      </g>
+                    ))}
+                  </g>
+
+                  <g class="furniture" aria-hidden="true">
+                    <rect class="frm" x={f(v.view.x + 0.6 * v.u)} y={f(v.view.y + 0.6 * v.u)} width={f(v.view.w - 1.2 * v.u)} height={f(v.view.h - 1.2 * v.u)} />
+                    <g class="scalebar" transform={'translate(' + f(v.view.x + 3 * v.u) + ' ' + f(v.view.y + v.view.h - 3 * v.u) + ')'}>
+                      <path d={'M0 ' + f(-0.7 * v.u) + 'V0H' + f(v.scaleUnits) + 'V' + f(-0.7 * v.u) + 'M' + f(v.scaleUnits / 2) + ' 0V' + f(-0.4 * v.u)} />
+                      <text x={f(v.scaleUnits + 0.8 * v.u)} y={f(0.45 * v.u)}>{v.scaleKm} km</text>
+                    </g>
+                    <g class="compass" transform={'translate(' + f(v.view.x + v.view.w - 4.2 * v.u) + ' ' + f(v.view.y + 5 * v.u) + ')'}>
+                      <circle r={f(2.6 * v.u)} />
+                      <path class="needle" d={'M0 ' + f(-2.3 * v.u) + 'L' + f(0.7 * v.u) + ' ' + f(0.6 * v.u) + 'L0 0L' + f(-0.7 * v.u) + ' ' + f(0.6 * v.u) + 'Z'} />
+                      <path class="needle-s" d={'M0 ' + f(2.3 * v.u) + 'L' + f(0.7 * v.u) + ' ' + f(0.6 * v.u) + 'L0 0L' + f(-0.7 * v.u) + ' ' + f(0.6 * v.u) + 'Z'} />
+                      <text y={f(-3 * v.u)} text-anchor="middle">N</text>
+                    </g>
+                  </g>
+                </svg>
+              ))
+            }
+          </div>
+          <p class="mtag">Mapa schematyczna, położenia według współrzędnych. Przerywany krąg: miejsce zmyślone lub przybliżone.</p>
+        </div>
+
+        <ul class="mleg" aria-label="Legenda mapy">
+          <li><i class="k kh"></i>Przystanek główny (numer)</li>
+          <li><i class="k ks"></i>Inny przystanek</li>
+          <li><i class="k ku"></i>Przerywany krąg: miejsce zmyślone lub przybliżone</li>
+          <li><i class="k ko"></i>Przed drogą (Sensenberg)</li>
+          <li class="lh-hs"><i class="k ke"></i>Prawdziwe wydarzenie</li>
+          <li class="lh-hs"><i class="k kc"></i>Wielka Rejza (wyprawa)</li>
+        </ul>
+
+        <div class="offmap" data-offmap>
+          {
+            views.map((v) => (
+              <div class="offmap-view" data-view={v.tome} data-hidden={v.tome !== 'I' ? 'true' : undefined}>
+                {v.offFrame.length > 0 && (
+                  <p class="offmap-row lh-hs">
+                    <span class="offmap-l">Poza kadrem:</span>
+                    {v.offFrame.map((e) => (
+                      <button type="button" class="chip" data-event-btn={e.id}>
+                        ◆ {e.title}
+                      </button>
+                    ))}
+                  </p>
+                )}
+                <p class="offmap-row lh-hs">
+                  <span class="offmap-l">Poza mapą:</span>
+                  {offMapEvents.map((e) => (
+                    <button type="button" class="chip" data-event-btn={e.id}>
+                      ◆ {e.title} · {e.dateLabel}
+                    </button>
+                  ))}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="mcard" aria-label="Wybrany przystanek lub wydarzenie">
+        <div class="mcard-in">
+          <div class="stepper">
+            <button type="button" class="btn ghost" data-step="-1"><span aria-hidden="true">←</span> Poprzedni</button>
+            <span class="stepc" aria-live="polite"><b data-step-i>1</b> / <span data-step-n>18</span></span>
+            <button type="button" class="btn ghost" data-step="1">Następny <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="cards">
+            {
+              TOMES.flatMap((t) =>
+                routes[t].map((s) => (
+                  <article class="scard" data-card="s" data-book={t} data-id={s.slug} hidden>
+                    {s.image && (
+                      <div class="cthumb">
+                        <MediaFrame media={s.image} wide />
+                      </div>
+                    )}
+                    <p class="ck">
+                      <span class="num">{stopNumber(s)}</span>
+                      <span>{s.offRoute ? 'Przed drogą' : 'Przystanek'}</span>
+                      <span class="cbk">· Tom {t} · {s.dateLabel}</span>
+                    </p>
+                    <h3 class="cn">{s.name}</h3>
+                    <p class="cmeta">
+                      {s.kindLabel && <span>{s.kindLabel}</span>}
+                      {s.kindLabel && <span aria-hidden="true"> · </span>}
+                      <span class="ref">{chapterRef(s)}</span>
+                      {s.mentioned && <span class="btag"> · wspomniane</span>}
+                    </p>
+                    {s.region && <p class="cregion">{s.region}</p>}
+                    <p class="cnote">{s.note}</p>
+                    {s.spoiler && (
+                      <SpoilerLatch label={s.spoiler.label} scope={s.spoiler.scope}>
+                        <p>{s.spoiler.text}</p>
+                      </SpoilerLatch>
+                    )}
+                    {s.approximate && (
+                      <p class="unc"><span aria-hidden="true">⚑</span> Lokalizacja przybliżona / fikcyjna.</p>
+                    )}
+                    <p class="cact">
+                      {s.place && (
+                        <a class="link" href={'/miejsca/' + s.place}>
+                          Otwórz stronę miejsca <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                      {s.battle && (
+                        <a class="link" href={'/bitwy/' + s.battle}>
+                          Zobacz bitwę <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                    </p>
+                  </article>
+                )),
+              )
+            }
+            {
+              events.map((e) => (
+                <article class="scard evc" data-card="e" data-id={e.id} hidden>
+                  {e.image && (
+                    <div class="cthumb">
+                      <MediaFrame media={e.image} wide />
+                    </div>
+                  )}
+                  <p class="ck">
+                    <span class="evk" aria-hidden="true">◆</span>
+                    <span>Historia</span>
+                    <span class="cbk">· {e.dateLabel}</span>
+                  </p>
+                  <h3 class="cn">{e.title}</h3>
+                  {e.subtitle && <p class="cmeta">{e.subtitle}</p>}
+                  <p class="cnote">{e.summary}</p>
+                  {e.outcome && <p class="coutcome"><b>Wynik:</b> {e.outcome}</p>}
+                  {e.spoiler && (
+                    <SpoilerLatch label={e.spoiler.label} scope={e.spoiler.scope}>
+                      <p>{e.spoiler.text}</p>
+                    </SpoilerLatch>
+                  )}
+                  <p class="cact2">
+                    {e.inBooks && <span class:list={['btag', { on: e.inBooks === 'present' }]}>{IN_BOOKS[e.inBooks]}</span>}
+                    {e.refs && <span class="ref">{e.refs}</span>}
+                  </p>
+                  {e.offMap && <p class="unc"><span aria-hidden="true">⚑</span> Wydarzenie poza obszarem mapy.</p>}
+                  {e.campaign && <p class="unc"><span aria-hidden="true">✦</span> Wyprawa przez wiele miejsc; znacznik wskazuje jej środek.</p>}
+                  {!e.offMap && !e.campaign && e.approximate && (
+                    <p class="unc"><span aria-hidden="true">⚑</span> Położenie znacznika przybliżone.</p>
+                  )}
+                  <p class="cact">
+                    {e.battle && (
+                      <a class="link" href={'/bitwy/' + e.battle}>
+                        Zobacz bitwę <span aria-hidden="true">→</span>
+                      </a>
+                    )}
+                    {e.place && (
+                      <a class="link" href={'/miejsca/' + e.place}>
+                        Otwórz stronę miejsca <span aria-hidden="true">→</span>
+                      </a>
+                    )}
+                    {e.faction && (
+                      <a class="link" href={'/frakcje/' + e.faction}>
+                        {e.factionName ?? 'Frakcja'} <span aria-hidden="true">→</span>
+                      </a>
+                    )}
+                  </p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="mobile-list" id="przystanki">
+      <div class="ml-head">
+        <p class="label"><span class="ml-droga">Przystanki · tom <span data-cur-book>I</span></span><span class="ml-hist">Wydarzenia · 1419–1436</span></p>
+        <div class="stepper">
+          <button type="button" class="btn ghost" data-step="-1"><span aria-hidden="true">←</span> Poprzedni</button>
+          <span class="stepc"><b data-step-i>1</b> / <span data-step-n>18</span></span>
+          <button type="button" class="btn ghost" data-step="1">Następny <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="ml-droga">
+        {
+          TOMES.map((t) => (
+            <ol class="slist" data-list-book={t} hidden={t !== 'I'} aria-label={'Przystanki tomu ' + t}>
+              {routes[t].map((s) => (
+                <li class:list={['si', { h: s.main }]} data-book={t} data-id={s.slug}>
+                  <button type="button" class="si-b" data-stop-btn={s.slug} data-book={t} aria-expanded="false">
+                    <span class="sno">{stopNumber(s)}</span>
+                    <span class="si-n">{s.name}</span>
+                    <span class="si-m">{s.dateLabel}</span>
+                  </button>
+                  <div class="si-body" hidden>
+                    {s.image && (
+                      <div class="cthumb">
+                        <MediaFrame media={s.image} wide />
+                      </div>
+                    )}
+                    <p class="cmeta">
+                      {s.kindLabel && <span>{s.kindLabel} · </span>}
+                      <span class="ref">{chapterRef(s)}</span>
+                      {s.mentioned && <span class="btag"> · wspomniane</span>}
+                    </p>
+                    <p class="cnote">{s.note}</p>
+                    {s.spoiler && (
+                      <SpoilerLatch label={s.spoiler.label} scope={s.spoiler.scope}>
+                        <p>{s.spoiler.text}</p>
+                      </SpoilerLatch>
+                    )}
+                    {s.approximate && <p class="unc"><span aria-hidden="true">⚑</span> Lokalizacja przybliżona / fikcyjna.</p>}
+                    <p class="cact">
+                      {s.place && (
+                        <a class="link" href={'/miejsca/' + s.place}>
+                          Otwórz stronę miejsca <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                      {s.battle && (
+                        <a class="link" href={'/bitwy/' + s.battle}>
+                          Zobacz bitwę <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ))
+        }
+      </div>
+      <ol class="slist elist ml-hist" aria-label="Prawdziwe wydarzenia, 1419–1436">
+        {
+          events.map((e) => (
+            <li class="si ei" data-id={e.id}>
+              <button type="button" class="si-b" data-event-btn={e.id} aria-expanded="false">
+                <span class="sno ev" aria-hidden="true">◆</span>
+                <span class="si-n">{e.title}</span>
+                <span class="si-m">{e.dateLabel}</span>
+              </button>
+              <div class="si-body" hidden>
+                {e.subtitle && <p class="cmeta">{e.subtitle}</p>}
+                <p class="cnote">{e.summary}</p>
+                {e.outcome && <p class="coutcome"><b>Wynik:</b> {e.outcome}</p>}
+                {e.spoiler && (
+                  <SpoilerLatch label={e.spoiler.label} scope={e.spoiler.scope}>
+                    <p>{e.spoiler.text}</p>
+                  </SpoilerLatch>
+                )}
+                <p class="cact2">
+                  {e.inBooks && <span class:list={['btag', { on: e.inBooks === 'present' }]}>{IN_BOOKS[e.inBooks]}</span>}
+                  {e.refs && <span class="ref">{e.refs}</span>}
+                </p>
+                {e.offMap && <p class="unc"><span aria-hidden="true">⚑</span> Wydarzenie poza obszarem mapy.</p>}
+                <p class="cact">
+                  {e.battle && (
+                    <a class="link" href={'/bitwy/' + e.battle}>
+                      Zobacz bitwę <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {e.place && (
+                    <a class="link" href={'/miejsca/' + e.place}>
+                      Otwórz stronę miejsca <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {e.faction && (
+                    <a class="link" href={'/frakcje/' + e.faction}>
+                      {e.factionName ?? 'Frakcja'} <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="tlsec" id="os-czasu" aria-labelledby="tlh">
+    <div class="wrap">
+      <div class="tl-head">
+        <div>
+          <p class="label">Oś czasu · 1419–1436</p>
+          <h2 id="tlh" class="tl-h">Droga na tle wojen</h2>
+        </div>
+        <p class="tl-read" aria-live="polite" data-tl-read>&nbsp;</p>
+      </div>
+      <div class="tl-scroll" tabindex="0" role="region" aria-label="Oś czasu 1419–1436 (na małych ekranach przewijana w bok)">
+        <div class="tl-in">
+          <div class="tl-axis" aria-hidden="true">
+            {
+              yearBands.map((b) => (
+                <span class="ty" style={'left:' + b.left.toFixed(3) + '%;width:' + b.width.toFixed(3) + '%'}>
+                  <b>{b.year}</b>
+                </span>
+              ))
+            }
+          </div>
+          <div class="tbands">
+            {
+              bookBands.map((b) => (
+                <button type="button" class="tband" data-book-btn={b.tome} data-band={b.tome} style={'left:' + b.left.toFixed(3) + '%;width:' + b.width.toFixed(3) + '%'} aria-label={'Tom ' + b.tome}>
+                  <span>{b.tome}</span>
+                </button>
+              ))
+            }
+          </div>
+          <div class="trowwrap">
+            <p class="rlab">Droga <span class="rbk">· tom <b data-cur-book>I</b></span></p>
+            <ol class="trow story" aria-label="Przystanki drogi, tomy I–III">
+              {
+                storyPlaced.map(({ s, left }, i) => (
+                  <li class={i % 2 ? 'lo' : 'hi'} style={'left:' + left.toFixed(3) + '%'}>
+                    <button
+                      type="button"
+                      class:list={['tdot', 's', { h: s.main, off: s.offRoute }]}
+                      data-kind="s"
+                      data-book={s.book}
+                      data-id={s.slug}
+                      data-tip={'Tom ' + s.book + ' · ' + (s.offRoute ? 'przed drogą' : 'przystanek ' + s.order) + ' · ' + s.name + ' · ' + s.dateLabel}
+                      aria-label={'Tom ' + s.book + ', ' + (s.offRoute ? 'przed drogą' : 'przystanek ' + s.order) + ': ' + s.name + ', ' + s.dateLabel}
+                    >
+                      <span class="tn">{s.offRoute ? '' : s.order}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+          <div class="trowwrap">
+            <p class="rlab hist">Historia</p>
+            <ol class="trow hist" aria-label="Prawdziwe wydarzenia 1419–1436">
+              {
+                eventPlaced.map(({ e, left }) => (
+                  <li style={'left:' + left.toFixed(3) + '%'}>
+                    <button
+                      type="button"
+                      class:list={['tdot', 'e', { offmap: e.offMap }]}
+                      data-kind="e"
+                      data-id={e.id}
+                      data-tip={e.dateLabel + ' · ' + e.title}
+                      aria-label={'Historia: ' + e.title + ', ' + e.dateLabel}
+                    />
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="tl-foot">
+        Lata, w których toczy się opowieść, są rysowane szerzej. Kropki rozsunięto tam, gdzie daty są blisko siebie;
+        daty w obrębie roku to interpretacja kolejności rozdziałów. Kliknij kropkę, aby zobaczyć ją na mapie.
+      </p>
+    </div>
+  </section>
+
+  <section class="mabout" aria-labelledby="jak-czytac">
+    <div class="wrap mab-in">
+      <div>
+        <p class="label" id="jak-czytac">Jak czytać tę mapę</p>
+        <hr class="rule" />
+      </div>
+      <ul>
+        <li>Mapa pokazuje drogę Reynevana tom po tomie. Aby przeglądać miejsca w dowolnej kolejności, użyj <a href="/miejsca">Miejsc</a>.</li>
+        <li>
+          Mapa jest schematyczna: położenia według prawdziwej geografii, w rzucie ze współrzędnych. Miejsca zmyślone lub
+          nieustalone (np. Kromolin, Bodak, klasztor benedyktynów) narysowano tam, gdzie sugeruje je książka, z przerywanym kręgiem.
+        </li>
+        <li>
+          Wszystkie trzy tomy są otwarte. Za zatrzaskami zostają tylko najważniejsze spoilery: śmierci, wyniki bitew
+          i zakończenia tomów.
+        </li>
+        <li>
+          Przełącznik <b>Droga / Historia</b> pokazuje prawdziwe wydarzenia wojen husyckich. Oś czasu zestawia przystanki
+          opowieści z wydarzeniami lat 1419–1436; kliknięcie kropki przenosi wybór na mapę.
+        </li>
+        <li>
+          Tom I jest kompletny. Tomy II i III są lżejsze: część przystanków pojawia się tylko we wzmiankach, a tom III
+          pomija polskie miejsca polityczne (Kraków, Wieluń, Siewierz, Sieradz), które nie są przystankami Reynevana.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="mtip" role="tooltip" hidden data-tip-box></div>
+  <script type="application/json" id="mapa-data" set:html={JSON.stringify(clientData)} />
+</BaseLayout>
+
+<script>
+  type Tome = 'I' | 'II' | 'III';
+  type Mode = 'droga' | 'historia';
+  interface RouteItem { slug: string; order: number; off: boolean; name: string }
+  interface EventItem { id: string; order: number; title: string }
+  const dataEl = document.getElementById('mapa-data');
+  const DATA = JSON.parse(dataEl?.textContent ?? '{}') as {
+    routes: Record<Tome, RouteItem[]>;
+    events: EventItem[];
+  };
+  const root = document.querySelector<HTMLElement>('[data-mapa]');
+  const TOMES: Tome[] = ['I', 'II', 'III'];
+
+  if (root) {
+    const state: { book: Tome; mode: Mode; kind: 's' | 'e'; stop: Record<Tome, string>; event: string } = {
+      book: 'I',
+      mode: 'droga',
+      kind: 's',
+      stop: { I: DATA.routes.I[0]!.slug, II: DATA.routes.II[0]!.slug, III: DATA.routes.III[0]!.slug },
+      event: DATA.events[0]!.id,
+    };
+
+    const qa = <T extends Element = HTMLElement>(sel: string, scope: ParentNode = document) =>
+      Array.from(scope.querySelectorAll<T>(sel));
+
+    const routeOf = (book: Tome) => DATA.routes[book];
+    const hasStop = (book: Tome, slug: string) => routeOf(book).some((s) => s.slug === slug);
+    const hasEvent = (id: string) => DATA.events.some((e) => e.id === id);
+    const sel = (parts: string[]) => parts.join('');
+
+    function readUrl() {
+      const q = new URLSearchParams(location.search);
+      const tom = q.get('tom');
+      if (tom && (TOMES as string[]).includes(tom)) state.book = tom as Tome;
+      const stop = q.get('stop');
+      if (stop && hasStop(state.book, stop)) state.stop[state.book] = stop;
+      const ev = q.get('event');
+      const mode = q.get('mode');
+      if (mode === 'historia' || mode === 'droga') state.mode = mode;
+      if (ev && hasEvent(ev)) {
+        state.event = ev;
+        state.kind = 'e';
+        state.mode = 'historia';
+      } else {
+        state.kind = 's';
+      }
+    }
+
+    function writeUrl() {
+      const u = new URL(location.href);
+      u.searchParams.set('tom', state.book);
+      u.searchParams.set('stop', state.stop[state.book]);
+      u.searchParams.set('mode', state.mode);
+      if (state.kind === 'e') u.searchParams.set('event', state.event);
+      else u.searchParams.delete('event');
+      history.replaceState(null, '', u);
+    }
+
+    function currentStop(): RouteItem {
+      const list = routeOf(state.book);
+      return list.find((s) => s.slug === state.stop[state.book]) ?? list[0]!;
+    }
+
+    function scrollIntoX(container: HTMLElement | null, el: Element | null) {
+      if (!container || !el || container.scrollWidth <= container.clientWidth + 4) return;
+      const r = el.getBoundingClientRect();
+      const c = container.getBoundingClientRect();
+      container.scrollBy({ left: r.left + r.width / 2 - (c.left + c.width / 2), behavior: 'smooth' });
+    }
+
+    function render(opts: { scrollMap?: boolean; scrollTimeline?: boolean; url?: boolean } = {}) {
+      const book = state.book;
+      const mode = state.mode;
+      root!.dataset.book = book;
+      root!.dataset.mode = mode;
+      root!.dataset.kind = state.kind;
+      document.querySelectorAll<HTMLElement>('.tlsec').forEach((el) => {
+        el.dataset.book = book;
+        el.dataset.mode = mode;
+      });
+
+      qa<HTMLButtonElement>('[data-book-btn]').forEach((b) =>
+        b.setAttribute('aria-pressed', b.dataset.bookBtn === book ? 'true' : 'false'),
+      );
+      qa<HTMLButtonElement>('[data-mode-btn]').forEach((b) =>
+        b.setAttribute('aria-pressed', b.dataset.modeBtn === mode ? 'true' : 'false'),
+      );
+      qa('[data-cur-book]').forEach((el) => (el.textContent = book));
+
+      qa<SVGElement>('.mapsvg').forEach((svg) => {
+        if (svg.dataset.view === book) delete svg.dataset.hidden;
+        else svg.dataset.hidden = 'true';
+      });
+      qa<HTMLElement>('.offmap-view').forEach((el) => (el.dataset.hidden = el.dataset.view !== book ? 'true' : 'false'));
+
+      const stop = currentStop();
+      const svg = document.querySelector<SVGElement>(sel(['.mapsvg[data-view="', book, '"]']));
+      if (svg) {
+        qa<SVGGElement>('.stop', svg).forEach((g) => {
+          const on = state.kind === 's' && g.dataset.id === stop.slug;
+          g.classList.toggle('on', on);
+          g.classList.toggle('ahead', Number(g.dataset.order) > stop.order);
+        });
+        qa<SVGPathElement>('.route-walked', svg).forEach((p) => {
+          p.classList.toggle('walked', Number(p.dataset.order) <= stop.order);
+        });
+        qa<SVGGElement>('.evm', svg).forEach((g) => {
+          g.classList.toggle('on', state.kind === 'e' && g.dataset.id === state.event);
+        });
+        const campOn = state.kind === 'e' && svg.querySelector(sel(['.evm.camp[data-id="', state.event, '"]'])) !== null;
+        svg.parentElement?.classList.toggle('camp-on', campOn);
+      }
+      qa<HTMLButtonElement>('.chip[data-event-btn]').forEach((b) =>
+        b.classList.toggle('on', state.kind === 'e' && b.dataset.eventBtn === state.event),
+      );
+
+      qa<HTMLElement>('[data-card]').forEach((card) => {
+        const show =
+          state.kind === 's'
+            ? card.dataset.card === 's' && card.dataset.book === book && card.dataset.id === stop.slug
+            : card.dataset.card === 'e' && card.dataset.id === state.event;
+        card.hidden = !show;
+      });
+
+      qa<HTMLElement>('[data-list-book]').forEach((ol) => (ol.hidden = ol.dataset.listBook !== book));
+      qa<HTMLElement>('.slist .si').forEach((li) => {
+        const isEvent = li.classList.contains('ei');
+        const on = isEvent
+          ? state.kind === 'e' && li.dataset.id === state.event
+          : state.kind === 's' && li.dataset.book === book && li.dataset.id === stop.slug;
+        li.classList.toggle('on', on);
+        const body = li.querySelector<HTMLElement>('.si-body');
+        const btn = li.querySelector<HTMLButtonElement>('.si-b');
+        if (body) body.hidden = !on;
+        if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+
+      let idx = -1;
+      let total = 0;
+      let label = '–';
+      if (mode === 'historia') {
+        total = DATA.events.length;
+        idx = state.kind === 'e' ? DATA.events.findIndex((e) => e.id === state.event) : -1;
+        if (idx >= 0) label = String(idx + 1);
+      } else {
+        const list = routeOf(book);
+        total = list.filter((s) => !s.off).length;
+        idx = state.kind === 's' ? list.findIndex((s) => s.slug === stop.slug) : -1;
+        if (state.kind === 's') label = stop.off ? '—' : String(stop.order);
+      }
+      qa('[data-step-i]').forEach((el) => (el.textContent = label));
+      qa('[data-step-n]').forEach((el) => (el.textContent = String(total)));
+      const seqLen = mode === 'historia' ? DATA.events.length : routeOf(book).length;
+      qa<HTMLButtonElement>('[data-step="-1"]').forEach((b) => (b.disabled = idx === 0));
+      qa<HTMLButtonElement>('[data-step="1"]').forEach((b) => (b.disabled = idx >= 0 && idx === seqLen - 1));
+
+      qa<HTMLButtonElement>('.tdot.s').forEach((d) => {
+        const active = d.dataset.book === book;
+        d.classList.toggle('other', !active);
+        const on = state.kind === 's' && active && d.dataset.id === stop.slug;
+        d.classList.toggle('on', on);
+        d.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      qa<HTMLButtonElement>('.tdot.e').forEach((d) => {
+        const on = state.kind === 'e' && d.dataset.id === state.event;
+        d.classList.toggle('on', on);
+        d.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      qa<HTMLElement>('.tband').forEach((b) => b.classList.toggle('on', b.dataset.band === book));
+      const read = document.querySelector<HTMLElement>('[data-tl-read]');
+      if (read) {
+        const tipEl =
+          state.kind === 'e'
+            ? document.querySelector<HTMLElement>(sel(['.tdot.e[data-id="', state.event, '"]']))
+            : document.querySelector<HTMLElement>(sel(['.tdot.s[data-book="', book, '"][data-id="', stop.slug, '"]']));
+        read.textContent = tipEl?.dataset.tip ?? '';
+      }
+
+      if (opts.scrollMap && svg) {
+        const target =
+          state.kind === 'e'
+            ? svg.querySelector(sel(['.evm[data-id="', state.event, '"]']))
+            : svg.querySelector(sel(['.stop[data-id="', stop.slug, '"]']));
+        scrollIntoX(svg.closest<HTMLElement>('.mapscroll'), target);
+      }
+      if (opts.scrollTimeline) {
+        const dot =
+          state.kind === 'e'
+            ? document.querySelector(sel(['.tdot.e[data-id="', state.event, '"]']))
+            : document.querySelector(sel(['.tdot.s[data-book="', book, '"][data-id="', stop.slug, '"]']));
+        scrollIntoX(document.querySelector<HTMLElement>('.tl-scroll'), dot);
+      }
+      if (opts.url !== false) writeUrl();
+    }
+
+    function selectStop(book: Tome, slug: string) {
+      state.book = book;
+      state.stop[book] = slug;
+      state.kind = 's';
+      render({ scrollMap: true, scrollTimeline: true });
+    }
+
+    function selectEvent(id: string) {
+      state.event = id;
+      state.kind = 'e';
+      state.mode = 'historia';
+      render({ scrollMap: true, scrollTimeline: true });
+    }
+
+    function setBook(book: Tome) {
+      state.book = book;
+      if (state.mode === 'droga') state.kind = 's';
+      render({ scrollMap: true, scrollTimeline: true });
+    }
+
+    function setMode(mode: Mode) {
+      state.mode = mode;
+      if (mode === 'droga') state.kind = 's';
+      else state.kind = 'e';
+      render({ scrollTimeline: true });
+    }
+
+    function step(dir: number) {
+      if (state.mode === 'historia') {
+        const i = state.kind === 'e' ? DATA.events.findIndex((e) => e.id === state.event) : -1;
+        const j = i < 0 ? (dir > 0 ? 0 : DATA.events.length - 1) : i + dir;
+        const next = DATA.events[Math.min(DATA.events.length - 1, Math.max(0, j))];
+        if (next) selectEvent(next.id);
+        return;
+      }
+      const list = routeOf(state.book);
+      const i = state.kind === 's' ? list.findIndex((s) => s.slug === state.stop[state.book]) : -1;
+      const j = i < 0 ? (dir > 0 ? 0 : list.length - 1) : i + dir;
+      const next = list[Math.min(list.length - 1, Math.max(0, j))];
+      if (next) selectStop(state.book, next.slug);
+    }
+
+    document.addEventListener('click', (event) => {
+      const t = event.target as Element | null;
+      if (!t || !t.closest) return;
+      const bookBtn = t.closest<HTMLElement>('[data-book-btn]');
+      if (bookBtn) {
+        setBook(bookBtn.dataset.bookBtn as Tome);
+        if (bookBtn.classList.contains('hb')) document.getElementById('mapsec')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      const modeBtn = t.closest<HTMLElement>('[data-mode-btn]');
+      if (modeBtn) {
+        setMode(modeBtn.dataset.modeBtn as Mode);
+        return;
+      }
+      const stepBtn = t.closest<HTMLElement>('[data-step]');
+      if (stepBtn) {
+        step(Number(stepBtn.dataset.step));
+        return;
+      }
+      const evBtn = t.closest<HTMLElement>('[data-event-btn]');
+      if (evBtn) {
+        const li = evBtn.closest('.si');
+        if (li?.classList.contains('on') && evBtn.classList.contains('si-b')) {
+          li.classList.remove('on');
+          const body = li.querySelector<HTMLElement>('.si-body');
+          if (body) body.hidden = true;
+          evBtn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        selectEvent(evBtn.dataset.eventBtn!);
+        return;
+      }
+      const stopBtn = t.closest<HTMLElement>('[data-stop-btn]');
+      if (stopBtn) {
+        const li = stopBtn.closest('.si');
+        if (li?.classList.contains('on')) {
+          li.classList.remove('on');
+          const body = li.querySelector<HTMLElement>('.si-body');
+          if (body) body.hidden = true;
+          stopBtn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        selectStop(stopBtn.dataset.book as Tome, stopBtn.dataset.stopBtn!);
+        return;
+      }
+      const pin = t.closest<HTMLElement>('.stop, .evm, .tdot');
+      if (pin) {
+        if (pin.classList.contains('evm') || (pin.classList.contains('tdot') && pin.classList.contains('e'))) {
+          selectEvent(pin.dataset.id!);
+        } else {
+          selectStop((pin.dataset.book as Tome) ?? state.book, pin.dataset.id!);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const t = event.target as Element | null;
+      const pin = t?.closest?.<HTMLElement>('.mapsvg .stop, .mapsvg .evm');
+      if (!pin) return;
+      event.preventDefault();
+      if (pin.classList.contains('evm')) selectEvent(pin.dataset.id!);
+      else selectStop((pin.dataset.book as Tome) ?? state.book, pin.dataset.id!);
+    });
+
+    const tip = document.querySelector<HTMLElement>('[data-tip-box]');
+    function showTip(el: Element) {
+      if (!tip) return;
+      const text = (el as HTMLElement).dataset.tip;
+      if (!text) return;
+      tip.textContent = text;
+      tip.hidden = false;
+      const r = el.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      tip.style.left = Math.max(90, Math.min(innerWidth - 90, x)) + 'px';
+      tip.style.top = (r.top < 90 ? r.bottom + 36 : r.top - 8) + 'px';
+    }
+    const hideTip = () => {
+      if (tip) tip.hidden = true;
+    };
+    document.addEventListener('mouseover', (e) => {
+      const t = (e.target as Element).closest?.('.stop, .evm, .tdot');
+      if (t) showTip(t);
+    });
+    document.addEventListener('mouseout', (e) => {
+      const t = (e.target as Element).closest?.('.stop, .evm, .tdot');
+      if (t) hideTip();
+    });
+    document.addEventListener('focusin', (e) => {
+      const t = (e.target as Element).closest?.('.stop, .evm, .tdot');
+      if (t) showTip(t);
+    });
+    document.addEventListener('focusout', hideTip);
+    addEventListener('scroll', hideTip, { passive: true });
+
+    readUrl();
+    render();
+    requestAnimationFrame(() => render({ scrollMap: true, url: false }));
+    addEventListener('popstate', () => {
+      readUrl();
+      render({ url: false });
+    });
+  }
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .mhero { min-height: min(92svh, 52rem); }
+  .mhero-bg { position: absolute; inset: 0; z-index: -1; }
+  .mhero-bg :global(.media-slot) { position: absolute; inset: 0; margin: 0; }
+  .mhero-bg :global(.frame) { position: absolute; inset: 0; aspect-ratio: auto; border: 0; box-shadow: none; }
+  .mhero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, var(--surface-base) 0%, rgba(10, 6, 4, 0.55) 45%, rgba(10, 6, 4, 0.35) 100%),
+      linear-gradient(to right, rgba(10, 6, 4, 0.7), transparent 70%);
+  }
+  .mhero .role { max-width: 40rem; }
+  .mnote { max-width: 40rem; margin: 0.8rem 0 0; color: var(--ink-muted); font-size: var(--type-body); }
+  .mnote a { color: var(--accent-gold-bright); }
+  .hbooks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+    max-width: 58rem;
+  }
+  .hb {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: left;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-hairline);
+    background: rgba(10, 6, 4, 0.62);
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .hb:hover { border-color: var(--accent-gold); }
+  .hb[aria-pressed="true"] {
+    border-color: var(--accent-gold);
+    background: linear-gradient(rgba(138, 28, 12, 0.55), rgba(40, 14, 6, 0.7));
+  }
+  .hb .hn {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--accent-gold);
+    min-width: 2.2rem;
+  }
+  .hb .ht { display: flex; flex-direction: column; gap: 0.15rem; }
+  .hb .ht b { font-family: var(--font-heading); font-weight: 500; letter-spacing: 0.06em; font-size: 1rem; }
+  .hb .ht small { color: var(--ink-muted); font-size: 0.95rem; }
+
+  /* ---------- Control bar ---------- */
+  .mapsec { scroll-margin-top: var(--header-height); }
+  .mbar {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 20;
+    background: rgba(10, 6, 4, 0.94);
+    border-block: 1px solid var(--border-hairline-soft);
+    backdrop-filter: blur(10px);
+  }
+  .mbar-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding-block: 0.6rem;
+  }
+  .bseg .bn { margin-right: 0.35rem; color: var(--accent-gold); }
+  .bseg button[aria-pressed="true"] .bn { color: var(--ink-cream); }
+  .mhint { margin: 0 0 0 auto; color: var(--ink-faint); font-style: italic; font-size: 1rem; }
+  .mapsec[data-mode="droga"] .h-historia,
+  .mapsec[data-mode="historia"] .h-droga { display: none; }
+
+  /* ---------- Stage ---------- */
+  .mstage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+    gap: 1.4rem;
+    width: min(1600px, calc(100% - clamp(2rem, 5vw, 4rem)));
+    margin: 1.4rem auto 0;
+    align-items: start;
+  }
+  .mapcol { min-width: 0; }
+  .mframe { position: relative; border: 1px solid var(--border-hairline-soft); background: #1b140b; }
+  .mapscroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--accent-gold-dim) transparent; }
+  .mapsvg { display: block; width: 100%; height: auto; }
+  .mapsvg[data-hidden] { display: none; }
+  .offmap-view[data-hidden="true"] { display: none; }
+  .mtag {
+    margin: 0;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--border-hairline-soft);
+  }
+
+  /* Base geography */
+  .borders path { fill: none; stroke: rgba(224, 192, 117, 0.28); stroke-width: calc(var(--u) * 0.12); stroke-dasharray: calc(var(--u) * 0.9) calc(var(--u) * 0.6); }
+  .ridges path { fill: none; stroke: rgba(205, 182, 143, 0.42); stroke-width: 1.1; stroke-linejoin: round; }
+  .ridge-name { font-family: var(--font-body); font-style: italic; font-size: calc(var(--u) * 1.35px); fill: rgba(205, 182, 143, 0.55); letter-spacing: 0.08em; }
+  .rivers path { fill: none; stroke: rgba(138, 164, 178, 0.55); stroke-width: calc(var(--u) * 0.2); stroke-linecap: round; stroke-linejoin: round; }
+  .river-name { font-family: var(--font-body); font-style: italic; font-size: calc(var(--u) * 1.45px); fill: rgba(160, 186, 198, 0.75); }
+  .regions text {
+    font-family: var(--font-heading);
+    font-size: calc(var(--u) * 2.5px);
+    letter-spacing: 0.32em;
+    fill: rgba(224, 192, 117, 0.2);
+  }
+  .ctx rect { fill: rgba(205, 182, 143, 0.45); }
+  .ctx text { font-family: var(--font-body); font-size: calc(var(--u) * 1.3px); fill: rgba(205, 182, 143, 0.55); font-style: italic; }
+
+  /* Furniture */
+  .frm { fill: none; stroke: rgba(224, 192, 117, 0.35); stroke-width: calc(var(--u) * 0.12); }
+  .scalebar path { fill: none; stroke: var(--ink-muted); stroke-width: calc(var(--u) * 0.14); }
+  .scalebar text, .compass text { font-family: var(--font-heading); font-size: calc(var(--u) * 1.3px); fill: var(--ink-muted); }
+  .compass circle { fill: rgba(10, 6, 4, 0.35); stroke: rgba(224, 192, 117, 0.45); stroke-width: calc(var(--u) * 0.1); }
+  .compass .needle { fill: var(--accent-gold); }
+  .compass .needle-s { fill: rgba(205, 182, 143, 0.45); }
+
+  /* Route */
+  .route-case { fill: none; stroke: rgba(10, 6, 4, 0.72); stroke-width: calc(var(--u) * 0.8); stroke-linecap: round; stroke-linejoin: round; }
+  .route-all { fill: none; stroke: #c9a04e; stroke-width: calc(var(--u) * 0.34); stroke-dasharray: calc(var(--u) * 0.8) calc(var(--u) * 0.65); stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+  .route-walked { fill: none; stroke: #ffd98a; stroke-width: calc(var(--u) * 0.42); stroke-linecap: round; opacity: 0; }
+  .route-walked.walked { opacity: 1; }
+
+  /* Stops */
+  .stop, .evm { cursor: pointer; outline: none; }
+  .stop .hit, .evm .hit { fill: transparent; }
+  .stop .halo { fill: rgba(243, 221, 154, 0.14); stroke: var(--accent-gold-bright); stroke-width: calc(var(--u) * 0.2); opacity: 0; transition: opacity 0.2s; }
+  .stop.on .halo, .stop:focus-visible .halo, .stop:hover .halo { opacity: 1; }
+  .stop .dot { fill: #d9763a; stroke: #f7ebd0; stroke-width: calc(var(--u) * 0.16); }
+  .stop.h .dot { fill: #e9c777; stroke: #2a1a0c; stroke-width: calc(var(--u) * 0.2); }
+  .stop.ment .dot { fill: rgba(217, 118, 58, 0.45); }
+  .stop.off .dot { fill: rgba(10, 6, 4, 0.6); stroke: #f7ebd0; stroke-dasharray: calc(var(--u) * 0.35) calc(var(--u) * 0.28); }
+  .stop .approx { fill: none; stroke: rgba(247, 235, 208, 0.8); stroke-width: calc(var(--u) * 0.12); stroke-dasharray: calc(var(--u) * 0.35) calc(var(--u) * 0.3); }
+  .stop .no { font-family: var(--font-heading); font-weight: 700; text-anchor: middle; fill: #1d1208; pointer-events: none; }
+  .stop .lab {
+    font-family: var(--font-body);
+    fill: #f2e4c4;
+    paint-order: stroke;
+    stroke: #1d140a;
+    stroke-width: calc(var(--u) * 0.38px);
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .stop.h .lab { font-weight: 600; fill: #fff3d0; }
+  .stop.on .lab { fill: var(--accent-gold-bright); }
+  .stop.ahead .dot { opacity: 0.8; }
+  .stop .ll { stroke: rgba(240, 226, 196, 0.5); stroke-width: calc(var(--u) * 0.1); pointer-events: none; }
+
+  /* Events */
+  .evm .dia { fill: #bcc9cd; stroke: #16100a; stroke-width: calc(var(--u) * 0.15); }
+  .evm.unc .dia { stroke-dasharray: calc(var(--u) * 0.3) calc(var(--u) * 0.22); }
+  .evm .camp-ring { fill: rgba(188, 201, 205, 0.12); stroke: #cfe0e4; stroke-width: calc(var(--u) * 0.16); stroke-dasharray: calc(var(--u) * 0.5) calc(var(--u) * 0.35); }
+  .evm .camp-mark { font-size: calc(var(--u) * 1.6px); fill: #e6f0f2; pointer-events: none; }
+  .evm .halo { fill: rgba(207, 224, 228, 0.14); stroke: #cfe0e4; stroke-width: calc(var(--u) * 0.16); opacity: 0; transition: opacity 0.2s; }
+  .evm.on .halo, .evm:hover .halo, .evm:focus-visible .halo { opacity: 1; }
+  .evm .elab {
+    font-family: var(--font-body);
+    font-style: italic;
+    fill: #d6e3e6;
+    paint-order: stroke;
+    stroke: #1d140a;
+    stroke-width: calc(var(--u) * 0.36px);
+    stroke-linejoin: round;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .evm.on .elab, .evm:hover .elab, .evm:focus-visible .elab { opacity: 1; }
+  .campaign path { fill: none; stroke: rgba(188, 201, 205, 0.55); stroke-width: calc(var(--u) * 0.22); stroke-dasharray: calc(var(--u) * 0.3) calc(var(--u) * 0.5); }
+
+  /* Mode emphasis */
+  .mapsec[data-mode="droga"] .events { opacity: 0.22; }
+  .mapsec[data-mode="droga"] .campaign { opacity: 0.15; }
+  .mapsec[data-mode="droga"] .evm.on { opacity: 1; }
+  .mapsec[data-mode="historia"] .route { opacity: 0.4; }
+  .mapsec[data-mode="historia"] .stop .lab { opacity: 0.7; }
+  .mapsec[data-mode="historia"] .stop .dot { opacity: 0.7; }
+  .mapsec[data-mode="historia"] .evm .dia { fill: #d9e6ea; }
+  .mapscroll.camp-on .campaign path, .camp-on .campaign path { stroke: #e6f0f2; stroke-width: calc(var(--u) * 0.32); }
+
+  /* Legend and off-map chips */
+  .mleg {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .mleg li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .k { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 50%; flex: none; }
+  .kh { background: #e9c777; border: 2px solid #2a1a0c; box-shadow: 0 0 0 1px #e9c777; }
+  .ks { width: 0.6rem; height: 0.6rem; background: #d9763a; border: 1px solid #f7ebd0; }
+  .ku { background: transparent; border: 1px dashed #f7ebd0; }
+  .ko { background: rgba(10, 6, 4, 0.6); border: 1px dashed #f7ebd0; }
+  .ke { width: 0.7rem; height: 0.7rem; border-radius: 0; background: #bcc9cd; transform: rotate(45deg); }
+  .kc { background: transparent; border: 1px dashed #cfe0e4; }
+  .mapsec[data-mode="droga"] .lh-hs { opacity: 0.45; }
+  .offmap { margin-top: 0.6rem; }
+  .offmap-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.3rem 0; }
+  .mapsec[data-mode="droga"] .offmap { display: none; }
+  .offmap-l { font-family: var(--font-heading); font-size: var(--type-caption); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+  .chip {
+    font: inherit;
+    font-size: 0.92rem;
+    color: #d6e3e6;
+    background: rgba(188, 201, 205, 0.08);
+    border: 1px solid rgba(188, 201, 205, 0.4);
+    padding: 0.2rem 0.6rem;
+    cursor: pointer;
+  }
+  .chip.on, .chip:hover { border-color: #e6f0f2; background: rgba(188, 201, 205, 0.2); }
+
+  /* ---------- Side card ---------- */
+  .mcard { position: sticky; top: calc(var(--header-height) + 4.2rem); }
+  .mcard-in {
+    border: 1px solid var(--border-hairline);
+    background: linear-gradient(rgba(16, 10, 6, 0.92), rgba(10, 6, 4, 0.88));
+    padding: 1rem 1.15rem 1.3rem;
+  }
+  .stepper { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.9rem; }
+  .stepper .btn { padding: 0.45rem 0.7rem; }
+  .stepper .btn:disabled { opacity: 0.35; cursor: default; }
+  .stepc { font-family: var(--font-heading); color: var(--ink-muted); letter-spacing: 0.1em; font-size: 0.85rem; }
+  .stepc b { color: var(--accent-gold-bright); }
+  .cthumb { margin: 0 0 0.8rem; }
+  .cthumb :global(.media-slot) { margin: 0; }
+  .cthumb :global(.frame) { aspect-ratio: 16 / 9; }
+  .ck {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: baseline;
+    margin: 0 0 0.3rem;
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+  .ck .num { color: var(--accent-gold-bright); }
+  .cbk { color: var(--ink-faint); }
+  .evk { color: #cfe0e4; }
+  .cn { margin: 0 0 0.3rem; font-family: var(--font-body); font-weight: 600; font-size: 1.9rem; line-height: 1.05; color: var(--ink-cream); }
+  .cmeta, .cregion { margin: 0 0 0.4rem; color: var(--ink-muted); font-size: 1rem; }
+  .cregion { font-style: italic; color: var(--ink-faint); }
+  .ref { color: var(--accent-gold); font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 0.08em; }
+  .cnote { margin: 0.4rem 0; font-size: 1.15rem; line-height: 1.4; }
+  .coutcome { margin: 0.3rem 0; color: var(--ink-muted); }
+  .btag { color: var(--ink-faint); font-style: italic; }
+  .btag.on { color: var(--accent-gold-bright); }
+  .cact2 { display: flex; gap: 0.8rem; align-items: baseline; margin: 0.4rem 0; }
+  .unc { margin: 0.5rem 0 0; color: var(--ink-faint); font-style: italic; font-size: 0.98rem; }
+  .cact { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0.8rem 0 0; }
+  .cact .link { color: var(--accent-gold-bright); text-decoration: none; border-bottom: 1px solid var(--accent-gold-dim); }
+  .cact .link:hover { border-color: var(--accent-gold-bright); }
+  .cards :global(.spoiler-latch) { margin-top: 0.7rem; }
+  .cards :global(.spoiler-latch) p, .si-body :global(.spoiler-latch) p { margin: 0; }
+
+  /* ---------- Mobile accordion ---------- */
+  .mobile-list { display: none; }
+  .slist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-hairline-soft); }
+  .si { border-bottom: 1px solid var(--border-hairline-soft); }
+  .si-b {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.7rem 0.4rem;
+    background: transparent;
+    border: 0;
+    color: var(--ink-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sno { font-family: var(--font-heading); color: var(--accent-gold); font-size: 0.85rem; }
+  .sno.ev { color: #cfe0e4; }
+  .si-n { font-size: 1.25rem; }
+  .si.h .si-n { font-weight: 600; color: var(--ink-cream); }
+  .si-m { color: var(--ink-faint); font-size: 0.95rem; text-align: right; }
+  .si.on > .si-b { background: rgba(224, 192, 117, 0.08); }
+  .si.on .si-n { color: var(--accent-gold-bright); }
+  .si-body { padding: 0.2rem 0.6rem 1rem 3.4rem; }
+
+  /* ---------- Timeline ---------- */
+  .tlsec { padding: clamp(3rem, 8vh, 6rem) 0 1rem; }
+  .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.2rem; }
+  .tl-h { margin: 0.3rem 0 0; font-family: var(--font-body); font-weight: 500; font-size: var(--type-title-sm); line-height: 1; }
+  .tl-read { margin: 0; color: var(--accent-gold-bright); font-style: italic; font-size: 1.15rem; text-align: right; }
+  .tl-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--accent-gold-dim) transparent; padding-bottom: 0.6rem; }
+  .tl-in { position: relative; min-width: 1100px; padding: 0 1.2rem; }
+  .tl-axis { position: relative; height: 1.8rem; border-bottom: 1px solid var(--border-hairline); }
+  .ty { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--border-hairline-soft); }
+  .ty b { position: absolute; left: 0.3rem; top: 0.2rem; font-family: var(--font-heading); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .tbands { position: relative; height: 1.5rem; margin-top: 0.3rem; }
+  .tband {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border: 1px solid var(--border-hairline-soft);
+    background: rgba(224, 192, 117, 0.06);
+    color: var(--ink-muted);
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    cursor: pointer;
+    padding: 0;
+  }
+  .tband.on { border-color: var(--accent-gold); color: var(--accent-gold-bright); background: rgba(224, 192, 117, 0.16); }
+  .trowwrap { position: relative; margin-top: 0.6rem; }
+  .rlab { margin: 0 0 0.2rem; font-family: var(--font-heading); font-size: var(--type-caption); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-gold); }
+  .rlab.hist { color: #cfe0e4; }
+  .rbk { color: var(--ink-faint); }
+  .trow { position: relative; list-style: none; margin: 0; padding: 0; height: 2.6rem; border-top: 1px solid var(--border-hairline-soft); }
+  .trow::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--border-hairline-soft); }
+  .trow li { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+  .trow.story { height: 3.6rem; }
+  .trow.story li.hi { top: 32%; }
+  .trow.story li.lo { top: 68%; }
+  .tdot {
+    display: grid;
+    place-items: center;
+    width: 0.8rem;
+    height: 0.8rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #f7ebd0;
+    background: #d9763a;
+    color: #1d1208;
+    cursor: pointer;
+    position: relative;
+  }
+  .tdot.s.h { width: 1.35rem; height: 1.35rem; background: #e9c777; border: 2px solid #2a1a0c; box-shadow: 0 0 0 1px #e9c777; }
+  .tdot.s.off { background: rgba(10, 6, 4, 0.8); border: 1px dashed #f7ebd0; }
+  .tdot .tn { font-family: var(--font-heading); font-size: 0.58rem; font-weight: 700; line-height: 1; }
+  .tdot.s:not(.h) .tn { display: none; }
+  .tdot.s.other { opacity: 0.32; }
+  .tdot.s.on { opacity: 1; box-shadow: 0 0 0 3px rgba(243, 221, 154, 0.55); z-index: 2; }
+  .tdot.e { width: 0.75rem; height: 0.75rem; border-radius: 0; transform: rotate(45deg); background: #bcc9cd; border: 1px solid #16100a; }
+  .tdot.e.offmap { background: transparent; border: 1px dashed #bcc9cd; }
+  .tdot.e.on { box-shadow: 0 0 0 3px rgba(207, 224, 228, 0.55); z-index: 2; }
+  .tlsec[data-mode="droga"] .trow.hist { opacity: 0.55; }
+  .tlsec[data-mode="historia"] .trow.story { opacity: 0.6; }
+  .tlsec[data-mode="historia"] .tdot.s.on, .tlsec[data-mode="droga"] .tdot.e.on { opacity: 1; }
+  .tl-foot { margin: 0.8rem 0 0; color: var(--ink-faint); font-style: italic; font-size: 0.98rem; max-width: 60rem; }
+
+  /* ---------- How to read ---------- */
+  .mabout { padding: clamp(2.5rem, 7vh, 5rem) 0 clamp(3rem, 8vh, 6rem); }
+  .mab-in { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 1.5rem 3rem; }
+  .mab-in .rule { border: 0; border-top: 1px solid var(--border-hairline); margin: 0.6rem 0 0; }
+  .mab-in ul { margin: 0; padding-left: 1.2rem; color: var(--ink-muted); font-size: 1.15rem; line-height: 1.5; }
+  .mab-in li + li { margin-top: 0.6rem; }
+  .mab-in a { color: var(--accent-gold-bright); }
+
+  /* ---------- Tooltip ---------- */
+  .mtip {
+    position: fixed;
+    z-index: 200;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    padding: 0.3rem 0.6rem;
+    background: rgba(10, 6, 4, 0.95);
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-cream);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1180px) {
+    .mstage { grid-template-columns: minmax(0, 1fr) 20rem; }
+  }
+  @media (max-width: 900px) {
+    .mstage { grid-template-columns: minmax(0, 1fr); }
+    .mcard { display: none; }
+    .mobile-list { display: block; width: min(1240px, calc(100% - 2rem)); margin: 1.4rem auto 0; }
+    .ml-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+    .ml-head .stepper { margin: 0; }
+    .mapsvg { min-width: 820px; width: 820px; }
+    .hbooks { grid-template-columns: 1fr; }
+    .mhint { margin-left: 0; width: 100%; }
+    .bseg .bt { display: none; }
+    .mab-in { grid-template-columns: 1fr; }
+    .mapsec[data-mode="droga"] .ml-hist, .mapsec[data-mode="historia"] .ml-droga { display: none; }
+    .mapsec[data-mode="droga"] .ml-hist-label { display: none; }
+    .mapsec[data-mode="droga"] .ml-hist, .mapsec[data-mode="historia"] .ml-droga { display: none; }
+    .mapsec[data-mode="historia"] .ml-droga + * { display: block; }
+    .mapsec[data-mode="droga"] .ml-hist { display: none; }
+    .mapsec[data-mode="historia"] .ml-droga { display: none; }
+    .mapsec[data-mode="droga"] .ml-head .ml-hist, .mapsec[data-mode="historia"] .ml-head .ml-droga { display: none; }
+  }
+  @media (min-width: 901px) {
+    .ml-hist { }
+  }
+</style>

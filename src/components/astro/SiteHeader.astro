@@ -8,6 +8,7 @@ const items: { href: string; label: string }[] = [
   { href: '/postacie', label: ui.nav.characters },
   { href: '/miejsca', label: ui.nav.places },
   { href: '/bitwy', label: ui.nav.battles },
+  { href: '/mapa', label: ui.nav.map },
   { href: '/frakcje', label: ui.nav.factions },
 ];
 
@@ -31,7 +32,6 @@ function current(href: string): boolean {
             </li>
           ))
         }
-        <li><span class="soon-tag">{ui.nav.map}</span></li>
         <li>
           <a href="/autor" aria-current={current('/autor') ? 'page' : undefined}>
             {ui.nav.author}

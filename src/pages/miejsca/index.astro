@@ -748,7 +748,8 @@ function buildMap(members: Item[], featuredId: string | undefined) {
   .rbook {
     position: relative;
     border-bottom: 1px solid var(--border-hairline);
-    scroll-margin-top: var(--header-height);
+    /* The view bar is sticky under the header above 980px. */
+    scroll-margin-top: 69px;
   }
   .rb {
     position: relative;
@@ -1264,6 +1265,10 @@ function buildMap(members: Item[], featuredId: string | undefined) {
     }
     .vbar {
       position: static;
+    }
+    .rband,
+    .rbook {
+      scroll-margin-top: 0;
     }
     .numeral {
       font-size: 6rem;

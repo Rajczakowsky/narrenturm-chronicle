@@ -800,9 +800,16 @@ nav.primary a,
   margin-top: 0.35rem;
 }
 
+/* html already offsets anchor scrolls by the fixed header (scroll-padding-top).
+   scroll-margin-top only adds whatever sticky sub-navigation sits above the target. */
 section[id],
 .road>li[id] {
-  scroll-margin-top: calc(var(--header-height) + 4rem);
+  scroll-margin-top: 0;
+}
+
+/* Detail pages: the sticky SectionIndex sits between the hero and the sections. */
+body:has(nav.sticky-index) :is(section[id], .road>li[id]) {
+  scroll-margin-top: var(--subnav-height);
 }
 
 .menu-btn {

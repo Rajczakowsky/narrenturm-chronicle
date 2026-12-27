@@ -673,14 +673,21 @@ export const footerRoutes: Record<string, FooterDefaults> = {
   },
   '/miejsca': {
     prev: { label: 'Zobacz też', title: '← Frakcje', href: '/frakcje' },
-    next: { label: 'Następny dział', title: 'Wojny i bitwy →', href: '/bitwy' },
+    next: { label: 'Następny dział', title: 'Mapa i oś czasu →', href: '/mapa' },
     pagerLabel: sectionsPager,
     sourcesLabel: 'O tym atlasie',
     note:
       'Indeks oparty na powieściach. Nazwy, typy, tomy i rozdziały pochodzą z plików danych miejsc. Numery rozdziałów odnoszą się do wydań polskich.',
   },
-  '/bitwy': {
+  '/mapa': {
     prev: { label: 'Zobacz też', title: '← Miejsca', href: '/miejsca' },
+    next: { label: 'Następny dział', title: 'Wojny i bitwy →', href: '/bitwy' },
+    pagerLabel: sectionsPager,
+    note:
+      'Trasa i rozdziały według wydań polskich (N, BB) i niemieckiego (LP). Położenia są schematyczne, według współrzędnych z danych przystanków; daty w obrębie roku to interpretacja.',
+  },
+  '/bitwy': {
+    prev: { label: 'Zobacz też', title: '← Mapa i oś czasu', href: '/mapa' },
     next: { label: 'Zobacz też', title: 'Kto jest kim →', href: '/kto-jest-kim' },
     pagerLabel: sectionsPager,
     note:

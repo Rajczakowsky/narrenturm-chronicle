@@ -1,6 +1,5 @@
 ---
 import { getEntry } from 'astro:content';
-import Quote from '../components/astro/Quote.astro';
 import SectionHead from '../components/astro/SectionHead.astro';
 import SectionIndex from '../components/astro/SectionIndex.astro';
 import SpoilerLatch from '../components/astro/SpoilerLatch.astro';
@@ -154,7 +153,14 @@ const blocks = (text: string | undefined) => paragraphs(text).map(rich);
           {section.quotes && (
             <div class="autor-quotes">
               {section.quotes.map((quote) => (
-                <Quote text={quote.text} speaker={quote.speaker} cite={quote.cite} />
+                <figure class="aquote">
+                  <figcaption class="aquote-src">
+                    {[quote.speaker, quote.cite].filter(Boolean).join(' · ')}
+                  </figcaption>
+                  <blockquote>
+                    <p>{quote.text}</p>
+                  </blockquote>
+                </figure>
               ))}
             </div>
           )}
@@ -355,6 +361,21 @@ const blocks = (text: string | undefined) => paragraphs(text).map(rich);
     font-size: 1.2rem;
   }
 
+  /* Long prose reads as two editorial columns on desktop. */
+  @media (min-width: 900px) {
+    .autor-prose:not(.closing) {
+      max-width: none;
+      columns: 2;
+      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+      column-rule: 1px solid var(--border-hairline-soft);
+    }
+
+    .autor-prose:not(.closing) p {
+      orphans: 3;
+      widows: 3;
+    }
+  }
+
   .autor-prose :global(a),
   .awards-table :global(a),
   .autor-spoilers :global(a) {
@@ -418,19 +439,44 @@ const blocks = (text: string | undefined) => paragraphs(text).map(rich);
     color: var(--ink-muted);
   }
 
-  /* Quotes */
+  /* Quotes: two columns, each with the gold left rule used by notes elsewhere. */
   .autor-quotes {
     display: grid;
-    gap: 1.6rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 4vw, 3.5rem);
   }
 
-  .autor-quotes :global(blockquote.pull) {
-    padding-inline: clamp(1rem, 4vw, 3rem);
+  @media (min-width: 760px) {
+    .autor-quotes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
-  .autor-quotes :global(blockquote.pull p) {
-    max-width: 44ch;
-    margin-inline: auto;
+  .aquote {
+    margin: 0;
+    padding: 0.2rem 0 0.2rem 1.2rem;
+    border-left: 2px solid var(--accent-gold-dim);
+  }
+
+  .aquote-src {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .aquote blockquote {
+    margin: 0;
+  }
+
+  .aquote blockquote p {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--ink-muted);
   }
 
   /* Sources */

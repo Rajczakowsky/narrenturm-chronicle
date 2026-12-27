@@ -2,44 +2,1315 @@
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import { ui } from '../../i18n/pl';
+import { bookByTome } from '../../lib/books';
+import { placeMedia, resolveMediaSrc } from '../../lib/media';
+import {
+  PLACE_REGIONS,
+  TOMES,
+  chapterRef,
+  placeKind,
+  tomeChapters,
+} from '../../lib/places';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const places = await getCollection('places');
+const byId = new Map(places.map((place) => [place.id, place]));
+const books = (await getCollection('books')).sort(
+  (a, b) => a.data.firstPublished - b.data.firstPublished,
+);
+const booksByTome = bookByTome(books);
+
+type Place = (typeof places)[number];
+
+function plural(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+function view(place: Place) {
+  const data = place.data;
+  return {
+    id: place.id,
+    href: '/miejsca/' + place.id,
+    name: data.banner.name,
+    otherNames: data.banner.otherNames ?? [],
+    role: data.banner.role,
+    label: data.banner.label,
+    tomes: data.banner.appearsIn,
+    kind: placeKind(data.summary.atlas),
+    coords: data.summary.coordinates,
+    art: data.banner.media ?? { key: placeMedia(place.id, 'hero'), alt: data.banner.name },
+    chapters: tomeChapters(data.summary.tomes),
+  };
+}
+
+type Item = ReturnType<typeof view>;
+
+const placed = new Set<string>();
+const regions = PLACE_REGIONS.map((region) => {
+  const featuredEntry = byId.get(region.featured);
+  const others = region.others
+    .map((id) => byId.get(id))
+    .filter((entry): entry is Place => entry !== undefined);
+  if (featuredEntry) placed.add(featuredEntry.id);
+  others.forEach((entry) => placed.add(entry.id));
+  const featured = featuredEntry ? view(featuredEntry) : others[0] ? view(others[0]) : undefined;
+  const rows = (featuredEntry ? others : others.slice(1)).map(view);
+  const members = [...(featured ? [featured] : []), ...rows];
+  const bgKey =
+    [...region.background, featured?.art.key].find((key) => key && resolveMediaSrc(key)) ??
+    featured?.art.key;
+  return {
+    id: region.id,
+    copy: ui.place.regions[region.id],
+    featured,
+    rows,
+    members,
+    bgKey,
+  };
+}).filter((region) => region.featured !== undefined);
+
+// Places added later but not yet assigned to a region are listed after the regions.
+const unplaced = places
+  .filter((place) => !placed.has(place.id))
+  .sort((a, b) => a.data.banner.name.localeCompare(b.data.banner.name, 'pl'))
+  .map(view);
+
+const regionCount = regions.length + (unplaced.length > 0 ? 1 : 0);
+const total = places.length;
+const countLabel =
+  total +
+  ' ' +
+  plural(total, ui.place.countOne, ui.place.countFew, ui.place.countMany) +
+  ' · ' +
+  regionCount +
+  ' ' +
+  plural(regionCount, ui.place.countRegionsOne, ui.place.countRegionsFew, ui.place.countRegionsMany);
+
+const heroKey =
+  ['site/miejsca-hero', 'site/places-hero', 'site/home-door-places', placeMedia('sensenberg', 'hero')].find(
+    (key) => resolveMediaSrc(key),
+  ) ?? placeMedia('sensenberg', 'hero');
+
+/* Road view: every place that appears in a tome, ordered by its first chapter there. */
+const road = TOMES.map((tome) => {
+  const stops = places
+    .map(view)
+    .filter((item) => item.tomes.some((entry) => entry.tome === tome))
+    .map((item) => {
+      const presence = item.tomes.find((entry) => entry.tome === tome)?.presence ?? 'mentioned';
+      const chapters = item.chapters[tome];
+      return {
+        ...item,
+        onScene: presence === 'on-scene',
+        first: chapters?.first ?? Number.POSITIVE_INFINITY,
+        ref: chapterRef(tome, chapters?.chapters),
+      };
+    })
+    .sort(
+      (a, b) =>
+        a.first - b.first ||
+        Number(b.onScene) - Number(a.onScene) ||
+        a.name.localeCompare(b.name, 'pl'),
+    );
+  let counter = 0;
+  const numbered = stops.map((stop) => ({
+    ...stop,
+    no: stop.onScene ? pad(++counter) : '—',
+  }));
+  const book = booksByTome.get(tome);
+  const bgKey =
+    [book?.data.heroMedia?.key, book ? 'books/' + book.id + '/hero' : undefined].find(
+      (key) => key && resolveMediaSrc(key),
+    ) ?? numbered[0]?.art.key;
+  return {
+    tome,
+    title: book?.data.title ?? ui.tome[tome],
+    hook: book?.data.tagline,
+    span: book?.data.actionSpan,
+    stops: numbered,
+    bgKey,
+  };
+});
+
+/* Schematic maps from the coordinates in the place files. */
+const MAP_W = 640;
+const MAP_H = 220;
+
+function buildMap(members: Item[], featuredId: string | undefined) {
+  const pts = members.filter(
+    (item): item is Item & { coords: { lat: number; lon: number } } => item.coords !== undefined,
+  );
+  if (pts.length === 0) return null;
+  const meanLat = pts.reduce((sum, p) => sum + p.coords.lat, 0) / pts.length;
+  const kx = Math.cos((meanLat * Math.PI) / 180);
+  const xy = pts.map((p) => ({ item: p, x: p.coords.lon * kx, y: -p.coords.lat }));
+  let minX = Math.min(...xy.map((p) => p.x));
+  let maxX = Math.max(...xy.map((p) => p.x));
+  let minY = Math.min(...xy.map((p) => p.y));
+  let maxY = Math.max(...xy.map((p) => p.y));
+  // Keep a single point or a tight cluster from filling the frame edge to edge.
+  const spanX = Math.max(maxX - minX, 0.25);
+  const spanY = Math.max(maxY - minY, 0.12);
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  minX = cx - spanX / 2;
+  maxX = cx + spanX / 2;
+  minY = cy - spanY / 2;
+  maxY = cy + spanY / 2;
+  const left = 40;
+  const right = MAP_W - 150;
+  const top = 34;
+  const bottom = MAP_H - 40;
+  const scale = Math.min((right - left) / (maxX - minX), (bottom - top) / (maxY - minY));
+  const offX = (left + right) / 2 - ((minX + maxX) / 2) * scale;
+  const offY = (top + bottom) / 2 - ((minY + maxY) / 2) * scale;
+  const pins = xy
+    .map((p) => ({
+      id: p.item.id,
+      name: p.item.name,
+      featured: p.item.id === featuredId,
+      x: p.x * scale + offX,
+      y: p.y * scale + offY,
+    }))
+    .sort((a, b) => a.y - b.y);
+  // Place each label in the first free slot around its pin: right, left, above, below,
+  // then the diagonals. Slots that leave the frame or cover another pin or label lose.
+  type Box = { x1: number; y1: number; x2: number; y2: number };
+  const hits = (a: Box, b: Box) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+  const pinBoxes: Box[] = pins.map((pin) => {
+    const r = pin.featured ? 9 : 6.5;
+    return { x1: pin.x - r, y1: pin.y - r, x2: pin.x + r, y2: pin.y + r };
+  });
+  const labelBoxes: Box[] = [];
+  const labelled = pins.map((pin, index) => {
+    const size = pin.featured ? 22 : 19;
+    const width = pin.name.length * (pin.featured ? 11 : 9.5);
+    const gap = pin.featured ? 13 : 11;
+    const slots: { anchor: 'start' | 'end' | 'middle'; dx: number; dy: number }[] = [
+      { anchor: 'start', dx: gap, dy: 5 },
+      { anchor: 'end', dx: -gap, dy: 5 },
+      { anchor: 'middle', dx: 0, dy: -gap - 2 },
+      { anchor: 'middle', dx: 0, dy: gap + size - 2 },
+      { anchor: 'start', dx: gap - 3, dy: -gap + 2 },
+      { anchor: 'end', dx: -gap + 3, dy: -gap + 2 },
+      { anchor: 'start', dx: gap - 3, dy: gap + size - 6 },
+      { anchor: 'end', dx: -gap + 3, dy: gap + size - 6 },
+    ];
+    let best: { anchor: 'start' | 'end' | 'middle'; lx: number; ly: number; box: Box; score: number } | null = null;
+    slots.forEach((slot, order) => {
+      const lx = pin.x + slot.dx;
+      const ly = pin.y + slot.dy;
+      const x1 = slot.anchor === 'start' ? lx : slot.anchor === 'end' ? lx - width : lx - width / 2;
+      const box = { x1, y1: ly - size + 3, x2: x1 + width, y2: ly + 4 };
+      let score = order * 0.1;
+      if (box.x1 < 16 || box.x2 > MAP_W - 16 || box.y1 < 16 || box.y2 > MAP_H - 30) score += 100;
+      pinBoxes.forEach((other, j) => {
+        if (j !== index && hits(box, other)) score += 10;
+      });
+      labelBoxes.forEach((other) => {
+        if (hits(box, other)) score += 10;
+      });
+      if (!best || score < best.score) best = { anchor: slot.anchor, lx, ly, box, score };
+    });
+    const chosen = best!;
+    labelBoxes.push(chosen.box);
+    return { ...pin, anchor: chosen.anchor, lx: chosen.lx, ly: chosen.ly };
+  });
+  // Scale bar: a round distance that fits the map.
+  const kmPerUnit = 111.2 / scale; // one degree of latitude ≈ 111.2 km
+  const target = 110 * kmPerUnit;
+  const nice = [5, 10, 20, 25, 50, 100, 200].reduce((best, n) =>
+    Math.abs(n - target) < Math.abs(best - target) ? n : best,
+  );
+  return { pins: labelled, scaleKm: nice, scaleWidth: nice / kmPerUnit };
+}
 ---
 
 <BaseLayout title={ui.place.indexTitle} description={ui.place.indexLead}>
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">{ui.nav.places}</p>
-      <h1 class="display">{ui.place.indexTitle}</h1>
-      <p class="lead">{ui.place.indexLead}</p>
-    </div>
-  </section>
+  <div class="atlas" data-view="region">
+    <section class="hero phero" aria-labelledby="miejsca-title">
+      <div class="px" data-px="0.12" aria-hidden="true">
+        <MediaFrame media={{ key: heroKey, alt: ui.place.indexHeroAlt }} wide />
+      </div>
+      <div class="wrap hero-in">
+        <p class="kicker">{ui.place.indexKicker}</p>
+        <h1 class="display" id="miejsca-title">{ui.place.indexHeading}</h1>
+        <p class="role">{ui.place.indexRole}</p>
+        <p class="alias">{countLabel}</p>
+      </div>
+      <a class="cue" href="#views"><span>{ui.place.scroll}</span><i></i></a>
+    </section>
 
-  <section class="section" id="regions">
-    <div class="wrap stack">
+    <div class="vbar" id="views">
+      <div class="wrap vbar-in">
+        <p class="label">{ui.place.orderLabel}</p>
+        <div class="seg vseg" role="group" aria-label={ui.place.orderLabel}>
+          <button type="button" data-view-btn="region" aria-pressed="true">{ui.place.viewRegion}</button>
+          <button type="button" data-view-btn="road" aria-pressed="false">{ui.place.viewRoad}</button>
+        </div>
+        <p class="vhint t-view-region">{ui.place.hintRegion}</p>
+        <p class="vhint t-view-road">{ui.place.hintRoad}</p>
+      </div>
+    </div>
+
+    <div id="view-region" class="view">
       {
-        places.map((place) => (
-          <article class="panel grid-2" id={place.id}>
-            {place.data.banner.media && <MediaFrame media={place.data.banner.media} wide />}
-            <div>
-              <p class="label">{place.data.summary.region}</p>
-              <h2 class="panel-title">
-                <a href={`/miejsca/${place.id}`}>{place.data.banner.name}</a>
-              </h2>
-              <p>{place.data.banner.role}</p>
-              <p>{place.data.summary.type}</p>
-              <ul class="chips">
-                {place.data.banner.appearsIn.map((item) => (
-                  <li>
-                    {ui.tome[item.tome]} · {ui.presence[item.presence]}
+        regions.map((region, index) => {
+          const map = buildMap(region.members, region.featured?.id);
+          const featured = region.featured!;
+          return (
+            <section class="rband" id={'r-' + region.id} aria-labelledby={'rt-' + region.id}>
+              <div class="rb">
+                {region.bgKey && (
+                  <div class="px" data-px="0.14" aria-hidden="true">
+                    <MediaFrame media={{ key: region.bgKey, alt: '' }} wide />
+                  </div>
+                )}
+                <div class="wrap rin">
+                  <div class="rhead reveal">
+                    <p class="label">
+                      <span class="num">{pad(index + 1)}</span> {ui.place.regionLabel}
+                    </p>
+                    <hr class="rule" />
+                    <h2 id={'rt-' + region.id}>{region.copy.title}</h2>
+                    <p class="rsub">{region.copy.lead}</p>
+                  </div>
+                  <div class="rrest">
+                    {map && (
+                      <figure class="mapfig reveal d1">
+                        <div
+                          class="mapscroll"
+                          tabindex="0"
+                          role="region"
+                          aria-label={ui.place.mapLabel + ': ' + region.copy.title}
+                        >
+                          <svg
+                            class="pmap"
+                            viewBox={'0 0 ' + MAP_W + ' ' + MAP_H}
+                            role="img"
+                            aria-label={
+                              ui.place.mapLabel +
+                              ': ' +
+                              region.members.map((member) => member.name).join(', ')
+                            }
+                            preserveAspectRatio="xMidYMid meet"
+                          >
+                            <rect width={MAP_W} height={MAP_H} class="paper" />
+                            <rect x="8" y="8" width={MAP_W - 16} height={MAP_H - 16} fill="none" class="frm" />
+                            <rect
+                              x="13"
+                              y="13"
+                              width={MAP_W - 26}
+                              height={MAP_H - 26}
+                              fill="none"
+                              class="frm2"
+                            />
+                            <g class="sbar">
+                              <path d={'M22 ' + (MAP_H - 26) + 'v6 M22 ' + (MAP_H - 23) + 'h' + map.scaleWidth.toFixed(1) + ' M' + (22 + map.scaleWidth).toFixed(1) + ' ' + (MAP_H - 26) + 'v6'} />
+                              <text x={28 + map.scaleWidth} y={MAP_H - 19}>{map.scaleKm} km</text>
+                            </g>
+                            <g class="north" transform={'translate(' + (MAP_W - 34) + ',34)'}>
+                              <path d="M0 14V-6 M-5 0L0 -7L5 0" />
+                              <text y="-16" text-anchor="middle">N</text>
+                            </g>
+                            {map.pins.map((pin) => (
+                              <a href={'/miejsca/' + pin.id} class="plink" aria-label={pin.name}>
+                                <g class:list={['pin', { f: pin.featured }]}>
+                                  <circle cx={pin.x} cy={pin.y} r={pin.featured ? 13 : 10.5} class="halo" />
+                                  <circle cx={pin.x} cy={pin.y} r={pin.featured ? 8 : 5.5} />
+                                </g>
+                                <text
+                                  class:list={['pl', { f: pin.featured }]}
+                                  x={pin.lx}
+                                  y={pin.ly}
+                                  text-anchor={pin.anchor}
+                                >
+                                  {pin.name}
+                                </text>
+                              </a>
+                            ))}
+                          </svg>
+                        </div>
+                        <figcaption>{ui.place.mapCaption}</figcaption>
+                      </figure>
+                    )}
+                    {region.rows.length > 0 && (
+                      <ul
+                        class="plist reveal d2"
+                        aria-label={ui.place.othersIn + ': ' + region.copy.title}
+                      >
+                        {region.rows.map((row) => (
+                          <li class="prow">
+                            <a class="prow-link" href={row.href}>
+                              <span class="th" aria-hidden="true">
+                                <MediaFrame media={{ key: row.art.key, alt: '' }} />
+                              </span>
+                              <span class="pr-t">
+                                <span class="pr-n">
+                                  <span class="tic" title={ui.place.kinds[row.kind]}>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                      <use href={'#ic-' + row.kind} />
+                                    </svg>
+                                  </span>
+                                  <span class="nm">{row.name}</span>
+                                  <span class="mchips" aria-label={ui.place.appearsIn}>
+                                    {row.tomes.map((tome) => (
+                                      <span
+                                        class:list={['mchip', { dim: tome.presence === 'mentioned' }]}
+                                        title={ui.tome[tome.tome] + ' · ' + ui.presence[tome.presence]}
+                                      >
+                                        {tome.tome}
+                                      </span>
+                                    ))}
+                                  </span>
+                                </span>
+                                <span class="pr-s">{row.role}</span>
+                                <span class="pr-m">
+                                  <span>{ui.place.kinds[row.kind]}</span> ·
+                                  <span class="link">
+                                    {ui.place.openPlace} <span aria-hidden="true">→</span>
+                                  </span>
+                                </span>
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <article class="rfeat reveal d1" aria-labelledby={'ft-' + featured.id}>
+                    <a
+                      class="feat-hit"
+                      href={featured.href}
+                      aria-label={ui.place.openPlace + ': ' + featured.name}
+                    ></a>
+                    <p class="fk">
+                      <span class="tic">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <use href={'#ic-' + featured.kind} />
+                        </svg>
+                      </span>
+                      {ui.place.kinds[featured.kind]}
+                    </p>
+                    <h3 id={'ft-' + featured.id}>{featured.name}</h3>
+                    {featured.otherNames.length > 0 && (
+                      <p class="falt">{featured.otherNames.join(' · ')}</p>
+                    )}
+                    <p class="fb2">{featured.role}</p>
+                    <div class="fmeta">
+                      <span class="mchips" aria-label={ui.place.appearsIn}>
+                        {featured.tomes.map((tome) => (
+                          <span
+                            class:list={['mchip', { dim: tome.presence === 'mentioned' }]}
+                            title={ui.tome[tome.tome] + ' · ' + ui.presence[tome.presence]}
+                          >
+                            {tome.tome}
+                          </span>
+                        ))}
+                      </span>
+                      <span class="chapl">{ui.place.booksLabel}</span>
+                    </div>
+                    <div class="acts">
+                      <span class="link">
+                        {ui.place.openPlace} <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+          );
+        })
+      }
+      {
+        unplaced.length > 0 && (
+          <section class="rband runplaced" aria-label={ui.nav.places}>
+            <div class="wrap">
+              <ul class="plist">
+                {unplaced.map((row) => (
+                  <li class="prow">
+                    <a class="prow-link" href={row.href}>
+                      <span class="th" aria-hidden="true">
+                        <MediaFrame media={{ key: row.art.key, alt: '' }} />
+                      </span>
+                      <span class="pr-t">
+                        <span class="pr-n">
+                          <span class="nm">{row.name}</span>
+                        </span>
+                        <span class="pr-s">{row.role}</span>
+                      </span>
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
-          </article>
+          </section>
+        )
+      }
+    </div>
+
+    <div id="view-road" class="view">
+      {
+        road.map((book) => (
+          <section class="rbook" id={'rd-' + book.tome} aria-labelledby={'rbt-' + book.tome}>
+            <div class="rb">
+              {book.bgKey && (
+                <div class="px" data-px="0.12" aria-hidden="true">
+                  <MediaFrame media={{ key: book.bgKey, alt: '' }} wide />
+                </div>
+              )}
+              <div class="wrap rbin">
+                <div class="rbhead reveal">
+                  <span class="numeral" aria-hidden="true">{book.tome}</span>
+                  <div>
+                    <p class="label">
+                      {ui.tome[book.tome]}
+                      {book.span && ' · ' + book.span}
+                    </p>
+                    <h2 id={'rbt-' + book.tome}>{book.title}</h2>
+                    {book.hook && <p class="hook">{book.hook}</p>}
+                  </div>
+                </div>
+                <ol class="stops reveal d1">
+                  {book.stops.map((stop) => (
+                    <li class:list={['stop', { ment: !stop.onScene }]}>
+                      <a class="stop-link" href={stop.href}>
+                        <span class="stop-h">
+                          <span class="sno">{stop.no}</span>
+                          <span class="sline" aria-hidden="true" />
+                        </span>
+                        <span class="th big" aria-hidden="true">
+                          <MediaFrame media={{ key: stop.art.key, alt: '' }} wide />
+                        </span>
+                        <span class="sp-n">
+                          <span class="tic" title={ui.place.kinds[stop.kind]}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <use href={'#ic-' + stop.kind} />
+                            </svg>
+                          </span>
+                          <span class="nm">{stop.name}</span>
+                        </span>
+                        <span class="sp-m">
+                          {ui.place.kinds[stop.kind]} · <span class="ref">{stop.ref}</span>
+                        </span>
+                        {!stop.onScene && <span class="sp-o">{ui.place.roadMentioned}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
         ))
       }
     </div>
-  </section>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-city" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21V11l4-3 4 3v10M11 21V7l5-4 5 4v14M2 21h20M6 14h2M6 17h2M15 11h2M15 14h2M15 17h2" /></symbol>
+      <symbol id="ic-castle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 21V6h3v2h2V6h2v2h2V6h2v2h2V6h3v15zM10 21v-4a2 2 0 0 1 4 0v4" /></symbol>
+      <symbol id="ic-monastery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v6M9.5 4.5h5M4 21V12l8-4 8 4v9zM10 21v-5h4v5" /></symbol>
+      <symbol id="ic-wild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 20l7-12 5 8 3-4 5 8zM17 4v1M14 6l1 1M20 6l-1 1" /></symbol>
+    </defs>
+  </svg>
 </BaseLayout>
+
+<script>
+  const atlas = document.querySelector<HTMLElement>('.atlas');
+  const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-btn]'));
+  function setView(view: string, updateUrl = true) {
+    if (!atlas) return;
+    const next = view === 'road' ? 'road' : 'region';
+    atlas.dataset.view = next;
+    viewButtons.forEach((button) =>
+      button.setAttribute('aria-pressed', String(button.dataset.viewBtn === next)),
+    );
+    if (updateUrl) {
+      try {
+        const url = new URL(location.href);
+        if (next === 'road') url.searchParams.set('view', 'road');
+        else url.searchParams.delete('view');
+        history.replaceState(null, '', url);
+      } catch (e) {}
+    }
+    move();
+  }
+  viewButtons.forEach((button) =>
+    button.addEventListener('click', () => setView(button.dataset.viewBtn ?? 'region')),
+  );
+  try {
+    const initial = new URL(location.href).searchParams.get('view');
+    if (initial === 'road') setView('road', false);
+  } catch (e) {}
+
+  // Gentle parallax on the hero, region bands and book bands, as in places-panels.html.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layers = Array.from(document.querySelectorAll<HTMLElement>('.atlas [data-px]'));
+  let ticking = false;
+  function move() {
+    ticking = false;
+    if (reduce) return;
+    const vh = window.innerHeight;
+    layers.forEach((layer) => {
+      const parent = layer.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      if (rect.height === 0 || rect.bottom < -200 || rect.top > vh + 200) return;
+      const centre = rect.top + rect.height / 2 - vh / 2;
+      const speed = Number.parseFloat(layer.dataset.px ?? '0') || 0;
+      layer.style.transform = `translate3d(0, ${(-centre * speed).toFixed(1)}px, 0)`;
+    });
+  }
+  if (!reduce && layers.length > 0) {
+    const request = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(move);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    move();
+  }
+</script>
+
+<style>
+  /* Places index, after places-panels.html. */
+
+  /* Hero */
+  .hero.phero {
+    min-height: 100svh;
+    align-items: flex-end;
+    padding: 0;
+    background:
+      radial-gradient(ellipse at 70% 40%, color-mix(in srgb, var(--accent-ember-deep) 38%, var(--surface-deep)), var(--surface-deep) 78%);
+  }
+  .phero .px {
+    position: absolute;
+    inset: -8% 0;
+    z-index: 0;
+    will-change: transform;
+  }
+  .phero .px :global(.media-slot),
+  .phero .px :global(.frame) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  .phero :global(.media-fallback),
+  .rb :global(.media-fallback) {
+    display: none;
+  }
+  .phero :global(.frame img) {
+    object-position: 62% 40%;
+    filter: brightness(1.15) contrast(1.05);
+  }
+  .phero .hero-in {
+    position: relative;
+    z-index: 2;
+    padding: calc(var(--header-height) + 4rem) 0 clamp(6rem, 14vh, 9rem);
+  }
+  .hero.phero .display {
+    font-size: clamp(5rem, 15vw, 14rem);
+  }
+  .phero .role {
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.3vw, 2.1rem);
+    line-height: 1.3;
+    max-width: 32ch;
+    margin: 0 0 1.2rem;
+    color: var(--ink-primary);
+    text-shadow: 0 2px 12px #000;
+  }
+  .phero .alias {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--type-label);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* View switch */
+  .vbar-in {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem 2rem;
+    flex-wrap: wrap;
+    padding: 0.9rem 0;
+  }
+  .vbar .label {
+    margin: 0;
+  }
+  .vseg button {
+    font-size: 0.7rem;
+    padding: 0.65rem 1.1rem;
+  }
+  .vhint {
+    margin: 0;
+    font-style: italic;
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+  }
+  .atlas[data-view='region'] .t-view-road,
+  .atlas[data-view='road'] .t-view-region {
+    display: none;
+  }
+  .atlas[data-view='region'] #view-road,
+  .atlas[data-view='road'] #view-region {
+    display: none;
+  }
+
+  /* Shared bits */
+  .tic {
+    display: inline-grid;
+    place-items: center;
+    color: var(--accent-gold);
+    flex: none;
+  }
+  .tic svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .mchips {
+    display: inline-flex;
+    gap: 0.3rem;
+    vertical-align: middle;
+  }
+  .mchip {
+    font-family: var(--font-heading);
+    font-size: 0.55rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent-gold-dim);
+    border-radius: 50%;
+    color: var(--accent-gold-bright);
+  }
+  .mchip.dim {
+    opacity: 0.4;
+    border-style: dashed;
+  }
+  .link {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-gold-dim);
+    padding-bottom: 0.25rem;
+  }
+  .th {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--accent-gold-dim);
+    background: var(--surface-frame);
+  }
+  .th :global(.media-slot) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .th :global(.frame) {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .th :global(.frame img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .th :global(.media-fallback) {
+    font-size: 0.6rem;
+  }
+
+  /* Region bands */
+  .rband,
+  .rbook {
+    position: relative;
+    border-bottom: 1px solid var(--border-hairline);
+    scroll-margin-top: var(--header-height);
+  }
+  .rb {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 92svh;
+    display: flex;
+    align-items: center;
+    background:
+      radial-gradient(ellipse at 75% 30%, color-mix(in srgb, var(--accent-ember-deep) 30%, var(--surface-deep)), var(--surface-deep) 80%);
+  }
+  .rb .px {
+    position: absolute;
+    inset: -12% 0;
+    z-index: -2;
+    will-change: transform;
+  }
+  .rb .px :global(.media-slot),
+  .rb .px :global(.frame) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    aspect-ratio: auto;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .rb .px :global(.frame img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    filter: brightness(1.12);
+  }
+  .rb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(from var(--surface-deep) r g b / 93%) 0%,
+        rgb(from var(--surface-deep) r g b / 78%) 42%,
+        rgb(from var(--surface-deep) r g b / 25%) 78%,
+        rgb(from var(--surface-deep) r g b / 10%)
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(from var(--surface-deep) r g b / 50%),
+        transparent 18%,
+        transparent 82%,
+        rgb(from var(--surface-deep) r g b / 60%)
+      );
+  }
+  .rin {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      'head feat'
+      'rest feat';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    padding-block: calc(var(--header-height) + 3.5rem) 4rem;
+  }
+  .rin > *,
+  .mapfig {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .rhead {
+    grid-area: head;
+  }
+  .rrest {
+    grid-area: rest;
+  }
+  .rfeat {
+    grid-area: feat;
+    align-self: center;
+  }
+  .rhead .label {
+    margin: 0;
+  }
+  .rhead .num {
+    color: var(--accent-gold-bright);
+    margin-right: 0.5rem;
+  }
+  .rhead h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+    line-height: 1;
+    margin: 1.2rem 0 0.8rem;
+    color: var(--ink-cream);
+    letter-spacing: -0.01em;
+    max-width: 14em;
+  }
+  .rsub {
+    font-style: italic;
+    font-size: var(--type-lead);
+    color: var(--ink-primary);
+    max-width: 34em;
+    margin: 0 0 1.8rem;
+  }
+
+  /* Schematic map */
+  .mapfig {
+    margin: 0 0 1.8rem;
+    max-width: 44rem;
+  }
+  .mapscroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-gold-dim) transparent;
+  }
+  .pmap {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--accent-gold-dim);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 45%);
+  }
+  .pmap .paper {
+    fill: #352816;
+  }
+  .pmap .frm {
+    stroke: rgb(224 192 117 / 45%);
+    stroke-width: 1;
+  }
+  .pmap .frm2 {
+    stroke: rgb(224 192 117 / 18%);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+  .pmap .pin circle {
+    fill: #d9763a;
+    stroke: var(--ink-cream);
+    stroke-width: 1.5;
+  }
+  .pmap .pin .halo {
+    fill: rgb(224 120 50 / 18%);
+    stroke: none;
+  }
+  .pmap .pin.f circle {
+    fill: var(--accent-gold-bright);
+  }
+  .pmap .pin.f .halo {
+    fill: rgb(243 221 154 / 22%);
+  }
+  .pmap .pl {
+    font-family: var(--font-body);
+    font-size: 19px;
+    fill: var(--ink-cream);
+    paint-order: stroke;
+    stroke: #241a0e;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .pmap .pl.f {
+    font-size: 22px;
+    font-weight: 600;
+    fill: #fff3d0;
+  }
+  .pmap .plink {
+    cursor: pointer;
+  }
+  .pmap .plink:is(:hover, :focus-visible) .pl {
+    fill: var(--accent-gold-bright);
+  }
+  .pmap .sbar path,
+  .pmap .north path {
+    stroke: var(--ink-muted);
+    fill: none;
+    stroke-width: 1.4;
+  }
+  .pmap .sbar text,
+  .pmap .north text {
+    font-family: var(--font-heading);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    fill: var(--ink-muted);
+  }
+  .mapfig figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.98rem;
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+
+  /* Place rows */
+  .plist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    max-width: 44rem;
+  }
+  .prow {
+    border-top: 1px solid var(--border-hairline-soft);
+  }
+  .prow:last-child {
+    border-bottom: 1px solid var(--border-hairline-soft);
+  }
+  .prow-link {
+    display: grid;
+    grid-template-columns: 8.6rem 1fr;
+    gap: 1.2rem;
+    padding: 1.1rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .pr-t {
+    display: block;
+    min-width: 0;
+  }
+  .pr-n {
+    margin: 0 0 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .pr-n .nm {
+    font-size: 1.55rem;
+    line-height: 1.1;
+    color: var(--ink-cream);
+  }
+  .pr-s {
+    display: block;
+    margin: 0 0 0.45rem;
+    font-size: 1.06rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+  }
+  .pr-m {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pr-m .link {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+  .prow-link:is(:hover, :focus-visible) .nm,
+  .prow-link:is(:hover, :focus-visible) .link {
+    color: var(--accent-gold-bright);
+  }
+  .prow-link:is(:hover, :focus-visible) .th :global(img) {
+    transform: scale(1.05);
+  }
+  .prow-link:focus-visible {
+    outline: 2px solid var(--accent-gold-bright);
+    outline-offset: 3px;
+  }
+  .runplaced {
+    padding: var(--section-space) 0;
+  }
+
+  /* Featured place card */
+  .rfeat {
+    position: relative;
+    border: 1px solid var(--border-hairline);
+    background: linear-gradient(rgb(10 6 4 / 74%), rgb(10 6 4 / 62%));
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    padding: clamp(1.6rem, 2.6vw, 2.6rem);
+  }
+  .feat-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .feat-hit:focus-visible {
+    outline: 2px solid var(--accent-gold-bright);
+    outline-offset: -5px;
+  }
+  .rfeat:hover,
+  .rfeat:has(.feat-hit:focus-visible) {
+    border-color: var(--accent-gold);
+  }
+  .rfeat:hover h3,
+  .rfeat:has(.feat-hit:focus-visible) h3 {
+    color: var(--accent-gold-bright);
+  }
+  .fk {
+    margin: 0 0 1rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+  .rfeat h3 {
+    overflow-wrap: anywhere;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 3.9vw, 4.2rem);
+    line-height: 0.98;
+    margin: 0 0 0.4rem;
+    color: var(--ink-cream);
+    transition: color 0.3s ease;
+  }
+  .falt {
+    margin: 0 0 1.2rem;
+    font-style: italic;
+    color: var(--ink-faint);
+    font-size: 1.05rem;
+  }
+  .fb2 {
+    margin: 0 0 1.4rem;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--ink-primary);
+  }
+  .fmeta {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    margin-bottom: 1.6rem;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .chapl {
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .acts {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* Road view, book by book */
+  .numeral {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(7rem, 17vw, 16rem);
+    line-height: 0.72;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-gold);
+    opacity: 0.75;
+    flex-shrink: 0;
+    min-width: 0.7em;
+  }
+  .hook {
+    font-style: italic;
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    line-height: 1.4;
+    margin: 0 0 2rem;
+    color: var(--ink-primary);
+  }
+  .rbhead {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin-bottom: 2.4rem;
+  }
+  .rbhead .label {
+    margin: 0;
+  }
+  .rbook .rb {
+    min-height: 0;
+    align-items: flex-end;
+  }
+  .rbook .rb::before {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(from var(--surface-deep) r g b / 93%),
+        rgb(from var(--surface-deep) r g b / 70%) 55%,
+        rgb(from var(--surface-deep) r g b / 35%)
+      ),
+      linear-gradient(to top, rgb(from var(--surface-deep) r g b / 90%), transparent 70%);
+  }
+  .rbin {
+    padding-block: calc(var(--header-height) + 3rem) 4.5rem;
+  }
+  .rbhead h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.8rem, 6vw, 5.4rem);
+    line-height: 1;
+    margin: 0.7rem 0 1rem;
+    color: var(--ink-cream);
+  }
+  .stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.6rem;
+  }
+  .stop-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .stop-link:focus-visible {
+    outline: 2px solid var(--accent-gold-bright);
+    outline-offset: 4px;
+  }
+  .stop-h {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.9rem;
+  }
+  .sno {
+    font-family: var(--font-body);
+    font-size: 2.4rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-gold);
+    min-width: 2.4ch;
+  }
+  .sline {
+    flex: 1;
+    height: 0;
+    border-top: 1px dashed var(--accent-gold-dim);
+  }
+  .stop .th.big {
+    aspect-ratio: 16 / 10;
+    margin-bottom: 0.9rem;
+  }
+  .stop.ment .th.big {
+    opacity: 0.6;
+  }
+  .sp-n {
+    margin: 0 0 0.3rem;
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+  }
+  .sp-n .nm {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--ink-cream);
+  }
+  .stop-link:is(:hover, :focus-visible) .nm {
+    color: var(--accent-gold-bright);
+  }
+  .stop-link:is(:hover, :focus-visible) .th :global(img) {
+    transform: scale(1.05);
+  }
+  .sp-m,
+  .sp-o {
+    display: block;
+    margin: 0 0 0.4rem;
+    font-family: var(--font-heading);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .sp-o {
+    color: #e8b98a;
+    font-style: italic;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  @media (max-width: 1100px) {
+    .stops {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 980px) {
+    .rin {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'head'
+        'feat'
+        'rest';
+      grid-template-rows: auto;
+      row-gap: 1.6rem;
+      padding-top: calc(var(--header-height) + 2.5rem);
+    }
+    .rfeat {
+      align-self: auto;
+    }
+    .rb::before {
+      background: linear-gradient(
+        to bottom,
+        rgb(from var(--surface-deep) r g b / 90%) 0%,
+        rgb(from var(--surface-deep) r g b / 78%) 45%,
+        rgb(from var(--surface-deep) r g b / 95%) 100%
+      );
+    }
+    .rb {
+      min-height: 0;
+    }
+    .vbar {
+      position: static;
+    }
+    .numeral {
+      font-size: 6rem;
+      line-height: 0.8;
+    }
+  }
+  @media (max-width: 620px) {
+    .pmap {
+      min-width: 560px;
+    }
+  }
+  @media (max-width: 560px) {
+    .prow-link {
+      grid-template-columns: 6.4rem 1fr;
+      gap: 0.9rem;
+    }
+    .pr-n .nm {
+      font-size: 1.3rem;
+    }
+    .pr-s {
+      display: none;
+    }
+    .stops {
+      grid-template-columns: 1fr;
+    }
+    .rbhead {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+    .vhint {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .phero .px,
+    .rb .px {
+      transform: none !important;
+      inset: 0 !important;
+      will-change: auto;
+    }
+    .th :global(.frame img) {
+      transition: none;
+    }
+    .prow-link:is(:hover, :focus-visible) .th :global(img),
+    .stop-link:is(:hover, :focus-visible) .th :global(img) {
+      transform: none;
+    }
+  }
+</style>

@@ -299,6 +299,10 @@ nav.primary a {
   object-position: 50% 15%;
 }
 
+.frame:where(.frame-wide) img {
+  object-position: center;
+}
+
 .frame img.missing {
   display: none;
 }

@@ -96,33 +96,17 @@ whoYoullMeet:
 
 events:
   - date: "1424"
-    text: ""
+    text: "Taboryci oblegają Troski z katapult i bombard, lecz szturm kończy się niepowodzeniem."
     ref: "BB rozdz. 9"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Taboryci oblegają Troski z katapult i bombard, lecz szturm kończy się niepowodzeniem."
   - date: "Jesień 1427"
-    text: ""
+    text: "Praski nekromanta Axleben przestrzega Reynevana przed Babą i Panną, wskazując Troski jako kryjówkę Rupiliusa."
     ref: "BB rozdz. 3"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Praski nekromanta Axleben przestrzega Reynevana przed Babą i Panną, wskazując Troski jako kryjówkę Rupiliusa."
   - date: "Jesień 1427"
-    text: ""
+    text: "Jan Czapek z San odradza wyprawę na niezdobytą twierdzę i wyśmiewa legendy o tajnym przejściu."
     ref: "BB rozdz. 8"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Jan Czapek z San odradza wyprawę na niezdobytą twierdzę i wyśmiewa legendy o tajnym przejściu."
   - date: "9 października 1427 (św. Dionizego)"
-    text: ""
+    text: "Martahuzi pędzą Reynevana na przedzamcze, gdzie Otto de Bergow wtrąca go do hladomorny."
     ref: "BB rozdz. 9, 10"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Martahuzi pędzą Reynevana na przedzamcze, gdzie Otto de Bergow wtrąca go do hladomorny."
   - date: "2 listopada 1427 (Dzień Zaduszny)"
     text: ""
     ref: "BB rozdz. 10"
@@ -138,12 +122,8 @@ events:
       scope: II
       text: "Uciekinierzy schodzą przez izbę tortur do jaskiń i wychodzą ćwierć mili dalej pod osadą Ktová."
   - date: "1429–1434"
-    text: ""
+    text: "Powracają echa rad Rupiliusa oraz sławy Trosków jako miejsca kaźni wykupywanych utrakwistów."
     ref: "LP rozdz. 3"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Powracają echa rad Rupiliusa oraz sławy Trosków jako miejsca kaźni wykupywanych utrakwistów."
 
 history:
   circa: |

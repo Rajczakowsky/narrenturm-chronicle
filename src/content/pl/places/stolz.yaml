@@ -102,19 +102,11 @@ events:
     text: "Książę Jan Ziębicki wysyła Reynevana na Stolz; Bolko Wołoszek uwalnia go po drodze"
     ref: "N rozdz. 20"
   - date: "14–15 września 1425"
-    text: ""
+    text: "Po napadzie w Lasach Goleniowskich Katarzyna i Jutta wracają na Stolz z kupcem ormiańskim"
     ref: "BB rozdz. 13"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Po napadzie w Lasach Goleniowskich Katarzyna i Jutta wracają na Stolz z kupcem ormiańskim"
   - date: "Luty–czerwiec 1426"
-    text: ""
+    text: "Ciąża i narodziny Wita (15 VI); Biberstein wyznacza nagrodę i poznaje zeznanie Weyracha"
     ref: "BB rozdz. 12"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Ciąża i narodziny Wita (15 VI); Biberstein wyznacza nagrodę i poznaje zeznanie Weyracha"
   - date: "Listopad 1428"
     text: ""
     ref: "BB rozdz. 14"
@@ -130,12 +122,8 @@ events:
       scope: II
       text: "Reynevan zostaje oczyszczony z zarzutu gwałtu i wolno opuszcza zamek Stolz"
   - date: "1429"
-    text: ""
+    text: "Reynevan odsyła Wolframa na Stolz; Ofka potwierdza ślub Wolframa i Katarzyny"
     ref: "LP rozdz. 3"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Reynevan odsyła Wolframa na Stolz; Ofka potwierdza ślub Wolframa i Katarzyny"
 
 history:
   circa: |

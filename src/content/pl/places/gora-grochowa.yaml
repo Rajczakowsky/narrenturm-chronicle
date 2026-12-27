@@ -125,19 +125,11 @@ events:
     text: "Inkwizytor Grzegorz Hejncze w Narrenturmie żąda wyjaśnień o nocy na Górze Grochowej"
     ref: "N rozdz. 28"
   - date: "1427–1428"
-    text: ""
+    text: "Szpaczek opowiada ojcu Schlossknechtowi (Vlkowi) o sabacie i starciu ludzi Dzierżki u Grochowej Góry"
     ref: "BB rozdz. 5"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Szpaczek opowiada ojcu Schlossknechtowi (Vlkowi) o sabacie i starciu ludzi Dzierżki u Grochowej Góry"
   - date: "1429"
-    text: ""
+    text: "Dzierżka i włóczęga przypominają Reynevanowi wydarzenia z września 1425 r. na Grochowej"
     ref: "LP rozdz. 1"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Dzierżka i włóczęga przypominają Reynevanowi wydarzenia z września 1425 r. na Grochowej"
 
 history:
   circa: |

@@ -112,47 +112,23 @@ events:
     text: "Husyci grabią i palą klasztory w Kolinie, co wylicza dominikanin Jan Nejedly."
     ref: "N rozdz. 3"
   - date: "6 września 1427"
-    text: ""
+    text: "Kolińska drużyna Dziwisza Borzka jedzie z Kolina do Pragi wesprzeć nieudany przewrót."
     ref: "BB rozdz. 16"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Kolińska drużyna Dziwisza Borzka jedzie z Kolina do Pragi wesprzeć nieudany przewrót."
   - date: "Połowa września 1427"
-    text: ""
+    text: "Prokop Goły na czele Taboru, Sierotek i prażan rozpoczyna oblężenie Kolina."
     ref: "BB rozdz. 4"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Prokop Goły na czele Taboru, Sierotek i prażan rozpoczyna oblężenie Kolina."
   - date: "Październik 1427"
-    text: ""
+    text: "Reynevan i Samson docierają pod Kolin; Prokop udziela im i Szarlejowi urlopu."
     ref: "BB rozdz. 4"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Reynevan i Samson docierają pod Kolin; Prokop udziela im i Szarlejowi urlopu."
   - date: "Jesień 1427"
-    text: ""
+    text: "Prokop oszczędza miasto przed bombardami, stosując blokadę żywnościową i nękanie Stentorów."
     ref: "BB rozdz. 4"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Prokop oszczędza miasto przed bombardami, stosując blokadę żywnościową i nękanie Stentorów."
   - date: "Grudzień 1427"
-    text: ""
+    text: "Po osiemdziesięciu czterech dniach Dziwisz Borzek kapituluje za cenę wolnego wyjścia załogi."
     ref: "BB rozdz. 16"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Po osiemdziesięciu czterech dniach Dziwisz Borzek kapituluje za cenę wolnego wyjścia załogi."
   - date: "Maj 1434"
-    text: ""
+    text: "Po klęsce pod Lipanami Jan Czapek ucieka traktem ku Kolinowi, Reynevan odmawia."
     ref: "LP rozdz. 22"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Po klęsce pod Lipanami Jan Czapek ucieka traktem ku Kolinowi, Reynevan odmawia."
 
 history:
   circa: |

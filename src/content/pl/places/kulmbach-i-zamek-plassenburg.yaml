@@ -80,26 +80,14 @@ whoYoullMeet:
 
 events:
   - date: "Styczeń 1430"
-    text: ""
+    text: "Sierotki zdobywają, łupią i palą miasto Kulmbach; zamek Plassenburg odpiera szturmy."
     ref: "LP rozdz. 18"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Sierotki zdobywają, łupią i palą miasto Kulmbach; zamek Plassenburg odpiera szturmy."
   - date: "Styczeń 1430"
-    text: ""
+    text: "Reynevan z towarzyszami próbuje ominąć Kulmbach, lecz wpada na podjazd Sierotek."
     ref: "LP rozdz. 18"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Reynevan z towarzyszami próbuje ominąć Kulmbach, lecz wpada na podjazd Sierotek."
   - date: "Styczeń 1430"
-    text: ""
+    text: "Jan Kolda i Brazda Ronovic witają Reynevana i pokazują trupy Czarnych Jeźdźców."
     ref: "LP rozdz. 18"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Jan Kolda i Brazda Ronovic witają Reynevana i pokazują trupy Czarnych Jeźdźców."
   - date: "Styczeń 1430"
     text: ""
     ref: "LP rozdz. 18"

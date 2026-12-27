@@ -124,12 +124,8 @@ events:
     text: "Hejncze przesłuchuje Reynevana; podjazd brata Ambroża wysadza drzwi i uwalnia więźniów"
     ref: "N rozdz. 28"
   - date: "1427"
-    text: ""
+    text: "Żelaznooki ksiądz (Vlk) i Pomurnik kolejno odwiedzają Andrzeja Kantora pod kościołem"
     ref: "BB rozdz. 5"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Żelaznooki ksiądz (Vlk) i Pomurnik kolejno odwiedzają Andrzeja Kantora pod kościołem"
   - date: "Wielki Piątek 1428"
     text: ""
     ref: "BB rozdz. 20"
@@ -138,12 +134,8 @@ events:
       scope: II
       text: "Sierotki palą miasto; Reynevan zabija z kuszy Kantora; zamek odpiera szturm"
   - date: "Jesień–zima 1428"
-    text: ""
+    text: "Reynevan przejeżdża obok miasta z Hornem, eskortą na Stolz oraz przez Sadlno"
     ref: "BB rozdz. 25"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Reynevan przejeżdża obok miasta z Hornem, eskortą na Stolz oraz przez Sadlno"
   - date: "Luty 1429–później"
     text: ""
     ref: "LP rozdz. 1, 2, 5, 6"

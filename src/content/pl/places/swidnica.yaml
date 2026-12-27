@@ -119,47 +119,23 @@ events:
     text: "Reynevan, Szarlej i Samson oglądają pokaz czcionek Gutenberga u Schottela"
     ref: "N rozdz. 15"
   - date: "19 X 1427"
-    text: ""
+    text: "Flutek wyznacza Reynevanowi zadania wywiadowcze na ulicy Kotlarskiej"
     ref: "BB rozdz. 13, 24"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Flutek wyznacza Reynevanowi zadania wywiadowcze na ulicy Kotlarskiej"
   - date: "Wiosna 1428"
-    text: ""
+    text: "Świdnica unika spustoszenia dzięki tajnemu układowi z husytami"
     ref: "BB rozdz. 21, 25"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Świdnica unika spustoszenia dzięki tajnemu układowi z husytami"
   - date: "9 XI 1428"
-    text: ""
+    text: "Eskorta Liebenthala i Zielona Dama przeprowadzają Reynevana przez Świdnicę"
     ref: "BB rozdz. 13"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Eskorta Liebenthala i Zielona Dama przeprowadzają Reynevana przez Świdnicę"
   - date: "Po 11 XI 1428"
-    text: ""
+    text: "Horn i Reynevan negocjują z Jakubowskim podczas fety po Kratzau"
     ref: "BB rozdz. 13, 24"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Horn i Reynevan negocjują z Jakubowskim podczas fety po Kratzau"
   - date: "Grudzień 1428"
-    text: ""
+    text: "Chorągiew podstarosty Hinka Stosza walczy pod Starym Wielisławiem i uchodzi z pola"
     ref: "BB rozdz. 25"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Chorągiew podstarosty Hinka Stosza walczy pod Starym Wielisławiem i uchodzi z pola"
   - date: "Styczeń–2 II 1429"
-    text: ""
+    text: "Miasto pod dowództwem Kolditza odpiera pięciodniowe oblężenie Sierotek Královca"
     ref: "LP rozdz. 1"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Miasto pod dowództwem Kolditza odpiera pięciodniowe oblężenie Sierotek Královca"
 
 history:
   circa: "Około 1425 roku Świdnica była otoczonym od 1285 roku murami obronnymi z sześcioma bramami (m.in. Dolną, Strzegomską i Kraszowicką) królewskim miastem Korony Czeskiej o regularnej siatce ulic wokół rynku z gotyckim ratuszem (1329–1336), wznoszącą się w południowo-wschodnim narożu monumentalną gotycką farą św. Stanisława i Wacława (1330–1410), zamkiem książęcym oraz domem kupieckim."

@@ -595,7 +595,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
       linear-gradient(to bottom, rgba(8, 4, 2, 0.7), transparent 16%);
   }
 
-  .findex { padding: clamp(5rem, 12vh, 8rem) 0 clamp(3rem, 8vh, 5rem); scroll-margin-top: var(--header-height); }
+  .findex { padding: clamp(5rem, 12vh, 8rem) 0 clamp(3rem, 8vh, 5rem); scroll-margin-top: 0; }
   /* No "strip" class here: panels.css .strip is the book panel (min-height 74vh, align-items flex-end). */
   .mosaic {
     position: relative;
@@ -828,7 +828,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
   .fxnav a[aria-current='true'] { color: var(--cream); border-bottom-color: var(--ac); }
 
   /* bands */
-  .fband { position: relative; scroll-margin-top: calc(var(--header-height) + 3.4rem); }
+  .fband { position: relative; scroll-margin-top: 3.4rem; }
   .fb {
     position: relative;
     min-height: min(100svh, 940px);

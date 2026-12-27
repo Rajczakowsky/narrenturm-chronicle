@@ -53,6 +53,8 @@
 
   /* Page and panel spacing */
   --header-height: 68px;
+  /* Sticky in-page SectionIndex (.fnav.sticky-index) height. */
+  --subnav-height: 54px;
   --content-width: 1240px;
   --page-gutter: clamp(2rem, 8vw, 6rem);
   --section-space: clamp(6rem, 15vh, 11rem);

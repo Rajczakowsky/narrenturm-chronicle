@@ -296,11 +296,15 @@ nav.primary a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 15%;
+  object-position: center;
 }
 
-.frame:where(.frame-wide) img {
-  object-position: center;
+/* Top-biased crop only for portrait frames, so faces are not cut off:
+   .ccard = character portrait cards (cast strips and the /postacie index),
+   .thumbs = the portrait in the character detail sidebar. :where() keeps this at the
+   same specificity as `.frame img`, so page-specific overrides still win. */
+:where(.ccard, .thumbs) .frame img {
+  object-position: 50% 15%;
 }
 
 .frame img.missing {

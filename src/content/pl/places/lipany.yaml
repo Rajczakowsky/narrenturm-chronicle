@@ -104,33 +104,17 @@ whoYoullMeet:
 
 events:
   - date: "30 maja 1434"
-    text: ""
+    text: "Armia Taboru i Sierotek zajmuje wagenburg na stoku Lipskiej Góry naprzeciw wojsk koalicji."
     ref: "LP rozdz. 22"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Armia Taboru i Sierotek zajmuje wagenburg na stoku Lipskiej Góry naprzeciw wojsk koalicji."
   - date: "30 maja 1434"
-    text: ""
+    text: "Biedrzych ze Strażnicy wzywa do ugody, lecz zostaje zelżony i zmuszony do odejścia z pola."
     ref: "LP rozdz. 22"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Biedrzych ze Strażnicy wzywa do ugody, lecz zostaje zelżony i zmuszony do odejścia z pola."
   - date: "30 maja 1434"
-    text: ""
+    text: "Po wymianie ognia jazda rożmberska pozoruje odwrót, wyciągając piechotę zza osłony wozów."
     ref: "LP rozdz. 22"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Po wymianie ognia jazda rożmberska pozoruje odwrót, wyciągając piechotę zza osłony wozów."
   - date: "30 maja 1434"
-    text: ""
+    text: "Rożmberscy rozrywają wagenburg łańcuchami; giną Zygmunt z Vranova, Prokop Goły i Prokupek."
     ref: "LP rozdz. 22"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Rożmberscy rozrywają wagenburg łańcuchami; giną Zygmunt z Vranova, Prokop Goły i Prokupek."
   - date: "30 maja 1434"
     text: ""
     ref: "LP rozdz. 22"
@@ -139,12 +123,8 @@ events:
       scope: III
       text: "Reynevan uchodzi z pola konno u boku Jana Czapka z San w stronę traktu kolińskiego."
   - date: "Po 30 maja 1434"
-    text: ""
+    text: "Zwycięzcy pędzą ponad siedemset jeńców do stodół pod Czeskim Brodem i palą ich żywcem."
     ref: "LP rozdz. 22"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Zwycięzcy pędzą ponad siedemset jeńców do stodół pod Czeskim Brodem i palą ich żywcem."
 
 history:
   circa: "Około 1425: Lipany były niewielką wsią w środkowych Czechach między Českým Brodem a Kouřimiem (wzmiankowaną od 1357 roku jako darowizna dla klasztoru w Klášterní Skalici), położoną około kilometra na północ od otwartego pola bitwy poniżej łagodnego północnego stoku wzniesienia Lipská hora (367 m n.p.m.), przez które biegł pradawny trakt Čertova brázda, w sąsiedztwie stawu Jordán i doliny potoku Bylanka."

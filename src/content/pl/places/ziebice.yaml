@@ -130,33 +130,17 @@ events:
       scope: II
       text: "Adela ginie w ratuszowej ciemnicy"
   - date: "6 I 1428"
-    text: ""
+    text: "Zamach sztyletem na księcia Jana pod kościołem"
     ref: "BB rozdz. 16"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Zamach sztyletem na księcia Jana pod kościołem"
   - date: "Jesień 1428"
-    text: ""
+    text: "Dominikanin i Raabe odwiedzają Elenczę za Furtą Tkacką"
     ref: "BB rozdz. 5"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Dominikanin i Raabe odwiedzają Elenczę za Furtą Tkacką"
   - date: "XII 1428"
-    text: ""
+    text: "Taboryci żądają wypalnego; Jan ginie pod Wielisławiem"
     ref: "BB rozdz. 18, 21, 25"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Taboryci żądają wypalnego; Jan ginie pod Wielisławiem"
   - date: "Po XII 1428"
-    text: ""
+    text: "Bożyczko wspomina rozkaz, Jutta salę rycerską"
     ref: "LP rozdz. 1, 12, 16"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Bożyczko wspomina rozkaz, Jutta salę rycerską"
 
 history:
   circa: |

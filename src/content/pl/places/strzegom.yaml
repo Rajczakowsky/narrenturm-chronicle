@@ -97,26 +97,14 @@ events:
     text: "Reynevan odbiera Szarleja z karmelu; po bójce uciekają Bramą Jaworską"
     ref: "N rozdz. 7"
   - date: "1428"
-    text: ""
+    text: "Joannici ze Strzegomia walczą pod Nysą; Czesi odchodzą spod Środy na Strzegom"
     ref: "BB rozdz. 17, 21"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Joannici ze Strzegomia walczą pod Nysą; Czesi odchodzą spod Środy na Strzegom"
   - date: "Luty–12 II 1429"
-    text: ""
+    text: "Armia Královca ostrzeliwuje mury i farę, po czym zwija oblężenie"
     ref: "LP rozdz. 1"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Armia Královca ostrzeliwuje mury i farę, po czym zwija oblężenie"
   - date: "Czerwiec 1429"
-    text: ""
+    text: "Reynevan i Rixa rozmawiają potajemnie przy synagodze niedaleko Bramy Nowej"
     ref: "LP rozdz. 12"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Reynevan i Rixa rozmawiają potajemnie przy synagodze niedaleko Bramy Nowej"
 
 history:
   circa: |

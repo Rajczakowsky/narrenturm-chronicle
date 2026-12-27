@@ -120,19 +120,11 @@ events:
     text: "Pomurnik spotyka szpitalnika u św. Macieja i Hejnczego w ratuszu"
     ref: "N rozdz. 14"
   - date: "Wiosna 1428"
-    text: ""
+    text: "Biskup Konrad pali ośmiu skazańców za kościołem św. Wojciecha"
     ref: "BB rozdz. 21"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Biskup Konrad pali ośmiu skazańców za kościołem św. Wojciecha"
   - date: "Maj 1428"
-    text: ""
+    text: "Tabor podchodzi nad Ślęzę i pali Żerniki oraz Muchobór"
     ref: "BB rozdz. 21"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Tabor podchodzi nad Ślęzę i pali Żerniki oraz Muchobór"
   - date: "Styczeń–luty 1429"
     text: ""
     ref: "LP rozdz. 1"

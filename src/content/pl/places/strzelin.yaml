@@ -114,26 +114,14 @@ events:
     text: "W strzelińskiej karczmie Reynevan przekupuje ojca Felicjana i jedzie ku Ziębicom"
     ref: "N rozdz. 8"
   - date: "14 lutego 1427"
-    text: ""
+    text: "W mieście powstaje antyhusycki Związek Strzeliński książąt, starostów i rad miejskich"
     ref: "BB rozdz. 5"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "W mieście powstaje antyhusycki Związek Strzeliński książąt, starostów i rad miejskich"
   - date: "1428"
-    text: ""
+    text: "Tabor omija miasto dzięki ugodzie patrycjatu; w Strzelinie krążą antybiskupie ulotki"
     ref: "BB rozdz. 21"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Tabor omija miasto dzięki ugodzie patrycjatu; w Strzelinie krążą antybiskupie ulotki"
   - date: "1430"
-    text: ""
+    text: "Sierotki Jana Královca puszczają Strzelin z dymem podczas najazdu na Śląsk"
     ref: "LP rozdz. 1"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Sierotki Jana Královca puszczają Strzelin z dymem podczas najazdu na Śląsk"
 
 history:
   circa: |

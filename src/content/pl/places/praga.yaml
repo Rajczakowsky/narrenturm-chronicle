@@ -116,40 +116,20 @@ events:
     text: "Zygmunt Korybutowicz dwukrotnie wjeżdża do Złotej Pragi jako namiestnik i wywołaniec."
     ref: "N rozdz. prolog, 3"
   - date: "29 sierpnia 1426"
-    text: ""
+    text: "Fraundinst przyprowadza Reynevana ze szpitala przy Kamiennym Moście do apteki „Pod Archaniołem”."
     ref: "BB rozdz. 3"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Fraundinst przyprowadza Reynevana ze szpitala przy Kamiennym Moście do apteki „Pod Archaniołem”."
   - date: "Wielki Czwartek 1427"
-    text: ""
+    text: "Wykrycie spisku Zygmunta Korybutowicza przez Jana Rokycanę i uwięzienie księcia."
     ref: "LP rozdz. 8"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Wykrycie spisku Zygmunta Korybutowicza przez Jana Rokycanę i uwięzienie księcia."
   - date: "4 sierpnia 1427"
-    text: ""
+    text: "Dzwony i festyn na wieść o zwycięstwie pod Tachowem; mowa Rokycany na Rynku."
     ref: "BB rozdz. 1"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Dzwony i festyn na wieść o zwycięstwie pod Tachowem; mowa Rokycany na Rynku."
   - date: "6 września 1427"
-    text: ""
+    text: "Pucz Hynka z Kolsztejna i Jana Smiřickiego na Staromiejskim Rynku zostaje rozbity."
     ref: "BB rozdz. 2"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Pucz Hynka z Kolsztejna i Jana Smiřickiego na Staromiejskim Rynku zostaje rozbity."
   - date: "10 października 1427"
-    text: ""
+    text: "Reynevan i Samson wyjeżdżają z Pragi przez Bramę Porzyczską w stronę Kolína."
     ref: "BB rozdz. 4"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Reynevan i Samson wyjeżdżają z Pragi przez Bramę Porzyczską w stronę Kolína."
   - date: "1434 i 1436–1437"
     text: ""
     ref: "LP rozdz. 22, 23"

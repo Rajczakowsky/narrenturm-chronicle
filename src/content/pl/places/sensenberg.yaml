@@ -110,29 +110,17 @@ events:
     text: "Warownię templariuszy przejmują nowi panowie; zamek pustoszeje i obrasta legendami."
     ref: "N rozdz. 2"
   - date: "Po Gromnicznej–Wielkanoc 1425"
-    text: ""
+    text: "Czarni Jeźdźcy porywają ludzi do prób z trucizną Perferro."
     ref: "LP rozdz. 6"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Czarni Jeźdźcy porywają ludzi do prób z trucizną Perferro."
   - date: "Lato 1425"
     text: "W burzową noc Pomurnik zwołuje Jeźdźców i wskazuje Reynevana."
     ref: "N rozdz. 2"
   - date: "Grudzień 1428"
-    text: ""
+    text: "Na wezwanie z Raduni dziesięciu Jeźdźców rusza pod Wielisław."
     ref: "BB rozdz. 24"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Na wezwanie z Raduni dziesięciu Jeźdźców rusza pod Wielisław."
   - date: "Wiosna 1429"
-    text: ""
+    text: "Bruno Schilling ujawnia Hornowi i Reynevanowi alchemiczne sekrety zamku."
     ref: "LP rozdz. 6"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Bruno Schilling ujawnia Hornowi i Reynevanowi alchemiczne sekrety zamku."
   - date: "Maj 1429"
     text: ""
     ref: "LP rozdz. 13"

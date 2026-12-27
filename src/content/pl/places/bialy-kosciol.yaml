@@ -103,40 +103,20 @@ whoYoullMeet:
 
 events:
   - date: "17 grudnia 1427"
-    text: ""
+    text: "Mamun Malevolt wyjawia Reynevanowi, że Biały Kościół to utajony uniwersytet dla wolnomyślicielek"
     ref: "BB rozdz. 16"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Mamun Malevolt wyjawia Reynevanowi, że Biały Kościół to utajony uniwersytet dla wolnomyślicielek"
   - date: "zima 1427/1428"
-    text: ""
+    text: "Po trzeciej niedzieli Adwentu Reynevan kilka razy jeździ do Białego Kościoła na schadzki z Juttą w przyklasztornym ogrodzie"
     ref: "BB rozdz. 16"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Po trzeciej niedzieli Adwentu Reynevan kilka razy jeździ do Białego Kościoła na schadzki z Juttą w przyklasztornym ogrodzie"
   - date: "maj 1428"
-    text: ""
+    text: "Ranny Reynevan z Samsonem i Elenczą docierają o świcie do klasztoru, gdzie odnajdują Juttę"
     ref: "BB rozdz. 23"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Ranny Reynevan z Samsonem i Elenczą docierają o świcie do klasztoru, gdzie odnajdują Juttę"
   - date: "lato 1428"
-    text: ""
+    text: "Reynevan odkrywa, że opatka odprawia mszę, czci Wielką Matkę i uprawia białą magię"
     ref: "BB rozdz. 23"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Reynevan odkrywa, że opatka odprawia mszę, czci Wielką Matkę i uprawia białą magię"
   - date: "24 września 1428"
-    text: ""
+    text: "Bisclavret i Rzehors wzywają Reynevana z przyklasztornej grangii do powrotu na służbę dywersyjną"
     ref: "BB rozdz. 23"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Bisclavret i Rzehors wzywają Reynevana z przyklasztornej grangii do powrotu na służbę dywersyjną"
   - date: "grudzień 1428"
     text: ""
     ref: "BB rozdz. 24"

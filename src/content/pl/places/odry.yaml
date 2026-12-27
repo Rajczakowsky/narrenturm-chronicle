@@ -111,40 +111,20 @@ events:
     text: "Według relacji w Dębowcu Dobko Puchała i Piotr Polak trzymają Odry, blokując Ołomuniec."
     ref: "N rozdz. 22"
   - date: "Marzec 1428"
-    text: ""
+    text: "W armii pod Nysą krążą wieści o powrocie wojsk na Odry."
     ref: "BB rozdz. 21"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "W armii pod Nysą krążą wieści o powrocie wojsk na Odry."
   - date: "Wielki Post 1429"
-    text: ""
+    text: "Prokop Goły, Reynevan, Biedrzych i Pardus wjeżdżają do Odr; narada w łaźni."
     ref: "LP rozdz. 8"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Prokop Goły, Reynevan, Biedrzych i Pardus wjeżdżają do Odr; narada w łaźni."
   - date: "Wielki Post 1429"
-    text: ""
+    text: "Reynevan wywołuje dla Korybutowicza widmo Budrysa; Prokop wysyła go na Śląsk."
     ref: "LP rozdz. 8"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Reynevan wywołuje dla Korybutowicza widmo Budrysa; Prokop wysyła go na Śląsk."
   - date: "5 kwietnia 1429"
-    text: ""
+    text: "Reynevan i Urban Horn wracają do Odr na rozmowy z ludźmi Fedka."
     ref: "LP rozdz. 8"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Reynevan i Urban Horn wracają do Odr na rozmowy z ludźmi Fedka."
   - date: "Kwiecień 1429"
-    text: ""
+    text: "Po odmowie udziału w rabunku wybucha bójka z bojarami; Reynevan i Horn uciekają."
     ref: "LP rozdz. 8"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Po odmowie udziału w rabunku wybucha bójka z bojarami; Reynevan i Horn uciekają."
 
 history:
   circa: "Około 1425 roku Odry były lokowanym w 1350 roku przez panów ze Šternberka miastem na prawym brzegu Odry, otoczonym kamiennymi murami z dwiema bramami (Dolną i Górną) oraz wodną fosą, z gotyckim kościołem św. Bartłomieja (1373) i wzniesionym po 1380 roku trójkątnym zamkiem z wysoką okrągłą wieżą i trzema stawami w północno-wschodnim narożu obwarowań."

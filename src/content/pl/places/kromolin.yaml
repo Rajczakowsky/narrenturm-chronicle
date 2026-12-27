@@ -125,12 +125,8 @@ events:
     text: "Hayn von Czirne zabija Ekharda von Sulza w pojedynku na samopały i odjeżdża."
     ref: "N rozdz. 18"
   - date: "Wrzesień 1427"
-    text: ""
+    text: "Tybald Raabe i Fryczko von Nostitz wspominają Vlkowi wydarzenia z Kromolina sprzed dwóch lat."
     ref: "BB rozdz. 5"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Tybald Raabe i Fryczko von Nostitz wspominają Vlkowi wydarzenia z Kromolina sprzed dwóch lat."
 
 history:
   circa: |

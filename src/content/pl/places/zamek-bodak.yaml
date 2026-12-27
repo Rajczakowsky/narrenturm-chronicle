@@ -129,19 +129,11 @@ events:
     text: "Reynevan uwalnia Nikolettę i ulatuje z nią z wieży na posmarowanej maścią ławce"
     ref: "N rozdz. 24, 25"
   - date: "Listopad 1428"
-    text: ""
+    text: "Reynevan przypomina sobie lekcję Formozy o rodach śląskich na zamku Bodak"
     ref: "BB rozdz. 14"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Reynevan przypomina sobie lekcję Formozy o rodach śląskich na zamku Bodak"
   - date: "1429"
-    text: ""
+    text: "Reynevan wspomina pannę porwaną na Bodak, a jego rozmówca wypomina mu cios „na Bodaku”"
     ref: "LP rozdz. 3"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Reynevan wspomina pannę porwaną na Bodak, a jego rozmówca wypomina mu cios „na Bodaku”"
 
 history:
   circa: "Zamek Bodak to fikcyjna, trudno dostępna warownia wzniesiona w Górach Złotostockich."

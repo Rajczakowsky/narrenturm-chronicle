@@ -88,54 +88,26 @@ whoYoullMeet:
 
 events:
   - date: "ok. 1425–1428"
-    text: ""
+    text: "Według helweckiego Amicus Dei Grellenort prześladował tu czarną magią katarów i beginki."
     ref: "LP rozdz. 7"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Według helweckiego Amicus Dei Grellenort prześladował tu czarną magią katarów i beginki."
   - date: "1428"
-    text: ""
+    text: "Husyci ruszający spod Strzegomia na zachód omijają Jawor bez napaści."
     ref: "BB rozdz. 21"
-    spoiler:
-      label: "Tom II"
-      scope: II
-      text: "Husyci ruszający spod Strzegomia na zachód omijają Jawor bez napaści."
   - date: "początek czerwca 1429"
-    text: ""
+    text: "Ze studni przy Świętym Marcinie wyłowiono obdarty ze skóry świński łeb."
     ref: "LP rozdz. 12"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Ze studni przy Świętym Marcinie wyłowiono obdarty ze skóry świński łeb."
   - date: "ok. 7 czerwca 1429"
-    text: ""
+    text: "Reynevan i Rixa odwiedzają Rzeczną, a w traktierni słyszą antyżydowskich agitatorów."
     ref: "LP rozdz. 12"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Reynevan i Rixa odwiedzają Rzeczną, a w traktierni słyszą antyżydowskich agitatorów."
   - date: "ok. 7 czerwca 1429"
-    text: ""
+    text: "Tłum atakuje dom Maizla Nachmana, lecz zostaje odparty; Rixa łamie trzy palce."
     ref: "LP rozdz. 12"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Tłum atakuje dom Maizla Nachmana, lecz zostaje odparty; Rixa łamie trzy palce."
   - date: "12 czerwca 1429"
-    text: ""
+    text: "Maizl Nachman wskazuje Reynevanowi i Rixie trop prowadzący do Bolesławca."
     ref: "LP rozdz. 12"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Maizl Nachman wskazuje Reynevanowi i Rixie trop prowadzący do Bolesławca."
   - date: "lato 1429"
-    text: ""
+    text: "Pomurnik rusza z Wrocławia do Jawora na wieść o pojawieniu się Reynevana."
     ref: "LP rozdz. 13"
-    spoiler:
-      label: "Tom III"
-      scope: III
-      text: "Pomurnik rusza z Wrocławia do Jawora na wieść o pojawieniu się Reynevana."
 
 history:
   circa: |

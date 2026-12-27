@@ -42,6 +42,6 @@ whatSapkowskiDoes: |
   Andrzej Sapkowski wykorzystuje postać Rixy Cartafila de Fonseca, by ukazać kulisy XV-wiecznej dyplomacji, szpiegostwa i gry informacyjnej toczącej się pod powierzchnią otwartych działań wojennych. Poprzez jej rodzinną kronikę prześladowań, wygnań i pogromów autor wprowadza gorzki, pozbawiony złudzeń komentarz na temat średniowiecznego antysemityzmu oraz mechanizmów zbiorowej nienawiści. Rixa stanowi zarazem wyrazisty typ nowoczesnej, niezależnej bohaterki czynu — kobiety swobodnie poruszającej się w męskim świecie przemocy i polityki, która nie potrzebuje opieki rycerskich obrońców, choć pod pancerzem zawodowej agentki zachowuje bardzo ludzkie pragnienie bezpieczeństwa, domu i zwykłego spokoju.
 
 heroMedia:
-  key: characters/rixa-cartafila-de-fonseca/hero
+  key: characters/rixa/hero
   alt: "Rixa Cartafila de Fonseca — tajna wywiadowczyni"
 circle: hussites

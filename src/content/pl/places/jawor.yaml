@@ -47,7 +47,7 @@ road:
       text: "Karczmarz z Górki mówi, że husyci spod Strzegomia ominęli Jawor bez napaści (BB rozdz. 21)."
   - tome: III
     panel: "Prowokacja w karczmie i wizyta u żydowskiego finansisty."
-    summary: "Reynevan i Riksa Cartafil de Fonseca jadą gościńcem jaworskim, nocując w Rogoźnicy, by rankiem dotrzeć do Jawora po informacje od miejscowego finansisty. W mieście panuje złowroga cisza, a w traktierni „Pod Słońcem i Księżycem” obcy przybysze podburzają tłum przeciwko Żydom."
+    summary: "Reynevan i Rixa Cartafila de Fonseca jadą gościńcem jaworskim, nocując w Rogoźnicy, by rankiem dotrzeć do Jawora po informacje od miejscowego finansisty. W mieście panuje złowroga cisza, a w traktierni „Pod Słońcem i Księżycem” obcy przybysze podburzają tłum przeciwko Żydom."
     spoiler:
       label: "Tom III"
       scope: III
@@ -59,7 +59,7 @@ whoYoullMeet:
     role: "szuka z Rixą informacji i odwiedza Rzeczną oraz traktiernię"
     tomes: [III]
     ref: "LP rozdz. 12"
-  - name: "Riksa Cartafil de Fonseca"
+  - name: "Rixa Cartafila de Fonseca"
     character: rixa
     role: "prowadzi na Rzeczną i do traktierni „Pod Słońcem i Księżycem”"
     tomes: [III]

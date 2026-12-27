@@ -29,6 +29,8 @@ function firstSrc(...keys: (string | undefined)[]): string | null {
 }
 
 const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
+const doorBg = (src: string | null) => (src ? `--door-image: url('${src.replace(/'/g, '%27')}')` : undefined);
+const panelBg = (src: string | null) => (src ? `--panel-image: url('${src.replace(/'/g, '%27')}')` : undefined);
 
 // Home-specific art keys, with collection art as a fallback where it fits.
 const heroKey =
@@ -164,24 +166,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
             line.appendChild(glyph);
           });
         });
-        var pointerFrame = 0;
-        var pointerX = 0;
-        var pointerY = 0;
-        homeHero.addEventListener('pointermove', function (event) {
-          var box = homeHero.getBoundingClientRect();
-          pointerX = ((event.clientX - box.left) / box.width - 0.5) * 12;
-          pointerY = ((event.clientY - box.top) / box.height - 0.5) * 8;
-          if (pointerFrame) return;
-          pointerFrame = requestAnimationFrame(function () {
-            homeHero.style.setProperty('--hero-pointer-x', pointerX.toFixed(2) + 'px');
-            homeHero.style.setProperty('--hero-pointer-y', pointerY.toFixed(2) + 'px');
-            pointerFrame = 0;
-          });
-        });
-        homeHero.addEventListener('pointerleave', function () {
-          homeHero.style.setProperty('--hero-pointer-x', '0px');
-          homeHero.style.setProperty('--hero-pointer-y', '0px');
-        });
       }
       if (reduce) return;
       var heroFrame = 0;
@@ -246,11 +230,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <h3>{ui.home.tiles.beside}</h3>
           <p>{ui.home.tiles.besideBody}</p>
           <div class="wdemo">
-            <div class="seg" role="group" aria-label={ui.home.mode.group}>
-              <button type="button" data-home-mode="book" aria-pressed="true">{ui.home.mode.book}</button>
-              <button type="button" data-home-mode="history" aria-pressed="false">{ui.home.mode.history}</button>
-            </div>
-            <span class="sdemo">{ui.home.tiles.besideTry}</span>
+            <ul class="wlinks" aria-label={ui.home.tiles.beside}>
+              {ui.home.tiles.besideLinks.map((link) => (
+                <li><a href={link.href}>{link.label} <span aria-hidden="true">→</span></a></li>
+              ))}
+            </ul>
           </div>
         </article>
         <article class="wtile reveal d1">
@@ -287,7 +271,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             const panel = bookPanels[book.id];
             const src = firstSrc(book.data.heroMedia?.key, `books/${book.id}/hero`);
             return (
-              <article class:list={["bpanel", "reveal", index === 1 && "d1", index === 2 && "d2"]} aria-labelledby={`book-${index}`} style={bg(src)}>
+              <article class:list={["bpanel", "reveal", index === 1 && "d1", index === 2 && "d2"]} aria-labelledby={`book-${index}`} style={panelBg(src)}>
                 <span class="bnum" aria-hidden="true">{tome}</span>
                 <div class="bin">
                   <p class="byears">
@@ -325,14 +309,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p class="label">{ui.home.storyLabel}</p>
         <hr class="rule" />
         <h2 class="h2" id="story-title">{ui.home.storyTitleLead} <em>{ui.home.storyTitleEm}</em></h2>
-        <div class="hswitch">
-          <span class="lab">{ui.home.storyCurious}</span>
-          <div class="seg" role="group" aria-label={ui.home.mode.group}>
-            <button type="button" data-home-mode="book" aria-pressed="true">{ui.home.mode.book}</button>
-            <button type="button" data-home-mode="history" aria-pressed="false">{ui.home.mode.history}</button>
-          </div>
-        </div>
-        <aside class="realbox hs" aria-label={ui.home.historyAside}>
+        <aside class="realbox" aria-label={ui.home.historyAside}>
           <p class="label">{ui.home.historyAside}</p>
           <p>{ui.home.historyText}</p>
         </aside>
@@ -442,7 +419,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="dgrid">
         {
           doors.map((door, index) => (
-            <a class="door" href={door.href} style={`${bg(door.src) ?? ''};--pos:${door.pos}`}>
+            <a class="door" href={door.href} style={`${doorBg(door.src) ?? ''};--pos:${door.pos}`}>
               <div class="dtxt">
                 <span class="num">
                   {pad(index + 1)} · {door.count}
@@ -460,24 +437,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </BaseLayout>
 
 <script>
-  const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Book / History mode: reveals the "W prawdziwej historii" box, as in the prototype.
-  const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-home-mode]'));
-  const setMode = (mode: string) => {
-    root.dataset.mode = mode;
-    modeButtons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.homeMode === mode ? 'true' : 'false'));
-    try {
-      const url = new URL(location.href);
-      url.searchParams.set('mode', mode);
-      history.replaceState(null, '', url);
-    } catch {
-      /* ignore */
-    }
-  };
-  modeButtons.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.homeMode ?? 'book')));
-  setMode(new URLSearchParams(location.search).get('mode') === 'history' ? 'history' : 'book');
 
   // Spoiler demo on the "Sam wybierasz, ile wiesz" tile (a made-up sentence).
   document.querySelectorAll<HTMLButtonElement>('[data-sdemo]').forEach((button) => {
@@ -618,9 +578,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       0 0 28px color-mix(in srgb, black 95%, transparent),
       0 14px 36px color-mix(in srgb, black 80%, transparent),
       0 0 42px color-mix(in srgb, var(--accent-ember) 28%, transparent);
-    transform: translate3d(var(--hero-pointer-x), var(--hero-pointer-y), 0) rotateX(0.01deg);
-    transform-style: preserve-3d;
-    transition: transform 0.18s ease-out;
   }
 
   .hero.hhero .display > span {
@@ -853,6 +810,31 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--ink-primary);
   }
 
+  .wlinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wlinks a {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--accent-gold);
+    border-bottom: 1px solid var(--accent-gold-dim);
+    padding-bottom: 0.15rem;
+  }
+
+  .wlinks a:hover {
+    color: var(--accent-gold-bright);
+    border-bottom-color: var(--accent-gold-bright);
+  }
+
   .wdemo {
     margin-top: auto;
     padding-top: 1rem;
@@ -956,14 +938,25 @@ const pad = (n: number) => String(n).padStart(2, '0');
       inset 0 0 0 7px color-mix(in srgb, var(--surface-base) 92%, transparent),
       inset 0 0 0 8px var(--border-hairline-soft);
     background-color: var(--surface-panel);
+  }
+
+  /* The painting lives on its own layer so the hover zoom scales it evenly
+     and it always covers the whole panel (a percentage background-size
+     would size only the width and leave a gap above a landscape image). */
+  .bpanel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--panel-image);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    transition: background-size 1.6s ease;
+    transition: transform 1.6s ease;
   }
 
-  .bpanel:hover {
-    background-size: 104%;
+  .bpanel:hover::after {
+    transform: scale(1.04);
   }
 
   .bpanel::before {
@@ -1165,29 +1158,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .realbox p.label {
     margin: 0;
-  }
-
-  /* Prototype behaviour: the history box only shows in History mode. */
-  :global(html:not([data-mode='history'])) .hs {
-    display: none;
-  }
-
-  :global(html[data-mode='history']) {
-    --accent-gold: #d8c690;
-  }
-
-  .hswitch {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-top: 2rem;
-  }
-
-  .hswitch span.lab {
-    font-style: italic;
-    color: var(--ink-faint);
-    font-size: 1.05rem;
   }
 
   /* 5 trio */
@@ -1436,8 +1406,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
     background-repeat: no-repeat;
     transition:
       border-color 0.3s,
-      box-shadow 0.3s,
-      background-size 1.4s ease;
+      box-shadow 0.3s;
+  }
+
+  /* Painting on its own layer, always `cover`, so the hover zoom never
+     shrinks a landscape image (a percentage background-size sets width only). */
+  .door::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--door-image);
+    background-position: var(--pos, 50% 50%);
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: transform 1.4s ease;
+  }
+
+  .door:hover::after,
+  .door:focus-visible::after {
+    transform: scale(1.06);
   }
 
   .door::before {
@@ -1454,7 +1442,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .door:focus-visible {
     border-color: var(--accent-gold);
     box-shadow: 0 10px 34px color-mix(in srgb, var(--accent-gold) 25%, transparent);
-    background-size: 106%;
   }
 
   .dtxt {
@@ -1565,8 +1552,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       inset: 0 !important;
     }
 
-    .bpanel,
-    .door,
+    .bpanel::after,
+    .door::after,
     .tph img {
       transition: none;
     }

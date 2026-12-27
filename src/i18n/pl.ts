@@ -81,8 +81,13 @@ export const ui = {
       demoToggle: 'Odsłoń / ukryj',
       beside: 'Książka obok historii',
       besideBody:
-        'Przełącz się z tego, co napisał Sapkowski, na to, co naprawdę się wydarzyło, i zobacz, gdzie poszedł za kronikami, a gdzie coś wymyślił.',
-      besideTry: 'Wypróbuj, działa na tej stronie.',
+        'Porównaj to, co napisał Sapkowski, z tym, co naprawdę się wydarzyło, i zobacz, gdzie poszedł za kronikami, a gdzie coś wymyślił. Części o historii znajdziesz na stronach książek, postaci, miejsc, bitew i frakcji.',
+      besideLinks: [
+        { label: 'Książki', href: '/ksiazki' },
+        { label: 'Postacie', href: '/postacie' },
+        { label: 'Miejsca', href: '/miejsca' },
+        { label: 'Bitwy', href: '/bitwy' },
+      ],
       languages: 'Po polsku',
       languagesBody: 'Na starcie strona jest po polsku. Angielski dojdzie później, bez zmiany układu.',
     },
@@ -92,7 +97,6 @@ export const ui = {
       battles: 'bitew',
       factions: 'frakcji',
     },
-    mode: { group: 'Tryb', book: 'Książka', history: 'Historia' },
     trilogyLabel: 'Trylogia',
     trilogyTitle: 'Trzy tomy, jedna długa droga.',
     trilogyTitleLead: 'Trzy tomy,',
@@ -150,7 +154,6 @@ export const ui = {
     storyLabel: 'Opowieść w minutę',
     storyTitleLead: 'Medyk, skandal',
     storyTitleEm: 'i wojna.',
-    storyCurious: 'Ciekawi cię, co jest prawdziwe?',
     story: [
       'Reinmar z Bielawy, zwany Reynevanem, ma dwadzieścia trzy lata. Jest uzdolnionym młodym medykiem, ciągnie go do magii i zbyt łatwo ufa ludziom. W śląskiej Oleśnicy zostaje przyłapany z Adelą von Stercza, żoną rycerza.',
       'Bracia jej męża chcą jego śmierci, więc Reynevan ucieka. Ale rozwścieczona rodzina to najmniejszy z jego kłopotów. Inkwizycja usłyszała szepty o czarach. Podobno nocą jeżdżą zakapturzeni jeźdźcy w czerni. A za granicą husyci, zwolennicy reformatora Jana Husa, przemieniają spór o wiarę w wojnę, której nikt na Śląsku nie może zignorować.',

@@ -1,0 +1,25 @@
+name: Wrocław
+region: Dolny Śląsk, nad Odrą
+lat: 51.11
+lon: 17.0325
+approximate: false
+type: place
+kind: city
+place: wroclaw
+bookRoutes:
+  - book: II
+    order: 18
+    chapter: 5, 21, 24
+    dateLabel: Wiosna 1428
+    sortDate: 1428.42
+    main: true
+    presence: mentioned
+    note: Stolica Śląska i siedziba biskupa. W tym tomie częściej wspominana niż pokazywana.
+  - book: III
+    order: 2
+    chapter: 1–2, 7, 10, 13
+    dateLabel: Wielkanoc 1429
+    sortDate: 1429.22
+    main: true
+    presence: on-scene
+    note: Stolica Śląska i siedziba biskupa; główna arena tomu trzeciego.

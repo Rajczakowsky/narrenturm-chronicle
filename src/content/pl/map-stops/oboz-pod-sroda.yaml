@@ -1,0 +1,16 @@
+name: Obóz pod Środą
+region: Dolny Śląsk, okolice Środy Śląskiej
+lat: 51.164
+lon: 16.593
+approximate: false
+type: route-point
+kind: wild
+bookRoutes:
+  - book: II
+    order: 16
+    chapter: "21"
+    dateLabel: Wiosna 1428
+    sortDate: 1428.38
+    main: false
+    presence: on-scene
+    note: Obóz uchodźców nad Średzką Wodą podczas śląskiej kampanii 1428.

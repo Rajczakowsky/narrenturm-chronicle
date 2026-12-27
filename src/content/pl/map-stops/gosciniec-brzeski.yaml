@@ -1,0 +1,16 @@
+name: Gościniec brzeski
+region: Dolny Śląsk, między Oleśnicą a Oławą
+lat: 50.95
+lon: 17.4
+approximate: true
+type: route-point
+kind: inn
+bookRoutes:
+  - book: I
+    order: 2
+    chapter: "4"
+    dateLabel: Lato 1425
+    sortDate: 1425.58
+    main: false
+    presence: on-scene
+    note: Na gościńcu brzeskim Reynevan opatruje Zawiszę Czarnego, który jedzie na wyprawę węgierską.

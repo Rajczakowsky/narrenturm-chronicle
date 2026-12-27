@@ -1,0 +1,16 @@
+name: Zamek Sovinec
+region: Morawy, Niski Jesionik
+lat: 49.858
+lon: 17.223
+approximate: true
+type: place
+kind: castle
+bookRoutes:
+  - book: III
+    order: 3
+    chapter: 4–6, 8–9, 11
+    dateLabel: Wiosna 1429
+    sortDate: 1429.25
+    main: false
+    presence: on-scene
+    note: Morawski zamek (Eulenburg), w którym Reynevan przebywa w 1429.

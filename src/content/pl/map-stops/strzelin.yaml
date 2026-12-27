@@ -1,0 +1,17 @@
+name: Strzelin
+region: Dolny Śląsk, dolina Oławy
+lat: 50.7822
+lon: 17.0681
+approximate: false
+type: place
+kind: city
+place: strzelin
+bookRoutes:
+  - book: I
+    order: 4
+    chapter: 6–7
+    dateLabel: 14 sierpnia 1425 (wigilia Wniebowzięcia)
+    sortDate: 1425.62
+    main: false
+    presence: on-scene
+    note: Reynevan przybywa w wigilię Wniebowzięcia, a kanonik Otto Beess przyjmuje go pod dach.

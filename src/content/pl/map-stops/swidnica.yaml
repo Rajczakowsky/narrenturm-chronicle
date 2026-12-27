@@ -1,0 +1,25 @@
+name: Świdnica
+region: Dolny Śląsk, księstwo świdnicko-jaworskie
+lat: 50.8411
+lon: 16.4919
+approximate: false
+type: place
+kind: city
+place: swidnica
+bookRoutes:
+  - book: I
+    order: 8
+    chapter: 13, 15–16
+    dateLabel: Początek września 1425
+    sortDate: 1425.675
+    main: false
+    presence: on-scene
+    note: Mokry poranek na ulicach, potem pospieszna ucieczka.
+  - book: II
+    order: 7
+    chapter: 12–13, 15–16, 24
+    dateLabel: Koniec 1427
+    sortDate: 1427.9
+    main: false
+    presence: mentioned
+    note: "W drodze powrotnej na Śląsk: pod Mokrzeszowem, na drodze świdnickiej, Reynevan spotyka eskortę Zielonej Pani. Tom wspomina o miejscu, ale go nie pokazuje."

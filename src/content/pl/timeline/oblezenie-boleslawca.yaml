@@ -1,0 +1,16 @@
+order: 20
+year: 1429
+dateLabel: 9 czerwca 1429 (wg powieści)
+sortDate: 1429.44
+title: Bolesławiec (Bunzlau)
+subtitle: Taboryci przeciw miastu
+summary: Sześć tysięcy taborytów szturmuje miasto. Kromieszyn nazywa to zemstą za Kratzau.
+spoiler:
+  label: Tom III
+  scope: III
+  text: Miasto zdobyte; burmistrza ścięto na dyszlu wozu. Źródła historyczne datują szturm na 18 czerwca 1429.
+lat: 51.263
+lon: 15.569
+battle: oblezenie-boleslawca
+inBooks: present
+refs: LP 14

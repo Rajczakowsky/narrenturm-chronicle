@@ -1,0 +1,22 @@
+name: Bardo
+region: Pogranicze śląsko-kłodzkie, nad Nysą Kłodzką
+lat: 50.5061
+lon: 16.7389
+approximate: false
+type: place
+kind: city
+place: bardo
+battle: radkow-i-bardo
+bookRoutes:
+  - book: I
+    order: 18
+    chapter: 21, 29
+    dateLabel: 3 grudnia 1425
+    sortDate: 1425.924
+    main: true
+    presence: on-scene
+    note: Małe obwarowane miasto z sanktuarium maryjnym przy drodze pielgrzymów.
+    spoiler:
+      label: Tom I
+      scope: I
+      text: Husyci zdobywają i palą Bardo w finale tomu pierwszego.

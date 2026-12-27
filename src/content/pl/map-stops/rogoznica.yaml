@@ -1,0 +1,16 @@
+name: Rogoźnica
+region: Dolny Śląsk, między Strzegomiem a Jaworem
+lat: 50.997
+lon: 16.275
+approximate: false
+type: place
+kind: inn
+bookRoutes:
+  - book: III
+    order: 9
+    chapter: "12"
+    dateLabel: Wiosna 1429
+    sortDate: 1429.36
+    main: false
+    presence: on-scene
+    note: Gospoda „Pod Bocianem”, w której Rixa i Reynevan nocują przed Jaworem.

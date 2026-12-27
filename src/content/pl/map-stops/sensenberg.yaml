@@ -1,0 +1,18 @@
+name: Sensenberg
+region: Śląsk, Góry Kaczawskie
+lat: 50.98
+lon: 15.85
+approximate: true
+type: place
+kind: castle
+place: sensenberg
+bookRoutes:
+  - book: I
+    order: 0
+    chapter: "2"
+    dateLabel: Przed drogą (rozdz. 2)
+    sortDate: 1425.55
+    main: true
+    presence: on-scene
+    note: Zamek zbudowany przez templariuszy, siedziba Czarnych Jeźdźców; tu odbywa się pierwsza rada zakapturzonych rycerzy.
+    offRoute: true

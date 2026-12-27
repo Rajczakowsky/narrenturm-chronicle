@@ -1,0 +1,17 @@
+name: Odry
+region: Morawy, Brama Morawska
+lat: 49.6625
+lon: 17.8308
+approximate: false
+type: place
+kind: city
+place: odry
+bookRoutes:
+  - book: III
+    order: 5
+    chapter: 8, 11
+    dateLabel: 5 kwietnia 1429
+    sortDate: 1429.26
+    main: true
+    presence: on-scene
+    note: Morawskie miasto i zamek, baza husytów; w 1429 Prokop Goły przywozi tu Reynevana.

@@ -1,0 +1,17 @@
+name: Góra Grochowa
+region: Śląsk, księstwo ziębickie, pod Frankensteinem
+lat: 50.5649
+lon: 16.7611
+approximate: false
+type: place
+kind: wild
+place: gora-grochowa
+bookRoutes:
+  - book: I
+    order: 13
+    chapter: "25"
+    dateLabel: Noc Mabon, koniec września 1425
+    sortDate: 1425.726
+    main: true
+    presence: on-scene
+    note: Wzgórze, na którym Reynevan i Nicoletta lądują na sabacie czarownic w noc Mabon.

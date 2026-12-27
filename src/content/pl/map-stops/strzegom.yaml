@@ -1,0 +1,25 @@
+name: Strzegom
+region: Dolny Śląsk, księstwo świdnicko-jaworskie
+lat: 50.9603
+lon: 16.3467
+approximate: false
+type: place
+kind: city
+place: strzegom
+bookRoutes:
+  - book: I
+    order: 6
+    chapter: 7, 9–10
+    dateLabel: Koniec sierpnia 1425
+    sortDate: 1425.65
+    main: true
+    presence: on-scene
+    note: Klasztor karmelitów za murami, gdzie przeor oddaje Szarleja pod opiekę Reynevana.
+  - book: III
+    order: 1
+    chapter: "1"
+    dateLabel: Luty 1429
+    sortDate: 1429.12
+    main: true
+    presence: on-scene
+    note: Księga zaczyna się w górach w pobliżu, od obozu husytów w lutym 1429.

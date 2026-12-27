@@ -1,0 +1,16 @@
+order: 12
+year: 1428
+dateLabel: 18 marca 1428
+sortDate: 1428.21
+title: Bitwa pod Nysą
+summary: Na Mnisiej Łące pod Nysą taboryci stają naprzeciw wojska biskupa wrocławskiego.
+spoiler:
+  label: Tom II
+  scope: II
+  text: "Zwycięstwo husytów: wojsko biskupa rozbite, około 2000 zabitych lub utopionych. Samej Nysy nie zdobyto; miasto uratował Puta z Častolovic."
+lat: 50.474
+lon: 17.334
+approximate: true
+battle: bitwa-pod-nysa
+inBooks: present
+refs: BB 18

@@ -1,0 +1,16 @@
+name: Klasztor benedyktynów
+region: Dolny Śląsk, okolice Świdnicy
+lat: 50.86
+lon: 16.42
+approximate: true
+type: place
+kind: monastery
+bookRoutes:
+  - book: I
+    order: 7
+    chapter: 12–13
+    dateLabel: 31 sierpnia 1425 (wigilia św. Idziego)
+    sortDate: 1425.668
+    main: false
+    presence: on-scene
+    note: "Ukryty klasztor benedyktynów wśród stawów karpiowych: Reynevan i Szarlej jedzą tu kolację i spotykają Samsona."

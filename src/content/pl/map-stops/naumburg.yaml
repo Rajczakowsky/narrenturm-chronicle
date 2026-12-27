@@ -1,0 +1,17 @@
+name: Naumburg
+region: Saksonia-Anhalt, nad Soławą
+lat: 51.152
+lon: 11.8098
+approximate: false
+type: place
+kind: city
+battle: wielka-rejza
+bookRoutes:
+  - book: III
+    order: 14
+    chapter: 16–17
+    dateLabel: Zima 1429–30
+    sortDate: 1429.98
+    main: false
+    presence: on-scene
+    note: Miasto nad Soławą na szlaku Wielkiej Rejzy.

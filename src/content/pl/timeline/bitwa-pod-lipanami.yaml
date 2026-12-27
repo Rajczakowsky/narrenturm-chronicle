@@ -1,0 +1,17 @@
+order: 24
+year: 1434
+dateLabel: 30 maja 1434
+sortDate: 1434.41
+title: Bitwa pod Lipanami
+summary: Armie polowe Taboru i Sierotek stają pod Lipanami naprzeciw koalicji panów czeskich.
+spoiler:
+  label: Tom III
+  scope: III
+  text: "Koniec armii polowych Taboru i Sierotek: pozorowany odwrót rozbija tabor, poległo prawie dwa tysiące husytów, wśród nich Prokop Goły."
+lat: 50.0286
+lon: 14.9369
+approximate: true
+place: lipany
+battle: bitwa-pod-lipanami
+inBooks: present
+refs: LP 22

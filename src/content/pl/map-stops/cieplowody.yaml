@@ -1,0 +1,16 @@
+name: Ciepłowody
+region: Śląsk, księstwo ziębickie
+lat: 50.68
+lon: 16.915
+approximate: false
+type: place
+kind: inn
+bookRoutes:
+  - book: II
+    order: 9
+    chapter: 15–16
+    dateLabel: Koniec 1427
+    sortDate: 1427.95
+    main: false
+    presence: on-scene
+    note: "Wiejska karczma przy drodze: miejsce spotkania pod koniec 1427."

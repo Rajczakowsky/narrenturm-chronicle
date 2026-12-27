@@ -1,0 +1,16 @@
+order: 8
+year: 1425
+dateLabel: 1 i 3 grudnia 1425
+sortDate: 1425.92
+title: Radków i Bardo
+summary: Grudniowy rajd Sierotek Ambroża na ziemię kłodzką i pogranicze; w Wojborzu nocą, w padającym śniegu, uderzono na tylną straż.
+spoiler:
+  label: Tom I
+  scope: I
+  text: Radków spłonął 1 grudnia 1425, a dwa kościoły w Bardzie 3 grudnia.
+lat: 50.5061
+lon: 16.7389
+place: bardo
+battle: radkow-i-bardo
+inBooks: present
+refs: N 29

@@ -1,0 +1,16 @@
+name: Opawa
+region: Śląsk Opawski
+lat: 49.9386
+lon: 17.9026
+approximate: false
+type: place
+kind: city
+bookRoutes:
+  - book: III
+    order: 7
+    chapter: "9"
+    dateLabel: Wiosna 1429
+    sortDate: 1429.31
+    main: false
+    presence: on-scene
+    note: Na trasie tajnej misji, z Grätz i Morawitz; siedziba księcia Przemka.

@@ -1,0 +1,30 @@
+name: Frankenstein
+region: Śląsk, księstwo ziębickie
+lat: 50.5908
+lon: 16.8122
+approximate: false
+type: place
+kind: city
+place: frankenstein
+battle: szturm-frankensteinu
+bookRoutes:
+  - book: I
+    order: 14
+    chapter: 26–29
+    dateLabel: Jesień 1425
+    sortDate: 1425.735
+    main: false
+    presence: on-scene
+    note: Dawni znajomi w mieście, potem droga do Narrenturmu.
+  - book: II
+    order: 13
+    chapter: 5, 20, 25
+    dateLabel: Wielkanoc 1428
+    sortDate: 1428.3
+    main: false
+    presence: mentioned
+    note: "Wielkanoc 1428: husyci szturmują miasto. Książka o tym wspomina, nie pokazuje tego na scenie."
+    spoiler:
+      label: Tom II
+      scope: II
+      text: Sierotki zdobywają i palą miasto, lecz zamek się broni.

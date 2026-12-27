@@ -1,0 +1,17 @@
+name: Narrenturm
+region: Śląsk, przedmieście Frankensteinu
+lat: 50.5852
+lon: 16.8098
+approximate: true
+type: place
+kind: castle
+place: narrenturm
+bookRoutes:
+  - book: I
+    order: 15
+    chapter: 27–29
+    dateLabel: Jesień 1425
+    sortDate: 1425.75
+    main: true
+    presence: on-scene
+    note: "Wieża Błaznów: dom wariatów przy szpitalu św. Jerzego, teraz więzienie inkwizycji."

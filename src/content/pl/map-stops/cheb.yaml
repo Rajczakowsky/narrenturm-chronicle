@@ -1,0 +1,17 @@
+name: Cheb
+region: Czechy, pogranicze z Frankonią
+lat: 50.0796
+lon: 12.3738
+approximate: false
+type: place
+kind: city
+battle: wielka-rejza
+bookRoutes:
+  - book: III
+    order: 19
+    chapter: 17, 19
+    dateLabel: 11 lutego 1430 (wg powieści)
+    sortDate: 1430.12
+    main: false
+    presence: on-scene
+    note: Czeskie miasto graniczne w geografii Wielkiej Rejzy.

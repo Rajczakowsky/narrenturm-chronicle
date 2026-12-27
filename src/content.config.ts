@@ -484,38 +484,103 @@ const factionSchema = z.object({
 });
 
 /* ------------------------------------------------------------------ */
-/* Future collections (lightweight, for reference alignment)           */
+/* Map stops (/mapa, book mode)                                        */
 /* ------------------------------------------------------------------ */
+/**
+ * One file per unique map location (`<slug>.yaml`), not per route appearance.
+ * Coordinates are plain WGS84 `lat`/`lon`, so the same data drives a
+ * coordinate-projected SVG or a Leaflet/MapLibre island.
+ */
 const mapStopsSchema = z.object({
-  lat: z.number(),
-  lon: z.number(),
+  name: z.string(),
+  region: z.string().optional(),
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+  /** Fictional or unlocated places: draw the pin as approximate. */
   approximate: z.boolean().default(false),
   type: z.enum(['place', 'battle', 'route-point']),
+  /** Marker icon category. */
+  kind: z.enum(['city', 'castle', 'monastery', 'inn', 'wild']).optional(),
+  /** Slug in `places` when the stop has a /miejsca/[slug] page. */
+  place: z.string().optional(),
+  /** Slug in `battles` when the stop is the site of a /bitwy/[slug] page. */
+  battle: z.string().optional(),
+  /**
+   * Every appearance of this location on a book route, in route order.
+   * A location visited in several books has one entry per book.
+   * Tom I keeps the prototype numbering: Sensenberg is order 0 ("Przed drogą",
+   * `offRoute: true`) and the numbered route runs 1–18; Toms II and III run from 1.
+   */
   bookRoutes: z
     .array(
       z.object({
-        book: z.string(),
-        order: z.number(),
+        book: tomeSchema,
+        order: z.number().int().nonnegative(),
+        /** Chapter numbers within the book, e.g. "1–3" or "17–18, 19". */
+        chapter: z.string(),
+        dateLabel: z.string(),
+        /** Fractional year (e.g. 1428.21) for placing the stop on the 1419–1436 timeline. */
+        sortDate: z.number(),
+        /** Main stop (large marker) vs minor stop. */
+        main: z.boolean(),
+        /** `mentioned`: the book names the place on this leg but does not show it. */
+        presence: presenceSchema.default('on-scene'),
+        /** Shown before the numbered route starts (Sensenberg). */
+        offRoute: z.boolean().optional(),
+        /** Spoiler-free note shown on the stop card. */
+        note: z.string(),
+        /**
+         * Major spoiler only (battle outcome, death, ending). `text` holds the gated
+         * part, so a major-spoilers-only mode hides just this; a whole-book gate can
+         * still hide entire Tom II/III routes regardless of this field.
+         */
+        spoiler: spoilerSchema.optional(),
       })
     )
-    .optional(),
-  place: z.string().optional(),
-  battle: z.string().optional(),
-  blurb: z.string(),
+    .min(1),
 });
 
+/* ------------------------------------------------------------------ */
+/* Timeline (/mapa, history mode, 1419–1436)                           */
+/* ------------------------------------------------------------------ */
+/** One file per historical event (`<slug>.yaml`). */
 const timelineSchema = z.object({
-  // Dual story/history tracks for 1419–1434
-  events: z.array(
-    z.object({
-      date: z.string(),
-      story: z.string().optional(),
-      history: z.string().optional(),
-      relatedPlaces: z.array(z.string()).optional(),
-      relatedBattles: z.array(z.string()).optional(),
-      spoiler: spoilerSchema.optional(),
-    })
-  ),
+  /** Chronological position, 1–25. */
+  order: z.number().int().positive(),
+  year: z.number().int(),
+  dateLabel: z.string(),
+  /** Fractional year (e.g. 1428.21), comparable with `bookRoutes[].sortDate`. */
+  sortDate: z.number(),
+  title: z.string(),
+  /** Short line under the title, e.g. "Husyci przeciw krucjacie Zygmunta". */
+  subtitle: z.string().optional(),
+  summary: z.string(),
+  /** Outcome that is safe to show (not a major spoiler). */
+  outcome: z.string().optional(),
+  /**
+   * Major-spoiler outcome (battle result shown in the books). `text` holds the
+   * gated outcome; `outcome` is then omitted.
+   */
+  spoiler: spoilerSchema.optional(),
+  lat: z.number().min(-90).max(90).optional(),
+  lon: z.number().min(-180).max(180).optional(),
+  approximate: z.boolean().optional(),
+  /** Happened far outside the map area (Golubac, the Battle of the Herrings): list only, no pin. */
+  offMap: z.boolean().optional(),
+  /** Regional campaign without a single site (Wielka Rejza); `lat`/`lon` is a representative point. */
+  campaign: z.boolean().optional(),
+  /** Map-stop slugs along a campaign route. */
+  stops: z.array(z.string()).optional(),
+  /** Slug in `places`. */
+  place: z.string().optional(),
+  /** Slug in `battles`. */
+  battle: z.string().optional(),
+  /** Slug in `factions`, for events without a battle or place page. */
+  faction: z.string().optional(),
+  /** How the books treat the event. */
+  inBooks: z.enum(['present', 'nearby', 'off-screen']).optional(),
+  /** Book references, e.g. "BB 18" or "N 29". */
+  refs: z.string().optional(),
 });
 
 /* ------------------------------------------------------------------ */

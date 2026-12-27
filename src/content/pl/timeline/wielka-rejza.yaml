@@ -1,0 +1,26 @@
+order: 21
+year: 1429
+dateLabel: grudzień 1429 – luty 1430
+sortDate: 1429.95
+title: Wielka Rejza
+summary: Zimowa wyprawa husytów przez Saksonię, Turyngię i Frankonię, aż po pogranicze czeskie.
+spoiler:
+  label: Tom III
+  scope: III
+  text: "Rejza kończy się okupami i łupami: w lutym 1430 pod Beheimsteinem zawarto rozejm i wypłacono husytom okupy, a Norymberga zapłaciła."
+lat: 50.62
+lon: 12.1
+approximate: true
+campaign: true
+stops:
+  - przeprawa-przez-mulde
+  - altenburg
+  - naumburg
+  - cronschwitz
+  - plauen
+  - bayreuth
+  - kulmbach-i-zamek-plassenburg
+  - cheb
+battle: wielka-rejza
+inBooks: present
+refs: LP 15–19

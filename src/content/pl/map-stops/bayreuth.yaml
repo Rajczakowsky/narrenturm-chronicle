@@ -1,0 +1,17 @@
+name: Bayreuth
+region: Górna Frankonia
+lat: 49.9456
+lon: 11.5713
+approximate: false
+type: place
+kind: city
+battle: wielka-rejza
+bookRoutes:
+  - book: III
+    order: 17
+    chapter: 17–18
+    dateLabel: Zima 1430
+    sortDate: 1430.07
+    main: false
+    presence: on-scene
+    note: Frankońskie miasto na szlaku rejzy 1430, blisko Kulmbachu.

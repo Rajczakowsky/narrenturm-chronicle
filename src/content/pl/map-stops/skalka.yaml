@@ -1,0 +1,24 @@
+name: Skałka
+region: Dolny Śląsk, pod Wrocławiem
+lat: 51.1
+lon: 16.9
+approximate: true
+type: place
+kind: castle
+bookRoutes:
+  - book: II
+    order: 17
+    chapter: 5, 21–22, 25
+    dateLabel: Wiosna 1428
+    sortDate: 1428.4
+    main: false
+    presence: on-scene
+    note: Stadnina Dzierżki de Wirsing „pod Wrocławiem”.
+  - book: III
+    order: 24
+    chapter: "24"
+    dateLabel: Epilog
+    sortDate: 1434.62
+    main: false
+    presence: on-scene
+    note: Epilog wraca do stadniny Dzierżki de Wirsing.

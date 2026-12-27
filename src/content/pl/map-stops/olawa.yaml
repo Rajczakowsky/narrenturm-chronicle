@@ -1,0 +1,24 @@
+name: Oława
+region: Dolny Śląsk, nad Odrą
+lat: 50.946
+lon: 17.292
+approximate: false
+type: place
+kind: city
+bookRoutes:
+  - book: I
+    order: 3
+    chapter: 5–6
+    dateLabel: Lato 1425
+    sortDate: 1425.6
+    main: false
+    presence: on-scene
+    note: Uciekając przed pościgiem w lesie, Reynevan spotyka Nicolettę i spływa barką Odrą w stronę Oławy.
+  - book: II
+    order: 19
+    chapter: 18, 21–22
+    dateLabel: "1428"
+    sortDate: 1428.45
+    main: false
+    presence: mentioned
+    note: Wspomniana jako punkt orientacyjny na drogach kampanii 1428.

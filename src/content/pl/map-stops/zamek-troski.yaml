@@ -1,0 +1,17 @@
+name: Zamek Troski
+region: Czechy, Pogórze Jiczyńskie
+lat: 50.5163
+lon: 15.2308
+approximate: false
+type: place
+kind: castle
+place: zamek-troski
+bookRoutes:
+  - book: II
+    order: 5
+    chapter: 3–4, 9–11
+    dateLabel: Październik 1427
+    sortDate: 1427.84
+    main: true
+    presence: on-scene
+    note: Katolicki zamek na dwóch bazaltowych szczytach, gdzie w październiku 1427 przetrzymywany jest Reynevan.

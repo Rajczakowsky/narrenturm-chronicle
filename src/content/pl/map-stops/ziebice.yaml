@@ -1,0 +1,17 @@
+name: Ziębice
+region: Dolny Śląsk, księstwo ziębickie
+lat: 50.6003
+lon: 17.0411
+approximate: false
+type: place
+kind: city
+place: ziebice
+bookRoutes:
+  - book: I
+    order: 10
+    chapter: 19–21
+    dateLabel: 8 września 1425
+    sortDate: 1425.688
+    main: true
+    presence: on-scene
+    note: "Obwarowana stolica książęca: wielki turniej 8 września 1425, potem trzy dni w wieży zamkowej."

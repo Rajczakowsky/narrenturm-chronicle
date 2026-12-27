@@ -1,0 +1,16 @@
+name: Droga do Barda
+region: Pogranicze śląsko-kłodzkie, trakt pielgrzymi do Barda
+lat: 50.53
+lon: 16.72
+approximate: true
+type: route-point
+kind: inn
+bookRoutes:
+  - book: I
+    order: 11
+    chapter: 21–23
+    dateLabel: Wrzesień 1425
+    sortDate: 1425.7
+    main: false
+    presence: on-scene
+    note: "Droga pielgrzymów do Madonny z Barda z Tybaldem Raabe: wiatrołom tarasuje drogę, a nocleg okazuje się brzemienny w skutki."

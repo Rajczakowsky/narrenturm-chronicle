@@ -1,0 +1,16 @@
+name: Lelów
+region: Małopolska, Wyżyna Krakowsko-Częstochowska
+lat: 50.684
+lon: 19.627
+approximate: false
+type: place
+kind: castle
+bookRoutes:
+  - book: III
+    order: 20
+    chapter: 21–22
+    dateLabel: ok. 1433–34
+    sortDate: 1433.8
+    main: false
+    presence: on-scene
+    note: Reynevan siedzi w lochu królewskiego zamku w Małopolsce przed finałem.

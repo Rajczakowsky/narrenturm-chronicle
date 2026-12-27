@@ -1,0 +1,22 @@
+name: Lipany
+region: Czechy środkowe, między Kouřimiem a Czeskim Brodem
+lat: 50.0286
+lon: 14.9369
+approximate: true
+type: battle
+kind: wild
+place: lipany
+battle: bitwa-pod-lipanami
+bookRoutes:
+  - book: III
+    order: 22
+    chapter: 22, 23
+    dateLabel: 30 maja 1434
+    sortDate: 1434.41
+    main: true
+    presence: on-scene
+    note: Pole bitwy z 30 maja 1434, punkt kulminacyjny tomu trzeciego i wojen husyckich w książkach.
+    spoiler:
+      label: Tom III
+      scope: III
+      text: Koalicja panów rozbija armie polowe Taboru i Sierotek; ginie Prokop Goły.

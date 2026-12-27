@@ -1,0 +1,21 @@
+name: Radków
+region: Ziemia kłodzka
+lat: 50.502
+lon: 16.405
+approximate: false
+type: place
+kind: city
+battle: radkow-i-bardo
+bookRoutes:
+  - book: I
+    order: 16
+    chapter: "29"
+    dateLabel: 1 grudnia 1425
+    sortDate: 1425.918
+    main: false
+    presence: on-scene
+    note: Pierwsze miasto na drodze grudniowego rajdu Ambroża; brama otwiera się przed husyckim wojskiem.
+    spoiler:
+      label: Tom I
+      scope: I
+      text: Husyci zdobywają i palą Radków.

@@ -1,0 +1,17 @@
+name: Kromolin
+region: Śląsk, okolice Srebrnej Góry i Stoszowic
+lat: 50.5833
+lon: 16.65
+approximate: true
+type: place
+kind: castle
+place: kromolin
+bookRoutes:
+  - book: I
+    order: 9
+    chapter: 16–18
+    dateLabel: Wrzesień 1425
+    sortDate: 1425.682
+    main: true
+    presence: on-scene
+    note: Wyspowa warownia rycerzy-rozbójników, gdzie Reynevan uczestniczy w zgromadzeniu „anielskiej milicji”.

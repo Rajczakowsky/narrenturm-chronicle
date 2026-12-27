@@ -1,0 +1,16 @@
+name: Ślęża i Sobótka
+region: Dolny Śląsk, Masyw Ślęży
+lat: 50.865
+lon: 16.7087
+approximate: false
+type: place
+kind: wild
+bookRoutes:
+  - book: II
+    order: 15
+    chapter: 5, 14, 20–24
+    dateLabel: Wiosna 1428
+    sortDate: 1428.36
+    main: false
+    presence: on-scene
+    note: "Święta góra i Sobótka: husyci palą miasto, a drogi zapełniają się uciekinierami."

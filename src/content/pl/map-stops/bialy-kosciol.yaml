@@ -1,0 +1,17 @@
+name: Biały Kościół
+region: Śląsk, księstwo ziębickie
+lat: 50.7297
+lon: 17.0394
+approximate: false
+type: place
+kind: monastery
+place: bialy-kosciol
+bookRoutes:
+  - book: II
+    order: 10
+    chapter: 15–16, 21–23
+    dateLabel: Zima 1427–28
+    sortDate: 1427.97
+    main: false
+    presence: on-scene
+    note: Tajne spotkania z Juttą w klasztorze klarysek, później szpital.

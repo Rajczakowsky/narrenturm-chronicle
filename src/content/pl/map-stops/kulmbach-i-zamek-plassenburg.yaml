@@ -1,0 +1,22 @@
+name: Kulmbach i zamek Plassenburg
+region: Górna Frankonia
+lat: 50.1082
+lon: 11.4638
+approximate: false
+type: place
+kind: city
+place: kulmbach-i-zamek-plassenburg
+battle: wielka-rejza
+bookRoutes:
+  - book: III
+    order: 18
+    chapter: 17–18
+    dateLabel: Zima 1430
+    sortDate: 1430.1
+    main: false
+    presence: on-scene
+    note: Frankońskie miasto i górujący nad nim zamek Plassenburg, na szlaku rejzy 1430.
+    spoiler:
+      label: Tom III
+      scope: III
+      text: Sierotki palą miasto; Plassenburg pozostaje niezdobyty.

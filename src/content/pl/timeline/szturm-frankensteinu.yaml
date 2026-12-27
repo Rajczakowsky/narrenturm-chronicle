@@ -1,0 +1,17 @@
+order: 14
+year: 1428
+dateLabel: Wielkanoc 1428
+sortDate: 1428.25
+title: Szturm Frankensteina (Ząbkowic)
+subtitle: Husyci przeciw miastu
+summary: W Wielkim Tygodniu 1428 husyci podchodzą pod Frankenstein.
+spoiler:
+  label: Tom II
+  scope: II
+  text: Bramę Kłodzką zdobyto podstępem, a miasto złupiono i spalono (prawdopodobnie 2 kwietnia 1428); zginęło trzech dominikanów. Zamku nie zdobyto.
+lat: 50.5908
+lon: 16.8122
+place: frankenstein
+battle: szturm-frankensteinu
+inBooks: present
+refs: BB 20

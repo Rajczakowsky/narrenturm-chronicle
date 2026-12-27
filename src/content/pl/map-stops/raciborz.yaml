@@ -1,0 +1,16 @@
+name: Racibórz
+region: Górny Śląsk, nad Odrą
+lat: 50.092
+lon: 18.219
+approximate: false
+type: place
+kind: city
+bookRoutes:
+  - book: III
+    order: 6
+    chapter: 3, 9, 20
+    dateLabel: Wiosna 1429
+    sortDate: 1429.3
+    main: false
+    presence: on-scene
+    note: Książęce miasto nad górną Odrą, na trasie tajnej misji.

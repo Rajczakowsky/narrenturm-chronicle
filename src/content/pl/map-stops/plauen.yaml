@@ -1,0 +1,17 @@
+name: Plauen
+region: Saksonia, Vogtland
+lat: 50.4951
+lon: 12.138
+approximate: false
+type: place
+kind: city
+battle: wielka-rejza
+bookRoutes:
+  - book: III
+    order: 16
+    chapter: 16–18
+    dateLabel: Zima 1429–30
+    sortDate: 1430.03
+    main: false
+    presence: on-scene
+    note: Miasto w Vogtlandzie na szlaku Wielkiej Rejzy.

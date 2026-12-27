@@ -1,0 +1,17 @@
+name: Zamek Bodak
+region: Góry Złotostockie, okolice Złotego Stoku
+lat: 50.45
+lon: 16.85
+approximate: true
+type: place
+kind: castle
+place: zamek-bodak
+bookRoutes:
+  - book: I
+    order: 12
+    chapter: 24–25
+    dateLabel: Wrzesień 1425
+    sortDate: 1425.715
+    main: false
+    presence: on-scene
+    note: Zamek rycerzy-rozbójników z pracownią czarownika w Górach Złotostockich. Reynevana wywożą tu zamiast na Węgry.

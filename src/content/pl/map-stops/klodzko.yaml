@@ -1,0 +1,21 @@
+name: Kłodzko
+region: Ziemia kłodzka
+lat: 50.436
+lon: 16.656
+approximate: false
+type: place
+kind: city
+battle: oblezenie-klodzka
+bookRoutes:
+  - book: II
+    order: 12
+    chapter: 19, 24–25
+    dateLabel: Koniec marca 1428
+    sortDate: 1428.24
+    main: false
+    presence: on-scene
+    note: Szturm husytów na Kłodzko pod koniec marca 1428; Reynevan jest przy tym obecny.
+    spoiler:
+      label: Tom II
+      scope: II
+      text: "Szturm kończy się niepowodzeniem: Kłodzko odpiera husytów."

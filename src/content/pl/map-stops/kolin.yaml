@@ -1,0 +1,18 @@
+name: Kolín
+region: Czechy, nad Łabą
+lat: 50.0288
+lon: 15.201
+approximate: false
+type: place
+kind: city
+place: kolin
+battle: oblezenie-kolina
+bookRoutes:
+  - book: II
+    order: 3
+    chapter: "4"
+    dateLabel: Jesień 1427
+    sortDate: 1427.8
+    main: false
+    presence: on-scene
+    note: Prokop Goły oblega miasto; Reynevan jest na miejscu i postanawia jechać do Trosków.

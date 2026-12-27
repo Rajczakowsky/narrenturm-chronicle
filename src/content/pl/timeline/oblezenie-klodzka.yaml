@@ -1,0 +1,16 @@
+order: 13
+year: 1428
+dateLabel: koniec marca 1428
+sortDate: 1428.24
+title: Atak na Kłodzko
+subtitle: Husyci przeciw Kłodzku
+summary: Pod koniec marca 1428 husyci próbują zdobyć Kłodzko.
+spoiler:
+  label: Tom II
+  scope: II
+  text: "Husyci się wycofują: Kłodzko odpiera atak."
+lat: 50.436
+lon: 16.656
+battle: oblezenie-klodzka
+inBooks: present
+refs: BB 19

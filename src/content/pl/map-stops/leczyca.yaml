@@ -1,0 +1,16 @@
+name: Łęczyca
+region: Ziemia łęczycka
+lat: 52.059
+lon: 19.2
+approximate: false
+type: place
+kind: castle
+bookRoutes:
+  - book: III
+    order: 21
+    chapter: "22"
+    dateLabel: ok. wiosny 1434
+    sortDate: 1434.15
+    main: false
+    presence: on-scene
+    note: Rokowania z polskimi biskupami i wysłannikami krzyżackimi; Reynevan walczy po raz ostatni, zanim wątek przenosi się pod Lipany.

@@ -1,0 +1,21 @@
+name: Nysa
+region: Śląsk, księstwo nyskie biskupów wrocławskich
+lat: 50.474
+lon: 17.334
+approximate: true
+type: battle
+kind: city
+battle: bitwa-pod-nysa
+bookRoutes:
+  - book: II
+    order: 11
+    chapter: 17–18, 19, 21, 24–25
+    dateLabel: 18 marca 1428
+    sortDate: 1428.21
+    main: true
+    presence: on-scene
+    note: Miasto biskupie; 18 marca 1428 na Mnisiej Łące pod Nysą dochodzi do bitwy taborytów z armią biskupa.
+    spoiler:
+      label: Tom II
+      scope: II
+      text: Taboryci pokonują armię biskupa; samej Nysy nie zdobywają.

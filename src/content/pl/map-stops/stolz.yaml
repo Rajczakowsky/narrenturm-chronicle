@@ -1,0 +1,17 @@
+name: Zamek Stolec
+region: Śląsk, księstwo ziębickie
+lat: 50.5901
+lon: 16.8848
+approximate: true
+type: place
+kind: castle
+place: stolz
+bookRoutes:
+  - book: II
+    order: 8
+    chapter: 12–15
+    dateLabel: Koniec 1427
+    sortDate: 1427.93
+    main: false
+    presence: on-scene
+    note: Powieść oddaje zamek Bibersteinom (historia mówi co innego); rozdział 14 rozgrywa się w jego murach.

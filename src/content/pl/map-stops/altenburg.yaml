@@ -1,0 +1,17 @@
+name: Altenburg
+region: Turyngia (dawne ziemie Wettynów)
+lat: 50.9873
+lon: 12.4368
+approximate: false
+type: place
+kind: city
+battle: wielka-rejza
+bookRoutes:
+  - book: III
+    order: 13
+    chapter: "17"
+    dateLabel: Zima 1429–30
+    sortDate: 1429.97
+    main: false
+    presence: on-scene
+    note: Saksońsko-turyńskie miasto na szlaku Wielkiej Rejzy.

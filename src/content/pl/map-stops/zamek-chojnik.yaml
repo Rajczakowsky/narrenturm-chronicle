@@ -1,0 +1,16 @@
+name: Zamek Chojnik
+region: Śląsk, Karkonosze nad Jelenią Górą
+lat: 50.835
+lon: 15.644
+approximate: false
+type: place
+kind: castle
+bookRoutes:
+  - book: II
+    order: 6
+    chapter: 9, 11–12
+    dateLabel: Koniec 1427
+    sortDate: 1427.87
+    main: false
+    presence: on-scene
+    note: "Górski zamek Janka Schaffa: przystanek po ucieczce z Trosków w drodze powrotnej na Śląsk."

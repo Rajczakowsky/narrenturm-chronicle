@@ -1,0 +1,17 @@
+name: Jawor
+region: Dolny Śląsk, księstwo świdnicko-jaworskie
+lat: 51.0508
+lon: 16.1931
+approximate: false
+type: place
+kind: city
+place: jawor
+bookRoutes:
+  - book: III
+    order: 10
+    chapter: 12, 13
+    dateLabel: Wiosna 1429
+    sortDate: 1429.37
+    main: false
+    presence: on-scene
+    note: Dziwnie puste miasto; nocą magdeburska inkwizycja napada na żydowski dom i pojawia się gliniany golem.

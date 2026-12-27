@@ -1,0 +1,16 @@
+name: Rapotín
+region: Morawy, okolice Šumperka
+lat: 49.97
+lon: 17.02
+approximate: true
+type: place
+kind: city
+bookRoutes:
+  - book: III
+    order: 4
+    chapter: 4–5
+    dateLabel: Wiosna 1429
+    sortDate: 1429.255
+    main: false
+    presence: on-scene
+    note: "Wieś i karczma w Libinie, którą powieść nazywa „Ogygią”: postój w drodze."

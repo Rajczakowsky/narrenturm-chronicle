@@ -1,0 +1,16 @@
+name: Powojowice
+region: Dolny Śląsk, okolice Strzelina
+lat: 50.74
+lon: 17.03
+approximate: true
+type: place
+kind: castle
+bookRoutes:
+  - book: I
+    order: 5
+    chapter: 7–8
+    dateLabel: Sierpień 1425
+    sortDate: 1425.63
+    main: false
+    presence: on-scene
+    note: "Folusz Peterlina i Balbinów: Reynevan znajduje zamordowanego brata."

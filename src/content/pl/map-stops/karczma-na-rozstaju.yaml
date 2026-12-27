@@ -1,0 +1,16 @@
+name: Karczma na rozstaju
+region: Czechy, w drodze z Kolína do Trosków
+lat: 50.3
+lon: 15.5
+approximate: true
+type: route-point
+kind: inn
+bookRoutes:
+  - book: II
+    order: 4
+    chapter: "6"
+    dateLabel: Październik 1427
+    sortDate: 1427.82
+    main: false
+    presence: on-scene
+    note: "Ostatni budynek spalonej wsi: kości i rozmowy w drodze do Trosków."

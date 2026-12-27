@@ -1,0 +1,29 @@
+name: Praga
+region: Czechy środkowe, nad Wełtawą
+lat: 50.0878
+lon: 14.4211
+approximate: false
+type: place
+kind: city
+place: praga
+bookRoutes:
+  - book: II
+    order: 1
+    chapter: 1–3, 7, 23–24
+    dateLabel: "1427"
+    sortDate: 1427.3
+    main: true
+    presence: on-scene
+    note: Reynevan mieszka tu i pracuje w 1427. Apteka „Pod Archaniołem” to miejsce spotkań praskich magów.
+  - book: III
+    order: 23
+    chapter: "23"
+    dateLabel: Po Lipanach, 1434
+    sortDate: 1434.55
+    main: true
+    presence: on-scene
+    note: Powrót do miasta z początku tomu drugiego i do apteki „Pod Archaniołem”.
+    spoiler:
+      label: Tom III
+      scope: III
+      text: Tu, pod „Archaniołem”, kończy się historia Reynevana.

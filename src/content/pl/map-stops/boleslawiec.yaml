@@ -1,0 +1,21 @@
+name: Bolesławiec
+region: Dolny Śląsk, nad Bobrem
+lat: 51.263
+lon: 15.569
+approximate: false
+type: place
+kind: city
+battle: oblezenie-boleslawca
+bookRoutes:
+  - book: III
+    order: 11
+    chapter: 12–14
+    dateLabel: 9 czerwca 1429 (wg powieści)
+    sortDate: 1429.44
+    main: false
+    presence: on-scene
+    note: Obwarowane miasto po łużyckiej stronie Dolnego Śląska; szturm z 1429 w rozdziale 14.
+    spoiler:
+      label: Tom III
+      scope: III
+      text: Taboryci zdobywają miasto, mordują mieszkańców i palą je.

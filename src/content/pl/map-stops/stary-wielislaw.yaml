@@ -1,0 +1,21 @@
+name: Stary Wielisław
+region: Ziemia kłodzka, na zachód od Kłodzka
+lat: 50.421
+lon: 16.624
+approximate: true
+type: battle
+kind: wild
+battle: bitwa-pod-starym-wielislawiem
+bookRoutes:
+  - book: II
+    order: 20
+    chapter: "25"
+    dateLabel: 27 grudnia 1428
+    sortDate: 1428.99
+    main: false
+    presence: on-scene
+    note: Pole bitwy na zachód od Kłodzka, gdzie 27 grudnia 1428 staje śląska konnica księcia Jana ziębickiego.
+    spoiler:
+      label: Tom II
+      scope: II
+      text: "Zwycięstwo husytów: w bitwie ginie książę Jan ziębicki."

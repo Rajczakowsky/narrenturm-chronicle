@@ -1,0 +1,17 @@
+name: Przeprawa przez Muldę
+region: Saksonia, nad Muldą
+lat: 51.247
+lon: 12.765
+approximate: true
+type: route-point
+kind: wild
+battle: wielka-rejza
+bookRoutes:
+  - book: III
+    order: 12
+    chapter: 15, 17
+    dateLabel: Zima 1429–30
+    sortDate: 1429.95
+    main: false
+    presence: on-scene
+    note: Przeprawa przez Muldę podczas Wielkiej Rejzy.

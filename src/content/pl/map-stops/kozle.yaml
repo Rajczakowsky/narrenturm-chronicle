@@ -1,0 +1,16 @@
+name: Koźle
+region: Górny Śląsk, nad Odrą
+lat: 50.329
+lon: 18.145
+approximate: false
+type: place
+kind: city
+bookRoutes:
+  - book: III
+    order: 8
+    chapter: 8–9, 20–21
+    dateLabel: Wiosna 1429
+    sortDate: 1429.32
+    main: false
+    presence: on-scene
+    note: Miasto związane z Konradem Białym i punkt na szlaku husyckiego marszu.

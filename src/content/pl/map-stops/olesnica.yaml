@@ -1,0 +1,17 @@
+name: Oleśnica
+region: Dolny Śląsk, księstwo oleśnickie
+lat: 51.2089
+lon: 17.3856
+approximate: false
+type: place
+kind: city
+place: olesnica
+bookRoutes:
+  - book: I
+    order: 1
+    chapter: 1–3
+    dateLabel: Lato 1425
+    sortDate: 1425.56
+    main: true
+    presence: on-scene
+    note: "Tu zaczyna się tom pierwszy: Reynevan zostaje przyłapany z Adelą von Stercza i opuszcza miasto Bramą Oławską."

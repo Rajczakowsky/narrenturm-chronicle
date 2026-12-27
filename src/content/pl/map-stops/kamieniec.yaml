@@ -1,0 +1,16 @@
+name: Kamieniec
+region: Śląsk, księstwo ziębickie, nad Nysą Kłodzką
+lat: 50.525
+lon: 16.878
+approximate: false
+type: place
+kind: monastery
+bookRoutes:
+  - book: II
+    order: 14
+    chapter: "20"
+    dateLabel: Wiosna 1428
+    sortDate: 1428.33
+    main: false
+    presence: on-scene
+    note: Opactwo cystersów w wiosennej kampanii, wspomniane przy podstępie pod Frankenstein.

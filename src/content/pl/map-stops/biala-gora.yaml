@@ -1,0 +1,16 @@
+name: Biała Góra
+region: Czechy, na zachód od Pragi
+lat: 50.078
+lon: 14.321
+approximate: false
+type: place
+kind: wild
+bookRoutes:
+  - book: II
+    order: 2
+    chapter: "7"
+    dateLabel: "1427"
+    sortDate: 1427.35
+    main: false
+    presence: on-scene
+    note: Kwatera i plac ćwiczeń Flutka na zachód od Pragi.

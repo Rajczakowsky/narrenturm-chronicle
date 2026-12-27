@@ -1,0 +1,16 @@
+order: 18
+year: 1428
+dateLabel: 27 grudnia 1428
+sortDate: 1428.99
+title: Stary Wielisław (Altwilmsdorf)
+summary: Bitwa na zachód od Kłodzka między husytami a śląską konnicą księcia Jana ziębickiego.
+spoiler:
+  label: Tom II
+  scope: II
+  text: "Zwycięstwo husytów: poległo około 650 rycerzy śląskich, w tym książę Jan ziębicki, a wraz z nim wygasa ziębicka linia Piastów."
+lat: 50.421
+lon: 16.624
+approximate: true
+battle: bitwa-pod-starym-wielislawiem
+inBooks: present
+refs: BB 25

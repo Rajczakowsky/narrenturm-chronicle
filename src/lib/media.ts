@@ -117,6 +117,23 @@ export function getMediaSources(
   return { src, srcset, widths, width: entry.width, height: entry.height };
 }
 
+/** Whether an optional image, such as a battle side flag, is actually available. */
+export function hasMedia(key: string): boolean {
+  if (!resolveMediaSrc(key)) return false;
+
+  // An empty manifest makes production resolveMediaSrc return a URL for any key.
+  // Keep checking the local file, as before, until media has been synced.
+  if (manifestEmpty) {
+    return EXTENSIONS.some((ext) =>
+      existsSync(join(process.cwd(), 'public', 'dev-media', `${key}${ext}`)),
+    );
+  }
+
+  if (import.meta.env.DEV) return findDevFile(key) !== null;
+
+  return Object.hasOwn(manifestEntries, key) || legacyKeys.includes(key);
+}
+
 /** Manifest entry for a key, or null when the key has not been synced. */
 export function getMediaEntry(key: string): MediaManifestEntry | null {
   return manifestEntries[key] ?? null;

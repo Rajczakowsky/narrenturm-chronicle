@@ -1,5 +1,6 @@
 ---
 import { ui } from '../../i18n/pl';
+import MediaImage from './MediaImage.astro';
 import { resolveMediaSrc } from '../../lib/media';
 
 interface Card {
@@ -78,13 +79,7 @@ function tomeLife(values?: readonly string[]): string {
             <>
               <div class:list={['frame', { 'is-empty': !src }]}>
                 {src && card.media && (
-                  <img
-                    src={src}
-                    alt={card.media.alt}
-                    loading="lazy"
-                    decoding="async"
-                    onerror="this.classList.add('missing')"
-                  />
+                  <MediaImage media={card.media} sizes="(max-width: 760px) 62vw, 15.625rem" />
                 )}
                 <span class="sil" aria-hidden="true"></span>
                 <span class="vig" aria-hidden="true"></span>

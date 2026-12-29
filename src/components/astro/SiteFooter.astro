@@ -1,5 +1,6 @@
 ---
 import { footerForPath, ui, type FooterLink, type FooterSource } from '../../i18n/pl';
+import MediaImage from './MediaImage.astro';
 import { resolveMediaSrc } from '../../lib/media';
 
 interface Props {
@@ -25,8 +26,7 @@ const note = props.note ?? defaults.note;
 const pagerLabel = props.pagerLabel ?? defaults.pagerLabel ?? ui.footer.pager;
 const hasPager = Boolean(prev || next);
 
-const bg = resolveMediaSrc(FOOTER_MEDIA_KEY);
-const bgStyle = bg ? `background-image: url('${bg.replace(/'/g, '%27')}')` : undefined;
+const hasBg = Boolean(resolveMediaSrc(FOOTER_MEDIA_KEY));
 
 const sides = [
   { item: prev, side: 'prev' },
@@ -35,7 +35,7 @@ const sides = [
 ---
 
 <footer class="site">
-  <div class="foot-bg" aria-hidden="true" style={bgStyle}></div>
+  <div class="foot-bg" aria-hidden="true">{hasBg && <MediaImage media={FOOTER_MEDIA_KEY} alt="" sizes="100vw" />}</div>
   <div class="wrap f-in">
     {
       hasPager && (

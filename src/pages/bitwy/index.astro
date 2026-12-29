@@ -10,26 +10,15 @@ import {
   sortBattlesChronologically,
 } from '../../lib/battles';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
+import MediaImage from '../../components/astro/MediaImage.astro';
 import { battleMedia, resolveMediaSrc } from '../../lib/media';
 
 const battles = sortBattlesChronologically(await getCollection('battles'));
 const byId = new Map(battles.map((battle) => [battle.id, battle]));
 
-/** First resolvable key wins; null means a plain gradient, never placeholder text. */
-function firstSrc(...keys: (string | undefined)[]): string | null {
-  for (const key of keys) {
-    if (!key) continue;
-    const src = resolveMediaSrc(key);
-    if (src) return src;
-  }
-  return null;
-}
-
-const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
-
 /** First key whose image resolves; null means the plain gradient, never placeholder text. */
-function firstKey(...keys: string[]): string | null {
-  return keys.find((key) => resolveMediaSrc(key)) ?? null;
+function firstKey(...keys: (string | undefined)[]): string | null {
+  return keys.find((key): key is string => Boolean(key && resolveMediaSrc(key))) ?? null;
 }
 
 const heroKey = firstKey('site/bitwy-hero', 'battles/hero');
@@ -62,7 +51,7 @@ function view(battle: Battle) {
     result: data.summary.result,
     history: data.history.dateAndPlace,
     tomes: data.banner.appearsIn,
-    art: firstSrc(data.heroMedia?.key, battleMedia(battle.id, 'hero')),
+    art: firstKey(data.heroMedia?.key, battleMedia(battle.id, 'hero')),
     sides: data.whoFought.sides.slice(0, 2).map((side, index) => ({
       name: side.name,
       strength: side.strength,
@@ -115,7 +104,7 @@ for (const battle of battles) {
     {
       heroKey && (
         <div class="hero-bg" data-px="0.12" aria-hidden="true">
-          <MediaFrame media={{ key: heroKey, alt: '' }} wide />
+          <MediaFrame media={{ key: heroKey, alt: '' }} wide priority />
         </div>
       )
     }
@@ -187,7 +176,7 @@ for (const battle of battles) {
                   href={block.item.href}
                   aria-label={`${ui.battle.openBattle}: ${block.item.name}`}
                 ></a>
-                <div class="px" data-px="0.12" aria-hidden="true" style={bg(block.item.art)} />
+                <div class="px" data-px="0.12" aria-hidden="true">{block.item.art && <MediaImage media={block.item.art} alt="" sizes="100vw" />}</div>
                 <div class="wrap bin">
                   <div class="bl">
                     <p class="bk-kick"><span class="dt">{block.item.date}</span></p>
@@ -249,7 +238,7 @@ for (const battle of battles) {
                     <li class="brow" id={row.id} data-battle={row.id}>
                       <a class="brow-link" href={row.href} aria-label={`${row.name}: ${ui.battle.openBattle}`}>
                         <span class:list={['bth', { art: Boolean(row.art) }]} aria-hidden="true">
-                          {row.art && <span class="bth-img" style={bg(row.art)} />}
+                          {row.art && <MediaImage class="bth-img" media={row.art} alt="" sizes="(max-width: 760px) 6rem, 9rem" />}
                           <span class="yn">{row.year}</span>
                         </span>
                         <span class="bmain">
@@ -290,7 +279,7 @@ for (const battle of battles) {
                 <li class="brow" id={row.id} data-battle={row.id}>
                   <a class="brow-link" href={row.href}>
                     <span class:list={['bth', { art: Boolean(row.art) }]} aria-hidden="true">
-                      {row.art && <span class="bth-img" style={bg(row.art)} />}
+                      {row.art && <MediaImage class="bth-img" media={row.art} alt="" sizes="(max-width: 760px) 6rem, 9rem" />}
                       <span class="yn">{row.year}</span>
                     </span>
                     <span class="bmain">
@@ -701,6 +690,20 @@ for (const battle of battles) {
     transition: filter 0.5s;
   }
 
+  .bband .px :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+
+  .bband .px :global(img.missing) {
+    display: none;
+  }
+
   /* Whole-band link, as on Nysa in battles-panels.html. */
   .battle-hit {
     position: absolute;
@@ -1044,11 +1047,18 @@ for (const battle of battles) {
     place-items: center;
   }
 
-  .bth-img {
+  .bth :global(img.bth-img) {
     position: absolute;
     inset: 0;
-    background-size: cover;
-    background-position: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .bth :global(img.bth-img.missing) {
+    display: none;
   }
 
   .bth .yn {

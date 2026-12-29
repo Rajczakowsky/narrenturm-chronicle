@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
+import MediaImage from '../../components/astro/MediaImage.astro';
 import { hrefFor } from '../../lib/content';
 import { characterMedia, resolveMediaSrc } from '../../lib/media';
 import { ui } from '../../i18n/pl';
@@ -191,9 +192,9 @@ const groups = CIRCLES.map((circle) => {
     members[0];
   const cards = featured ? [featured, ...members.filter((person) => person.id !== featured.id)] : members;
   const figure = featured
-    ? (resolveMediaSrc(characterMedia(featured.id, 'full-body')) ??
-      resolveMediaSrc(characterMedia(featured.id, 'half-body')) ??
-      resolveMediaSrc(featured.portrait))
+    ? ([characterMedia(featured.id, 'full-body'), characterMedia(featured.id, 'half-body'), featured.portrait].find(
+        (key) => resolveMediaSrc(key),
+      ) ?? null)
     : null;
   return { ...circle, members, featured, cards, figure };
 }).filter((group) => group.members.length > 0);
@@ -208,7 +209,7 @@ const whosWhoHref = '/kto-jest-kim';
   <div class="chars">
     <section class="hero chero ixhero" aria-labelledby="h1">
       <div class="px" data-px="0.12" aria-hidden="true">
-        <MediaFrame media={{ key: 'characters/hero', alt: ui.character.indexHeroAlt }} wide />
+        <MediaFrame media={{ key: 'characters/hero', alt: ui.character.indexHeroAlt }} wide priority />
       </div>
       <div class="wrap hero-in">
         <p class="kicker">{ui.whosWho.kicker}</p>
@@ -280,13 +281,11 @@ const whosWhoHref = '/kto-jest-kim';
                   <a class="featured reveal d1" href={featured.href}>
                     <div class="ffig">
                       {group.figure ? (
-                        <img
+                        <MediaImage
                           class="fimg"
-                          src={group.figure}
+                          media={group.figure}
                           alt={`${featured.name}, ${ui.character.fullFigureAlt}`}
-                          loading="lazy"
-                          decoding="async"
-                          onerror="this.classList.add('missing')"
+                          sizes="(max-width: 900px) 100vw, 460px"
                         />
                       ) : null}
                     </div>
@@ -325,12 +324,10 @@ const whosWhoHref = '/kto-jest-kim';
                     <a href={person.href}>
                       <div class:list={['frame', { 'is-empty': !src }]}>
                         {src && (
-                          <img
-                            src={src}
+                          <MediaImage
+                            media={person.portrait}
                             alt={`${person.name}, ${ui.whosWho.portraitAlt}`}
-                            loading="lazy"
-                            decoding="async"
-                            onerror="this.classList.add('missing')"
+                            sizes="(max-width: 760px) 62vw, 15.625rem"
                           />
                         )}
                         <span class="sil" aria-hidden="true" />
@@ -380,12 +377,10 @@ const whosWhoHref = '/kto-jest-kim';
                   <a href={person.href}>
                     <div class:list={['frame', { 'is-empty': !src }]}>
                       {src && (
-                        <img
-                          src={src}
+                        <MediaImage
+                          media={person.portrait}
                           alt={`${person.name}, ${ui.whosWho.portraitAlt}`}
-                          loading="lazy"
-                          decoding="async"
-                          onerror="this.classList.add('missing')"
+                          sizes="(max-width: 760px) 62vw, 15.625rem"
                         />
                       )}
                       <span class="sil" aria-hidden="true" />

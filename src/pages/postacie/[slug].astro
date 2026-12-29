@@ -151,7 +151,7 @@ const following =
   }}
 >
   <section class="hero chero" aria-labelledby="person-title">
-    <MediaFrame media={heroMedia} />
+    <MediaFrame media={heroMedia} priority />
     <div class="wrap hero-in">
       <p class="kicker">{person.banner.overline}</p>
       <h1 class="display" id="person-title">
@@ -198,7 +198,7 @@ const following =
       </div>
       <aside class="info" aria-label={ui.character.inShort}>
         <div class="thumbs">
-          <MediaFrame media={portraitMedia} />
+          <MediaFrame media={portraitMedia} sizes="(max-width: 900px) 60vw, 20rem" />
         </div>
         <h2 class="label">{ui.character.inShort}</h2>
         <dl>
@@ -332,7 +332,7 @@ const following =
         <Prose text={person.whatSapkowskiDoes} />
       </div>
       <figure class="sapk-fig">
-        <MediaFrame media={fullBodyMedia} />
+        <MediaFrame media={fullBodyMedia} sizes="(max-width: 900px) 80vw, 24rem" />
       </figure>
     </div>
   </section>

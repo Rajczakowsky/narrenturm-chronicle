@@ -34,6 +34,18 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
   <head>
     <meta charset="utf-8" />
     <script is:inline>
+      // Failed images get `.missing`, which hides them so the styled placeholder or gradient shows.
+      // Capture phase, because `error` events do not bubble; registered before any image is parsed.
+      document.addEventListener(
+        'error',
+        function (event) {
+          var target = event.target;
+          if (target instanceof HTMLImageElement && target.hasAttribute('data-media')) target.classList.add('missing');
+        },
+        true,
+      );
+    </script>
+    <script is:inline>
       try { if (localStorage.getItem('nc_spoiler_ack') === '1') document.documentElement.setAttribute('data-spoiler-ack', '1'); }
       catch (e) {}
     </script>

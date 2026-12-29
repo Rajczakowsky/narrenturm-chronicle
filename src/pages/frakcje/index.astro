@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
+import MediaImage from '../../components/astro/MediaImage.astro';
 import { entryHref, resolveRef } from '../../lib/content';
 import { characterMedia, factionMedia, resolveMediaSrc } from '../../lib/media';
 import { ui } from '../../i18n/pl';
@@ -172,7 +173,7 @@ const bands = await Promise.all(
         return {
           name: person.name,
           href: linked ? entryHref(linked) : undefined,
-          src: key ? resolveMediaSrc(key) : null,
+          key: key && resolveMediaSrc(key) ? key : null,
         };
       }),
     );
@@ -191,6 +192,7 @@ const bands = await Promise.all(
       emblem,
       decorative,
       heroSrc: resolveMediaSrc(heroKey),
+      heroKey: resolveMediaSrc(heroKey) ? heroKey : null,
       allies: rels.filter((r) => r.type === 'ally'),
       enemies: rels.filter((r) => r.type === 'enemy'),
       mixed: rels.filter((r) => r.type === 'complex'),
@@ -207,7 +209,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
 <BaseLayout title={ui.faction.indexTitle} description={ui.faction.indexLead}>
   <div class="fx" id="frakcje">
     <section class="hero chero fhero" aria-labelledby="h1">
-      {heroSrc && <MediaFrame media={{ key: 'factions/hero', alt: ui.faction.heroAlt }} wide />}
+      {heroSrc && <MediaFrame media={{ key: 'factions/hero', alt: ui.faction.heroAlt }} wide priority />}
       <div class="wrap hero-in">
         <p class="kicker">{ui.whosWho.kicker}</p>
         <h1 id="h1" class="display">{ui.faction.indexTitle}</h1>
@@ -221,9 +223,9 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
       <div class="wrap">
         <div class="mosaic">
           {
-            bands.map(({ f, data, heroSrc }) => (
+            bands.map(({ f, data, heroSrc, heroKey }) => (
               <a href={`#${anchor(f.id)}`} aria-label={data.banner.name} style={`--ac:${look(f.id).ac}`}>
-                {heroSrc && <img src={heroSrc} alt="" decoding="async" loading="lazy" onerror="this.classList.add('missing')" />}
+                {heroSrc && <MediaImage media={heroKey} alt="" sizes="(max-width: 760px) 33vw, 20vw" />}
                 <span class="mn">{shortName(f.id)}</span>
               </a>
             ))
@@ -349,7 +351,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     </nav>
 
     {
-      bands.map(({ f, data, i, leaders, rels, others, emblem, decorative, heroSrc, allies, enemies, mixed }) => {
+      bands.map(({ f, data, i, leaders, rels, others, emblem, decorative, heroSrc, heroKey, allies, enemies, mixed }) => {
         const lk = look(f.id);
         const m = others.length;
         const dots = others.map((o, k) => {
@@ -367,7 +369,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
           <section class="fband" id={anchor(f.id)} aria-labelledby={`t-${f.id}`} style={`--ac:${lk.ac}`}>
             <div class="fb">
               <div class="px">
-                {heroSrc && <img class="bgimg" src={heroSrc} alt="" decoding="async" loading="lazy" onerror="this.classList.add('missing')" />}
+                {heroSrc && <MediaImage class="bgimg" media={heroKey} alt="" sizes="100vw" />}
               </div>
               <div class="wrap fin">
                 <div class="ftxt reveal">
@@ -405,8 +407,8 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
                           const inner = (
                             <>
                               <span class="av">
-                                {leader.src && (
-                                  <img src={leader.src} alt="" decoding="async" loading="lazy" onerror="this.classList.add('missing')" />
+                                {leader.key && (
+                                  <MediaImage media={leader.key} alt="" sizes="4rem" />
                                 )}
                               </span>
                               <span class="n">{leader.name}</span>

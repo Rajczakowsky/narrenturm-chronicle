@@ -149,7 +149,7 @@ let number = 0;
 <BaseLayout title={ui.whosWho.indexTitle} description={ui.whosWho.indexLead}>
   <div class="ww" id="whos-who">
     <section class="hero chero whero" aria-labelledby="h1">
-      <MediaFrame media={{ key: 'whos-who/hero', alt: ui.whosWho.heroAlt }} wide />
+      <MediaFrame media={{ key: 'whos-who/hero', alt: ui.whosWho.heroAlt }} wide priority />
       <div class="wrap hero-in">
         <p class="kicker">{ui.whosWho.kicker}</p>
         <h1 id="h1" class="display">{ui.whosWho.indexTitle}</h1>
@@ -241,10 +241,10 @@ let number = 0;
                     <div class="wp-fig">
                       {panel.pageHref ? (
                         <a class="wp-figlink" href={panel.pageHref} tabindex="-1" aria-hidden="true">
-                          <MediaFrame media={{ key: panel.portrait, alt: '' }} />
+                          <MediaFrame media={{ key: panel.portrait, alt: '' }} sizes="(max-width: 760px) 104px, 290px" />
                         </a>
                       ) : (
-                        <MediaFrame media={{ key: panel.portrait, alt: `${panel.name}, ${ui.whosWho.portraitAlt}` }} />
+                        <MediaFrame media={{ key: panel.portrait, alt: `${panel.name}, ${ui.whosWho.portraitAlt}` }} sizes="(max-width: 760px) 104px, 290px" />
                       )}
                     </div>
                     <div class="wp-body">

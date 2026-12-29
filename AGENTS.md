@@ -47,3 +47,20 @@ Unofficial fan site for Andrzej Sapkowski's Hussite Trilogy (*Narrenturm*, *Boż
 - **Content:** Polish-only for launch under `src/content/pl/<collection>/*.yaml` validated by `src/content.config.ts` (`import { z } from 'astro/zod'`). Put shared Polish UI/chrome strings in `src/i18n/pl.ts`, not hardcoded in `.astro` files.
 - **Media:** Never put full image URLs in YAML. Store logical keys (e.g. `places/wroclaw/hero`) resolved through `src/lib/media.ts`.
 - **Repo hygiene:** Never commit book extracts, PDFs, or files from `../content-staging/` into Git.
+## Media sync to R2 (`npm run media:sync`)
+
+`scripts/sync-media-r2.ts` uploads only the images the site references. It collects keys from the content YAML, literal keys in `src/`, and keys built in code (character/place/faction `tom-N` and `tom-N-scene`, faction `branch-N`, battle `phase-N` and `side-N`, book `act-N`, circle strips, portraits). Each source becomes 400/800/1600w WebP, never upscaled, stored at `<key>/<hash>/<w>.webp`, where `hash` is the first 10 hex characters of the source file's SHA-256. Objects get `Cache-Control: public, max-age=31536000, immutable`. The script writes `src/data/media-manifest.json` as `{ "<key>": { "hash", "widths", "width", "height" } }`, and `src/lib/media.ts` builds `PUBLIC_MEDIA_BASE/<key>/<hash>/<w>.webp` from it. An empty manifest (`{}`) keeps the old behaviour. `getMediaSources(key)` returns the `srcset` data.
+
+Setup, once, on the Mac:
+1. In the Cloudflare dashboard go to R2 > Manage API tokens > Create API token. Choose **Object Read & Write** and scope it to the `narrenturm-media` bucket only. Copy the Access Key ID and Secret Access Key; the Account ID is on the R2 overview page.
+2. `cp .env.example .env` and fill in `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET` (default `narrenturm-media`). `.env` is gitignored. `MEDIA_SRC` is the master images folder (default `../images`, next to the repo).
+3. `npm install`.
+
+Commands:
+- `npm run media:sync -- --dry-run`: shows what would be uploaded and the missing/unused report, with no credentials needed and nothing written.
+- `npm run media:sync`: converts and uploads new or changed images, then updates the manifest. Commit the manifest afterwards.
+- `npm run media:sync -- --force`: re-uploads everything.
+- `npm run media:sync -- --prune`: lists old hash folders in the bucket. Add `--delete` to remove them.
+- `npm run media:sync -- --list-keys`: prints every referenced key.
+
+Files under folders starting with `_` (for example `_archive/`) are ignored. A key like `books/narrenturm-hero` falls back to `books/narrenturm/hero.*`, the same rule the dev-media lookup uses.

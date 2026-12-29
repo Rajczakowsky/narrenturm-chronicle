@@ -1,6 +1,4 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import EntryLink from '../../components/astro/EntryLink.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
@@ -19,7 +17,7 @@ import {
   stripParenthetical,
 } from '../../lib/battles';
 import { entryHref, resolveRef } from '../../lib/content';
-import { battleMedia, characterMedia, resolveMediaSrc } from '../../lib/media';
+import { battleMedia, characterMedia, hasMedia } from '../../lib/media';
 
 export async function getStaticPaths() {
   const battles = await getCollection('battles');
@@ -118,20 +116,12 @@ function commanderChip(name: string): CommanderChip {
   };
 }
 
-/** An empty manifest makes production resolveMediaSrc return a URL for any key. */
-function battleFileReady(key: string): boolean {
-  if (!resolveMediaSrc(key)) return false;
-  return ['.webp', '.jpg', '.png'].some((ext) =>
-    existsSync(join(process.cwd(), 'public', 'dev-media', `${key}${ext}`)),
-  );
-}
-
 const sides = battle.whoFought.sides.map((side, index) => {
   const flagKey = battleMedia(entry.id, `side-${index + 1}`);
   return {
     ...side,
     chips: side.commanders.map(commanderChip),
-    flag: battleFileReady(flagKey) ? { key: flagKey, alt: side.name } : null,
+    flag: hasMedia(flagKey) ? { key: flagKey, alt: side.name } : null,
   };
 });
 const namedFigures = new Set(

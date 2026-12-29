@@ -2,15 +2,26 @@
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import SectionHead from '../../components/astro/SectionHead.astro';
+import SectionIndex from '../../components/astro/SectionIndex.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   bookSlugFromMediaKey,
+  bookTome,
   sortBooksByTome,
   sortForthcomingByTome,
 } from '../../lib/books';
+import { bookMedia, resolveMediaSrc } from '../../lib/media';
 
-const books = sortBooksByTome(await getCollection('books'));
+const [bookEntries, characters, whosWho, places, battles] = await Promise.all([
+  getCollection('books'),
+  getCollection('characters'),
+  getCollection('whos-who'),
+  getCollection('places'),
+  getCollection('battles'),
+]);
+
+const books = sortBooksByTome(bookEntries);
 const bookSlugs = new Set(books.map((book) => book.id));
 const forthcomingBooks = sortForthcomingByTome(
   ui.home.forthcoming.filter((book) => {
@@ -18,43 +29,811 @@ const forthcomingBooks = sortForthcomingByTome(
     return slug !== null && !bookSlugs.has(slug);
   }),
 );
+
+const heroKey = 'site/ksiazki-hero';
+const heroSrc = resolveMediaSrc(heroKey);
+
+const START = 1425;
+const END = 1437;
+// Each calendar year, including 1425 and 1437, occupies an equal part of the axis.
+const yearCount = END - START + 1;
+const position = (year: number) => Math.max(0, Math.min(100, ((year - START) / yearCount) * 100));
+const years = Array.from({ length: yearCount }, (_, i) => START + i);
+
+const entries = books.map((book, index) => {
+  const data = book.data;
+  const tome = bookTome(book.id);
+  const media = data.heroMedia ?? { key: bookMedia(book.id, 'hero'), alt: data.title };
+
+  // Union: the collections are far more complete than the curated inThisBook lists,
+  // while those lists also name entries that do not have their own collection file.
+  const characterIds = new Set([
+    ...characters.filter((c) => c.data.banner.appearsIn.includes(tome)).map((c) => c.id),
+    ...whosWho.filter((c) => c.data.tomes.includes(tome)).map((c) => c.id),
+    ...data.inThisBook.characters.map((c) => c.character),
+  ]);
+  const placeIds = new Set([
+    ...places.filter((p) => p.data.banner.appearsIn.some((a) => a.tome === tome)).map((p) => p.id),
+    ...data.inThisBook.places.map((p) => p.place),
+  ]);
+  const battleIds = new Set([
+    ...battles.filter((b) => b.data.banner.appearsIn.some((a) => a.tome === tome)).map((b) => b.id),
+    ...data.inThisBook.battles.map((b) => b.battle),
+  ]);
+
+  const actionYears = (data.actionSpan.match(/\b1\d{3}\b/g) ?? []).map(Number);
+  const hasEpilogue = /epilog/i.test(data.actionSpan) && actionYears.length >= 3;
+  const from = actionYears[0];
+  const until = actionYears.length > 1 ? actionYears[1] : from;
+  const epilogue = hasEpilogue ? actionYears[actionYears.length - 1] : undefined;
+  const finalYear = epilogue ?? until;
+  const period = from === until ? String(from) : String(from) + '–' + String(until);
+  const periodLabel = epilogue ? period + ', ' + ui.book.epilogue + ' ' + epilogue : period;
+
+  return {
+    book,
+    data,
+    index,
+    tome,
+    id: 'tom-' + book.id,
+    href: '/ksiazki/' + book.id,
+    reverse: index % 2 === 1,
+    src: resolveMediaSrc(media.key),
+    counts: { characters: characterIds.size, places: placeIds.size, battles: battleIds.size },
+    from,
+    until,
+    epilogue,
+    finalYear,
+    periodLabel,
+  };
+});
+
+function firstSentences(text: string | undefined, count = 1): string {
+  if (!text) return '';
+  const parts = text.trim().split(/(?<=[.!?])\s+/);
+  return parts.slice(0, count).join(' ');
+}
+
+const first = entries[0];
+const before = first?.data.beforeYouStart[0];
+const beforeText = firstSentences(before?.body);
+const toneText = firstSentences(first?.data.whatKindOfBook.tone);
+
+const navItems = [
+  ...entries.map((e) => ({ id: e.id, label: ui.tome[e.tome] + ' · ' + e.data.title })),
+  { id: 'od-czego-zaczac', label: ui.book.startTitle },
+];
 ---
 
 <BaseLayout title={ui.book.indexTitle} description={ui.book.indexLead}>
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">{ui.nav.books}</p>
-      <h1 class="display">{ui.book.indexTitle}</h1>
-      <p class="lead">{ui.book.indexLead}</p>
-    </div>
-  </section>
-  <section class="section" id="list" aria-labelledby="books-list">
-    <div class="wrap">
-      <SectionHead id="books-list" medal="01" label={ui.home.trilogyLabel} title={ui.home.trilogyTitle} />
-      <div class="card-grid cols-3">
-        {
-          books.map((book) => (
-            <a class="card" href={`/ksiazki/${book.id}`}>
-              {book.data.heroMedia && <MediaFrame media={book.data.heroMedia} wide />}
-              <p class="label">{book.data.actionSpan}</p>
-              <h3>{book.data.title}</h3>
-              <p>{book.data.tagline}</p>
-              <p class="fine">{ui.home.published} {book.data.firstPublished}</p>
-            </a>
-          ))
-        }
-        {
-          forthcomingBooks.map((book) => (
-            <article class="card">
-              <MediaFrame media={{ key: book.mediaKey, alt: book.alt }} wide />
-              <p class="label">{book.years}</p>
-              <h3>{book.title}</h3>
-              <p>{book.blurb}</p>
-              <p class="soon-tag">{ui.soon}</p>
-            </article>
-          ))
-        }
+  <div class="bk">
+    <section class="hero chero bk-hero" aria-labelledby="bk-title">
+      {heroSrc && <MediaFrame media={{ key: heroKey, alt: ui.book.heroAlt }} wide />}
+      <div class="wrap hero-in">
+        <p class="kicker">{ui.home.kicker}</p>
+        <h1 id="bk-title" class="display">{ui.book.indexTitle}</h1>
+        <p class="alias">{START}–{END}</p>
+        <p class="role">{ui.book.indexLead}</p>
       </div>
+      <a class="cue" href="#list"><span>{ui.home.scrollCue}</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <section class="bk-timeline" id="list" aria-labelledby="bk-timeline-title">
+      <div class="wrap">
+        <div class="bk-timeline-head">
+          <h2 class="label" id="bk-timeline-title">{ui.book.timeline}</h2>
+          <p>{ui.book.timelineHint}</p>
+        </div>
+        <nav aria-label={ui.book.timeline}>
+          <ol class="bk-legend">
+            {
+              entries.map((e) => (
+                <li class={'bk-tome-' + e.tome}>
+                  <a href={'#' + e.id} aria-label={ui.book.jumpTo + ' ' + e.tome + ': ' + e.data.title + ', ' + e.periodLabel}>
+                    <span class="bk-legend-num" aria-hidden="true">{e.tome}</span>
+                    <span>
+                      <span class="bk-legend-title">{e.data.title}</span>
+                      <span class="bk-legend-years">{e.periodLabel}</span>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="bk-axis" aria-hidden="true">
+            <div class="bk-track">
+              {
+                entries
+                  .filter((e) => Number.isFinite(e.from))
+                  .map((e) => (
+                    <a
+                      class={'bk-span bk-tome-' + e.tome}
+                      href={'#' + e.id}
+                      tabindex="-1"
+                      title={e.data.title + ' · ' + e.periodLabel}
+                      style={'left:' + position(e.from) + '%;width:' + (position(e.finalYear + 1) - position(e.from)) + '%'}
+                    >
+                      <span
+                        class="bk-span-main"
+                        style={'flex:' + (e.until - e.from + 1)}
+                      ></span>
+                      {e.epilogue && (
+                        <span
+                          class="bk-span-epilogue"
+                          style={'flex:' + (e.epilogue - e.until)}
+                        ></span>
+                      )}
+                    </a>
+                  ))
+              }
+            </div>
+            <div class="bk-years">
+              {
+                years.map((year, i) => (
+                  <span class:list={{ major: i === 0 || year === 1429 || year === END }}>{year}</span>
+                ))
+              }
+            </div>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <SectionIndex items={navItems} label={ui.book.indexTitle} />
+
+    <div id="books">
+      {
+        entries.map((e) => (
+          <section
+            class:list={['bk-band', 'bk-tome-' + e.tome, { 'bk-reverse': e.reverse }]}
+            id={e.id}
+            aria-labelledby={'bk-' + e.book.id}
+          >
+            {e.src && (
+              <img
+                class="bk-bg"
+                src={e.src}
+                alt=""
+                decoding="async"
+                loading="lazy"
+                onerror="this.classList.add('missing')"
+              />
+            )}
+            <div class="wrap bk-in">
+              <div class="bk-content">
+                <div class="bk-volume">
+                  <span class="bk-numeral" aria-hidden="true">{e.tome}</span>
+                  <p class="label">{ui.tome[e.tome]}</p>
+                </div>
+                <h2 id={'bk-' + e.book.id}>{e.data.title}</h2>
+                {e.data.englishTitle && <p class="bk-english" lang="en">{e.data.englishTitle}</p>}
+                <hr class="bk-rule" />
+                <p class="bk-tagline">{e.data.tagline}</p>
+                {e.data.quote && (
+                  <blockquote class="bk-quote">
+                    <p>„{e.data.quote.text}”</p>
+                    {(e.data.quote.speaker || e.data.quote.ref) && (
+                      <footer>
+                        {e.data.quote.speaker && <span>{e.data.quote.speaker}</span>}
+                        {e.data.quote.speaker && e.data.quote.ref && <span aria-hidden="true"> · </span>}
+                        {e.data.quote.ref && <cite>{e.data.quote.ref}</cite>}
+                      </footer>
+                    )}
+                  </blockquote>
+                )}
+                <a class="bk-link" href={e.href}>
+                  {ui.book.openBook}
+                  <span class="bk-sr">: {e.data.title}</span>
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </div>
+
+              <dl class="bk-stats">
+                <div class="bk-stat-time">
+                  <dt>{ui.book.span}</dt>
+                  <dd>{e.data.actionSpan}</dd>
+                </div>
+                <div class="bk-stat-place">
+                  <dt>{ui.book.settingPlace}</dt>
+                  <dd>{e.data.setting}</dd>
+                </div>
+                <div class="bk-stat-published">
+                  <dt>{ui.book.published}</dt>
+                  <dd>{e.data.firstPublished}</dd>
+                </div>
+                <div class="bk-stat-count bk-stat-characters">
+                  <dt>{ui.book.characters}</dt>
+                  <dd>{e.counts.characters}</dd>
+                </div>
+                <div class="bk-stat-count">
+                  <dt>{ui.book.places}</dt>
+                  <dd>{e.counts.places}</dd>
+                </div>
+                <div class="bk-stat-count">
+                  <dt>{ui.book.battles}</dt>
+                  <dd>{e.counts.battles}</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        ))
+      }
     </div>
-  </section>
+
+    {
+      entries.length > 0 && (
+        <div class="wrap">
+          <p class="bk-count-note">{ui.book.countNote}</p>
+        </div>
+      )
+    }
+
+    <section class="bk-start" id="od-czego-zaczac" aria-labelledby="bk-start-title">
+      <div class="wrap">
+        <SectionHead id="bk-start-title" medal="01" label={ui.book.startLabel} title={ui.book.startTitle} />
+        <div class="bk-start-grid">
+          <div class="bk-intro">
+            {before && beforeText && (
+              <div>
+                <h3>{before.title}</h3>
+                <p>{beforeText}</p>
+              </div>
+            )}
+            {toneText && <div>
+              <h3>{ui.book.kind}</h3>
+              <p>{toneText}</p>
+            </div>}
+          </div>
+          <div class="bk-order panel">
+            <h3>{ui.book.readingOrder}</h3>
+            <p>{ui.book.readingNote}</p>
+            <ol>
+              {
+                entries.map((e) => (
+                  <li class={'bk-tome-' + e.tome}>
+                    <a href={e.href}>
+                      <span class="bk-order-num">{e.tome}</span>
+                      <span>{e.data.title}</span>
+                      <span class="bk-order-year">{e.data.firstPublished}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+            {first && before && (
+              <a class="bk-small-link" href={first.href + '#before'}>
+                {ui.book.beforeLink} {first.tome}<span aria-hidden="true"> →</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {
+      forthcomingBooks.map((book) => (
+        <section class="bk-sealed" aria-label={book.title}>
+          <div class="wrap bk-sealed-in">
+            <div class="bk-seal" aria-hidden="true">{book.numeral}</div>
+            <div>
+              <p class="soon-tag">{ui.soon} · {book.years}</p>
+              <h2>{book.title}</h2>
+              {book.english && <p class="bk-english" lang="en">{book.english}</p>}
+              <p class="bk-sealed-blurb">{book.blurb}</p>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
 </BaseLayout>
+
+<style>
+  .bk-tome-I { --ac: var(--accent-gold); }
+  .bk-tome-II { --ac: var(--accent-tome-ii); }
+  .bk-tome-III { --ac: var(--accent-tome-iii); }
+
+  .hero.bk-hero {
+    align-items: center;
+    min-height: 100svh;
+    padding: 0;
+    background:
+      radial-gradient(ellipse at 75% 40%, color-mix(in srgb, var(--accent-gold-dim) 32%, var(--surface-deep)), var(--surface-deep) 75%);
+  }
+  .hero.bk-hero .hero-in {
+    position: relative;
+    z-index: 2;
+    padding: calc(var(--header-height) + 4.8rem) 0 clamp(4rem, 9vh, 7rem);
+  }
+  .hero.bk-hero .display {
+    font-size: clamp(4.2rem, 12.4vw, 12rem);
+    margin: 0 0 1.2rem;
+    overflow-wrap: anywhere;
+  }
+  .hero.bk-hero .alias,
+  .hero.bk-hero .role { margin-bottom: 1.2rem; }
+  .hero.bk-hero .role { margin-bottom: 0; }
+  .hero.bk-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--surface-deep) 90%, transparent), color-mix(in srgb, var(--surface-deep) 58%, transparent) 48%, color-mix(in srgb, var(--surface-deep) 12%, transparent)),
+      linear-gradient(to top, var(--surface-deep), transparent 35%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--surface-deep) 70%, transparent), transparent 20%);
+  }
+  .hero.bk-hero :global(.frame img) {
+    object-position: center 35%;
+    filter: brightness(0.85) saturate(0.95);
+  }
+  .hero.bk-hero :global(.media-fallback) { display: none; }
+
+  .bk section.bk-timeline {
+    padding: clamp(1.5rem, 3.5vh, 2.5rem) 0 1.2rem;
+    scroll-margin-top: 0;
+    background: var(--surface-raised);
+  }
+  .bk-timeline-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.3rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .bk-timeline-head p,
+  .bk-count-note {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .bk-legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+  .bk-legend a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    color: var(--ink-primary);
+    text-decoration: none;
+  }
+  .bk-legend-num {
+    flex: none;
+    min-width: 1.8rem;
+    font-family: var(--font-heading);
+    color: var(--ac);
+    font-size: 1.15rem;
+  }
+  .bk-legend-title,
+  .bk-legend-years { display: block; line-height: 1.2; }
+  .bk-legend-title { font-size: 1.2rem; }
+  .bk-legend-years { color: var(--ink-muted); font-size: 0.95rem; margin-top: 0.15rem; }
+  .bk-legend a:hover .bk-legend-title { color: var(--ac); text-decoration: underline; }
+
+  .bk-track {
+    position: relative;
+    height: 2rem;
+  }
+  .bk-track::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: var(--border-hairline);
+  }
+  .bk-span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: stretch;
+    padding: 0.55rem 0;
+  }
+  .bk-span-main {
+    background: var(--ac);
+    transition: filter 0.2s ease;
+  }
+  .bk-span-epilogue {
+    background: repeating-linear-gradient(135deg, var(--ac) 0 3px, color-mix(in srgb, var(--ac) 25%, transparent) 3px 7px);
+    border: 1px solid var(--ac);
+    transition: filter 0.2s ease;
+  }
+  .bk-span:hover .bk-span-main,
+  .bk-span:hover .bk-span-epilogue { filter: brightness(1.25); }
+  .bk-years {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+  .bk-years span {
+    border-left: 1px solid var(--border-hairline-soft);
+    padding-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  .bk section.bk-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: min(88svh, 820px);
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--border-hairline-soft);
+    border-bottom: 1px solid var(--border-hairline-soft);
+    scroll-margin-top: var(--subnav-height);
+    background:
+      radial-gradient(ellipse at 75% 40%, color-mix(in srgb, var(--ac) 16%, var(--surface-raised)), var(--surface-deep) 75%);
+  }
+  .bk section.bk-band.bk-reverse {
+    background:
+      radial-gradient(ellipse at 25% 40%, color-mix(in srgb, var(--ac) 16%, var(--surface-raised)), var(--surface-deep) 75%);
+  }
+  .bk-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform 0.7s ease, filter 0.4s ease;
+  }
+  .bk-bg.missing { display: none; }
+  .bk-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg,
+        color-mix(in srgb, var(--surface-deep) 95%, transparent) 0%,
+        color-mix(in srgb, var(--surface-deep) 82%, transparent) 40%,
+        color-mix(in srgb, var(--surface-deep) 25%, transparent) 72%,
+        color-mix(in srgb, var(--surface-deep) 45%, transparent) 100%),
+      linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 95%, transparent), transparent 40%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--surface-deep) 60%, transparent), transparent 22%);
+  }
+  .bk-reverse::before {
+    background:
+      linear-gradient(270deg,
+        color-mix(in srgb, var(--surface-deep) 95%, transparent) 0%,
+        color-mix(in srgb, var(--surface-deep) 82%, transparent) 40%,
+        color-mix(in srgb, var(--surface-deep) 25%, transparent) 72%,
+        color-mix(in srgb, var(--surface-deep) 45%, transparent) 100%),
+      linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 95%, transparent), transparent 40%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--surface-deep) 60%, transparent), transparent 22%);
+  }
+  .bk-band::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--ac);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+  .bk-reverse::after { left: auto; right: 0; }
+
+  .bk-in {
+    padding-top: calc(var(--subnav-height) + 3.5rem);
+    padding-bottom: clamp(2.5rem, 5vh, 4rem);
+  }
+  .bk-content { max-width: 44rem; }
+  .bk-reverse .bk-content { margin-left: auto; text-align: right; }
+  .bk-volume {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 0.6rem;
+  }
+  .bk-reverse .bk-volume { flex-direction: row-reverse; }
+  .bk-numeral {
+    font-family: var(--font-body);
+    font-size: clamp(5rem, 9vw, 8rem);
+    line-height: 0.85;
+    color: var(--ac);
+    text-shadow: 0 4px 30px var(--surface-deep);
+  }
+  .bk-volume .label { color: var(--ac); }
+  .bk-band h2 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(3.1rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    color: var(--ink-cream);
+    text-shadow: 0 6px 40px var(--surface-deep);
+    overflow-wrap: break-word;
+    transition: color 0.25s ease;
+  }
+  .bk-english {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .bk-rule {
+    width: min(14rem, 100%);
+    height: 1px;
+    margin: 1.4rem 0;
+    border: 0;
+    background: linear-gradient(to right, var(--ac), transparent);
+  }
+  .bk-reverse .bk-rule {
+    margin-left: auto;
+    background: linear-gradient(to left, var(--ac), transparent);
+  }
+  .bk-tagline {
+    margin: 0 0 1.4rem;
+    max-width: 32ch;
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--ac);
+    text-shadow: 0 2px 16px var(--surface-deep);
+  }
+  .bk-reverse .bk-tagline { margin-left: auto; }
+  .bk-quote {
+    margin: 0 0 1.8rem;
+    max-width: 36rem;
+    padding-left: 1.2rem;
+    border-left: 1px solid var(--ac);
+    color: var(--ink-primary);
+  }
+  .bk-reverse .bk-quote {
+    margin-left: auto;
+    padding-left: 0;
+    padding-right: 1.2rem;
+    border-left: 0;
+    border-right: 1px solid var(--ac);
+  }
+  .bk-quote p { margin: 0; font-size: 1.25rem; font-style: italic; line-height: 1.4; }
+  .bk-quote footer {
+    margin-top: 0.45rem;
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .bk-quote cite { font-style: normal; }
+
+  .bk-link,
+  .bk-small-link {
+    display: inline-block;
+    padding: 0.35rem 0;
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-gold-bright);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-gold-dim);
+  }
+  .bk-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 2px solid transparent;
+  }
+  .bk-link:focus-visible { outline: none; }
+  .bk-link:focus-visible::after { outline: 2px solid var(--accent-gold-bright); outline-offset: -8px; }
+  .bk-band:hover .bk-bg { transform: scale(1.025); filter: brightness(1.08); }
+  .bk-band:hover h2,
+  .bk-band:has(.bk-link:focus-visible) h2 { color: var(--ac); }
+  .bk-band:hover .bk-link,
+  .bk-small-link:hover { border-color: var(--accent-gold-bright); }
+
+  .bk-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .bk-stats {
+    display: grid;
+    grid-template-columns: 1.25fr 1.8fr 0.95fr repeat(3, 0.62fr);
+    gap: 1.2rem;
+    margin: clamp(2.5rem, 5vh, 4rem) 0 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--surface-panel);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-hairline-soft);
+    border-top: 1px solid color-mix(in srgb, var(--ac) 60%, transparent);
+  }
+  .bk-stats > div { min-width: 0; }
+  .bk-stats dt {
+    margin-bottom: 0.3rem;
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .bk-stats dd {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: var(--ink-cream);
+    overflow-wrap: break-word;
+  }
+  .bk-stats .bk-stat-count dd {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--ac);
+  }
+  .bk-count-note {
+    padding: 0.8rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .bk section.bk-start {
+    padding: clamp(3.5rem, 9vh, 6.5rem) 0;
+    scroll-margin-top: var(--subnav-height);
+  }
+  .bk-start-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .bk-intro { display: grid; gap: 2rem; }
+  .bk-start h3 {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink-cream);
+  }
+  .bk-start p { margin: 0; color: var(--ink-primary); }
+  .bk-order ol {
+    list-style: none;
+    margin: 1.2rem 0 1.5rem;
+    padding: 0;
+    border-top: 1px solid var(--border-hairline-soft);
+  }
+  .bk-order li { border-bottom: 1px solid var(--border-hairline-soft); }
+  .bk-order li a {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.65rem 0;
+    color: var(--ink-cream);
+    text-decoration: none;
+  }
+  .bk-order li a:hover { color: var(--ac); }
+  .bk-order-num { font-family: var(--font-heading); color: var(--ac); }
+  .bk-order-year { color: var(--ink-muted); font-size: 1rem; }
+
+  .bk-sealed {
+    padding: clamp(2.5rem, 6vh, 4rem) 0;
+    background: var(--surface-raised);
+    border-top: 1px dashed var(--border-hairline);
+    border-bottom: 1px dashed var(--border-hairline);
+  }
+  .bk-sealed-in {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+  .bk-seal {
+    display: grid;
+    place-items: center;
+    width: clamp(4.5rem, 9vw, 7rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--accent-gold-dim);
+    outline: 1px dashed var(--border-hairline);
+    outline-offset: -7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, var(--surface-glow), var(--surface-deep));
+    color: var(--ink-muted);
+    font-family: var(--font-body);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+  }
+  .bk-sealed h2 {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.3rem, 4.5vw, 3.8rem);
+    line-height: 1;
+    color: var(--ink-primary);
+  }
+  .bk-sealed .soon-tag { margin: 0; color: var(--ink-muted); white-space: normal; }
+  .bk-sealed-blurb { margin: 1rem 0 0; max-width: 42rem; color: var(--ink-muted); }
+
+  @media (max-width: 1100px) {
+    .hero.bk-hero { align-items: flex-end; }
+    .bk-stats {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .bk-stat-time { grid-column: span 2; }
+    .bk-stat-place { grid-column: span 2; }
+    .bk-stat-published { grid-column: span 2; }
+    .bk-stat-count { grid-column: span 2; }
+  }
+
+  @media (max-width: 760px) {
+    .bk-timeline-head p { display: none; }
+    .bk-legend { gap: 0.6rem; }
+    .bk-legend a { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+    .bk-legend-num { font-size: 0.95rem; line-height: 1; }
+    .bk-legend-title { font-size: 1.05rem; }
+    .bk-legend-years { font-size: 0.88rem; }
+    .bk-years span { color: transparent; font-size: 0; }
+    .bk-years span::before {
+      content: "";
+      display: block;
+    }
+    .bk-years span.major {
+      color: var(--ink-muted);
+      font-size: 0.65rem;
+      position: relative;
+      overflow: visible;
+    }
+    .bk-years span.major:first-child { text-align: left; }
+    .bk-years span.major:last-child { text-align: right; }
+
+    .bk section.bk-band { min-height: 0; }
+    .bk-band::before,
+    .bk-reverse::before {
+      background: linear-gradient(to bottom,
+        color-mix(in srgb, var(--surface-deep) 82%, transparent) 0%,
+        color-mix(in srgb, var(--surface-deep) 76%, transparent) 45%,
+        color-mix(in srgb, var(--surface-deep) 95%, transparent) 100%);
+    }
+    .bk-in { padding-top: 3rem; padding-bottom: 2rem; }
+    .bk-content { max-width: none; }
+    .bk-band h2 { font-size: clamp(2.7rem, 12vw, 4.5rem); }
+    .bk-numeral { font-size: 4.5rem; }
+    .bk-stats {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    .bk-stat-place { order: 3; grid-column: 1 / -1; border-bottom: 1px solid var(--border-hairline-soft); padding-bottom: 0.8rem; }
+    .bk-stat-time { grid-column: span 3; }
+    .bk-stat-published { grid-column: span 3; }
+    .bk-stat-count { order: 4; }
+    .bk-reverse .bk-stats { text-align: right; }
+    .bk-start-grid { grid-template-columns: 1fr; }
+    .bk-sealed-in { grid-template-columns: 1fr; gap: 1.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bk-bg,
+    .bk-band h2,
+    .bk-span-main,
+    .bk-span-epilogue {
+      transition: none;
+    }
+    .bk-band:hover .bk-bg { transform: none; }
+  }
+</style>

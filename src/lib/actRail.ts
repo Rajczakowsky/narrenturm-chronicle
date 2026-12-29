@@ -6,9 +6,9 @@
  * `[data-act-content]`, `[data-act-reveal]`, optional `[data-act-hide]`);
  * the battle page has no gate, so the gate wiring is only applied when present.
  */
-export function initActRails(): void {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { scrollBehavior } from './motion';
 
+export function initActRails(): void {
   document.querySelectorAll<HTMLElement>('[data-act-rail]').forEach((root) => {
     if (root.dataset.actReady === 'true') return;
     root.dataset.actReady = 'true';
@@ -54,7 +54,7 @@ export function initActRails(): void {
       paint(nextIndex);
       scroller.scrollTo({
         left: nextIndex * scroller.clientWidth,
-        behavior: reduceMotion ? 'auto' : 'smooth',
+        behavior: scrollBehavior(),
       });
       if (focusTab) tabs[nextIndex]?.focus();
     };
@@ -122,7 +122,7 @@ export function initActRails(): void {
         paint(0);
         scroller.scrollLeft = 0;
         root.scrollIntoView({
-          behavior: reduceMotion ? 'auto' : 'smooth',
+          behavior: scrollBehavior(),
         });
         reveal.focus({ preventScroll: true });
       });

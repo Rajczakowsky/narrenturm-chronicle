@@ -81,7 +81,7 @@ const hasLabel = Astro.slots.has('label');
 </section>
 
 <script>
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  import { prefersReducedMotion } from '../../lib/motion';
   document.querySelectorAll<HTMLButtonElement>('[data-expand]').forEach((button) => {
     const controls = button.getAttribute('aria-controls');
     const panel = controls ? document.getElementById(controls) : null;
@@ -102,7 +102,7 @@ const hasLabel = Astro.slots.has('label');
       if (open) panel.removeAttribute('inert');
       else panel.setAttribute('inert', '');
       sync();
-      if (!open || reduce) return;
+      if (!open || prefersReducedMotion()) return;
       const header = document.querySelector('header.site');
       const top = header ? (header as HTMLElement).offsetHeight : 0;
       const book = button.closest('.book');

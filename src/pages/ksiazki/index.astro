@@ -435,12 +435,12 @@ const navItems = [
   }
   .bk-span-main {
     background: var(--ac);
-    transition: filter 0.2s ease;
+    transition: filter var(--dur-fast) var(--ease-standard);
   }
   .bk-span-epilogue {
     background: repeating-linear-gradient(135deg, var(--ac) 0 3px, color-mix(in srgb, var(--ac) 25%, transparent) 3px 7px);
     border: 1px solid var(--ac);
-    transition: filter 0.2s ease;
+    transition: filter var(--dur-fast) var(--ease-standard);
   }
   .bk-span:hover .bk-span-main,
   .bk-span:hover .bk-span-epilogue { filter: brightness(1.25); }
@@ -483,7 +483,7 @@ const navItems = [
     height: 100%;
     max-width: none;
     object-fit: cover;
-    transition: transform 0.7s ease, filter 0.4s ease;
+    transition: transform var(--dur-zoom) var(--ease-out), filter var(--dur-base) var(--ease-standard);
   }
   .bk-bg.missing { display: none; }
   .bk-band::before {
@@ -553,7 +553,7 @@ const navItems = [
     color: var(--ink-cream);
     text-shadow: 0 6px 40px var(--surface-deep);
     overflow-wrap: break-word;
-    transition: color 0.25s ease;
+    transition: color var(--dur-fast) var(--ease-standard);
   }
   .bk-english {
     margin: 0.9rem 0 0;
@@ -630,7 +630,9 @@ const navItems = [
   }
   .bk-link:focus-visible { outline: none; }
   .bk-link:focus-visible::after { outline: 2px solid var(--accent-gold-bright); outline-offset: -8px; }
-  .bk-band:hover .bk-bg { transform: scale(1.025); filter: brightness(1.08); }
+  @media (hover: hover) {
+    .bk-band:hover .bk-bg { transform: scale(var(--zoom-hover)); filter: brightness(1.08); }
+  }
   .bk-band:hover h2,
   .bk-band:has(.bk-link:focus-visible) h2 { color: var(--ac); }
   .bk-band:hover .bk-link,

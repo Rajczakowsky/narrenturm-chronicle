@@ -109,7 +109,7 @@ function tomeLife(values?: readonly string[]): string {
 }
 
 <script>
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  import { scrollBehavior } from '../../lib/motion';
 
   document.querySelectorAll<HTMLElement>('[data-cast]').forEach((root) => {
     if (root.dataset.castReady === 'true') return;
@@ -133,10 +133,10 @@ function tomeLife(values?: readonly string[]): string {
     };
 
     prev.addEventListener('click', () => {
-      scroller.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
+      scroller.scrollBy({ left: -step(), behavior: scrollBehavior() });
     });
     next.addEventListener('click', () => {
-      scroller.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
+      scroller.scrollBy({ left: step(), behavior: scrollBehavior() });
     });
     scroller.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') {

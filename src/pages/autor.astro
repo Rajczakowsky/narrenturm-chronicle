@@ -193,13 +193,18 @@ const blocks = (text: string | undefined) => paragraphs(text).map(rich);
 </BaseLayout>
 
 <script>
+  import { onReducedMotionChange, prefersReducedMotion } from '../lib/motion';
+
   // Gentle parallax on the hero banner, as on the other full-bleed heroes.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layers = Array.from(document.querySelectorAll<HTMLElement>('.ahero [data-px]'));
-  if (!reduce && layers.length > 0) {
+  if (layers.length > 0) {
     let ticking = false;
     const move = () => {
       ticking = false;
+      if (prefersReducedMotion()) {
+        layers.forEach((layer) => (layer.style.transform = ''));
+        return;
+      }
       const vh = window.innerHeight;
       layers.forEach((layer) => {
         const parent = layer.parentElement;
@@ -218,6 +223,7 @@ const blocks = (text: string | undefined) => paragraphs(text).map(rich);
     };
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
+    onReducedMotionChange(() => move());
     move();
   }
 </script>

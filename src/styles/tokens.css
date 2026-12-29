@@ -65,6 +65,21 @@
   --panel-gap: clamp(1.6rem, 3.4vw, 3.2rem);
   --panel-stack-gap: 1.6rem;
 
+  /* Motion. Ordinary transitions use --dur-fast/--dur-base, expanding panels
+     --dur-expand, scroll reveals --dur-reveal, and image hover zooms --dur-zoom
+     with a scale of --zoom-hover. The home hero intro and the /frakcje mosaic
+     expansion keep their own timings. */
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-expand: 450ms;
+  --dur-reveal: 800ms;
+  --dur-zoom: 1200ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-standard: ease;
+  --reveal-distance: 24px;
+  --stagger: 100ms;
+  --zoom-hover: 1.05;
+
   /* Legacy names retained while panel pages migrate to the semantic tokens. */
   --bg: var(--surface-base);
   --bg2: var(--surface-raised);

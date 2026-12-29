@@ -131,7 +131,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
   <script is:inline>
     (function () {
-      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reduce = window.ncPrefersReducedMotion();
       var homeHero = document.querySelector('.hero.hhero');
       if (!homeHero) return;
       var wordmark = homeHero.querySelector('h1');
@@ -159,9 +159,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
           });
         });
       }
-      if (reduce) return;
+      // Parallax pauses and resets whenever reduced motion is on, including when it is switched on after load.
       var heroFrame = 0;
       function updateHomeHero() {
+        if (window.ncPrefersReducedMotion()) {
+          homeHero.style.removeProperty('--hero-parallax');
+          homeHero.style.removeProperty('--hero-content-y');
+          homeHero.style.removeProperty('--hero-content-opacity');
+          heroFrame = 0;
+          return;
+        }
         var distance = Math.min(Math.max(window.scrollY - homeHero.offsetTop, 0), homeHero.offsetHeight);
         var progress = distance / homeHero.offsetHeight;
         homeHero.style.setProperty('--hero-parallax', (distance * 0.28).toFixed(1) + 'px');
@@ -178,6 +185,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         { passive: true },
       );
       addEventListener('resize', updateHomeHero);
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', updateHomeHero);
     })();
   </script>
 
@@ -429,7 +437,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </BaseLayout>
 
 <script>
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  import { onReducedMotionChange, prefersReducedMotion } from '../lib/motion';
 
   // Spoiler demo on the "Sam wybierasz, ile wiesz" tile (a made-up sentence).
   document.querySelectorAll<HTMLButtonElement>('[data-sdemo]').forEach((button) => {
@@ -444,10 +452,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   // Gentle parallax on the hero and the "why" background.
   const layers = Array.from(document.querySelectorAll<HTMLElement>('main [data-px]'));
-  if (!reduce && layers.length > 0) {
+  if (layers.length > 0) {
     let ticking = false;
     const move = () => {
       ticking = false;
+      if (prefersReducedMotion()) {
+        layers.forEach((layer) => (layer.style.transform = ''));
+        return;
+      }
       const vh = window.innerHeight;
       layers.forEach((layer) => {
         const parent = layer.parentElement;
@@ -466,6 +478,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     };
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
+    onReducedMotionChange(() => move());
     move();
   }
 </script>
@@ -684,7 +697,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     width: 28%;
     background: linear-gradient(90deg, transparent, rgba(255, 239, 196, 0.42), transparent);
     transform: skewX(-22deg);
-    transition: left 0.65s ease;
+    transition: left var(--dur-expand) var(--ease-standard);
     pointer-events: none;
   }
 
@@ -700,8 +713,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-color: var(--accent-gold-dim);
     padding: 1rem 1.5rem;
     transition:
-      background 0.3s,
-      border-color 0.3s;
+      background var(--dur-base) var(--ease-standard),
+      border-color var(--dur-base) var(--ease-standard);
   }
 
   .hero.hhero .btn:hover {
@@ -892,8 +905,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding: 0 0.3em;
     letter-spacing: 0.1em;
     transition:
-      background 0.4s,
-      color 0.4s;
+      background var(--dur-base) var(--ease-standard),
+      color var(--dur-base) var(--ease-standard);
   }
 
   .sdemo.on .bl {
@@ -958,15 +971,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
     max-width: none;
     object-fit: cover;
     object-position: center;
-    transition: transform 1.6s ease;
+    transition: transform var(--dur-zoom) var(--ease-out);
   }
 
   .bpanel > :global(img.missing) {
     display: none;
   }
 
-  .bpanel:hover > :global(img) {
-    transform: scale(1.04);
+  @media (hover: hover) {
+    .bpanel:hover > :global(img) {
+      transform: scale(var(--zoom-hover));
+    }
   }
 
   .bpanel::before {
@@ -1218,8 +1233,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border: 1px solid var(--accent-gold-dim);
     background: radial-gradient(ellipse at 50% 35%, #2a1a0e, #0c0704 75%);
     transition:
-      border-color 0.3s,
-      box-shadow 0.3s;
+      border-color var(--dur-base) var(--ease-standard),
+      box-shadow var(--dur-base) var(--ease-standard);
   }
 
   .tph img {
@@ -1227,7 +1242,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     height: 100%;
     object-fit: cover;
     object-position: 50% 16%;
-    transition: transform 1s;
+    transition: transform var(--dur-zoom) var(--ease-out);
   }
 
   .tph img.missing,
@@ -1240,8 +1255,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     box-shadow: 0 8px 28px color-mix(in srgb, var(--accent-gold) 28%, transparent);
   }
 
-  .tcard a:hover .tph img {
-    transform: scale(1.05);
+  @media (hover: hover) {
+    .tcard a:hover .tph img {
+      transform: scale(var(--zoom-hover));
+    }
   }
 
   .tcard h4 {
@@ -1415,8 +1432,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     background-size: cover;
     background-repeat: no-repeat;
     transition:
-      border-color 0.3s,
-      box-shadow 0.3s;
+      border-color var(--dur-base) var(--ease-standard),
+      box-shadow var(--dur-base) var(--ease-standard);
   }
 
   /* Painting on its own layer, always `cover`, so the hover zoom never
@@ -1430,16 +1447,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
     max-width: none;
     object-fit: cover;
     object-position: var(--pos, 50% 50%);
-    transition: transform 1.4s ease;
+    transition: transform var(--dur-zoom) var(--ease-out);
   }
 
   .door > :global(img.missing) {
     display: none;
   }
 
-  .door:hover > :global(img),
   .door:focus-visible > :global(img) {
-    transform: scale(1.06);
+    transform: scale(var(--zoom-hover));
+  }
+
+  @media (hover: hover) {
+    .door:hover > :global(img) {
+      transform: scale(var(--zoom-hover));
+    }
   }
 
   .door::before {

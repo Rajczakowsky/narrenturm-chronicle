@@ -1138,6 +1138,8 @@ const f = (n: number) => n.toFixed(1);
 </BaseLayout>
 
 <script>
+  import { scrollBehavior } from '../lib/motion';
+
   type Tome = 'I' | 'II' | 'III';
   type Mode = 'droga' | 'historia';
   interface RouteItem { slug: string; order: number; off: boolean; name: string }
@@ -1204,7 +1206,7 @@ const f = (n: number) => n.toFixed(1);
       if (!container || !el || container.scrollWidth <= container.clientWidth + 4) return;
       const r = el.getBoundingClientRect();
       const c = container.getBoundingClientRect();
-      container.scrollBy({ left: r.left + r.width / 2 - (c.left + c.width / 2), behavior: 'smooth' });
+      container.scrollBy({ left: r.left + r.width / 2 - (c.left + c.width / 2), behavior: scrollBehavior() });
     }
 
     function render(opts: { scrollMap?: boolean; scrollTimeline?: boolean; url?: boolean } = {}) {
@@ -1581,7 +1583,7 @@ const f = (n: number) => n.toFixed(1);
   /* Stops */
   .stop, .evm { cursor: pointer; outline: none; }
   .stop .hit, .evm .hit { fill: transparent; }
-  .stop .halo { fill: rgba(243, 221, 154, 0.14); stroke: var(--accent-gold-bright); stroke-width: calc(var(--u) * 0.2); opacity: 0; transition: opacity 0.2s; }
+  .stop .halo { fill: rgba(243, 221, 154, 0.14); stroke: var(--accent-gold-bright); stroke-width: calc(var(--u) * 0.2); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
   .stop.on .halo, .stop:focus-visible .halo, .stop:hover .halo { opacity: 1; }
   .stop .dot { fill: #d9763a; stroke: #f7ebd0; stroke-width: calc(var(--u) * 0.16); }
   .stop.h .dot { fill: #e9c777; stroke: #2a1a0c; stroke-width: calc(var(--u) * 0.2); }
@@ -1608,7 +1610,7 @@ const f = (n: number) => n.toFixed(1);
   .evm.unc .dia { stroke-dasharray: calc(var(--u) * 0.3) calc(var(--u) * 0.22); }
   .evm .camp-ring { fill: rgba(188, 201, 205, 0.12); stroke: #cfe0e4; stroke-width: calc(var(--u) * 0.16); stroke-dasharray: calc(var(--u) * 0.5) calc(var(--u) * 0.35); }
   .evm .camp-mark { font-size: calc(var(--u) * 1.6px); fill: #e6f0f2; pointer-events: none; }
-  .evm .halo { fill: rgba(207, 224, 228, 0.14); stroke: #cfe0e4; stroke-width: calc(var(--u) * 0.16); opacity: 0; transition: opacity 0.2s; }
+  .evm .halo { fill: rgba(207, 224, 228, 0.14); stroke: #cfe0e4; stroke-width: calc(var(--u) * 0.16); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
   .evm.on .halo, .evm:hover .halo, .evm:focus-visible .halo { opacity: 1; }
   .evm .elab {
     font-family: var(--font-body);

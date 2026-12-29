@@ -523,6 +523,8 @@ function buildMap(members: Item[], featuredId: string | undefined) {
 </BaseLayout>
 
 <script>
+  import { onReducedMotionChange, prefersReducedMotion } from '../../lib/motion';
+
   const atlas = document.querySelector<HTMLElement>('.atlas');
   const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-btn]'));
   function setView(view: string, updateUrl = true) {
@@ -551,12 +553,14 @@ function buildMap(members: Item[], featuredId: string | undefined) {
   } catch (e) {}
 
   // Gentle parallax on the hero, region bands and book bands, as in places-panels.html.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layers = Array.from(document.querySelectorAll<HTMLElement>('.atlas [data-px]'));
   let ticking = false;
   function move() {
     ticking = false;
-    if (reduce) return;
+    if (prefersReducedMotion()) {
+      layers.forEach((layer) => (layer.style.transform = ''));
+      return;
+    }
     const vh = window.innerHeight;
     layers.forEach((layer) => {
       const parent = layer.parentElement;
@@ -568,7 +572,7 @@ function buildMap(members: Item[], featuredId: string | undefined) {
       layer.style.transform = `translate3d(0, ${(-centre * speed).toFixed(1)}px, 0)`;
     });
   }
-  if (!reduce && layers.length > 0) {
+  if (layers.length > 0) {
     const request = () => {
       if (ticking) return;
       ticking = true;
@@ -576,6 +580,7 @@ function buildMap(members: Item[], featuredId: string | undefined) {
     };
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
+    onReducedMotionChange(() => move());
     move();
   }
 </script>
@@ -739,7 +744,7 @@ function buildMap(members: Item[], featuredId: string | undefined) {
     height: 100%;
     max-width: none;
     object-fit: cover;
-    transition: transform 0.8s ease;
+    transition: transform var(--dur-zoom) var(--ease-out);
   }
   .th :global(.media-fallback) {
     font-size: 0.6rem;
@@ -1011,8 +1016,13 @@ function buildMap(members: Item[], featuredId: string | undefined) {
   .prow-link:is(:hover, :focus-visible) .link {
     color: var(--accent-gold-bright);
   }
-  .prow-link:is(:hover, :focus-visible) .th :global(img) {
-    transform: scale(1.05);
+  .prow-link:focus-visible .th :global(img) {
+    transform: scale(var(--zoom-hover));
+  }
+  @media (hover: hover) {
+    .prow-link:hover .th :global(img) {
+      transform: scale(var(--zoom-hover));
+    }
   }
   .prow-link:focus-visible {
     outline: 2px solid var(--accent-gold-bright);
@@ -1067,7 +1077,7 @@ function buildMap(members: Item[], featuredId: string | undefined) {
     line-height: 0.98;
     margin: 0 0 0.4rem;
     color: var(--ink-cream);
-    transition: color 0.3s ease;
+    transition: color var(--dur-base) var(--ease-standard);
   }
   .falt {
     margin: 0 0 1.2rem;
@@ -1213,8 +1223,13 @@ function buildMap(members: Item[], featuredId: string | undefined) {
   .stop-link:is(:hover, :focus-visible) .nm {
     color: var(--accent-gold-bright);
   }
-  .stop-link:is(:hover, :focus-visible) .th :global(img) {
-    transform: scale(1.05);
+  .stop-link:focus-visible .th :global(img) {
+    transform: scale(var(--zoom-hover));
+  }
+  @media (hover: hover) {
+    .stop-link:hover .th :global(img) {
+      transform: scale(var(--zoom-hover));
+    }
   }
   .sp-m,
   .sp-o {

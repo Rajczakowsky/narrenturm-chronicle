@@ -473,9 +473,10 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
 </BaseLayout>
 
 <script>
+  import { onReducedMotionChange, prefersReducedMotion, scrollBehavior } from '../../lib/motion';
+
   const root = document.getElementById('frakcje');
   if (root) {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const svg = root.querySelector<SVGSVGElement>('#wheel');
     const nodes = Array.from(root.querySelectorAll<SVGGElement>('#wheel .node'));
     const ros = Array.from(root.querySelectorAll<HTMLElement>('.readout .ro'));
@@ -544,7 +545,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
             if (!a) return;
             a.setAttribute('aria-current', 'true');
             const ul = a.parentElement?.parentElement;
-            if (ul) ul.scrollTo({ left: a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+            if (ul) ul.scrollTo({ left: a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2, behavior: scrollBehavior() });
           });
         },
         { rootMargin: '-45% 0px -50% 0px' },
@@ -552,11 +553,16 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
       root.querySelectorAll('.fband').forEach((band) => observer.observe(band));
     }
 
-    if (!reduce) {
+    {
+      // Parallax pauses and resets whenever reduced motion is on, including when it is switched on after load.
       const layers = Array.from(root.querySelectorAll<HTMLElement>('.fb .px'));
       let ticking = false;
       const update = () => {
         ticking = false;
+        if (prefersReducedMotion()) {
+          layers.forEach((layer) => (layer.style.transform = ''));
+          return;
+        }
         layers.forEach((layer) => {
           const rect = layer.parentElement!.getBoundingClientRect();
           if (rect.bottom < 0 || rect.top > window.innerHeight) return;
@@ -574,6 +580,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
         },
         { passive: true },
       );
+      onReducedMotionChange(() => update());
       update();
     }
   }
@@ -615,7 +622,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     border-right: 1px solid rgba(8, 4, 2, 0.8);
     background:
       radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--ac, var(--gold)) 28%, #1a0e06), #0c0704 80%);
-    transition: flex-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: flex-grow 0.8s var(--ease-out);
   }
   .mosaic a:last-child { border-right: 0; }
   /* Hovered/focused banner opens to roughly half the strip; the other eight narrow but stay labelled. */
@@ -630,10 +637,12 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     height: 100%;
     object-fit: cover;
     filter: brightness(0.62) saturate(0.9);
-    transition: filter 0.6s, transform 1.6s;
+    transition: filter var(--dur-expand) var(--ease-standard), transform var(--dur-zoom) var(--ease-out);
   }
-  .mosaic a:hover img,
-  .mosaic a:focus-visible img { filter: brightness(1.05); transform: scale(1.04); }
+  .mosaic a:focus-visible img { filter: brightness(1.05); transform: scale(var(--zoom-hover)); }
+  @media (hover: hover) {
+    .mosaic a:hover img { filter: brightness(1.05); transform: scale(var(--zoom-hover)); }
+  }
   .mosaic img.missing,
   .fb .bgimg.missing,
   .lchip .av img.missing { display: none; }
@@ -688,7 +697,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     border-bottom: 1px solid var(--line-soft);
     text-decoration: none;
     color: var(--cream);
-    transition: color 0.3s, padding 0.3s;
+    transition: color var(--dur-base) var(--ease-standard), padding var(--dur-base) var(--ease-standard);
   }
   .findex a:hover,
   .findex a:focus-visible { color: var(--gold-bright); padding-left: 0.4rem; }
@@ -710,14 +719,14 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     margin-top: 2.4rem;
   }
   .webgrid svg { width: 100%; height: auto; overflow: visible; }
-  .edge { stroke-width: 2.2; fill: none; transition: opacity 0.3s; stroke-linecap: round; }
+  .edge { stroke-width: 2.2; fill: none; transition: opacity var(--dur-base) var(--ease-standard); stroke-linecap: round; }
   .e-ally { stroke: #8fc27a; }
   .e-enemy { stroke: #e0614a; }
   .e-mixed { stroke: #e0b050; }
   svg[data-focus] .edge:not(.hl) { opacity: 0.07; }
   svg[data-focus] .node:not(.hl) { opacity: 0.35; }
-  .node { cursor: pointer; outline: none; transition: opacity 0.3s; }
-  .node circle { fill: #14100a; stroke: var(--ac); stroke-width: 2.4; transition: fill 0.3s; }
+  .node { cursor: pointer; outline: none; transition: opacity var(--dur-base) var(--ease-standard); }
+  .node circle { fill: #14100a; stroke: var(--ac); stroke-width: 2.4; transition: fill var(--dur-base) var(--ease-standard); }
   .node:hover circle,
   .node:focus circle,
   .node.on circle { fill: var(--ac); }
@@ -780,7 +789,7 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.2s;
+    transition: opacity var(--dur-fast) var(--ease-standard);
   }
   .readout .ro.is-active {
     opacity: 1;

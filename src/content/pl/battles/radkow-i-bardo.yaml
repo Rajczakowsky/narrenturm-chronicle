@@ -30,7 +30,7 @@ whoFought:
       strength: "dobry tysiąc piechoty i ponad sto koni, ze średnią bombardą za zatarasem, taraśnicami i hufnicami"
       goal: "odwet za jesienną rejzę biskupa Konrada, złamanie śląskiej blokady handlowej oraz przejęcie biskupich pieniędzy."
     - name: "Miasta ziemi kłodzkiej i rycerstwo śląskie"
-      commanders: ["załogi miejskie Radkowa i Barda", "poczty joannitów", "Haugwitzów", "Zedlitzów", "Sterczów"]
+      commanders: [{ name: "załogi miejskie Radkowa i Barda", kind: group }, { name: "poczty joannitów", kind: group }, { name: "Haugwitzów", kind: group }, { name: "Zedlitzów", kind: group }, { name: "Sterczów", kind: group }]
       strength: "nieznana liczba obrońców za murami; w polu poczty rycerskie (w tym oddział ok. stu koni)"
       goal: "powstrzymać odwetowy najazd na ziemię kłodzką."
   keyFigures:

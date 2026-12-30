@@ -37,7 +37,7 @@ interface CommanderChip {
   href?: string;
   /** Portrait key of the linked character or Who's Who card (only when the image exists). */
   portrait?: string;
-  /** A named person (linked page or key-figure record) rather than a group such as "Haugwitzów". */
+  /** False only for commander entries explicitly marked kind: group; key figures are always people. */
   person: boolean;
   initials: string;
 }
@@ -142,20 +142,17 @@ function initialsOf(name: string): string {
     .join('');
 }
 
-/** Collective entries such as "załogi miejskie…", "Haugwitzów", "rajcy miejscy", "brak nazwanych dowódców". */
-const GROUP_WORDS = new Set([
-  'zalogi', 'zaloga', 'poczty', 'poczet', 'rajcy', 'mieszczanie', 'wartownicy', 'dominikanie',
-  'choragiew', 'oddzial', 'oddzialy', 'brak', 'bozogrobiec', 'cechy', 'wojska', 'sily', 'obroncy', 'rycerstwo',
-]);
+type CommanderEntry = (typeof battle.whoFought.sides)[number]['commanders'][number];
 
-function isGroupEntry(name: string): boolean {
-  const words = nameKey(name).split(' ');
-  if (words.some((word) => GROUP_WORDS.has(word))) return true;
-  // Family contingents in the genitive plural: "Haugwitzów", "Sterczów".
-  return words.length === 1 && /(ow|ów)$/i.test(stripParenthetical(name).trim());
+function commanderName(entry: CommanderEntry): string {
+  return typeof entry === 'string' ? entry : entry.name;
 }
 
-function commanderChip(name: string): CommanderChip {
+function commanderChip(item: CommanderEntry): CommanderChip {
+  const name = commanderName(item);
+  if (typeof item !== 'string' && item.kind === 'group') {
+    return { name, person: false, initials: '' };
+  }
   const figure = findFigure(name);
   const person = findPerson(name) ?? (figure ? findPerson(figure.name) : undefined);
   const portrait = person && hasMedia(person.portrait) ? person.portrait : undefined;
@@ -166,7 +163,7 @@ function commanderChip(name: string): CommanderChip {
     side: figure?.side,
     href: person?.href,
     portrait,
-    person: Boolean(person || figure) || !isGroupEntry(name),
+    person: true,
     initials: initialsOf(figure?.name ?? name),
   };
 }
@@ -180,7 +177,7 @@ const sides = battle.whoFought.sides.map((side, index) => {
   };
 });
 const namedFigures = new Set(
-  battle.whoFought.sides.flatMap((side) => side.commanders).map((name) => findFigure(name)),
+  battle.whoFought.sides.flatMap((side) => side.commanders).map((item) => findFigure(commanderName(item))),
 );
 /*
  * Which side a key figure belongs to. The keyFigures side field is free text ("husyci",
@@ -192,8 +189,8 @@ const namedFigures = new Set(
 type KeyFigure = (typeof figures)[number];
 const figureSide = new Map<KeyFigure, number>();
 battle.whoFought.sides.forEach((side, index) => {
-  for (const name of side.commanders) {
-    const figure = findFigure(name);
+  for (const item of side.commanders) {
+    const figure = findFigure(commanderName(item));
     if (figure && !figureSide.has(figure)) figureSide.set(figure, index);
   }
 });

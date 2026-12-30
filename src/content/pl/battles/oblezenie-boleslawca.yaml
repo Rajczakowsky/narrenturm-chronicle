@@ -30,7 +30,7 @@ whoFought:
       strength: "sześć tysięcy bojowników Taboru oraz bombardy"
       goal: "pomścić klęskę pod Kratzau i złupić dolnośląskie miasto (LP rozdz. 14)."
     - name: "Miasto Bolesławiec"
-      commanders: ["burmistrz Otto Arnoldus", "rajcy miejscy"]
+      commanders: ["burmistrz Otto Arnoldus", { name: "rajcy miejscy", kind: group }]
       strength: "liczebność załogi i mieszczan niepodana"
       goal: "ocalić miasto i mieszkańców przed mieczem i ogniem przez poddanie i okup (LP rozdz. 14)."
   keyFigures:

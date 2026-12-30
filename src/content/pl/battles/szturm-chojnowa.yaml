@@ -30,7 +30,7 @@ whoFought:
       strength: "ponad 1 tys. konnych, 10 tys. piechoty i 300 wozów"
       goal: "zdobyć miasto, zmuszając obrońców do rozciągnięcia sił."
     - name: "Mieszczanie i obrońcy Chojnowa"
-      commanders: ["brak nazwanych dowódców"]
+      commanders: [{ name: "brak nazwanych dowódców", kind: group }]
       strength: "liczebność niepodana"
       goal: "obronić miasto i mury przed połączoną armią husycką."
   keyFigures:

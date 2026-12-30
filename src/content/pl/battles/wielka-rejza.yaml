@@ -27,7 +27,7 @@ whoFought:
       strength: "ok. 10 000 ludzi i 500 wozów w pierwszym rzucie nad Muldą; drugiego dnia łącznie ok. 1500 jazdy i ponad 8000 piechoty z wozami (w tym 5000 Sierotek)"
       goal: "złupienie i zniszczenie Miśni, Saksonii, Turyngii i Frankonii oraz wymuszenie okupu."
     - name: "Siły sasko-łużycko-niemieckie (elektor saski Fryderyk II Wettyn, landgraf Turyngii, Brandenburczycy, Łużyczanie oraz załogi miast i zamków)"
-      commanders: ["elektor Fryderyk II Wettyn", "chorągiew Hanusza Polenza"]
+      commanders: ["elektor Fryderyk II Wettyn", { name: "chorągiew Hanusza Polenza", kind: group }]
       strength: "pod Kössern ok. 400 koni łużyckiej straży przedniej; główne siły pod Dornau (liczebność niepodana)"
       goal: "zatrzymanie najazdu na linii Muldy i obrona warownych miast."
   keyFigures:

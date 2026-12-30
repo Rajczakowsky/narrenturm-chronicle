@@ -21,7 +21,7 @@ function firstKey(...keys: (string | undefined)[]): string | null {
   return keys.find((key): key is string => Boolean(key && resolveMediaSrc(key))) ?? null;
 }
 
-const heroKey = firstKey('site/bitwy-hero', 'battles/hero');
+const heroKey = firstKey('battles/hero');
 
 function plural(n: number, one: string, few: string, many: string): string {
   if (n === 1) return one;

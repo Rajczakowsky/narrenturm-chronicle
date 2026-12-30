@@ -416,7 +416,7 @@ let number = 0;
   (function () {
     var root = document.getElementById('whos-who');
     if (!root) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = function () { return window.ncPrefersReducedMotion(); };
     var tabs = Array.prototype.slice.call(root.querySelectorAll('.wt'));
     var groups = Array.prototype.slice.call(root.querySelectorAll('.wgrp'));
     var panels = Array.prototype.slice.call(root.querySelectorAll('.wpanel'));
@@ -527,7 +527,7 @@ let number = 0;
     function scrollToEl(el, auto) {
       if (!el) return;
       var y = el.getBoundingClientRect().top + window.scrollY - offset() - 16;
-      window.scrollTo({ top: Math.max(0, y), behavior: reduce || auto ? 'auto' : 'smooth' });
+      window.scrollTo({ top: Math.max(0, y), behavior: reduce() || auto ? 'auto' : 'smooth' });
     }
     function flash(p) {
       clearTimeout(flashT);
@@ -554,7 +554,7 @@ let number = 0;
         show('all');
         setTimeout(function () {
           scrollToEl(card, initial);
-          setTimeout(function () { flash(card); }, reduce || initial ? 60 : 450);
+          setTimeout(function () { flash(card); }, reduce() || initial ? 60 : 450);
         }, 30);
         return;
       }
@@ -745,7 +745,7 @@ let number = 0;
     border: 1px solid var(--border-hairline-soft);
     background: linear-gradient(100deg, color-mix(in srgb, var(--accent-gold) 6%, transparent), color-mix(in srgb, var(--accent-gold) 1.5%, transparent) 55%, transparent);
     scroll-margin-top: 4.6rem;
-    transition: border-color 0.5s, box-shadow 0.5s;
+    transition: border-color var(--dur-expand) var(--ease-standard), box-shadow var(--dur-expand) var(--ease-standard);
   }
   .wpanel:focus { outline: none; }
   .wpanel:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
@@ -860,7 +860,7 @@ let number = 0;
     border-right: 1.5px solid currentColor;
     border-bottom: 1.5px solid currentColor;
     transform: rotate(45deg) translate(-2px, -2px);
-    transition: transform 0.25s;
+    transition: transform var(--dur-fast) var(--ease-standard);
   }
   .xbtn[aria-expanded="true"] .chev { transform: rotate(-135deg) translate(-2px, -2px); }
 

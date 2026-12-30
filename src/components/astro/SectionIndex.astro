@@ -31,8 +31,9 @@ const { items, label = ui.footer.onThisPage } = Astro.props;
 }
 
 <script>
+  import { scrollBehavior } from '../../lib/motion';
+
   // Scroll-spy: highlight the section currently under the sticky bars.
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll<HTMLElement>('nav[data-section-index]').forEach((nav) => {
     const list = nav.querySelector<HTMLElement>('ul');
@@ -52,7 +53,7 @@ const { items, label = ui.footer.onThisPage } = Astro.props;
       const lr = list.getBoundingClientRect();
       const ar = link.getBoundingClientRect();
       const left = list.scrollLeft + (ar.left - lr.left) - (list.clientWidth - ar.width) / 2;
-      list.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+      list.scrollTo({ left: Math.max(0, left), behavior: scrollBehavior() });
     };
 
     const update = () => {

@@ -34,6 +34,13 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
   <head>
     <meta charset="utf-8" />
     <script is:inline>
+      // Shared reduced-motion check for inline scripts, which cannot import src/lib/motion.ts.
+      // Read at the moment of each action, so a change after load is respected.
+      window.ncPrefersReducedMotion = function () {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      };
+    </script>
+    <script is:inline>
       // Failed images get `.missing`, which hides them so the styled placeholder or gradient shows.
       // Capture phase, because `error` events do not bubble; registered before any image is parsed.
       document.addEventListener(
@@ -90,14 +97,24 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
     />
     <script is:inline>
       (function () {
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce || !('IntersectionObserver' in window)) return;
+        if (!('IntersectionObserver' in window)) return;
         var root = document.documentElement;
+        // Hero text is visible immediately; only the home hero keeps its own intro animation.
+        // /kto-jest-kim cards (.wpanel) manage their own expand and tabs, so their content is not auto-revealed.
+        var skipInside = '.hero, .wpanel, .arc, [data-act-content], [data-detail], [role="tabpanel"], details:not([open]), [hidden]';
         var nodes = Array.prototype.slice.call(
           document.querySelectorAll(
-            '.hero .kicker, .hero .display, .hero .alias, .hero .role, .hero .lead, .hero .fine, .hero .chips, .hero .hero-actions, .hero .meta, .secthead, .card, .panel, .door, .prose, .info, .break .quote, .book, .sapk-fig, blockquote.pull, .facts, .index-list > li, .road > li, .timeline > li',
+            '.secthead, .card, .panel, .door, .prose, .info, .break .quote, .book, .sapk-fig, blockquote.pull, .facts, .index-list > li, .road > li, .timeline > li, .reveal',
           ),
         );
+        // Content inside collapsed panels, tabs, closed spoilers or hidden blocks is not
+        // auto-revealed, so it is simply there when the panel opens.
+        nodes = nodes.filter(function (node) {
+          if (!node.closest(skipInside)) return true;
+          // Markup may carry a manual .reveal; drop it so the element is never left hidden.
+          node.classList.remove('reveal', 'in', 'd1', 'd2', 'd3');
+          return false;
+        });
         nodes = nodes.filter(function (node) {
           return !nodes.some(function (other) {
             return other !== node && other.contains(node);
@@ -112,11 +129,20 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
         });
         groups.forEach(function (siblings) {
           siblings.forEach(function (node, index) {
-            if (index > 0 && index < 4) node.classList.add('d' + index);
+            if (index > 0 && index < 4 && !node.classList.contains('d1') && !node.classList.contains('d2') && !node.classList.contains('d3')) {
+              node.classList.add('d' + index);
+            }
           });
         });
+        // Reduced motion: nothing is hidden and no reveal runs. If the preference is
+        // switched on later, the reduced-motion CSS shows every element straight away.
+        if (window.ncPrefersReducedMotion()) {
+          nodes.forEach(function (node) {
+            node.classList.remove('reveal', 'd1', 'd2', 'd3');
+          });
+          return;
+        }
         root.classList.add('js');
-        var reveal = document.querySelectorAll('.reveal');
         var observer = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (entry) {
@@ -127,8 +153,19 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
           },
           { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
         );
-        reveal.forEach(function (node) {
+        nodes.forEach(function (node) {
           observer.observe(node);
+        });
+        // Keyboard focus reveals the focused element (and any reveal around it) at once.
+        document.addEventListener('focusin', function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+          var node = target.closest('.reveal');
+          while (node) {
+            node.classList.add('in');
+            observer.unobserve(node);
+            node = node.parentElement ? node.parentElement.closest('.reveal') : null;
+          }
         });
       })();
     </script>

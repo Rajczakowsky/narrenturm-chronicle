@@ -8,6 +8,7 @@ import SpoilerLatch from "../../components/astro/SpoilerLatch.astro";
 import TomePanel from "../../components/astro/TomePanel.astro";
 import { ui } from "../../i18n/pl";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { heroTitleSize } from '../../lib/hero';
 import { bookByTome, tomeSlot } from "../../lib/books";
 import { entryTitle, hrefFor, refId, resolveRef } from "../../lib/content";
 import { characterMedia } from "../../lib/media";
@@ -154,7 +155,7 @@ const following =
     <MediaFrame media={heroMedia} priority />
     <div class="wrap hero-in">
       <p class="kicker">{person.banner.overline}</p>
-      <h1 class="display" id="person-title">
+      <h1 class="display" id="person-title" data-title-size={heroTitleSize(person.banner.name)}>
         {person.banner.name}
       </h1>
       {person.banner.otherNames && person.banner.otherNames.length > 0 && (

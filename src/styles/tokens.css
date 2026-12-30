@@ -52,6 +52,7 @@
   --type-title-place: clamp(2.8rem, 7vw, 6rem);
   --type-title-timeline: clamp(2.4rem, 6vw, 6rem);
   --type-display: clamp(4.6rem, 13.5vw, 12.5rem);
+  --type-display-long: clamp(3.4rem, 8.5vw, 7.75rem);
 
   /* Page and panel spacing */
   --header-height: 68px;

@@ -10,6 +10,7 @@ import SlideRail from '../../components/astro/SlideRail.astro';
 import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { heroTitleSize } from '../../lib/hero';
 import {
   normalizeName,
   resolveNextBattle,
@@ -48,6 +49,20 @@ const roman = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const tabTitleLimit = 18;
 
 const place = battle.banner.place ? await resolveRef(battle.banner.place, 'places') : null;
+/** Hide aliases that only repeat the title, allowing for Polish word endings. */
+const titleWords = normalizeName(battle.banner.name).split(' ');
+const heroAliases = (battle.banner.otherNames ?? []).filter((alias) => {
+  const words = normalizeName(alias).split(' ').filter(Boolean);
+  const repeated = words.length > 0 && words.every((word) =>
+    titleWords.some((titleWord) => {
+      if (word === titleWord) return true;
+      let common = 0;
+      while (common < word.length && common < titleWord.length && word[common] === titleWord[common]) common++;
+      return common >= 5 && word.length - common <= 3 && titleWord.length - common <= 3;
+    }),
+  );
+  return !repeated;
+});
 const characters = await getCollection('characters');
 const whosWho = await getCollection('whos-who');
 
@@ -389,11 +404,11 @@ const sections = [
   <section class="hero chero battle-hero" aria-labelledby="battle-title">
     <MediaFrame media={heroMedia} priority />
     <div class="wrap hero-in">
-      <p class="label">{battle.banner.date}</p>
+
       <p class="kicker">{battle.banner.overline}</p>
-      <h1 class="display" id="battle-title">{battle.banner.name}</h1>
-      {battle.banner.otherNames && battle.banner.otherNames.length > 0 && (
-        <p class="alias">{battle.banner.otherNames.join(' · ')}</p>
+      <h1 class="display" id="battle-title" data-title-size={heroTitleSize(battle.banner.name)}>{battle.banner.name}</h1>
+      {heroAliases.length > 0 && (
+        <p class="alias">{heroAliases.join(' · ')}</p>
       )}
       <p class="role">{battle.banner.role}</p>
       <div class="chips" aria-label={ui.character.appearsIn}>

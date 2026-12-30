@@ -12,6 +12,7 @@ import TomePanel from '../../components/astro/TomePanel.astro';
 import { ui } from '../../i18n/pl';
 import { bookByTome, tomeSlot } from '../../lib/books';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { heroTitleSize } from '../../lib/hero';
 import { entryHref, entryTitle, refId, resolveRef } from '../../lib/content';
 import { characterMedia, factionMedia } from '../../lib/media';
 
@@ -170,7 +171,7 @@ const sections = [
     <MediaFrame media={heroMedia} priority />
     <div class="wrap hero-in">
       <p class="kicker">{faction.banner.overline}</p>
-      <h1 class="display" id="faction-title">{faction.banner.name}</h1>
+      <h1 class="display" id="faction-title" data-title-size={heroTitleSize(faction.banner.name)}>{faction.banner.name}</h1>
       {faction.banner.otherNames && faction.banner.otherNames.length > 0 && (
         <p class="alias">{faction.banner.otherNames.join(' · ')}</p>
       )}

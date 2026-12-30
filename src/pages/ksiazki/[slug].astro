@@ -8,6 +8,7 @@ import SectionHead from "../../components/astro/SectionHead.astro";
 import SectionIndex from "../../components/astro/SectionIndex.astro";
 import { ui } from "../../i18n/pl";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { heroTitleSize } from '../../lib/hero';
 import { bookTome, sortBooksByTome } from "../../lib/books";
 import { entryHref, entryTitle, refId, resolveRef } from "../../lib/content";
 import { bookMedia, characterMedia } from "../../lib/media";
@@ -201,7 +202,7 @@ const tabs = [
     <MediaFrame media={heroMedia} priority />
     <div class="wrap hero-in">
       <p class="kicker">{ui.book.kicker}</p>
-      <h1 class="display" id="book-title">
+      <h1 class="display" id="book-title" data-title-size={heroTitleSize(book.title)}>
         {book.title}
       </h1>
       {book.englishTitle && (

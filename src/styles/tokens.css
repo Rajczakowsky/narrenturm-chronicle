@@ -72,12 +72,14 @@
   --dur-fast: 200ms;
   --dur-base: 300ms;
   --dur-expand: 450ms;
+  --dur-load: 600ms;
   --dur-reveal: 800ms;
   --dur-zoom: 1200ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-standard: ease;
   --reveal-distance: 24px;
   --stagger: 100ms;
+  --stagger-load: 80ms;
   --zoom-hover: 1.05;
 
   /* Legacy names retained while panel pages migrate to the semantic tokens. */

@@ -1,6 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import EntryLink from '../../components/astro/EntryLink.astro';
+import BattlePersonCard from '../../components/astro/BattlePersonCard.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
 import Quote from '../../components/astro/Quote.astro';
@@ -16,7 +16,7 @@ import {
   sortBattlesChronologically,
   stripParenthetical,
 } from '../../lib/battles';
-import { entryHref, resolveRef } from '../../lib/content';
+import { entryHref, entryTitle, resolveRef } from '../../lib/content';
 import { battleMedia, characterMedia, hasMedia } from '../../lib/media';
 
 export async function getStaticPaths() {
@@ -31,9 +31,15 @@ interface Props {
 interface CommanderChip {
   name: string;
   role?: string;
-  origin?: string;
+  /** From the matching key figure; undefined when the entry has no key-figure record. */
+  historical?: boolean;
+  side?: string;
   href?: string;
-  portrait?: { key: string; alt: string };
+  /** Portrait key of the linked character or Who's Who card (only when the image exists). */
+  portrait?: string;
+  /** A named person (linked page or key-figure record) rather than a group such as "Haugwitzów". */
+  person: boolean;
+  initials: string;
 }
 
 const { entry } = Astro.props;
@@ -52,18 +58,27 @@ function nameKey(value: string): string {
 
 interface PersonHit {
   href: string;
-  portrait?: { key: string; alt: string };
+  /** Who's Who portraits live under the same key as character portraits: characters/<slug>/portrait. */
+  portrait: string;
 }
 
 // Character pages win over Who's Who cards when both name the same person.
 const peopleByName = new Map<string, PersonHit>();
 for (const person of whosWho) {
-  peopleByName.set(nameKey(person.data.name), { href: entryHref(person) });
+  const hit: PersonHit = {
+    href: entryHref(person),
+    portrait: person.data.portrait ?? characterMedia(person.id, 'portrait'),
+  };
+  peopleByName.set(nameKey(person.data.name), hit);
+  for (const alias of person.data.otherNames ?? []) {
+    const key = nameKey(alias);
+    if (key && !peopleByName.has(key)) peopleByName.set(key, hit);
+  }
 }
 for (const person of characters) {
   const hit: PersonHit = {
     href: entryHref(person),
-    portrait: { key: characterMedia(person.id, 'portrait'), alt: person.data.banner.name },
+    portrait: characterMedia(person.id, 'portrait'),
   };
   peopleByName.set(nameKey(person.data.banner.name), hit);
   for (const alias of person.data.banner.otherNames ?? []) {
@@ -88,7 +103,10 @@ function findPerson(name: string): PersonHit | undefined {
 
 const figures = battle.whoFought.keyFigures;
 
-/** Exact key first, then a unique whole-word prefix ("Piotr Polak" -> "Piotr Polak z Lichwina"). */
+/**
+ * Exact key first, then a unique whole-word prefix ("Piotr Polak" -> "Piotr Polak z Lichwina"),
+ * then a unique whole-word containment ("burmistrz Otto Arnoldus" -> "Otto Arnoldus").
+ */
 function findFigure(name: string) {
   const key = nameKey(name);
   const exact = figures.find((figure) => nameKey(figure.name) === key);
@@ -101,18 +119,55 @@ function findFigure(name: string) {
       (candidate.startsWith(`${key} `) || key.startsWith(`${candidate} `))
     );
   });
-  return prefixed.length === 1 ? prefixed[0] : undefined;
+  if (prefixed.length > 0) return prefixed.length === 1 ? prefixed[0] : undefined;
+  const contained = figures.filter((figure) => {
+    const candidate = nameKey(figure.name);
+    return candidate.length >= 4 && (' ' + key + ' ').includes(' ' + candidate + ' ');
+  });
+  return contained.length === 1 ? contained[0] : undefined;
+}
+
+const TITLE_WORDS = new Set(['ksiadz', 'ojciec', 'ksiaze', 'ksiezna', 'biskup', 'krol', 'burmistrz', 'przeor', 'brat', 'elektor', 'hetman', 'hrabia']);
+
+/** Up to two initials for the portrait fallback medallion, skipping titles such as "ksiądz". */
+function initialsOf(name: string): string {
+  const words = stripParenthetical(name)
+    .split(/[\s,]+/)
+    .map((word) => word.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''))
+    .filter(Boolean);
+  const significant = words.filter((word) => !TITLE_WORDS.has(normalizeName(word)));
+  return (significant.length > 0 ? significant : words)
+    .slice(0, 2)
+    .map((word) => word[0].toLocaleUpperCase('pl'))
+    .join('');
+}
+
+/** Collective entries such as "załogi miejskie…", "Haugwitzów", "rajcy miejscy", "brak nazwanych dowódców". */
+const GROUP_WORDS = new Set([
+  'zalogi', 'zaloga', 'poczty', 'poczet', 'rajcy', 'mieszczanie', 'wartownicy', 'dominikanie',
+  'choragiew', 'oddzial', 'oddzialy', 'brak', 'bozogrobiec', 'cechy', 'wojska', 'sily', 'obroncy', 'rycerstwo',
+]);
+
+function isGroupEntry(name: string): boolean {
+  const words = nameKey(name).split(' ');
+  if (words.some((word) => GROUP_WORDS.has(word))) return true;
+  // Family contingents in the genitive plural: "Haugwitzów", "Sterczów".
+  return words.length === 1 && /(ow|ów)$/i.test(stripParenthetical(name).trim());
 }
 
 function commanderChip(name: string): CommanderChip {
   const figure = findFigure(name);
   const person = findPerson(name) ?? (figure ? findPerson(figure.name) : undefined);
+  const portrait = person && hasMedia(person.portrait) ? person.portrait : undefined;
   return {
     name,
     role: figure?.role,
-    origin: figure ? (figure.historical ? ui.battle.historical : ui.battle.fictional) : undefined,
+    historical: figure?.historical,
+    side: figure?.side,
     href: person?.href,
-    portrait: person?.portrait,
+    portrait,
+    person: Boolean(person || figure) || !isGroupEntry(name),
+    initials: initialsOf(figure?.name ?? name),
   };
 }
 
@@ -127,9 +182,159 @@ const sides = battle.whoFought.sides.map((side, index) => {
 const namedFigures = new Set(
   battle.whoFought.sides.flatMap((side) => side.commanders).map((name) => findFigure(name)),
 );
-const extraFigures = figures
-  .filter((figure) => !namedFigures.has(figure))
-  .map((figure) => commanderChip(figure.name));
+/*
+ * Which side a key figure belongs to. The keyFigures side field is free text ("husyci",
+ * "strona śląska", "biskupi"), so: a figure listed among a side's commanders takes that
+ * side; otherwise the side label is matched against the side names; otherwise a label
+ * shared with an already placed figure takes the same side; otherwise, with two sides and
+ * two labels, the remaining label goes to the remaining side.
+ */
+type KeyFigure = (typeof figures)[number];
+const figureSide = new Map<KeyFigure, number>();
+battle.whoFought.sides.forEach((side, index) => {
+  for (const name of side.commanders) {
+    const figure = findFigure(name);
+    if (figure && !figureSide.has(figure)) figureSide.set(figure, index);
+  }
+});
+
+function sideTokens(value: string): string[] {
+  return nameKey(value)
+    .split(' ')
+    .filter((token) => token.length >= 5);
+}
+
+function sideByLabel(label: string): number | undefined {
+  const labelKey = nameKey(label);
+  if (!labelKey) return undefined;
+  const names = battle.whoFought.sides.map((side, index) => ({ index, key: nameKey(side.name) }));
+  const contained = names.filter(
+    ({ key }) =>
+      key === labelKey || (' ' + key + ' ').includes(' ' + labelKey + ' ') || (' ' + labelKey + ' ').includes(' ' + key + ' '),
+  );
+  if (contained.length === 1) return contained[0].index;
+  const tokens = sideTokens(label);
+  const overlap = names.filter(({ key }) =>
+    sideTokens(key).some((candidate) => tokens.some((token) => candidate.slice(0, 5) === token.slice(0, 5))),
+  );
+  return overlap.length === 1 ? overlap[0].index : undefined;
+}
+
+for (const figure of figures) {
+  if (!figureSide.has(figure)) {
+    const index = sideByLabel(figure.side);
+    if (index !== undefined) figureSide.set(figure, index);
+  }
+}
+const labelSide = new Map<string, number>();
+for (const [figure, index] of figureSide) labelSide.set(nameKey(figure.side), index);
+for (const figure of figures) {
+  const index = labelSide.get(nameKey(figure.side));
+  if (!figureSide.has(figure) && index !== undefined) figureSide.set(figure, index);
+}
+if (battle.whoFought.sides.length === 2) {
+  const labels = [...new Set(figures.map((figure) => nameKey(figure.side)))];
+  const placed = new Set(figureSide.values());
+  const unplaced = labels.filter((label) => !labelSide.has(label));
+  if (labels.length === 2 && placed.size === 1 && unplaced.length === 1) {
+    const other = placed.has(0) ? 1 : 0;
+    for (const figure of figures) if (nameKey(figure.side) === unplaced[0]) figureSide.set(figure, other);
+  }
+}
+
+interface FigureGroup {
+  label: string;
+  cards: CommanderChip[];
+}
+const figureGroups: FigureGroup[] = [];
+{
+  const extra = figures.filter((figure) => !namedFigures.has(figure));
+  battle.whoFought.sides.forEach((side, index) => {
+    const cards = extra.filter((figure) => figureSide.get(figure) === index).map((figure) => commanderChip(figure.name));
+    if (cards.length > 0) figureGroups.push({ label: side.name, cards });
+  });
+  const rest = extra.filter((figure) => !figureSide.has(figure));
+  for (const label of [...new Set(rest.map((figure) => figure.side))]) {
+    figureGroups.push({
+      label,
+      cards: rest.filter((figure) => figure.side === label).map((figure) => commanderChip(figure.name)),
+    });
+  }
+}
+
+/* MIEJSCE cell: link each place named in the summary that has a place page. */
+interface PlaceSegment {
+  text: string;
+  href?: string;
+}
+
+/** Accent-folded lowercase text with a map from folded index back to the original index. */
+function foldWithMap(value: string): { folded: string; map: number[] } {
+  let folded = '';
+  const map: number[] = [];
+  for (let i = 0; i < value.length; i += 1) {
+    const piece = value[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/gi, 'l').toLowerCase();
+    for (const ch of piece) {
+      folded += ch;
+      map.push(i);
+    }
+  }
+  return { folded, map };
+}
+
+const placePages = (await getCollection('places')).map((placeEntry) => ({
+  href: entryHref(placeEntry),
+  names: [entryTitle(placeEntry), placeEntry.id.replace(/-/g, ' ')].map((name) => foldWithMap(name).folded),
+}));
+const bannerPlace = place && place.collection === 'places' ? place : null;
+
+function placeSegments(text: string): PlaceSegment[] {
+  const { folded, map } = foldWithMap(text);
+  const hits: { start: number; end: number; href: string }[] = [];
+  for (const page of placePages) {
+    for (const name of page.names) {
+      if (name.length < 3) continue;
+      let from = 0;
+      while (from <= folded.length - name.length) {
+        const at = folded.indexOf(name, from);
+        if (at < 0) break;
+        const before = at === 0 ? ' ' : folded[at - 1];
+        const after = at + name.length >= folded.length ? ' ' : folded[at + name.length];
+        if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) {
+          hits.push({ start: map[at], end: map[at + name.length - 1] + 1, href: page.href });
+        }
+        from = at + name.length;
+      }
+    }
+  }
+  hits.sort((a, b) => a.start - b.start || b.end - a.end);
+  const segments: PlaceSegment[] = [];
+  let cursor = 0;
+  for (const hit of hits) {
+    if (hit.start < cursor) continue;
+    if (hit.start > cursor) segments.push({ text: text.slice(cursor, hit.start) });
+    segments.push({ text: text.slice(hit.start, hit.end), href: hit.href });
+    cursor = hit.end;
+  }
+  if (cursor < text.length) segments.push({ text: text.slice(cursor) });
+  // The banner's place has a page but is not named in the summary: link the whole cell.
+  if (!segments.some((segment) => segment.href) && bannerPlace) {
+    return [{ text, href: entryHref(bannerPlace) }];
+  }
+  return segments;
+}
+
+const placeLinks = placeSegments(battle.summary.place);
+
+/** Verdict colour class for the "Historia a książki" table. */
+function verdictKind(verdict: string): string {
+  const key = normalizeName(verdict);
+  if (key.startsWith('zgodne')) return 'same';
+  if (key.includes('rozni')) return 'differs';
+  if (key.includes('dodaje')) return 'adds';
+  if (key.startsWith('otwarte')) return 'open';
+  return 'other';
+}
 
 const heroMedia = battle.heroMedia ?? {
   key: battleMedia(entry.id, 'hero'),
@@ -187,9 +392,6 @@ const sections = [
   <section class="hero chero battle-hero" aria-labelledby="battle-title">
     <MediaFrame media={heroMedia} priority />
     <div class="wrap hero-in">
-      <p class="kicker">
-        <a href="/bitwy">← {ui.battle.back}</a>
-      </p>
       <p class="label">{battle.banner.date}</p>
       <p class="kicker">{battle.banner.overline}</p>
       <h1 class="display" id="battle-title">{battle.banner.name}</h1>
@@ -197,13 +399,6 @@ const sections = [
         <p class="alias">{battle.banner.otherNames.join(' · ')}</p>
       )}
       <p class="role">{battle.banner.role}</p>
-      {
-        place && (
-          <p>
-            <EntryLink entry={place} fallback={battle.summary.place} />
-          </p>
-        )
-      }
       <div class="chips" aria-label={ui.character.appearsIn}>
         <span class="lab">{ui.character.appearsIn}</span>
         {
@@ -227,7 +422,7 @@ const sections = [
 
   <SectionIndex items={sections} />
 
-  <section class="section band" id="sides" aria-labelledby="sides-title">
+  <section class="section band battle-sides" id="sides" aria-labelledby="sides-title">
     <div class="wrap">
       <SectionHead plain id="sides-title" label={ui.battle.whoFought} title={battle.whoFought.heading} />
       <dl class="facts cols-4">
@@ -237,7 +432,13 @@ const sections = [
         </div>
         <div>
           <dt>{ui.battle.place}</dt>
-          <dd>{battle.summary.place}</dd>
+          <dd>
+            {
+              placeLinks.map((segment) =>
+                segment.href ? <a class="fact-link" href={segment.href}>{segment.text}</a> : segment.text,
+              )
+            }
+          </dd>
         </div>
         <div>
           <dt>{ui.battle.tome}</dt>
@@ -248,14 +449,6 @@ const sections = [
           <dd>{battle.summary.result}</dd>
         </div>
       </dl>
-      {
-        battle.summary.heroPresence && heroSpoiler && (
-          <SpoilerLatch label={heroSpoiler.label} scope={heroSpoiler.scope}>
-            <p>{battle.summary.heroPresence}</p>
-          </SpoilerLatch>
-        )
-      }
-      {battle.summary.heroPresence && !heroSpoiler && <p>{battle.summary.heroPresence}</p>}
       <div class="duel">
         {
           sides.map((side, index) => (
@@ -269,12 +462,12 @@ const sections = [
                 {
                   side.flag && (
                     <div class="side-flag">
-                      <MediaFrame media={side.flag} sizes="(max-width: 760px) 40vw, 12rem" />
+                      <MediaFrame media={side.flag} sizes="(max-width: 760px) 44vw, 13rem" />
                     </div>
                   )
                 }
                 <h3>{side.name}</h3>
-                <dl class="meta">
+                <dl class="side-stats">
                   <div>
                     <dt>{ui.battle.strength}</dt>
                     <dd>{side.strength}</dd>
@@ -284,28 +477,20 @@ const sections = [
                     <dd>{side.goal}</dd>
                   </div>
                 </dl>
-                <p class="label">{ui.battle.commanders}</p>
-                <ul class="cchips">
+                <p class="label side-cmd-label">{ui.battle.commanders}</p>
+                <ul class="cmd-list">
                   {
-                    side.chips.map((chip) => {
-                      const Chip = chip.href ? 'a' : 'div';
-                      return (
-                        <li>
-                          <Chip class="cchip" href={chip.href}>
-                            {chip.portrait && (
-                              <span class="av">
-                                <MediaFrame media={chip.portrait} sizes="4rem" />
-                              </span>
-                            )}
-                            <span>
-                              <span class="n">{chip.name}</span>
-                              {chip.role && <span class="r">{chip.role}</span>}
-                              {chip.origin && <span class="chip">{chip.origin}</span>}
-                            </span>
-                          </Chip>
-                        </li>
-                      );
-                    })
+                    side.chips.map((chip) => (
+                      <li>
+                        {chip.person ? (
+                          <BattlePersonCard chip={chip} />
+                        ) : (
+                          <div class="cmd-group">
+                            <span class="n">{chip.name}</span>
+                          </div>
+                        )}
+                      </li>
+                    ))
                   }
                 </ul>
               </article>
@@ -314,39 +499,28 @@ const sections = [
         }
       </div>
       {
-        extraFigures.length > 0 && (
+        figureGroups.length > 0 && (
           <div class="battle-extras">
             <p class="label">{ui.battle.figures}</p>
-            <ul class="cchips">
-              {
-                extraFigures.map((chip) => {
-                  const Chip = chip.href ? 'a' : 'div';
-                  return (
+            {figureGroups.map((group) => (
+              <div class="figure-group">
+                <h3 class="figure-side">{group.label}</h3>
+                <ul class="figure-grid">
+                  {group.cards.map((chip) => (
                     <li>
-                      <Chip class="cchip" href={chip.href}>
-                        {chip.portrait && (
-                          <span class="av">
-                            <MediaFrame media={chip.portrait} sizes="4rem" />
-                          </span>
-                        )}
-                        <span>
-                          <span class="n">{chip.name}</span>
-                          {chip.role && <span class="r">{chip.role}</span>}
-                          {chip.origin && <span class="chip">{chip.origin}</span>}
-                        </span>
-                      </Chip>
+                      <BattlePersonCard chip={chip} figure />
                     </li>
-                  );
-                })
-              }
-            </ul>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         )
       }
     </div>
   </section>
 
-  <section class="section band" id="phases" data-act-rail aria-labelledby="phases-title">
+  <section class="section band battle-phases" id="phases" data-act-rail aria-labelledby="phases-title">
     <div class="wrap">
       <SectionHead plain id="phases-title" label={ui.battle.phases} title={ui.battle.phases} />
       <div class="act-bar">
@@ -418,7 +592,7 @@ const sections = [
     </div>
   </section>
 
-  <section class="section band" id="books" aria-labelledby="books-title">
+  <section class="section band battle-books" id="books" aria-labelledby="books-title">
     <div class="wrap">
       <SectionHead plain id="books-title" label={ui.battle.inBooks} title={ui.battle.inBooks} />
       <div class="arc-body">
@@ -428,20 +602,28 @@ const sections = [
             <p class="label">{ui.battle.result}</p>
             <Prose text={battle.result} />
           </div>
+          {
+            battle.summary.heroPresence && heroSpoiler && (
+              <SpoilerLatch label={heroSpoiler.label} scope={heroSpoiler.scope}>
+                <p>{battle.summary.heroPresence}</p>
+              </SpoilerLatch>
+            )
+          }
+          {battle.summary.heroPresence && !heroSpoiler && <p>{battle.summary.heroPresence}</p>}
         </div>
-        <Quote text={battle.quote.text} speaker={battle.quote.speaker} cite={battle.quote.ref} />
+        <Quote text={battle.quote.text} speaker={battle.quote.speaker} cite={battle.quote.ref} variant="rule" />
       </div>
     </div>
   </section>
 
-  <section class="section band" id="meaning" aria-labelledby="meaning-title">
+  <section class="section band battle-meaning" id="meaning" aria-labelledby="meaning-title">
     <div class="wrap">
       <SectionHead plain id="meaning-title" label={ui.battle.changes} title={ui.battle.changes} />
       <Prose text={battle.whatItChanges} />
     </div>
   </section>
 
-  <section class="section band" id="history" aria-labelledby="history-title">
+  <section class="section band battle-history" id="history" aria-labelledby="history-title">
     <div class="wrap stack">
       <SectionHead plain id="history-title" label={ui.battle.history} title={ui.battle.history} />
       <p>{battle.history.dateAndPlace}</p>
@@ -486,7 +668,7 @@ const sections = [
                   <td>{row.inBooks}</td>
                   <td>{row.inHistory}</td>
                   <td>
-                    <span class="chip book-verdict">{row.verdict}</span>
+                    <span class:list={['chip', 'book-verdict', 'verdict-' + verdictKind(row.verdict)]}>{row.verdict}</span>
                   </td>
                 </tr>
               ))
@@ -497,7 +679,7 @@ const sections = [
     </div>
   </section>
 
-  <section class="section" id="after" aria-labelledby="after-title">
+  <section class="section battle-after" id="after" aria-labelledby="after-title">
     <div class="wrap">
       <SlideRail
         label={ui.battle.aftermath}

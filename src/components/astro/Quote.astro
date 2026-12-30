@@ -3,12 +3,17 @@ interface Props {
   text: string;
   speaker?: string;
   cite?: string;
+  /**
+   * `pull` (default): centred between two horizontal rules.
+   * `rule`: left-aligned with the gold left rule used by the /autor quotes.
+   */
+  variant?: 'pull' | 'rule';
 }
 
-const { text, speaker, cite } = Astro.props;
+const { text, speaker, cite, variant = 'pull' } = Astro.props;
 ---
 
-<blockquote class="pull">
+<blockquote class:list={['pull', { 'pull-rule': variant === 'rule' }]}>
   <p>{text}</p>
   {
     (speaker || cite) && (

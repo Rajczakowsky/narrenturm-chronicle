@@ -1,6 +1,6 @@
 ---
 import { ui } from '../../i18n/pl';
-import { resolveMediaSrc } from '../../lib/media';
+import MediaImage from './MediaImage.astro';
 
 interface Media {
   key: string;
@@ -11,19 +11,18 @@ interface Media {
 interface Props {
   media?: Media | null;
   wide?: boolean;
+  /** Primary page hero: load eagerly with high fetch priority. */
+  priority?: boolean;
+  /** `sizes` attribute for the responsive image. */
+  sizes?: string;
 }
 
-const { media, wide = false } = Astro.props;
-const src = media ? resolveMediaSrc(media.key) : null;
+const { media, wide = false, priority = false, sizes = '100vw' } = Astro.props;
 ---
 
 <figure class="media-slot">
   <div class:list={['frame', { 'frame-wide': wide }]}>
-    {
-      src && media && (
-        <img src={src} alt={media.alt} onerror="this.classList.add('missing')" />
-      )
-    }
+    {media && <MediaImage media={media} priority={priority} sizes={sizes} />}
     <span class="media-fallback">{ui.media.missing}</span>
   </div>
   <slot name="caption">

@@ -4,6 +4,7 @@ import { characterMedia, resolveMediaSrc } from '../lib/media';
 import { ui } from '../i18n/pl';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaFrame from '../components/astro/MediaFrame.astro';
+import MediaImage from '../components/astro/MediaImage.astro';
 import { bookTome, sortBooksByTome } from '../lib/books';
 
 const [bookEntries, characters, whosWho, places, battles, factions] = await Promise.all([
@@ -19,25 +20,16 @@ const books = sortBooksByTome(bookEntries);
 const narrenturm = books.find((book) => book.id === 'narrenturm') ?? books[0];
 
 /** First resolvable key wins; null means a plain gradient, never placeholder text. */
-function firstSrc(...keys: (string | undefined)[]): string | null {
-  for (const key of keys) {
-    if (!key) continue;
-    const src = resolveMediaSrc(key);
-    if (src) return src;
-  }
-  return null;
+function firstKey(...keys: (string | undefined)[]): string | null {
+  return keys.find((key): key is string => Boolean(key && resolveMediaSrc(key))) ?? null;
 }
-
-const bg = (src: string | null) => (src ? `background-image: url('${src.replace(/'/g, '%27')}')` : undefined);
-const doorBg = (src: string | null) => (src ? `--door-image: url('${src.replace(/'/g, '%27')}')` : undefined);
-const panelBg = (src: string | null) => (src ? `--panel-image: url('${src.replace(/'/g, '%27')}')` : undefined);
 
 // Home-specific art keys, with collection art as a fallback where it fits.
 const heroKey =
   ['site/home-hero', narrenturm?.data.heroMedia?.key, 'books/narrenturm-hero'].find(
     (key): key is string => Boolean(key && resolveMediaSrc(key)),
   ) ?? 'site/home-hero';
-const whySrc = firstSrc('site/home-why', 'places/sensenberg/hero');
+const whyKey = firstKey('site/home-why', 'places/sensenberg/hero');
 
 const bookPanels = ui.home.bookPanels as Record<string, { years: string; mood: string; blurb: string }>;
 
@@ -60,12 +52,12 @@ const trio = trioOrder
       name: entry.data.banner.name,
       line: copy.line,
       meet: copy.meet,
-      src: firstSrc(characterMedia(slug, copy.portrait), characterMedia(slug, 'portrait')),
+      keys: [characterMedia(slug, copy.portrait), characterMedia(slug, 'portrait')],
     };
   })
   .filter((person) => person !== null);
 
-const authorSrc = firstSrc('site/sapkowski-portrait', 'characters/sapkowski-portrait', 'characters/sapkowski/portrait');
+const authorKey = firstKey('site/sapkowski-portrait', 'characters/sapkowski-portrait', 'characters/sapkowski/portrait');
 
 const olesnica = places.find((place) => place.id === 'olesnica');
 const doors = [
@@ -75,7 +67,7 @@ const doors = [
     count: `${peopleCount} ${ui.home.doors.characters.profiles}`,
     body: ui.home.doors.characters.body,
     go: ui.home.doors.characters.go,
-    src: firstSrc('site/home-door-characters', 'characters/hero'),
+    key: firstKey('site/home-door-characters', 'characters/hero'),
     pos: '50% 40%',
   },
   {
@@ -84,7 +76,7 @@ const doors = [
     count: `${places.length} ${ui.home.counts.places}`,
     body: ui.home.doors.places.body,
     go: ui.home.doors.places.go,
-    src: firstSrc('site/home-door-places', olesnica?.data.banner.media?.key, 'places/olesnica/hero'),
+    key: firstKey('site/home-door-places', olesnica?.data.banner.media?.key, 'places/olesnica/hero'),
     pos: '50% 50%',
   },
   {
@@ -93,7 +85,7 @@ const doors = [
     count: `${battles.length} ${ui.home.counts.battles}`,
     body: ui.home.doors.battles.body,
     go: ui.home.doors.battles.go,
-    src: firstSrc('site/home-door-battles', 'battles/hero'),
+    key: firstKey('site/home-door-battles', 'battles/hero'),
     pos: '55% 50%',
   },
   {
@@ -102,7 +94,7 @@ const doors = [
     count: `${factions.length} ${ui.home.counts.factions}`,
     body: ui.home.doors.factions.body,
     go: ui.home.doors.factions.go,
-    src: firstSrc('site/home-door-factions', 'factions/czarni-jezdzcy/hero'),
+    key: firstKey('site/home-door-factions', 'factions/czarni-jezdzcy/hero'),
     pos: '50% 50%',
   },
 ];
@@ -120,7 +112,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <BaseLayout title={ui.siteName} description={narrenturm?.data.tagline ?? ui.disclaimer}>
   <!-- 1 HERO -->
   <section class="hero hhero" id="top" aria-labelledby="home-title">
-    <MediaFrame media={{ key: heroKey, alt: '' }} />
+    <MediaFrame media={{ key: heroKey, alt: '' }} priority />
     <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <p class="kicker">{ui.home.kicker}</p>
@@ -191,7 +183,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <!-- 2 WHAT THIS SITE IS AND WHY -->
   <section class="sec why" id="why" aria-labelledby="why-title">
-    <div class="px" aria-hidden="true" data-px="0.12" style={bg(whySrc)}></div>
+    <div class="px" aria-hidden="true" data-px="0.12">{whyKey && <MediaImage media={whyKey} alt="" sizes="100vw" />}</div>
     <div class="wrap">
       <div class="secthead plain">
         <div>
@@ -269,9 +261,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
           books.map((book, index) => {
             const tome = bookTome(book.id);
             const panel = bookPanels[book.id];
-            const src = firstSrc(book.data.heroMedia?.key, `books/${book.id}/hero`);
+            const key = firstKey(book.data.heroMedia?.key, `books/${book.id}/hero`);
             return (
-              <article class:list={["bpanel", "reveal", index === 1 && "d1", index === 2 && "d2"]} aria-labelledby={`book-${index}`} style={panelBg(src)}>
+              <article class:list={["bpanel", "reveal", index === 1 && "d1", index === 2 && "d2"]} aria-labelledby={`book-${index}`}>
+                {key && <MediaImage media={key} alt="" sizes="(max-width: 980px) 100vw, 33vw" />}
                 <span class="bnum" aria-hidden="true">{tome}</span>
                 <div class="bin">
                   <p class="byears">
@@ -353,9 +346,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <li class:list={["tcard", "reveal", index === 1 && "d1", index === 2 && "d2"]}>
               <a href={`/postacie/${person.slug}`}>
                 <div class="tph">
-                  {person.src && (
-                    <img src={person.src} alt={person.name} decoding="async" loading="lazy" onerror="this.classList.add('missing')" />
-                  )}
+                  <MediaImage keys={person.keys} alt={person.name} sizes="(max-width: 560px) 30vw, 9rem" />
                 </div>
                 <div>
                   <h4>{person.name}</h4>
@@ -374,10 +365,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <section class="sec author" id="author" aria-labelledby="author-title">
     <div class="wrap agrid">
       <figure class="aport reveal">
-        <div class="aframe" role={authorSrc ? undefined : 'img'} aria-label={authorSrc ? undefined : ui.home.authorPortrait}>
+        <div class="aframe" role={authorKey ? undefined : 'img'} aria-label={authorKey ? undefined : ui.home.authorPortrait}>
           {
-            authorSrc ? (
-              <img src={authorSrc} alt={ui.home.authorPortrait} decoding="async" loading="lazy" onerror="this.classList.add('missing')" />
+            authorKey ? (
+              <MediaImage media={authorKey} alt={ui.home.authorPortrait} sizes="(max-width: 980px) 100vw, 36vw" />
             ) : (
               <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="30" r="17"/><path d="M8 100Q10 58 50 54Q90 58 92 100Z"/></svg>
             )
@@ -419,7 +410,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="dgrid">
         {
           doors.map((door, index) => (
-            <a class="door" href={door.href} style={`${doorBg(door.src) ?? ''};--pos:${door.pos}`}>
+            <a class="door" href={door.href} style={`--pos:${door.pos}`}>
+              {door.key && <MediaImage media={door.key} alt="" sizes="(max-width: 560px) 100vw, (max-width: 980px) 50vw, 25vw" />}
               <div class="dtxt">
                 <span class="num">
                   {pad(index + 1)} · {door.count}
@@ -756,6 +748,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
     filter: brightness(0.9);
   }
 
+  .why .px :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .why .px :global(img.missing) {
+    display: none;
+  }
+
   .why::before {
     content: "";
     position: absolute;
@@ -943,19 +949,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* The painting lives on its own layer so the hover zoom scales it evenly
      and it always covers the whole panel (a percentage background-size
      would size only the width and leave a gap above a landscape image). */
-  .bpanel::after {
-    content: "";
+  .bpanel > :global(img) {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background-image: var(--panel-image);
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
     transition: transform 1.6s ease;
   }
 
-  .bpanel:hover::after {
+  .bpanel > :global(img.missing) {
+    display: none;
+  }
+
+  .bpanel:hover > :global(img) {
     transform: scale(1.04);
   }
 
@@ -1411,20 +1421,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* Painting on its own layer, always `cover`, so the hover zoom never
      shrinks a landscape image (a percentage background-size sets width only). */
-  .door::after {
-    content: "";
+  .door > :global(img) {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background-image: var(--door-image);
-    background-position: var(--pos, 50% 50%);
-    background-size: cover;
-    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--pos, 50% 50%);
     transition: transform 1.4s ease;
   }
 
-  .door:hover::after,
-  .door:focus-visible::after {
+  .door > :global(img.missing) {
+    display: none;
+  }
+
+  .door:hover > :global(img),
+  .door:focus-visible > :global(img) {
     transform: scale(1.06);
   }
 
@@ -1552,8 +1566,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       inset: 0 !important;
     }
 
-    .bpanel::after,
-    .door::after,
+    .bpanel > :global(img),
+    .door > :global(img),
     .tph img {
       transition: none;
     }

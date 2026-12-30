@@ -6,6 +6,7 @@ import SpoilerLatch from '../components/astro/SpoilerLatch.astro';
 import { ui } from '../i18n/pl';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { paragraphs } from '../lib/content';
+import MediaImage from '../components/astro/MediaImage.astro';
 import { resolveMediaSrc } from '../lib/media';
 
 const entry = await getEntry('pages', 'autor');
@@ -47,7 +48,7 @@ const blocks = (text: string | undefined) => paragraphs(text).map(rich);
     <div class="ahero-bg" data-px="0.12" aria-hidden="true">
       {
         bannerSrc && (
-          <img src={bannerSrc} alt="" decoding="async" onerror="this.classList.add('missing')" />
+          <MediaImage media={hero.banner.key} alt="" sizes="100vw" priority />
         )
       }
     </div>
@@ -75,12 +76,7 @@ const blocks = (text: string | undefined) => paragraphs(text).map(rich);
         <div class="aframe" role={portraitSrc ? undefined : 'img'} aria-label={portraitSrc ? undefined : hero.portrait.alt}>
           {
             portraitSrc ? (
-              <img
-                src={portraitSrc}
-                alt={hero.portrait.alt}
-                decoding="async"
-                onerror="this.classList.add('missing')"
-              />
+              <MediaImage media={hero.portrait.key} alt={hero.portrait.alt} sizes="(max-width: 900px) 80vw, 36vw" />
             ) : (
               <span class="media-fallback">{ui.media.missing}</span>
             )

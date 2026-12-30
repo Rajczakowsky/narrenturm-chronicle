@@ -3165,6 +3165,20 @@ footer.site .foot-bg {
   background-repeat: no-repeat;
 }
 
+footer.site .foot-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+footer.site .foot-bg img.missing {
+  display: none;
+}
+
 footer.site::before {
   content: "";
   position: absolute;

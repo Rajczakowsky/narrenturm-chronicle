@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
+import MediaImage from '../../components/astro/MediaImage.astro';
 import SectionHead from '../../components/astro/SectionHead.astro';
 import SectionIndex from '../../components/astro/SectionIndex.astro';
 import { ui } from '../../i18n/pl';
@@ -79,6 +80,7 @@ const entries = books.map((book, index) => {
     href: '/ksiazki/' + book.id,
     reverse: index % 2 === 1,
     src: resolveMediaSrc(media.key),
+    mediaKey: media.key,
     counts: { characters: characterIds.size, places: placeIds.size, battles: battleIds.size },
     from,
     until,
@@ -108,7 +110,7 @@ const navItems = [
 <BaseLayout title={ui.book.indexTitle} description={ui.book.indexLead}>
   <div class="bk">
     <section class="hero chero bk-hero" aria-labelledby="bk-title">
-      {heroSrc && <MediaFrame media={{ key: heroKey, alt: ui.book.heroAlt }} wide />}
+      {heroSrc && <MediaFrame media={{ key: heroKey, alt: ui.book.heroAlt }} wide priority />}
       <div class="wrap hero-in">
         <p class="kicker">{ui.home.kicker}</p>
         <h1 id="bk-title" class="display">{ui.book.indexTitle}</h1>
@@ -190,14 +192,7 @@ const navItems = [
             aria-labelledby={'bk-' + e.book.id}
           >
             {e.src && (
-              <img
-                class="bk-bg"
-                src={e.src}
-                alt=""
-                decoding="async"
-                loading="lazy"
-                onerror="this.classList.add('missing')"
-              />
+              <MediaImage class="bk-bg" media={e.mediaKey} alt="" sizes="100vw" />
             )}
             <div class="wrap bk-in">
               <div class="bk-content">

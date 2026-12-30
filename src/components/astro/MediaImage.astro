@@ -1,0 +1,87 @@
+---
+import { getMediaSources, resolveMediaSrc } from '../../lib/media';
+
+/** A media slot object as stored in content YAML (`{ key, alt }`), optionally with a crop position. */
+interface MediaObject {
+  key: string;
+  alt?: string;
+  position?: string;
+}
+
+interface Props {
+  /** Logical media key, or a media slot object. */
+  media?: string | MediaObject | null;
+  /** Fallback chain: the first key whose image resolves is used (takes precedence over `media`). */
+  keys?: readonly (string | null | undefined | false)[];
+  /** Overrides the alt text from a media object. Decorative images keep `alt=""`. */
+  alt?: string;
+  /** `sizes` attribute, used only when a `srcset` is available (production manifest). */
+  sizes?: string;
+  /** Primary hero: load eagerly with high fetch priority. Everything else is lazy. */
+  priority?: boolean;
+  /** CSS `object-position`, e.g. `"50% 15%"`. */
+  position?: string;
+  class?: string;
+  style?: string;
+  /** Extra attributes (for example `aria-hidden`) passed to the `<img>`. */
+  [key: string]: unknown;
+}
+
+const {
+  media,
+  keys,
+  alt,
+  sizes = '100vw',
+  priority = false,
+  position,
+  class: className,
+  style,
+  ...rest
+} = Astro.props;
+
+const candidates: string[] = [];
+for (const key of keys ?? []) if (key) candidates.push(key);
+if (typeof media === 'string') candidates.push(media);
+else if (media?.key) candidates.push(media.key);
+
+let key: string | null = null;
+let src: string | null = null;
+for (const candidate of candidates) {
+  const resolved = resolveMediaSrc(candidate);
+  if (resolved) {
+    key = candidate;
+    src = resolved;
+    break;
+  }
+}
+
+// Production manifest entry: responsive variants plus intrinsic size. Null in dev or with an empty manifest.
+const sources = key ? getMediaSources(key) : null;
+
+const objectAlt = typeof media === 'object' && media ? media.alt : undefined;
+const resolvedAlt = alt ?? objectAlt ?? '';
+const objectPosition = position ?? (typeof media === 'object' && media ? media.position : undefined);
+const styleAttr = [objectPosition ? `object-position: ${objectPosition}` : null, style || null]
+  .filter(Boolean)
+  .join('; ');
+---
+
+{
+  src && (
+    <img
+      {...rest}
+      class={className}
+      src={sources?.src ?? src}
+      srcset={sources?.srcset}
+      sizes={sources ? sizes : undefined}
+      width={sources?.width}
+      height={sources?.height}
+      alt={resolvedAlt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : undefined}
+      style={styleAttr || undefined}
+      data-media
+    />
+  )
+}

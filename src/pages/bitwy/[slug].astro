@@ -185,7 +185,7 @@ const sections = [
   }}
 >
   <section class="hero chero battle-hero" aria-labelledby="battle-title">
-    <MediaFrame media={heroMedia} />
+    <MediaFrame media={heroMedia} priority />
     <div class="wrap hero-in">
       <p class="kicker">
         <a href="/bitwy">← {ui.battle.back}</a>
@@ -269,7 +269,7 @@ const sections = [
                 {
                   side.flag && (
                     <div class="side-flag">
-                      <MediaFrame media={side.flag} />
+                      <MediaFrame media={side.flag} sizes="(max-width: 760px) 40vw, 12rem" />
                     </div>
                   )
                 }
@@ -294,7 +294,7 @@ const sections = [
                           <Chip class="cchip" href={chip.href}>
                             {chip.portrait && (
                               <span class="av">
-                                <MediaFrame media={chip.portrait} />
+                                <MediaFrame media={chip.portrait} sizes="4rem" />
                               </span>
                             )}
                             <span>
@@ -326,7 +326,7 @@ const sections = [
                       <Chip class="cchip" href={chip.href}>
                         {chip.portrait && (
                           <span class="av">
-                            <MediaFrame media={chip.portrait} />
+                            <MediaFrame media={chip.portrait} sizes="4rem" />
                           </span>
                         )}
                         <span>

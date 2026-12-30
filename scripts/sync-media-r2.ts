@@ -36,7 +36,7 @@ const DEFAULT_BUCKET = 'narrenturm-media';
  * Harmless once the code lands: duplicates are merged.
  */
 const EXTRA_KEYS = [
-  'site/ksiazki-hero', // /ksiazki hero (books index redesign)
+  'books/hero', // /ksiazki hero (books index redesign)
 ];
 
 const KEY_PREFIXES = ['characters', 'places', 'factions', 'books', 'battles', 'site', 'whos-who', 'map'];

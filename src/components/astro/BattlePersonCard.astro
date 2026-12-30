@@ -1,0 +1,39 @@
+---
+import MediaImage from './MediaImage.astro';
+import { ui } from '../../i18n/pl';
+
+/** One commander or key figure on a battle page: round portrait (or initials), name, role, H seal. */
+interface Props {
+  chip: {
+    name: string;
+    role?: string;
+    historical?: boolean;
+    href?: string;
+    portrait?: string;
+    initials: string;
+  };
+  /** Key-figure card: slightly larger portrait. */
+  figure?: boolean;
+}
+
+const { chip, figure = false } = Astro.props;
+const Tag = chip.href ? 'a' : 'div';
+---
+
+<Tag class:list={['person-card', { 'is-figure': figure }]} href={chip.href}>
+  <span class="person-av" aria-hidden={chip.portrait ? undefined : 'true'}>
+    <span class="person-initials">{chip.initials}</span>
+    {chip.portrait && <MediaImage media={chip.portrait} alt="" sizes="5rem" />}
+  </span>
+  <span class="person-text">
+    <span class="person-name">{chip.name}</span>
+    {chip.role && <span class="person-role">{chip.role}</span>}
+  </span>
+  {
+    chip.historical && (
+      <span class="hseal" role="img" aria-label={ui.whosWho.historicalPerson} title={ui.whosWho.historicalPerson}>
+        <span aria-hidden="true">H</span>
+      </span>
+    )
+  }
+</Tag>

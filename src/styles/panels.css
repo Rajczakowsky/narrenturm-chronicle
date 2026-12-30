@@ -2877,16 +2877,24 @@ html.js .reveal.d3 {
   }
 }
 
+/* Two sides: mirrored columns with the same left-aligned structure, VS in the middle. */
 .duel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: clamp(1.2rem, 3vw, 2.6rem);
-  align-items: start;
+  align-items: stretch;
   margin-top: var(--section-head-gap);
 }
 
+.dside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
 .dside h3 {
-  margin: 0 0 0.8rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-body);
   font-weight: 500;
   font-size: clamp(1.7rem, 2.6vw, 2.4rem);
@@ -2896,16 +2904,11 @@ html.js .reveal.d3 {
   color: var(--ink-cream);
 }
 
-.dside.r h3,
-.dside.r .meta {
-  text-align: right;
-}
-
 .dside .side-flag {
   position: relative;
-  width: min(100%, 10rem);
-  aspect-ratio: 2 / 3;
-  margin: 0 0 1.6rem;
+  width: min(100%, 13rem);
+  aspect-ratio: 4 / 5;
+  margin: 0 0 1.4rem;
   overflow: hidden;
   border: 1px solid var(--accent-gold-dim);
   background: radial-gradient(ellipse at 50% 40%, var(--surface-glow), var(--surface-deep) 75%);
@@ -2934,6 +2937,7 @@ html.js .reveal.d3 {
   object-position: center;
 }
 
+/* Right column mirrors only the flag, a decorative element. */
 .dside.r .side-flag {
   margin-left: auto;
 }
@@ -2954,100 +2958,281 @@ html.js .reveal.d3 {
   color: var(--accent-gold-bright);
 }
 
-.cchips {
+/* SIŁY / CEL: prominent stat panel. */
+.side-stats {
+  display: grid;
+  gap: 0;
+  margin: 0 0 1.6rem;
+  border: 1px solid var(--border-hairline);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--surface-glow) 70%, transparent), transparent 70%),
+    color-mix(in srgb, var(--surface-raised) 80%, transparent);
+}
+
+.side-stats > div {
+  padding: 0.95rem 1.15rem 1.05rem;
+  border-left: 2px solid var(--accent-gold-dim);
+}
+
+.side-stats > div + div {
+  border-top: 1px solid var(--border-hairline-soft);
+}
+
+.side-stats dt {
+  font-family: var(--font-heading);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+}
+
+.side-stats dd {
+  margin: 0.35rem 0 0;
+  font-size: var(--type-lead);
+  line-height: 1.35;
+  color: var(--ink-cream);
+}
+
+.side-cmd-label {
+  margin: 0 0 0.8rem;
+}
+
+.cmd-list,
+.figure-grid {
   list-style: none;
-  margin: 1.2rem 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: 0.7rem;
+  align-content: start;
 }
 
-.cchip {
+/* Person card: round portrait or initials medallion, name, role, optional H seal. */
+.person-card {
   display: grid;
-  grid-template-columns: 3.6rem minmax(0, 1fr);
+  grid-template-columns: 3.8rem minmax(0, 1fr) auto;
   gap: 0.9rem;
   align-items: center;
-  padding: 0.55rem 0.8rem 0.55rem 0.55rem;
+  height: 100%;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
   border: 1px solid var(--border-hairline);
-  background: color-mix(in srgb, var(--surface-base) 50%, transparent);
+  background: color-mix(in srgb, var(--surface-raised) 70%, transparent);
+  text-align: left;
   text-decoration: none;
   color: inherit;
+  transition: border-color 200ms ease;
 }
 
-.cchip:not(:has(.av)) {
-  grid-template-columns: minmax(0, 1fr);
-  padding-inline: 0.9rem;
-}
-
-.dside.r .cchip {
-  text-align: right;
-}
-
-.dside.r .cchip:has(.av) {
-  grid-template-columns: minmax(0, 1fr) 3.6rem;
-  padding: 0.55rem 0.55rem 0.55rem 0.8rem;
-}
-
-.dside.r .cchip:has(.av) .av {
-  order: 2;
-}
-
-a.cchip:hover {
+a.person-card:hover {
   border-color: var(--accent-gold);
 }
 
-.cchip .av {
+.person-av {
   position: relative;
-  width: 3.6rem;
-  height: 3.6rem;
-  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
   overflow: hidden;
+  border-radius: 50%;
   border: 1px solid var(--accent-gold-dim);
+  background: radial-gradient(circle at 40% 32%, var(--surface-glow), var(--surface-deep) 78%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--surface-base) 80%, transparent);
 }
 
-.cchip .av .media-slot,
-.cchip .av .frame {
+.person-initials {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.person-av img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  margin: 0;
-  aspect-ratio: auto;
-  border: 0;
-  border-radius: 50%;
-  box-shadow: none;
-  background: var(--surface-frame);
-}
-
-.cchip .av .frame img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 15%;
 }
 
-.cchip .n {
+.person-text {
+  min-width: 0;
+}
+
+.person-name {
   display: block;
   font-size: var(--type-body);
   line-height: 1.2;
   color: var(--ink-cream);
 }
 
-.cchip .r {
+a.person-card:hover .person-name {
+  color: var(--accent-gold-bright);
+}
+
+.person-role {
   display: block;
-  margin-top: 0.15rem;
-  font-size: calc(var(--type-body) * 0.9);
+  margin-top: 0.2rem;
+  font-size: calc(var(--type-body) * 0.88);
+  font-style: italic;
   line-height: 1.35;
   color: var(--ink-muted);
 }
 
-.cchip .chip {
-  display: inline-block;
-  margin-top: 0.35rem;
+/* Groups without a person ("załogi miejskie…", "Haugwitzów"): simpler row. */
+.cmd-group {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border-hairline-soft);
+  border-left: 2px solid var(--accent-gold-dim);
+  background: transparent;
 }
 
+.cmd-group .n {
+  font-size: var(--type-body);
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+/* Historical seal, same as the Who's Who cards. */
+.hseal {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--accent-gold-bright);
+  background: radial-gradient(circle at 38% 32%, #c44a22 0%, var(--accent-ember-deep) 55%, #5a120c 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-gold) 55%, transparent), 0 1px 4px rgba(0, 0, 0, 0.5);
+  line-height: 1;
+}
+
+
 .battle-extras {
+  margin-top: calc(var(--panel-gap) * 1.4);
+  padding-top: var(--panel-gap);
+  border-top: 1px solid var(--border-hairline-soft);
+}
+
+.figure-group + .figure-group {
   margin-top: var(--panel-gap);
+}
+
+.figure-side {
+  margin: 1.1rem 0 1rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.2;
+  color: var(--accent-gold-bright);
+}
+
+.figure-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.9rem;
+}
+
+.person-card.is-figure {
+  grid-template-columns: 4.4rem minmax(0, 1fr) auto;
+  padding: 0.8rem 1rem 0.8rem 0.8rem;
+}
+
+.person-card.is-figure .person-av {
+  width: 4.4rem;
+  height: 4.4rem;
+}
+
+/* MIEJSCE links in the summary row. */
+#sides .facts dd a.fact-link {
+  color: var(--ink-cream);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-gold-dim);
+  text-underline-offset: 0.2em;
+}
+
+#sides .facts dd a.fact-link:hover {
+  color: var(--accent-gold-bright);
+  text-decoration-color: var(--accent-gold);
+}
+
+/* Quote with the gold left rule used by the /autor quotes. */
+blockquote.pull.pull-rule {
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  border: 0;
+  border-left: 2px solid var(--accent-gold-dim);
+  text-align: left;
+}
+
+blockquote.pull.pull-rule p {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+blockquote.pull.pull-rule footer {
+  margin-top: 0.8rem;
+}
+
+/* "W książkach": the gated hero-presence line closes the left column. */
+#books .stack > .spoiler-latch,
+#books .stack > details.spoiler-latch {
+  margin-top: 0.4rem;
+}
+
+/* Verdict colours in "Historia a książki". */
+.book-verdict.verdict-same {
+  color: var(--accent-tome-iii);
+  border-color: color-mix(in srgb, var(--accent-tome-iii) 55%, transparent);
+}
+
+.book-verdict.verdict-differs {
+  color: var(--accent-tome-ii);
+  border-color: color-mix(in srgb, var(--accent-tome-ii) 60%, transparent);
+}
+
+.book-verdict.verdict-adds {
+  color: var(--accent-gold-bright);
+  border-color: var(--accent-gold-dim);
+}
+
+.book-verdict.verdict-open {
+  color: var(--ink-faint);
+  border-color: color-mix(in srgb, var(--ink-faint) 45%, transparent);
+  border-style: dashed;
+}
+
+/* Subtle section shading, alternating corners, as on the profile/people sections. */
+.battle-sides,
+.battle-books,
+.battle-history {
+  background:
+    radial-gradient(ellipse at 88% 0%, rgb(from var(--accent-ember-deep) r g b / 12%), transparent 55%),
+    var(--surface-base);
+}
+
+.battle-phases,
+.battle-meaning,
+.battle-after {
+  background:
+    radial-gradient(ellipse at 8% 100%, rgb(from var(--accent-ember-deep) r g b / 10%), transparent 55%),
+    var(--surface-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person-card {
+    transition: none;
+  }
 }
 
 .act-step .act-label {
@@ -3078,23 +3263,8 @@ a.cchip:hover {
     margin-inline: auto;
   }
 
-  .dside.r h3,
-  .dside.r .meta,
-  .dside.r .cchip {
-    text-align: left;
-  }
-
   .dside.r .side-flag {
     margin-left: 0;
-  }
-
-  .dside.r .cchip:has(.av) {
-    grid-template-columns: 3.6rem minmax(0, 1fr);
-    padding: 0.55rem 0.8rem 0.55rem 0.55rem;
-  }
-
-  .dside.r .cchip:has(.av) .av {
-    order: 0;
   }
 }
 

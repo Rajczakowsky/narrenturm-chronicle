@@ -3329,6 +3329,61 @@ blockquote.pull.pull-rule footer {
   display: none;
 }
 
+
+@media (min-width: 980.01px) {
+  @supports (grid-template-rows: subgrid) {
+    .duel.duel-pair {
+      grid-template-rows: repeat(6, auto);
+      row-gap: 0;
+    }
+
+    .duel-pair > .dside {
+      display: grid;
+      grid-row: 1 / span 6;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .duel-pair > .dside.l {
+      grid-column: 1;
+    }
+
+    .duel-pair > .dside.r {
+      grid-column: 3;
+    }
+
+    .duel-pair .side-flag {
+      grid-row: 1;
+      align-self: start;
+    }
+
+    .duel-pair .dside h3 {
+      grid-row: 2;
+    }
+
+    .duel-pair .side-stats {
+      grid-row: 3 / span 2;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .duel-pair .side-cmd-label {
+      grid-row: 5;
+    }
+
+    .duel-pair .cmd-list {
+      grid-row: 6;
+    }
+
+    .duel-pair > .dvs {
+      grid-column: 2;
+      grid-row: 3 / span 2;
+    }
+  }
+}
+
 @media (max-width: 980px) {
   .duel {
     grid-template-columns: 1fr;

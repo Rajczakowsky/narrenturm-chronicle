@@ -446,7 +446,7 @@ const sections = [
           <dd>{battle.summary.result}</dd>
         </div>
       </dl>
-      <div class="duel">
+      <div class:list={['duel', { 'duel-pair': sides.length === 2 }]}>
         {
           sides.map((side, index) => (
             <>

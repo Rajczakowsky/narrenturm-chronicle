@@ -6,6 +6,8 @@ import {
   BATTLE_GROUPS,
   BATTLE_RAIL,
   FEATURED_BATTLES,
+  normalizeName,
+  compactBattleDate,
   sidePennant,
   sortBattlesChronologically,
 } from '../../lib/battles';
@@ -45,16 +47,15 @@ function view(battle: Battle) {
     href: `/bitwy/${battle.id}`,
     name: data.banner.name,
     date: data.banner.date,
+    shortDate: compactBattleDate(data.banner.date, year),
+    tagline: data.banner.role,
     year,
     railLabel: rail?.label ?? data.banner.name,
-    label: data.banner.label,
     result: data.summary.result,
-    history: data.history.dateAndPlace,
     tomes: data.banner.appearsIn,
     art: firstKey(data.heroMedia?.key, battleMedia(battle.id, 'hero')),
     sides: data.whoFought.sides.slice(0, 2).map((side, index) => ({
       name: side.name,
-      strength: side.strength,
       pennant: sidePennant(battle.id, index),
     })),
   };
@@ -75,9 +76,12 @@ const groups = BATTLE_GROUPS.map((group) => {
     else if (last && last.kind === 'rows') last.rows.push(item);
     else blocks.push({ kind: 'rows', rows: [item] });
   }
+  const copy = ui.battle.groups[group.id];
+  const duplicate = items.some((item) => normalizeName(item.name) === normalizeName(copy.title));
   return {
     id: group.id,
-    copy: ui.battle.groups[group.id],
+    copy,
+    title: duplicate ? (ui.battle.groupsLabel + ' ' + group.id) : copy.title,
     items,
     blocks,
   };
@@ -137,7 +141,9 @@ for (const battle of battles) {
                     class:list={['bd', { mj: FEATURED_BATTLES.has(item.id) }]}
                     href={`#${item.id}`}
                     data-rail-dot={item.id}
-                    data-read={`${item.railLabel} · ${item.date}`}
+                    data-read={`${item.railLabel} · ${compactBattleDate(item.date, item.year, true)}`}
+                    data-read-mobile={item.railLabel}
+                    data-read-full={`${item.railLabel} · ${item.date}`}
                     aria-label={`${item.name}, ${item.date}`}
                     title={`${item.railLabel} · ${item.year}`}
                   />
@@ -147,7 +153,7 @@ for (const battle of battles) {
           }
         </div>
       </nav>
-      <p class="rd" id="rail-read" data-idle={ui.battle.railIdle}>{ui.battle.railIdle}</p>
+      <p class="rd" id="rail-read" data-idle={ui.battle.railIdle}><span id="rail-read-desktop">{ui.battle.railIdle}</span><span id="rail-read-mobile">{ui.battle.railIdle}</span></p>
     </div>
   </div>
 
@@ -155,17 +161,19 @@ for (const battle of battles) {
     {
       groups.map((group) => (
         <section class="wargrp" id={`g-${group.id}`} aria-labelledby={`gh-${group.id}`}>
-          <div class="wrap ghead reveal">
-            <p class="label">
-              {ui.battle.groupsLabel} {group.id} · {group.copy.years}
-            </p>
-            <hr class="rule" />
-            <h2 class="big" id={`gh-${group.id}`}>{group.copy.title}</h2>
-            <p class="lede">{group.copy.lead}</p>
-            <p class="gcount">
-              {group.items.length}{' '}
-              {plural(group.items.length, ui.battle.groupOne, ui.battle.groupFew, ui.battle.groupMany)}
-            </p>
+          <div class="gband">
+            <div class="wrap ghead reveal">
+              <p class="label">
+                {ui.battle.groupsLabel} {group.id} · {group.copy.years}
+              </p>
+              <hr class="rule" />
+              <h2 class="big" id={`gh-${group.id}`}>{group.title}</h2>
+              <p class="lede">{group.copy.lead}</p>
+              <p class="gcount">
+                {group.items.length}{' '}
+                {plural(group.items.length, ui.battle.groupOne, ui.battle.groupFew, ui.battle.groupMany)}
+              </p>
+            </div>
           </div>
 
           {group.blocks.map((block) =>
@@ -179,16 +187,12 @@ for (const battle of battles) {
                 <div class="px" data-px="0.12" aria-hidden="true">{block.item.art && <MediaImage media={block.item.art} alt="" sizes="100vw" />}</div>
                 <div class="wrap bin">
                   <div class="bl">
-                    <p class="bk-kick"><span class="dt">{block.item.date}</span></p>
+                    <p class="bk-kick"><span class="dt">{block.item.shortDate}</span></p>
                     <h3 id={`bh-${block.item.id}`}>
                       <span>{block.item.name}</span>
                     </h3>
-                    <p class="bout">{block.item.result}</p>
-                    <p class="bhist">
-                      <b>{ui.battle.historyLabel}</b>
-                      {block.item.history}
-                    </p>
-                    <div class="btags">
+                    <p class="bout">{block.item.tagline}</p>
+                    <div class="bact">
                       <span class="mchips" aria-label={ui.battle.appearsIn}>
                         {block.item.tomes.map((tome) => (
                           <span
@@ -199,9 +203,6 @@ for (const battle of battles) {
                           </span>
                         ))}
                       </span>
-                      <span class="fid">{block.item.label}</span>
-                    </div>
-                    <div class="bact">
                       <span class="link">
                         {ui.battle.openBattle} <span aria-hidden="true">→</span>
                       </span>
@@ -223,7 +224,6 @@ for (const battle of battles) {
                           </div>
                           <figcaption>
                             <b>{side.name}</b>
-                            <small>{side.strength}</small>
                           </figcaption>
                         </figure>
                       </>
@@ -325,8 +325,14 @@ for (const battle of battles) {
       segment.classList.toggle('on', Boolean(segment.querySelector('.bd.on')));
     });
     if (readout) {
-      const text = activeDot ? (activeDot as HTMLAnchorElement).dataset.read : undefined;
-      readout.textContent = text ?? readout.dataset.idle ?? '';
+      const data = (activeDot as HTMLAnchorElement | null)?.dataset;
+      const idle = readout.dataset.idle ?? '';
+      const desktop = document.getElementById('rail-read-desktop');
+      const mobile = document.getElementById('rail-read-mobile');
+      if (desktop) desktop.textContent = data?.read ?? idle;
+      if (mobile) mobile.textContent = data?.readMobile ?? idle;
+      if (data?.readFull) readout.title = data.readFull;
+      else readout.removeAttribute('title');
     }
     if (activeDot) {
       const scroller = (activeDot as HTMLAnchorElement).closest('.rs');
@@ -620,19 +626,23 @@ for (const battle of battles) {
     font-size: 1.02rem;
     line-height: 1.25;
     text-align: right;
-    min-height: 2.6em;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #rail-read-mobile {
+    display: none;
   }
 
   /* Groups */
   .ghead {
-    padding: clamp(4rem, 10vh, 7rem) 0 clamp(2rem, 5vh, 3.5rem);
+    padding: clamp(3rem, 7vh, 5rem) 0 clamp(2rem, 4vh, 3rem);
   }
 
-  .wargrp:nth-of-type(odd) .ghead {
-    background: radial-gradient(ellipse at 85% 20%, rgba(150, 70, 15, 0.14), transparent 55%);
+  .wargrp:nth-of-type(odd) .gband {
+    background: radial-gradient(ellipse at 85% 20%, rgba(150, 70, 15, 0.14), transparent 70%);
   }
 
   .ghead .rule {
@@ -645,7 +655,7 @@ for (const battle of battles) {
   .ghead .big {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: clamp(2.6rem, 6.6vw, 6.2rem);
+    font-size: var(--type-title-sm);
     line-height: 0.98;
     color: var(--ink-cream);
     margin: 1.6rem 0 0;
@@ -654,7 +664,7 @@ for (const battle of battles) {
   }
 
   .ghead .lede {
-    margin: 1.6rem 0 0;
+    margin: 1rem 0 0;
     font-style: italic;
     font-size: clamp(1.25rem, 1.9vw, 1.65rem);
     color: var(--ink-muted);
@@ -675,7 +685,7 @@ for (const battle of battles) {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    min-height: min(86svh, 800px);
+    min-height: min(64svh, 560px);
     display: flex;
     align-items: center;
     border-top: 1px solid rgba(224, 192, 117, 0.34);
@@ -756,7 +766,7 @@ for (const battle of battles) {
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(90deg, rgba(8, 4, 2, 0.94) 0%, rgba(8, 4, 2, 0.8) 38%, rgba(8, 4, 2, 0.38) 72%, rgba(8, 4, 2, 0.5)),
+      linear-gradient(90deg, rgba(8, 4, 2, 0.94) 0%, rgba(8, 4, 2, 0.8) 38%, rgba(8, 4, 2, 0.6) 68%, rgba(8, 4, 2, 0.6) 85%, rgba(8, 4, 2, 0.45)),
       linear-gradient(to bottom, rgba(8, 4, 2, 0.55), transparent 18%, transparent 80%, rgba(8, 4, 2, 0.7));
   }
 
@@ -765,7 +775,7 @@ for (const battle of battles) {
     grid-template-columns: minmax(0, 6.4fr) minmax(0, 5.6fr);
     gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
-    padding-block: clamp(4rem, 9vh, 6rem);
+    padding-block: clamp(3rem, 7vh, 4.5rem);
   }
 
   .bk-kick {
@@ -820,33 +830,6 @@ for (const battle of battles) {
     color: var(--ink-primary);
   }
 
-  .bhist {
-    margin: 0.2rem 0 1rem;
-    font-style: italic;
-    color: var(--ink-muted);
-    font-size: 1.12rem;
-    max-width: 38em;
-    line-height: 1.45;
-  }
-
-  .bhist b {
-    font-family: var(--font-heading);
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    font-style: normal;
-    color: var(--accent-gold);
-    margin-right: 0.6rem;
-  }
-
-  .btags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem 1rem;
-    align-items: center;
-    margin: 1.4rem 0;
-  }
-
   .mchips {
     display: inline-flex;
     gap: 0.3rem;
@@ -870,19 +853,12 @@ for (const battle of battles) {
     border-style: dashed;
   }
 
-  .fid {
-    font-family: var(--font-heading);
-    font-size: 0.58rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-faint, #9a8b72);
-  }
-
   .bact {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem 1.6rem;
     align-items: center;
+    margin-top: 1.5rem;
   }
 
   .link {
@@ -905,17 +881,8 @@ for (const battle of battles) {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     gap: clamp(0.8rem, 2vw, 1.8rem);
-    align-items: center;
+    align-items: start;
     justify-items: center;
-  }
-
-  .bs::before {
-    content: "";
-    position: absolute;
-    inset: -2.5rem -1.5rem -1.5rem;
-    z-index: -1;
-    background: radial-gradient(ellipse at 50% 55%, rgba(8, 4, 2, 0.82) 0%, rgba(8, 4, 2, 0.6) 55%, transparent 80%);
-    pointer-events: none;
   }
 
   .sidec {
@@ -987,15 +954,6 @@ for (const battle of battles) {
     font-size: 1.3rem;
     line-height: 1.15;
     color: var(--ink-cream);
-  }
-
-  .sidec small {
-    display: block;
-    margin-top: 0.45rem;
-    font-style: italic;
-    font-size: 1rem;
-    line-height: 1.35;
-    color: var(--ink-primary);
   }
 
   .vs-b {
@@ -1181,14 +1139,20 @@ for (const battle of battles) {
 
     .rd {
       text-align: left;
-      justify-content: flex-start;
-      min-height: 0;
       padding: 0.1rem 0 0.55rem;
       font-size: 0.98rem;
     }
   }
 
   @media (max-width: 620px) {
+    #rail-read-desktop {
+      display: none;
+    }
+
+    #rail-read-mobile {
+      display: inline;
+    }
+
     .brow-link {
       grid-template-columns: 5.6rem minmax(0, 1fr) auto;
       gap: 0.7rem 1rem;
@@ -1214,8 +1178,5 @@ for (const battle of battles) {
       font-size: 1.1rem;
     }
 
-    .sidec small {
-      font-size: 0.92rem;
-    }
   }
 </style>

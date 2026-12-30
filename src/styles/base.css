@@ -29,6 +29,41 @@ img {
   max-width: 100%;
 }
 
+/* Reduced motion, site-wide. Movement and layout changes stop (durations and
+   delays collapse to nothing), decorative loops stop, and colour, opacity,
+   shadow and filter changes may still fade, but only briefly.
+   The doubled :root raises specificity above scoped page rules. */
+@media (prefers-reduced-motion: reduce) {
+  :root:root,
+  :root:root *,
+  :root:root *::before,
+  :root:root *::after {
+    scroll-behavior: auto !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  :root:root *,
+  :root:root *::before,
+  :root:root *::after {
+    transition-property: opacity, color, background-color, border-color, outline-color,
+      text-decoration-color, fill, stroke, box-shadow, text-shadow, filter, visibility !important;
+  }
+
+  :root:root *,
+  :root:root *::before,
+  :root:root *::after {
+    transition-duration: var(--dur-fast) !important;
+  }
+
+  :root:root *,
+  :root:root *::before,
+  :root:root *::after {
+    animation-duration: 0.01ms !important;
+  }
+}
+
 a {
   color: var(--accent-gold-bright);
 }

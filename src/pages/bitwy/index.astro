@@ -300,6 +300,8 @@ for (const battle of battles) {
 </BaseLayout>
 
 <script>
+  import { onReducedMotionChange, prefersReducedMotion, scrollBehavior } from '../../lib/motion';
+
   const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rail-dot]'));
   const readout = document.getElementById('rail-read');
   const targets = dots
@@ -331,7 +333,7 @@ for (const battle of battles) {
       if (scroller && scroller.scrollWidth > scroller.clientWidth) {
         const dot = activeDot as HTMLAnchorElement;
         const left = dot.offsetLeft - scroller.clientWidth / 2;
-        scroller.scrollTo({ left, behavior: 'smooth' });
+        scroller.scrollTo({ left, behavior: scrollBehavior() });
       }
     }
   }
@@ -360,12 +362,15 @@ for (const battle of battles) {
   update();
 
   // Gentle parallax on the hero and band images, as in battles-panels.html.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layers = Array.from(document.querySelectorAll<HTMLElement>('[data-px]'));
-  if (!reduce && layers.length > 0) {
+  if (layers.length > 0) {
     let pxTicking = false;
     const move = () => {
       pxTicking = false;
+      if (prefersReducedMotion()) {
+        layers.forEach((layer) => (layer.style.transform = ''));
+        return;
+      }
       const vh = window.innerHeight;
       layers.forEach((layer) => {
         const parent = layer.parentElement;
@@ -384,6 +389,7 @@ for (const battle of battles) {
     };
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
+    onReducedMotionChange(() => move());
     move();
   }
 </script>
@@ -565,7 +571,7 @@ for (const battle of battles) {
     font-size: 0.55rem;
     letter-spacing: 0.1em;
     color: var(--ink-faint, #9a8b72);
-    transition: color 0.3s;
+    transition: color var(--dur-base) var(--ease-standard);
     white-space: nowrap;
   }
 
@@ -582,8 +588,8 @@ for (const battle of battles) {
     border: 1px solid var(--accent-gold);
     background: #8a7340;
     transition:
-      background 0.3s,
-      box-shadow 0.3s;
+      background var(--dur-base) var(--ease-standard),
+      box-shadow var(--dur-base) var(--ease-standard);
   }
 
   .bd.mj {
@@ -687,7 +693,7 @@ for (const battle of battles) {
     background-repeat: no-repeat;
     filter: brightness(1.12);
     will-change: transform;
-    transition: filter 0.5s;
+    transition: filter var(--dur-expand) var(--ease-standard);
   }
 
   .bband .px :global(img) {
@@ -1026,7 +1032,7 @@ for (const battle of battles) {
     padding: 1.2rem 0;
     color: inherit;
     text-decoration: none;
-    transition: background 0.3s;
+    transition: background var(--dur-base) var(--ease-standard);
   }
 
   .brow-link:hover .bn {
@@ -1100,7 +1106,7 @@ for (const battle of battles) {
     font-size: 1.65rem;
     line-height: 1.1;
     color: var(--ink-cream);
-    transition: color 0.3s;
+    transition: color var(--dur-base) var(--ease-standard);
   }
 
   .bdd {
@@ -1125,7 +1131,7 @@ for (const battle of battles) {
   .brr {
     font-size: 1.6rem;
     color: var(--accent-gold-bright);
-    transition: transform 0.3s;
+    transition: transform var(--dur-base) var(--ease-out);
     padding-right: 0.4rem;
   }
 

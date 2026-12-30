@@ -44,7 +44,7 @@ const Title = level === 'h3' ? 'h3' : 'h2';
 </div>
 
 <script>
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  import { scrollBehavior } from '../../lib/motion';
 
   document.querySelectorAll<HTMLElement>('[data-slide-rail]').forEach((root) => {
     if (root.dataset.slideReady === 'true') return;
@@ -79,11 +79,11 @@ const Title = level === 'h3' ? 'h3' : 'h2';
 
     prev.addEventListener('click', () => {
       if (prev.disabled) return;
-      scroller.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
+      scroller.scrollBy({ left: -step(), behavior: scrollBehavior() });
     });
     next.addEventListener('click', () => {
       if (next.disabled) return;
-      scroller.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
+      scroller.scrollBy({ left: step(), behavior: scrollBehavior() });
     });
     scroller.addEventListener(
       'keydown',

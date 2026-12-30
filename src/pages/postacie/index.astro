@@ -402,7 +402,7 @@ const whosWhoHref = '/kto-jest-kim';
 </BaseLayout>
 
 <script>
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  import { onReducedMotionChange, prefersReducedMotion, scrollBehavior } from '../../lib/motion';
 
   document.querySelectorAll<HTMLElement>('[data-circle-strip]').forEach((section) => {
     const scroller = section.querySelector<HTMLElement>('[data-scroller]');
@@ -421,8 +421,8 @@ const whosWhoHref = '/kto-jest-kim';
       next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
     };
 
-    prev.addEventListener('click', () => scroller.scrollBy({ left: -step() * 2, behavior: reduce ? 'auto' : 'smooth' }));
-    next.addEventListener('click', () => scroller.scrollBy({ left: step() * 2, behavior: reduce ? 'auto' : 'smooth' }));
+    prev.addEventListener('click', () => scroller.scrollBy({ left: -step() * 2, behavior: scrollBehavior() }));
+    next.addEventListener('click', () => scroller.scrollBy({ left: step() * 2, behavior: scrollBehavior() }));
     scroller.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') {
         next.click();
@@ -439,11 +439,16 @@ const whosWhoHref = '/kto-jest-kim';
   });
 
   // Gentle parallax on the circle banners, as in the prototype.
+  // Parallax pauses and resets whenever reduced motion is on, including when it is switched on after load.
   const layers = Array.from(document.querySelectorAll<HTMLElement>('.chars [data-px]'));
-  if (!reduce && layers.length > 0) {
+  if (layers.length > 0) {
     let ticking = false;
     const move = () => {
       ticking = false;
+      if (prefersReducedMotion()) {
+        layers.forEach((layer) => (layer.style.transform = ''));
+        return;
+      }
       const vh = window.innerHeight;
       layers.forEach((layer) => {
         const parent = layer.parentElement;
@@ -462,6 +467,7 @@ const whosWhoHref = '/kto-jest-kim';
     };
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
+    onReducedMotionChange(() => move());
     move();
   }
 </script>
@@ -534,8 +540,8 @@ const whosWhoHref = '/kto-jest-kim';
     color: var(--ink-cream);
     font-size: 1.5rem;
     transition:
-      color 0.3s,
-      padding 0.3s;
+      color var(--dur-base) var(--ease-standard),
+      padding var(--dur-base) var(--ease-standard);
   }
   .cindex a:hover,
   .cindex a:focus-visible {
@@ -591,8 +597,8 @@ const whosWhoHref = '/kto-jest-kim';
     background: color-mix(in srgb, var(--surface-base) 55%, transparent);
     border-color: var(--accent-gold-dim);
     transition:
-      background 0.3s,
-      border-color 0.3s;
+      background var(--dur-base) var(--ease-standard),
+      border-color var(--dur-base) var(--ease-standard);
   }
   .whoband .btn:hover {
     background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
@@ -721,15 +727,21 @@ const whosWhoHref = '/kto-jest-kim';
       linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%);
     mask-composite: intersect;
     transition:
-      transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1),
-      filter 0.6s;
+      transform var(--dur-zoom) var(--ease-out),
+      filter var(--dur-expand) var(--ease-standard);
   }
   .fimg.missing {
     display: none;
   }
-  .featured:is(:hover, :focus-visible) .fimg {
-    transform: scale(1.04);
+  .featured:focus-visible .fimg {
+    transform: scale(var(--zoom-hover));
     filter: brightness(1.1);
+  }
+  @media (hover: hover) {
+    .featured:hover .fimg {
+      transform: scale(var(--zoom-hover));
+      filter: brightness(1.1);
+    }
   }
   .featured:is(:hover, :focus-visible) .ffig {
     filter: drop-shadow(0 0 24px rgb(from var(--accent-gold) r g b / 45%));
@@ -754,7 +766,7 @@ const whosWhoHref = '/kto-jest-kim';
     font-size: clamp(2rem, 3vw, 2.8rem);
     line-height: 1;
     margin: 0.8rem 0 0.5rem;
-    transition: color 0.3s;
+    transition: color var(--dur-base) var(--ease-standard);
   }
   .falias {
     font-family: var(--font-heading);
@@ -769,7 +781,7 @@ const whosWhoHref = '/kto-jest-kim';
     color: var(--ink-muted);
     margin: 0 0 1.2rem;
     line-height: 1.35;
-    transition: color 0.3s;
+    transition: color var(--dur-base) var(--ease-standard);
   }
   .link {
     font-family: var(--font-heading);
@@ -808,7 +820,7 @@ const whosWhoHref = '/kto-jest-kim';
     line-height: 1.35;
     color: var(--ink-faint);
     font-style: italic;
-    transition: color 0.3s;
+    transition: color var(--dur-base) var(--ease-standard);
   }
   .ccard a:is(:hover, :focus-visible) .cc-t p {
     color: var(--ink-primary);

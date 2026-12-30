@@ -935,29 +935,41 @@ body:has(nav.sticky-index) :is(section[id], .road>li[id]) {
 }
 
 /* Scroll reveal. `html.js` is set only when motion is allowed. */
-html.js .reveal {
+/* The entrance is an animation, not a transition, so it never replaces a
+   component's own transitions (e.g. the home door cards' border/shadow hover).
+   \`backwards\` fill holds the hidden state through the stagger delay and
+   releases the element afterwards, leaving no transform behind. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js .reveal:not(.in) {
   opacity: 0;
-  transform: translateY(34px);
-  transition:
-    opacity 1s ease,
-    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(var(--reveal-distance));
 }
 
 html.js .reveal.in {
-  opacity: 1;
-  transform: none;
+  animation: reveal-in var(--dur-reveal) var(--ease-out) backwards;
 }
 
-html.js .reveal.d1 {
-  transition-delay: 0.12s;
+html.js .reveal.in.d1 {
+  animation-delay: var(--stagger);
 }
 
-html.js .reveal.d2 {
-  transition-delay: 0.24s;
+html.js .reveal.in.d2 {
+  animation-delay: calc(2 * var(--stagger));
 }
 
-html.js .reveal.d3 {
-  transition-delay: 0.36s;
+html.js .reveal.in.d3 {
+  animation-delay: calc(3 * var(--stagger));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -968,7 +980,7 @@ html.js .reveal.d3 {
   html.js .reveal {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
+    animation: none !important;
   }
 
   .hero.hhero::after,
@@ -1354,11 +1366,13 @@ html.js .reveal.d3 {
 .thumbs .frame img {
   height: auto;
   transform-origin: 50% 0;
-  transition: transform 1.8s cubic-bezier(0.2, 0.65, 0.25, 1);
+  transition: transform var(--dur-zoom) var(--ease-out);
 }
 
-.thumbs .frame:hover img {
-  transform: scale(1.08);
+@media (hover: hover) {
+  .thumbs .frame:hover img {
+    transform: scale(var(--zoom-hover));
+  }
 }
 
 .info .label {
@@ -1593,11 +1607,13 @@ html.js .reveal.d3 {
   height: 100%;
   max-width: none;
   object-fit: cover;
-  transition: transform 1.4s ease;
+  transition: transform var(--dur-zoom) var(--ease-out);
 }
 
-.book:hover .strip .frame img {
-  transform: scale(1.035);
+@media (hover: hover) {
+  .book:hover .strip .frame img {
+    transform: scale(var(--zoom-hover));
+  }
 }
 
 .strip-shade {
@@ -1673,7 +1689,7 @@ html.js .reveal.d3 {
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(45deg) translateY(-2px);
-  transition: transform 0.4s;
+  transition: transform var(--dur-base) var(--ease-standard);
 }
 
 [aria-expanded='true'] .chev,
@@ -1685,7 +1701,7 @@ html.js .reveal.d3 {
   display: grid;
   grid-template-rows: 0fr;
   background: linear-gradient(var(--surface-raised), var(--surface-base));
-  transition: grid-template-rows 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: grid-template-rows var(--dur-expand) var(--ease-out);
 }
 
 .arc.open {
@@ -1928,11 +1944,17 @@ html.js .reveal.d3 {
 }
 
 .ccard .frame img {
-  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform var(--dur-zoom) var(--ease-out);
 }
 
-.ccard a:is(:hover, :focus-visible) .frame img {
-  transform: scale(1.05);
+.ccard a:focus-visible .frame img {
+  transform: scale(var(--zoom-hover));
+}
+
+@media (hover: hover) {
+  .ccard a:hover .frame img {
+    transform: scale(var(--zoom-hover));
+  }
 }
 
 .ccard a:is(:hover, :focus-visible) .frame {

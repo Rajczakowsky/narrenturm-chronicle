@@ -113,6 +113,45 @@ export const PENNANTS = {
 
 export type PennantId = keyof typeof PENNANTS;
 
+
+const MONTH_FORMS = [
+  ['styczeń', 'stycznia', 'I'],
+  ['luty', 'lutego', 'II'],
+  ['marzec', 'marca', 'III'],
+  ['kwiecień', 'kwietnia', 'IV'],
+  ['maj', 'maja', 'V'],
+  ['czerwiec', 'czerwca', 'VI'],
+  ['lipiec', 'lipca', 'VII'],
+  ['sierpień', 'sierpnia', 'VIII'],
+  ['wrzesień', 'września', 'IX'],
+  ['październik', 'października', 'X'],
+  ['listopad', 'listopada', 'XI'],
+  ['grudzień', 'grudnia', 'XII'],
+] as const;
+
+/** Compact index date; the full descriptive date remains on the battle page. */
+export function compactBattleDate(date: string, fallbackYear: string, numeric = false): string {
+  const text = date.toLocaleLowerCase('pl');
+  const years = Array.from(text.matchAll(/[0-9]{4}/g));
+  if (years.length === 0) return fallbackYear;
+  let start = 0;
+  const dates = years.map((match) => {
+    const index = match.index ?? 0;
+    const tokens = text.slice(start, index).match(/[\p{L}0-9]+/gu) ?? [];
+    start = index + match[0].length;
+    const at = tokens.findIndex((token) => MONTH_FORMS.some((month) => month[0] === token || month[1] === token));
+    if (at < 0) return match[0];
+    const month = MONTH_FORMS.find((entry) => entry[0] === tokens[at] || entry[1] === tokens[at])!;
+    const previous = tokens[at - 1] ?? '';
+    const day = years.length === 1 && /^[0-9]{1,2}$/.test(previous) && Number(previous) >= 1 && Number(previous) <= 31
+      ? previous
+      : '';
+    const monthName = numeric ? month[2] : day ? month[1] : month[0];
+    return [day, monthName, match[0]].filter(Boolean).join(' ');
+  });
+  return Array.from(new Set(dates)).join(' – ');
+}
+
 /** Pennant for each side (in YAML order) of each battle. */
 export const BATTLE_SIDES: Record<string, [PennantId, PennantId]> = {
   'radkow-i-bardo': ['husyci', 'slask'],

@@ -495,7 +495,7 @@ export const ui = {
     countFew: 'bitwy i oblężenia',
     countMany: 'bitew i oblężeń',
     keyBar:
-      'Bitwy idą po kolei, od 1425 do 1434 roku, w pięciu kampaniach. Duże panele to bitwy przełomowe, krótsze wiersze to szturmy i oblężenia po drodze. Wynik każdej bitwy jest widoczny od razu.',
+      'Bitwy idą po kolei, od 1425 do 1434 roku, w pięciu kampaniach. Duże panele to bitwy przełomowe, krótsze wiersze to szturmy i oblężenia po drodze. Wynik bitwy znajdziesz na jej stronie.',
     railLabel: 'Oś czasu bitew, 1425–1434',
     railIdle: 'Przewiń albo wybierz kropkę',
     groupsLabel: 'Kampania',
@@ -506,12 +506,12 @@ export const ui = {
     openBattle: 'Otwórz stronę bitwy',
     groups: {
       I: {
-        title: 'Radków i Bardo',
+        title: 'Wyprawa na ziemię kłodzką',
         years: '1425',
         lead: 'Pierwsza wyprawa wojenna na scenie trylogii: husyci z Hradca Králové łupią ziemię kłodzką.',
       },
       II: {
-        title: 'Oblężenie Kolina',
+        title: 'Walki między husytami',
         years: '1427',
         lead: 'Wojna husytów z husytami w Czechach, zanim najazdy przeniosą się na Śląsk.',
       },
@@ -521,12 +521,12 @@ export const ui = {
         lead: 'Kampania, na której zbudowano drugi tom: od bitwy pod Nysą po odwet Taboru na Bolesławcu.',
       },
       IV: {
-        title: 'Wielka Rejza',
+        title: 'Zimowa wyprawa do Rzeszy',
         years: '1429–1430',
         lead: 'Zimowa wyprawa połączonych wojsk husyckich w głąb Miśni, Saksonii, Turyngii i Frankonii.',
       },
       V: {
-        title: 'Lipany',
+        title: 'Rozłam wśród husytów',
         years: '1434',
         lead: 'Bratobójcze starcie w epilogu trylogii, które kończy epokę wojen husyckich.',
       },

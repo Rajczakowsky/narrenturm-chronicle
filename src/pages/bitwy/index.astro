@@ -51,7 +51,6 @@ function view(battle: Battle) {
     tagline: data.banner.role,
     year,
     railLabel: rail?.label ?? data.banner.name,
-    result: data.summary.result,
     tomes: data.banner.appearsIn,
     art: firstKey(data.heroMedia?.key, battleMedia(battle.id, 'hero')),
     sides: data.whoFought.sides.slice(0, 2).map((side, index) => ({
@@ -257,7 +256,7 @@ for (const battle of battles) {
                           </span>
                           <span class="bdd">{row.date}</span>
                         </span>
-                        <span class="bo">{row.result}</span>
+                        <span class="bo">{row.tagline}</span>
                         <span class="brr" aria-hidden="true">→</span>
                       </a>
                     </li>
@@ -286,7 +285,7 @@ for (const battle of battles) {
                       <span class="bn">{row.name}</span>
                       <span class="bdd">{row.date}</span>
                     </span>
-                    <span class="bo">{row.result}</span>
+                    <span class="bo">{row.tagline}</span>
                     <span class="brr" aria-hidden="true">→</span>
                   </a>
                 </li>

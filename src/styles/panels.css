@@ -182,6 +182,13 @@ html[data-spoiler-ack='1'] .spoiler-banner {
   text-shadow: 0 6px 40px color-mix(in srgb, var(--surface-deep) 70%, transparent);
 }
 
+.hero.chero .display[data-title-size='long'] {
+  font-size: var(--type-display-long);
+  line-height: 0.94;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
 .hero .lead {
   font-style: italic;
   max-width: 34ch;
@@ -2931,15 +2938,10 @@ html.js .reveal.in.d3 {
 }
 
 /* Battle page: two sides, a text-only next band, and a table that keeps scrolling.
-   The battle hero adds a back link and a date, so its text block is tightened
+   The battle hero text block is tightened
    enough for the scroll cue to sit clear of the chips. */
 
 @media (min-width: 1101px) {
-
-  .hero.battle-hero .kicker,
-  .hero.battle-hero .label {
-    margin-bottom: 0.35rem;
-  }
 
   .hero.battle-hero .display {
     margin-block: 0;

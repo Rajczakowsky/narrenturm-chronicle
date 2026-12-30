@@ -11,6 +11,7 @@ import TomePanel from '../../components/astro/TomePanel.astro';
 import { ui } from '../../i18n/pl';
 import { bookByTome, tomeSlot } from '../../lib/books';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { heroTitleSize } from '../../lib/hero';
 import { entryHref, entryTitle, resolveRef } from '../../lib/content';
 import { characterMedia, placeMedia } from '../../lib/media';
 
@@ -105,7 +106,7 @@ const sections = [
     <MediaFrame media={heroMedia} priority />
     <div class="wrap hero-in">
       <p class="kicker">{place.banner.overline}</p>
-      <h1 class="display" id="place-title">{place.banner.name}</h1>
+      <h1 class="display" id="place-title" data-title-size={heroTitleSize(place.banner.name)}>{place.banner.name}</h1>
       {place.banner.otherNames && place.banner.otherNames.length > 0 && (
         <p class="alias">{place.banner.otherNames.join(' · ')}</p>
       )}

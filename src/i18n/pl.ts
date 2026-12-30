@@ -495,7 +495,7 @@ export const ui = {
     countFew: 'bitwy i oblężenia',
     countMany: 'bitew i oblężeń',
     keyBar:
-      'Bitwy idą po kolei, od 1425 do 1434 roku, w pięciu kampaniach. Duże panele to bitwy przełomowe, krótsze wiersze to szturmy i oblężenia po drodze. Wynik bitwy znajdziesz na jej stronie.',
+      'Bitwy idą po kolei, od 1425 do 1434 roku, w pięciu kampaniach. Duże panele to bitwy przełomowe, krótsze wiersze to szturmy i oblężenia po drodze.',
     railLabel: 'Oś czasu bitew, 1425–1434',
     railIdle: 'Przewiń albo wybierz kropkę',
     groupsLabel: 'Kampania',
@@ -526,7 +526,7 @@ export const ui = {
         lead: 'Zimowa wyprawa połączonych wojsk husyckich w głąb Miśni, Saksonii, Turyngii i Frankonii.',
       },
       V: {
-        title: 'Rozłam wśród husytów',
+        title: 'Lipany i zmierzch wojen husyckich',
         years: '1434',
         lead: 'Bratobójcze starcie w epilogu trylogii, które kończy epokę wojen husyckich.',
       },

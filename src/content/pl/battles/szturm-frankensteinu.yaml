@@ -32,7 +32,7 @@ whoFought:
       strength: "oddział szturmowy oraz główne siły jazdy i piechoty Sierotek"
       goal: "Uderzyć na warowne miasto i opanować je podstępem przed nadejściem odsieczy."
     - name: "Załoga i mieszkańcy Frankensteinu"
-      commanders: ["wartownicy bramni", "bożogrobiec", "dominikanie z Janem Budą i Mikołajem Karpentariuszem", "mieszczanie i cechy"]
+      commanders: [{ name: "wartownicy bramni", kind: group }, { name: "bożogrobiec", kind: group }, { name: "dominikanie z Janem Budą i Mikołajem Karpentariuszem", kind: group }, { name: "mieszczanie i cechy", kind: group }]
       strength: "załogi bram oraz zbrojni zakonnicy i mieszczanie"
       goal: "Obronić mury, bramy, zamek i klasztor przed armią Sierotek."
   keyFigures:

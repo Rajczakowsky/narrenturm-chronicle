@@ -325,7 +325,16 @@ const battleSchema = z.object({
     sides: z.array(
       z.object({
         name: z.string(),
-        commanders: z.array(z.string()),
+        /** A plain string is a person. Use { name, kind: 'group' } for garrisons, families and other collective entries. */
+        commanders: z.array(
+          z.union([
+            z.string(),
+            z.object({
+              name: z.string(),
+              kind: z.enum(['person', 'group']).optional(),
+            }).strict(),
+          ])
+        ),
         strength: z.string(),
         goal: z.string(),
       })

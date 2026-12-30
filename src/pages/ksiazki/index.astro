@@ -41,7 +41,7 @@ const yearCount = END - START + 1;
 const position = (year: number) => Math.max(0, Math.min(100, ((year - START) / yearCount) * 100));
 const years = Array.from({ length: yearCount }, (_, i) => START + i);
 
-const entries = books.map((book, index) => {
+const entries = books.map((book) => {
   const data = book.data;
   const tome = bookTome(book.id);
   const media = data.heroMedia ?? { key: bookMedia(book.id, 'hero'), alt: data.title };
@@ -74,11 +74,9 @@ const entries = books.map((book, index) => {
   return {
     book,
     data,
-    index,
     tome,
     id: 'tom-' + book.id,
     href: '/ksiazki/' + book.id,
-    reverse: index % 2 === 1,
     src: resolveMediaSrc(media.key),
     mediaKey: media.key,
     counts: { characters: characterIds.size, places: placeIds.size, battles: battleIds.size },
@@ -187,7 +185,7 @@ const navItems = [
       {
         entries.map((e) => (
           <section
-            class:list={['bk-band', 'bk-tome-' + e.tome, { 'bk-reverse': e.reverse }]}
+            class:list={['bk-band', 'bk-tome-' + e.tome]}
             id={e.id}
             aria-labelledby={'bk-' + e.book.id}
           >
@@ -471,10 +469,6 @@ const navItems = [
     background:
       radial-gradient(ellipse at 75% 40%, color-mix(in srgb, var(--ac) 16%, var(--surface-raised)), var(--surface-deep) 75%);
   }
-  .bk section.bk-band.bk-reverse {
-    background:
-      radial-gradient(ellipse at 25% 40%, color-mix(in srgb, var(--ac) 16%, var(--surface-raised)), var(--surface-deep) 75%);
-  }
   .bk-bg {
     position: absolute;
     inset: 0;
@@ -500,16 +494,6 @@ const navItems = [
       linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 95%, transparent), transparent 40%),
       linear-gradient(to bottom, color-mix(in srgb, var(--surface-deep) 60%, transparent), transparent 22%);
   }
-  .bk-reverse::before {
-    background:
-      linear-gradient(270deg,
-        color-mix(in srgb, var(--surface-deep) 95%, transparent) 0%,
-        color-mix(in srgb, var(--surface-deep) 82%, transparent) 40%,
-        color-mix(in srgb, var(--surface-deep) 25%, transparent) 72%,
-        color-mix(in srgb, var(--surface-deep) 45%, transparent) 100%),
-      linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 95%, transparent), transparent 40%),
-      linear-gradient(to bottom, color-mix(in srgb, var(--surface-deep) 60%, transparent), transparent 22%);
-  }
   .bk-band::after {
     content: "";
     position: absolute;
@@ -521,21 +505,18 @@ const navItems = [
     opacity: 0.85;
     pointer-events: none;
   }
-  .bk-reverse::after { left: auto; right: 0; }
 
   .bk-in {
     padding-top: calc(var(--subnav-height) + 3.5rem);
     padding-bottom: clamp(2.5rem, 5vh, 4rem);
   }
   .bk-content { max-width: 44rem; }
-  .bk-reverse .bk-content { margin-left: auto; text-align: right; }
   .bk-volume {
     display: flex;
     align-items: center;
     gap: 1.2rem;
     margin-bottom: 0.6rem;
   }
-  .bk-reverse .bk-volume { flex-direction: row-reverse; }
   .bk-numeral {
     font-family: var(--font-body);
     font-size: clamp(5rem, 9vw, 8rem);
@@ -570,10 +551,6 @@ const navItems = [
     border: 0;
     background: linear-gradient(to right, var(--ac), transparent);
   }
-  .bk-reverse .bk-rule {
-    margin-left: auto;
-    background: linear-gradient(to left, var(--ac), transparent);
-  }
   .bk-tagline {
     margin: 0 0 1.4rem;
     max-width: 32ch;
@@ -583,20 +560,12 @@ const navItems = [
     color: var(--ac);
     text-shadow: 0 2px 16px var(--surface-deep);
   }
-  .bk-reverse .bk-tagline { margin-left: auto; }
   .bk-quote {
     margin: 0 0 1.8rem;
     max-width: 36rem;
     padding-left: 1.2rem;
     border-left: 1px solid var(--ac);
     color: var(--ink-primary);
-  }
-  .bk-reverse .bk-quote {
-    margin-left: auto;
-    padding-left: 0;
-    padding-right: 1.2rem;
-    border-left: 0;
-    border-right: 1px solid var(--ac);
   }
   .bk-quote p { margin: 0; font-size: 1.25rem; font-style: italic; line-height: 1.4; }
   .bk-quote footer {
@@ -797,8 +766,7 @@ const navItems = [
     .bk-years span.major:last-child { text-align: right; }
 
     .bk section.bk-band { min-height: 0; }
-    .bk-band::before,
-    .bk-reverse::before {
+    .bk-band::before {
       background: linear-gradient(to bottom,
         color-mix(in srgb, var(--surface-deep) 82%, transparent) 0%,
         color-mix(in srgb, var(--surface-deep) 76%, transparent) 45%,
@@ -817,7 +785,6 @@ const navItems = [
     .bk-stat-time { grid-column: span 3; }
     .bk-stat-published { grid-column: span 3; }
     .bk-stat-count { order: 4; }
-    .bk-reverse .bk-stats { text-align: right; }
     .bk-start-grid { grid-template-columns: 1fr; }
     .bk-sealed-in { grid-template-columns: 1fr; gap: 1.2rem; }
   }

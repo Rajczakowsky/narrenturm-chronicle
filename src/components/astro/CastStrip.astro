@@ -22,11 +22,13 @@ interface Props {
   titleId?: string;
   regionLabel: string;
   cards: Card[];
+  /** Optional outline-style link card after the last person. */
+  endLink?: { href: string; label: string };
   /** Inside another headed panel: keep the scroller and arrows, skip the section head. */
   embed?: boolean;
 }
 
-const { id, label, title, regionLabel, cards, embed = false } = Astro.props;
+const { id, label, title, regionLabel, cards, endLink, embed = false } = Astro.props;
 const titleId = Astro.props.titleId ?? `${id}-title`;
 const tomes = ['I', 'II', 'III'] as const;
 
@@ -42,7 +44,7 @@ function tomeLife(values?: readonly string[]): string {
 ---
 
 {
-  cards.length > 0 && (
+  (cards.length > 0 || endLink) && (
     <section
       class:list={['people', 'cast', 'band', { 'is-embed': embed }]}
       id={id}
@@ -112,6 +114,13 @@ function tomeLife(values?: readonly string[]): string {
             </li>
           );
         })}
+        {endLink && (
+          <li class="ccard ccard-end">
+            <a href={endLink.href}>
+              <span class="ccard-end-label">{endLink.label}</span>
+            </a>
+          </li>
+        )}
       </ul>
     </section>
   )

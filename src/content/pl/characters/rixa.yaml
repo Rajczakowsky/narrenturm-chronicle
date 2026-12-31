@@ -38,6 +38,28 @@ road:
       scope: III
       text: "W Saksonii zostaje ogłuszona przez Łukasza Bożyczkę i nie zdoła go dopaść, lecz przechwytuje jego wiadomość wskazującą klasztor w Cronschwitz jako miejsce ukrycia Jutty, a następnie u boku Reynevana i jego druhów gromi Czarnych Jeźdźców i rozprawia się z Douce von Pack (LP rozdz. 15, 18). Po latach ujawniona jako szpieg w służbie króla Władysława Jagiełły i prymasa Wojciecha Jastrzębca, podczas rokowań w Łęczycy w grudniu 1433 roku wyjednuje u prymasa cichą amnestię oraz finansuje uwolnienie Reynevana z więzienia w Lelowie (LP rozdz. 22)."
 
+around:
+  - character: reynevan
+    note: "Medyk, którego Rixa osłania i którego zostaje sojuszniczką."
+  - character: szarlej
+    note: "Towarzysz wędrówki i walki u boku Rixy."
+  - character: nicoletta
+    note: "Ukochana Reynevana; Rixa pomaga mu ją odnaleźć."
+  - character: samson
+    note: "Uczony olbrzym, towarzysz wspólnych wędrówek."
+  - character: birkart-grellenort
+    note: "Czarnoksiężnik, z którego czarnymi jeźdźcami walczy Rixa."
+  - character: lukasz-bozyczko
+    note: "Agent Inkwizycji, przeciwnik Rixy w grze wywiadów."
+  - character: douce-von-pack
+    note: "Okrutna szlachcianka jeżdżąca z Grellenortem, przeciwniczka Rixy."
+  - character: tybald-raabe
+    note: "Husycki kurier, który pomaga Rixie w drodze."
+  - character: the-black-riders
+    note: "Rota śmierci Grellenorta, z którą walczy Rixa."
+  - character: prokop-goly
+    note: "Naczelny wódz Taboru, którego wojska spotyka Rixa."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski wykorzystuje postać Rixy Cartafila de Fonseca, by ukazać kulisy XV-wiecznej dyplomacji, szpiegostwa i gry informacyjnej toczącej się pod powierzchnią otwartych działań wojennych. Poprzez jej rodzinną kronikę prześladowań, wygnań i pogromów autor wprowadza gorzki, pozbawiony złudzeń komentarz na temat średniowiecznego antysemityzmu oraz mechanizmów zbiorowej nienawiści. Rixa stanowi zarazem wyrazisty typ nowoczesnej, niezależnej bohaterki czynu — kobiety swobodnie poruszającej się w męskim świecie przemocy i polityki, która nie potrzebuje opieki rycerskich obrońców, choć pod pancerzem zawodowej agentki zachowuje bardzo ludzkie pragnienie bezpieczeństwa, domu i zwykłego spokoju.
 

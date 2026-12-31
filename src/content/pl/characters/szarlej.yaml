@@ -52,6 +52,30 @@ road:
       scope: III
       text: "Dzięki fortunie z czarnego furgonu przejętego za sprawą układu z Fuggerami dokłada się finansowo do wykupienia Reynevana z Lelowa, po czym proponuje mu wspólny wyjazd do Konstantynopola; gdy Reynevan odmawia, przyjaciele żegnają się na zawsze, a zakończenie powieści sugeruje, że to Szarlej jest bezimiennym opowiadaczem zmierzającym nad Bosfor (LP rozdz. 22)."
 
+around:
+  - character: reynevan
+    note: "Młody medyk, którego został przewodnikiem i przyjacielem."
+  - character: samson
+    note: "Uczony olbrzym, trzeci z nierozłącznej trójki towarzyszy."
+  - character: urban-horn
+    note: "Emisariusz, z którym łączy Szarleja przyjaźń."
+  - character: prokop-goly
+    note: "Wódz Taboru, w którego wojskach walczy Szarlej."
+  - character: blazena-pospichalova
+    note: "Praska wdowa, która daje całej kompanii dach nad głową."
+  - character: dzierzka-de-wirsing
+    note: "Gospodyni, która ugościła Szarleja i odstąpiła mu konia na kredyt."
+  - character: rixa
+    note: "Wywiadowczyni, z którą Szarlej walczy ramię w ramię."
+  - character: tybald-raabe
+    note: "Husycki kurier, towarzysz Szarleja na śląskich drogach."
+  - character: buko
+    note: "Raubritter, do którego bandy Szarlej trafił razem z Reynevanem."
+  - character: paszko-rymbaba
+    note: "Hałaśliwy kompan Szarleja z bandy Buka von Krossig."
+  - character: otto-beess
+    note: "Kanonik, który skierował uciekającego Reynevana do Szarleja."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski konstruuje postać Szarleja jako świadomą, wyrazistą przeciwwagę dla romantycznej porywczości i młodzieńczego idealizmu Reynevana. Tam, gdzie główny bohater kieruje się sercem, honorem i wiarą w wielkie idee, Szarlej wprowadza trzeźwy sceptycyzm człowieka, który widział dość ludzkiej podłości, by nie ufać żadnym sztandarom. Jego głęboka wiedza teologiczna, prawnicza i klasyczna erudycja nie służą budowaniu pobożnego ładu, lecz stają się narzędziem kpin, oszustw i przetrwania w świecie pozbawionym zasad. Poprzez tę postać autor obnaża hipokryzję duchowieństwa oraz okrucieństwo wojen religijnych po obu stronach barykady — zarówno katolickiej, jak i husyckiej — pokazując świecki, przyziemny pragmatyzm jako jedyną skuteczną tarczę przed zbiorowym szaleństwem epoki.
 

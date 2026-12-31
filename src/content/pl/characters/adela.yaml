@@ -44,6 +44,16 @@ road:
       scope: II
       text: "Nieznajomy czarny rycerz, który okazuje się Gelfradem von Stercza, wyjawia Reynevanowi, że porzucona przez księcia Jana i oskarżona o czary przez opata Mikołaja Kappitza Adela zginęła w ziębickiej ratuszowej ciemnicy: strażnicy ją wykorzystywali, a rano znaleziono ją powieszoną na pasku jednego z nich, co oficjalnie przypisano diabłu (BB rozdz. 12). Później Gelfrad dokonuje w Ziębicach nieudanego zamachu na księcia Jana i zostaje ścięty (BB rozdz. 16)."
 
+around:
+  - character: reynevan
+    note: "Młody medyk, tajemny kochanek Adeli."
+  - character: wolfher
+    note: "Brat jej męża, chłodny i sprytny rycerz z rodu Sterczów."
+  - character: jan-ziebice
+    note: "Książę ziębicki, z którego dworem wiążą się losy Adeli."
+  - character: felicjan
+    note: "Donosiciel, który handluje wieściami o Adeli."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski wykorzystuje postać Adeli von Stercza do stworzenia wyrazistego kontrastu pomiędzy romantycznym mitem dwornej miłości a brutalną rzeczywistością feudalnego Śląska. Burgundzka szlachcianka służy autorowi jako katalizator dojrzewania Reynevana — jej postać demaskuje młodzieńczy idealizm i poetyckie złudzenia głównego bohatera, zderzając je z chłodnym pragmatyzmem i wolą przetrwania. Adela uosabia również los kobiet w średniowiecznym świecie zdominowanym przez męską przemoc i polityczne układy: staje się przedmiotem rodowych sporów oraz bezwzględnych rozgrywek o władzę. Poprzez jej historię Sapkowski obnaża podwójną moralność epoki, w której zmysłowość i namiętność szybko ustępują miejsca cynicznym kalkulacjom oraz surowym regułom obyczajowym.
 

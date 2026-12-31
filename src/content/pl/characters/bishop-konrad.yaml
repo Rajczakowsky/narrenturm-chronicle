@@ -51,6 +51,32 @@ road:
       scope: III
       text: "Obkłada Reynevana wieczystą anatemą w katedrze wrocławskiej i rozwiązuje konwent klarysek w Białym Kościele (LP rozdz. 1). Wraz ze Zbigniewem Oleśnickim ukartowuje prowokację wymierzoną w święty symbol — nasłana szajka rabuje i niszczy obraz na Jasnej Górze, co pozwala Oleśnickiemu ogłosić brak polskiej interwencji na Śląsku (LP rozdz. 21), natomiast świeckie namiestnictwo prowincji Konrad ceduje na Grellenorta, mianując go Oberlandeshauptmannem (LP rozdz. 23)."
 
+around:
+  - character: birkart-grellenort
+    note: "Zaufany doradca i wykonawca tajnych poleceń biskupa."
+  - character: puta-castolovice
+    note: "Najbliższy sojusznik biskupa w walkach z husytami."
+  - character: hejncze
+    note: "Wrocławski inkwizytor i rywal biskupa."
+  - character: konrad-kantner
+    note: "Brat biskupa, książę oleśnicki."
+  - character: prokop-goly
+    note: "Wódz Taboru, który prowadzi husycką ofensywę na Śląsk."
+  - character: the-black-riders
+    note: "Rota śmierci wykonująca tajne polecenia biskupa."
+  - character: jan-ziebice
+    note: "Śląski książę, sojusznik biskupa."
+  - character: ludwik-olawski
+    note: "Książę z katolickiej koalicji biskupa, dbający o własne ziemie."
+  - character: reynevan
+    note: "Medyk podejrzewany o herezję, ścigany przez ludzi biskupa."
+  - character: otto-beess
+    note: "Kanonik wrocławskiej katedry, duchowny w diecezji biskupa."
+  - character: haugwitz-nysa
+    note: "Najemnik dowodzący piechotą biskupa."
+  - character: ulrich-von-pack
+    note: "Śląski rycerz, który zwraca się do biskupa o pomoc."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski wykorzystuje postać biskupa Konrada jako uosobienie feudalnej bezwzględności oraz cynicznego instrumentalizowania religii do celów czysto politycznych. Wrocławskiego hierarchy nie napędza jednak ślepy fanatyzm, lecz chłodny pragmatyzm, duma Piasta oraz absolutna wola zachowania stanu posiadania i władzy Kościoła. Poprzez zestawienie Konrada z legalistycznym inkwizytorem Grzegorzem Hejnczem oraz ideowym Reynevanem autor obnaża wewnętrzne pęknięcia, obłudę i bezlitosne mechanizmy rządzące elitami kościelnymi epoki. W świecie rozdartym przez wojny religijne biskup pozostaje dowodem na to, że walka w obronie wiary bywa w równym stopniu bezwzględną rozgrywką o majątek, wpływy i dominację nad poddanymi.
 

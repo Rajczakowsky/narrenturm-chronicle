@@ -51,6 +51,32 @@ road:
       scope: III
       text: "Inkwizytor Grzegorz Hejncze i husycki szpieg Urban Horn zdobywają i palą jego kryjówkę na zamku Sensenberg (LP rozdz. 13). W opuszczonej wsi pod Bayreuth Grellenort dopada Juttę de Apolda i zakaża ją magiczną zarazą (LP rozdz. 18). Biskup Konrad mianuje go Oberlandeshauptmannem i jedynowładcą Wrocławia, lecz na Moście Piaskowym Sybilla, córka Peterlina, strzela do niego z pistoletu; śmiertelnie ranny, przemienia się w ptaka, spada do Odry i tonie (LP rozdz. 23)."
 
+around:
+  - character: bishop-konrad
+    note: "Biskup wrocławski, mocodawca Grellenorta."
+  - character: the-black-riders
+    note: "Rota śmierci, którą dowodzi Grellenort."
+  - character: reynevan
+    note: "Młody medyk, którego Grellenort bezwzględnie ściga."
+  - character: kundrie
+    note: "Pradawna wiedźma, która go wychowała; przychodzi do niej po radę."
+  - character: skirfir
+    note: "Alchemik i czarownik pracujący dla Grellenorta na Sensenbergu."
+  - character: douce-von-pack
+    note: "Młoda, okrutna szlachcianka, która jeździ z Grellenortem."
+  - character: bruno-schilling
+    note: "Człowiek jego roty, który uchodzi za dezertera."
+  - character: peterlin
+    note: "Sukiennik z Bielawy, starszy brat Reynevana."
+  - character: hejncze
+    note: "Wrocławski inkwizytor tropiący husytów na Śląsku."
+  - character: jan-ziebice
+    note: "Śląski książę, sojusznik biskupa Konrada."
+  - character: felicjan
+    note: "Ksiądz i donosiciel, który dostarcza mu wiadomości."
+  - character: samson
+    note: "Przyjaciel Reynevana, który staje Grellenortowi na drodze."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski wykorzystuje postać Birkarta von Grellenorta jako wcielenie zimnego, pragmatycznego zła oraz kościelnego aparatu terroru. Grellenort nie jest tradycyjnym baśniowym czarnoksiężnikiem: jego magia służy cynicznej polityce, skrytobójstwom i utrzymaniu władzy przez biskupa Konrada. Poprzez tę postać autor pokazuje, jak wojna ideologiczna wyzwala najmroczniejsze instynkty i jak instytucje religijne sięgają po bezwzględne zbrodnie pod płaszczykiem obrony wiary. Podwójna natura bohatera – rycerza i drapieżnego ptaka – podkreśla jego obcość, odczłowieczenie i drapieżną bezlitosność, stanowiąc mroczny kontrast dla idealizmu Reynevana (Reinmara z Bielawy).
 

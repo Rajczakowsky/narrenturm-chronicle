@@ -53,6 +53,28 @@ road:
       scope: III
       text: "W Niedzielę Wielkanocną 1429 roku w Głogówku Bolko ogłasza oficjalne przymierze z Taborem i przyjmuje komunię pod dwiema postaciami z rąk Biedrzycha ze Strażnicy, mimo ciążącej na nim klątwy (LP rozdz. 9). Następnie przyłącza się z artylerią do najazdu na ziemię kozielską, zajmuje Koźle i wspólnie z Zygmuntem Korybutowiczem pustoszy włości swego stryja Bernarda (LP rozdz. 20)."
 
+around:
+  - character: reynevan
+    note: "Dawny druh z praskich studiów."
+  - character: prokop-goly
+    note: "Wódz Taboru, przywódca husytów wkraczających na Śląsk."
+  - character: urban-horn
+    note: "Emisariusz Taboru, który prowadzi z Bolkiem rozmowy."
+  - character: szarlej
+    note: "Towarzysz Reynevana, uczestnik rozmów z Bolkiem."
+  - character: bishop-konrad
+    note: "Biskup wrocławski, organizator katolickiego oporu na Śląsku."
+  - character: korybut
+    note: "Litewski książę, pretendent do czeskiego tronu."
+  - character: kunz-aulock
+    note: "Łowca ludzi, z którego bandą starli się ludzie Bolka."
+  - character: stork-of-gorgowice
+    note: "Zbir z bandy Kunza Aulocka, przeciwnik Bolka."
+  - character: jan-ziebice
+    note: "Książę piastowski związany z biskupem Konradem."
+  - character: ludwik-olawski
+    note: "Sąsiedni książę piastowski, pan na Oławie i Niemczy."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski wykorzystuje postać Bolka Wołoszka jako wyrazisty portret świeckiego, pragmatycznego księcia śląskiego, który w realiach wojen religijnych stawia dobro własnego władztwa i dynastyczne ambicje ponad dogmatyzm duchownych. Autor zestawia jego porywczą, żołnierską naturę oraz dosadny język z obłudą i arogancją kościelnych hierarchów, pokazując, że w XV-wiecznych konfliktach polityczna kalkulacja często brała górę nad wyznaniowymi podziałami. Bolko służy również jako dowód na to, że dawne więzi międzyludzkie i żakowska solidarność z czasów praskich potrafią przetrwać nawet pośród najkrwawszego zamętu epoki.
 

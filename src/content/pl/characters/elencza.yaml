@@ -50,6 +50,24 @@ road:
       scope: III
       text: "W noc oławskiego pogromu w styczniu 1429 roku Reynevan ratuje ją z rąk napastników, po czym Elencza wspiera go we Wrocławiu podczas publicznej anatemy i wraca do Skałki u Dzierżki de Wirsing, gdzie przeżywa najazd Czarnych Jeźdźców i pielęgnuje ciężko ranną opiekunkę (LP rozdz. 1). Po próbie przywołania uczucia Reynevana za pomocą czaru z jabłkiem na szczycie Raduni, to właśnie ona wita go na progu Skałki po zakończeniu wojny (LP rozdz. 24)."
 
+around:
+  - character: reynevan
+    note: "Medyk, przy którym Elencza trwa z bezinteresowną wiernością."
+  - character: dzierzka-de-wirsing
+    note: "Właścicielka Skałki, która daje Elenczy dom i opiekę."
+  - character: dorota-faber
+    note: "Ochotniczka ze szpitala w Oławie, bliska Elenczy opiekunka chorych."
+  - character: samson
+    note: "Towarzysz Reynevana, którego Elencza pielęgnuje."
+  - character: tybald-raabe
+    note: "Husycki kurier, który szuka Elenczy i pomaga jej."
+  - character: birkart-grellenort
+    note: "Czarnoksiężnik, przed którym Elencza musi się ukrywać."
+  - character: the-black-riders
+    note: "Rota śmierci Grellenorta, zagrożenie dla Elenczy i jej bliskich."
+  - character: felicjan
+    note: "Donosiciel, który dostarcza wieści wrogom Elenczy."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski wykorzystuje postać Elenczy jako chrześcijańskie i humanistyczne przeciwieństwo niszczycielskiego żywiołu wojen religijnych oraz feudalnej pychy. Podczas gdy hejtmanowie, biskupi i raubritterzy szerzą wokół pożogę i zniszczenie, cicha szlachcianka wybiera nieefektowną służbę przy bezbronnych, rannych i cierpiących. Autor wyraźnie kontrastuje jej skromność, pokorę i bezinteresowność ze zmysłową, roszczeniową Adelą von Stercza oraz idealizowaną, nieosiągalną Juttą de Apolda. Pokazuje w ten sposób, że pośród moralnego upadku i zgliszcz Śląska prawdziwa godność oraz ocalenie nie wynikają z romantycznych uniesień ani wielkich politycznych haseł, lecz z cichej empatii, pokory oraz wierności najprostszym ludzkim wartościom.
 

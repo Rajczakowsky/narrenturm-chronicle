@@ -4,6 +4,7 @@ import MediaFrame from '../../components/astro/MediaFrame.astro';
 import MediaImage from '../../components/astro/MediaImage.astro';
 import PortraitImage from '../../components/astro/PortraitImage.astro';
 import { hrefFor } from '../../lib/content';
+import { visibleAliasNames } from '../../lib/aliases';
 import { characterMedia, resolveMediaSrc } from '../../lib/media';
 import { resolvePortrait, type PersonKind } from '../../lib/portraits';
 import { ui } from '../../i18n/pl';
@@ -143,7 +144,7 @@ const pages: Person[] = (await getCollection('characters')).map((entry) => ({
   id: entry.id,
   kind: 'page',
   name: entry.data.banner.name,
-  otherNames: entry.data.banner.otherNames ?? [],
+  otherNames: visibleAliasNames(entry.data.banner.otherNames),
   role: entry.data.banner.role,
   tomes: entry.data.banner.appearsIn,
   circle: entry.data.circle ?? CIRCLE_FALLBACK[entry.id],
@@ -160,7 +161,7 @@ const minors: Person[] = (await getCollection('whos-who'))
     id: entry.id,
     kind: 'who',
     name: entry.data.name,
-    otherNames: entry.data.otherNames ?? [],
+    otherNames: visibleAliasNames(entry.data.otherNames),
     role: entry.data.idline,
     tomes: entry.data.tomes,
     circle: entry.data.circle,

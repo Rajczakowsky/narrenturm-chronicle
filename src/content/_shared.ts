@@ -4,6 +4,18 @@ import { z } from 'astro/zod';
 
 export const tomeSchema = z.enum(['I', 'II', 'III']);
 
+/** A person's alias. A spoiler alias is searchable but shown only behind a spoiler latch. */
+export const personAliasSchema = z.union([
+  z.string(),
+  z
+    .object({
+      name: z.string(),
+      /** The tome that reveals this name, or true for an unspecific spoiler. */
+      spoiler: z.union([z.boolean(), tomeSchema]),
+    })
+    .strict(),
+]);
+
 export const presenceSchema = z.enum(['on-scene', 'mentioned']);
 
 export const quoteSchema = z.object({

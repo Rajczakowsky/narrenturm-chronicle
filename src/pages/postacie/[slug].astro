@@ -5,6 +5,8 @@ import MediaFrame from "../../components/astro/MediaFrame.astro";
 import Prose from "../../components/astro/Prose.astro";
 import QuoteBreak from "../../components/astro/QuoteBreak.astro";
 import SpoilerLatch from "../../components/astro/SpoilerLatch.astro";
+import SpoilerAliases from "../../components/astro/SpoilerAliases.astro";
+import { visibleAliasNames, spoilerAliasGroups } from "../../lib/aliases";
 import TomePanel from "../../components/astro/TomePanel.astro";
 import { ui } from "../../i18n/pl";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -157,9 +159,10 @@ const following =
       <h1 class="display" id="person-title" data-title-size={heroTitleSize(person.banner.name)}>
         {person.banner.name}
       </h1>
-      {person.banner.otherNames && person.banner.otherNames.length > 0 && (
-        <p class="alias">{person.banner.otherNames.join(" · ")}</p>
+      {visibleAliasNames(person.banner.otherNames).length > 0 && (
+        <p class="alias">{visibleAliasNames(person.banner.otherNames).join(" · ")}</p>
       )}
+      <SpoilerAliases groups={spoilerAliasGroups(person.banner.otherNames)} />
       <p class="role">{person.banner.role}</p>
       <div class="chips" aria-label={ui.character.appearsIn}>
         <span class="lab">{ui.character.appearsIn}</span>

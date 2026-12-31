@@ -6,6 +6,7 @@ import {
   presenceSchema,
   quoteSchema,
   spoilerSchema,
+  personAliasSchema,
   mediaSlotSchema,
   historyEntrySchema,
   sourceSchema,
@@ -118,7 +119,7 @@ const characterSchema = z.object({
   banner: z.object({
     overline: z.string(),
     name: z.string(),
-    otherNames: z.array(z.string()).optional(),
+    otherNames: z.array(personAliasSchema).optional(),
     role: z.string(),
     appearsIn: z.array(tomeSchema),
   }),
@@ -192,7 +193,7 @@ const whosWhoSchema = z.object({
   /** Which circle the card is grouped under on the single /kto-jest-kim page. */
   circle: whosWhoCircleSchema,
   /** Aliases and other spellings; also matched by the page search. */
-  otherNames: z.array(z.string()).optional(),
+  otherNames: z.array(personAliasSchema).optional(),
   /** Set to 'group' for families, orders and other collective entries. */
   kind: z.enum(['person', 'group']).optional(),
   /** Optional portrait key override. Defaults to `characters/<slug>/portrait`. */

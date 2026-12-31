@@ -3,8 +3,10 @@ banner:
   name: Nicoletta
   otherNames:
     - "Nikoletta Jasnowłosa"
-    - "Jutta de Apolda"
-    - "Jutta"
+    - name: "Jutta de Apolda"
+      spoiler: II
+    - name: "Jutta"
+      spoiler: II
   role: "Tajemnicza nieznajoma, która ratuje Reynevana w ucieczce; jego wielka miłość."
   appearsIn: [I, II, III]
 

@@ -1,0 +1,33 @@
+---
+import SpoilerLatch from './SpoilerLatch.astro';
+import type { SpoilerAliasGroup } from '../../lib/aliases';
+import { ui } from '../../i18n/pl';
+
+interface Props {
+  groups?: SpoilerAliasGroup[];
+}
+const { groups = [] } = Astro.props;
+---
+
+{
+  groups.map((group) => (
+    <div class="spoiler-aliases">
+      <SpoilerLatch label={ui.character.otherNames} scope={group.scope}>
+        <p class="names">{ui.character.otherNames}: {group.names.join(' · ')}</p>
+      </SpoilerLatch>
+    </div>
+  ))
+}
+
+<style>
+  .spoiler-aliases {
+    max-width: 26rem;
+    margin: 0 0 1rem;
+  }
+  .spoiler-aliases :global(.spoiler-latch) {
+    margin: 0.5rem 0 0;
+  }
+  .names {
+    margin: 0;
+  }
+</style>

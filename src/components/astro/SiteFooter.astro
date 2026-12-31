@@ -1,14 +1,12 @@
 ---
-import { footerForPath, ui, type FooterLink, type FooterSource } from '../../i18n/pl';
+import { footerForPath, sourcesAnchor, ui, type FooterLink } from '../../i18n/pl';
 import MediaImage from './MediaImage.astro';
 import { resolveMediaSrc } from '../../lib/media';
 
 interface Props {
   prev?: FooterLink;
   next?: FooterLink;
-  sources?: FooterSource[];
-  sourcesLabel?: string;
-  note?: string;
+  hasSources?: boolean;
   pagerLabel?: string;
 }
 
@@ -20,13 +18,28 @@ const props = Astro.props;
 
 const prev = props.prev ?? defaults.prev;
 const next = props.next ?? defaults.next;
-const sources = props.sources ?? [];
-const sourcesLabel = props.sourcesLabel ?? defaults.sourcesLabel ?? ui.footer.sources;
-const note = props.note ?? defaults.note;
 const pagerLabel = props.pagerLabel ?? defaults.pagerLabel ?? ui.footer.pager;
 const hasPager = Boolean(prev || next);
-
 const hasBg = Boolean(resolveMediaSrc(FOOTER_MEDIA_KEY));
+
+// Same sections, labels and order as the header; Autor is in the secondary line.
+const items = [
+  { href: '/ksiazki', label: ui.nav.books },
+  { href: '/postacie', label: ui.nav.characters },
+  { href: '/miejsca', label: ui.nav.places },
+  { href: '/bitwy', label: ui.nav.battles },
+  { href: '/mapa', label: ui.nav.map },
+  { href: '/frakcje', label: ui.nav.factions },
+];
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+function current(href: string): boolean {
+  if (href === '/postacie' && pathname.startsWith('/kto-jest-kim')) return true;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+const sourcesHref = props.hasSources ? `/zrodla#${sourcesAnchor(pathname)}` : '/zrodla';
+const year = new Date().getFullYear();
 
 const sides = [
   { item: prev, side: 'prev' },
@@ -61,35 +74,31 @@ const sides = [
         </nav>
       )
     }
-    <div class="srcs">
-      <div>
-        <p class="label">{sourcesLabel}</p>
-        <hr class="rule" />
-      </div>
-      <div>
+    <a class="foot-brand" href="/">{ui.siteName}</a>
+
+    <nav class="foot-nav" aria-label={ui.footer.nav}>
+      <ul>
         {
-          sources.length > 0 && (
-            <dl>
-              {sources.map((source) => (
-                <div>
-                  <dd>
-                    {source.url ? (
-                      <a href={source.url} rel="noopener">
-                        {source.name}
-                      </a>
-                    ) : (
-                      source.name
-                    )}
-                    {source.note && <small> · {source.note}</small>}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))
         }
-        {note && <p class:list={[{ 'has-sources': sources.length > 0 }]}>{note}</p>}
-      </div>
+      </ul>
+    </nav>
+
+    <nav class="foot-secondary" aria-label={ui.footer.secondaryNav}>
+      <ul>
+        <li><a href="/autor" aria-current={pathname === '/autor' ? 'page' : undefined}>{ui.footer.author}</a></li>
+        <li><a href={sourcesHref} aria-current={pathname === '/zrodla' ? 'page' : undefined}>{ui.footer.sourcesPage}</a></li>
+        <li><button type="button" data-spoiler-reset hidden>{ui.footer.spoilerSettings}</button></li>
+      </ul>
+    </nav>
+
+    <div class="foot-legal">
+      <p>{ui.fanLine}</p>
+      <p>© {year} {ui.siteName}. {ui.footer.copyright}</p>
     </div>
-    <p class="fine">{ui.fanLine}</p>
   </div>
 </footer>

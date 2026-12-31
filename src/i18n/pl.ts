@@ -46,6 +46,12 @@ export const ui = {
   presence: { 'on-scene': 'na scenie', mentioned: 'wspomniane' },
   relation: { enemy: 'Wróg', ally: 'Sojusznik', complex: 'Złożone' },
   footer: {
+    nav: 'Działy serwisu — stopka',
+    secondaryNav: 'Informacje o serwisie',
+    author: 'O autorze',
+    sourcesPage: 'Źródła i podziękowania',
+    spoilerSettings: 'Ustawienia spoilerów',
+    copyright: 'Trylogia husycka © Andrzej Sapkowski.',
     sources: 'Źródła',
     onThisPage: 'Na tej stronie',
     pager: 'Poprzednia i następna strona',
@@ -657,6 +663,53 @@ export const ui = {
     beforeReading: 'przed lekturą',
     bookKind: 'Ton, humor, wątki i ostrzeżenia',
   },
+  sourcesPage: {
+    title: 'Źródła i podziękowania',
+    description:
+      'Książki, publikacje historyczne i notatki redakcyjne, na których opiera się Narrenturm Chronicle.',
+    lead: 'Trylogia husycka jest podstawą tego serwisu. Poniżej zebraliśmy publikacje, z których korzystaliśmy, opisując historyczne tło powieści, oraz notatki o tym, jak opracowaliśmy treść poszczególnych działów.',
+    historyOverline: 'Tło historyczne powieści',
+    sectionsLabel: 'Na tej stronie',
+    books: {
+      nav: 'Książki',
+      title: 'Trylogia husycka',
+      overline: 'Andrzej Sapkowski · trzy tomy',
+      intro:
+        'Ten serwis powstał z fascynacji powieściami Andrzeja Sapkowskiego. Dziękujemy autorowi za świat, który tu opisujemy. Prawa do powieści należą do autora i pozostałych uprawnionych podmiotów.',
+      author: 'Andrzej Sapkowski',
+    },
+    historyIntro:
+      'Publikacje przypisane do poszczególnych stron serwisu. Notatki przy nich wskazują rodzaj źródła lub opisują, w jakim kontekście je wykorzystano.',
+    battles: 'Bitwy',
+    factions: 'Frakcje',
+    places: 'Miejsca',
+    notes: {
+      nav: 'Notatki',
+      title: 'Notatki redakcyjne',
+      overline: 'Jak powstała treść serwisu',
+    },
+    detailNotes: {
+      booksAndCharacters: 'Książki i postaci — strony szczegółowe',
+      history: 'Bitwy, frakcje i miejsca — strony szczegółowe',
+    },
+    author: {
+      title: 'Biografia i twórczość autora',
+      overline: 'Wywiady, nagrody i wydania',
+      text: 'Wykaz publikacji o Andrzeju Sapkowskim i wydaniach jego książek znajduje się na stronie poświęconej autorowi.',
+      link: 'Źródła na stronie o autorze →',
+    },
+    pages: {
+      '/': 'Strona główna',
+      '/ksiazki': 'Książki',
+      '/postacie': 'Postaci',
+      '/kto-jest-kim': 'Kto jest kim',
+      '/frakcje': 'Frakcje',
+      '/miejsca': 'Miejsca',
+      '/mapa': 'Mapa i oś czasu',
+      '/bitwy': 'Bitwy',
+      '/autor': 'O autorze',
+    },
+  },
 } as const;
 
 /** One side of the footer prev/next pager. Without `href` (or with `soon`) it renders dimmed. */
@@ -768,4 +821,9 @@ export const footerFallback: FooterDefaults = {
 export function footerForPath(pathname: string): FooterDefaults {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   return footerRoutes[path] ?? footerFallback;
+}
+
+/** Anchor of a page's historical references on /zrodla. */
+export function sourcesAnchor(pathname: string): string {
+  return 'strona-' + pathname.replace(/^\/+|\/+$/g, '').replaceAll('/', '-');
 }

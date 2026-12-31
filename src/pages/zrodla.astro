@@ -1,0 +1,524 @@
+---
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import MediaImage from '../components/astro/MediaImage.astro';
+import SectionHead from '../components/astro/SectionHead.astro';
+import SectionIndex from '../components/astro/SectionIndex.astro';
+import { footerRoutes, sourcesAnchor, ui, type FooterSource } from '../i18n/pl';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { entryHref } from '../lib/content';
+import { hasMedia } from '../lib/media';
+import { counted } from '../lib/plural';
+
+const t = ui.sourcesPage;
+const HERO_KEY = 'site/zrodla-hero';
+const hasHero = hasMedia(HERO_KEY);
+
+const [booksUnsorted, battles, factions, places, author] = await Promise.all([
+  getCollection('books'),
+  getCollection('battles'),
+  getCollection('factions'),
+  getCollection('places'),
+  getEntry('pages', 'autor'),
+]);
+const books = booksUnsorted.sort((a, b) => a.data.firstPublished - b.data.firstPublished);
+
+function normalize(url: string): string {
+  try {
+    return decodeURIComponent(url).normalize('NFC');
+  } catch {
+    return url.normalize('NFC');
+  }
+}
+const sourceKey = (source: FooterSource) => (source.url ? normalize(source.url) : source.name);
+const uniqueCount = (sources: FooterSource[]) => new Set(sources.map(sourceKey)).size;
+const sourceCount = (n: number) =>
+  counted(n, ui.overline.source.one, ui.overline.source.few, ui.overline.source.many);
+
+type HistoricalEntry = CollectionEntry<'battles'> | CollectionEntry<'factions'> | CollectionEntry<'places'>;
+
+function category(
+  id: string,
+  title: string,
+  entries: HistoricalEntry[],
+  forms: { one: string; few: string; many: string },
+) {
+  const items = entries
+    .filter((entry) => entry.data.history.sources.length > 0)
+    .map((entry) => ({
+      title: entry.data.banner.name,
+      href: entryHref(entry),
+      anchor: sourcesAnchor(entryHref(entry)),
+      sources: entry.data.history.sources,
+    }))
+    .sort((a, b) => a.title.localeCompare(b.title, 'pl'));
+  const sources = items.flatMap((item) => item.sources);
+  return {
+    id,
+    title,
+    items,
+    sources,
+    overline: sourceCount(uniqueCount(sources)) + ' · ' + counted(items.length, forms.one, forms.few, forms.many),
+  };
+}
+
+const categories = [
+  category('bitwy', t.battles, battles, ui.overline.battle),
+  category('frakcje', t.factions, factions, ui.overline.faction),
+  category('miejsca', t.places, places, ui.overline.place),
+];
+const totalSources = uniqueCount(categories.flatMap((c) => c.sources));
+
+const pageNames: Record<string, string> = t.pages;
+const notes: { title: string; href?: string; text: string }[] = [
+  ...Object.entries(footerRoutes).flatMap(([path, route]) =>
+    route.note ? [{ title: pageNames[path] ?? path, href: path, text: route.note }] : [],
+  ),
+  { title: t.detailNotes.booksAndCharacters, text: ui.footer.bookBasedPage },
+  { title: t.detailNotes.history, text: ui.footer.bookModeNote },
+];
+
+const sections = [
+  { id: 'ksiazki', label: t.books.nav },
+  ...categories.map((c) => ({ id: c.id, label: c.title })),
+  { id: 'notatki', label: t.notes.nav },
+];
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <section class:list={['hero', 'zhero', { 'with-image': hasHero }]} aria-labelledby="zrodla-page-title">
+    <div class="zhero-bg" aria-hidden="true">
+      {hasHero && <MediaImage media={HERO_KEY} alt="" sizes="100vw" priority />}
+    </div>
+    <div class="wrap hero-in">
+      <p class="kicker">{sourceCount(totalSources)} · {t.historyOverline}</p>
+      <h1 class="display" id="zrodla-page-title" data-title-size="long">{t.title}</h1>
+      <p class="zhero-lead">{t.lead}</p>
+    </div>
+  </section>
+
+  <SectionIndex items={sections} label={t.sectionsLabel} />
+
+  <section class="zsection" id="ksiazki" aria-labelledby="ksiazki-title">
+    <div class="wrap">
+      <SectionHead plain id="ksiazki-title" label={t.books.overline} title={t.books.title} />
+      <p class="zintro reveal">{t.books.intro}</p>
+      <ol class="zbooks">
+        {
+          books.map((book, index) => (
+            <li class="reveal">
+              <a href={entryHref(book)}>
+                <span class="zbook-number" aria-hidden="true">{['I', 'II', 'III'][index] ?? index + 1}</span>
+                <span class="zbook-title">{book.data.title}</span>
+                <span class="zbook-meta">{t.books.author} · {book.data.firstPublished}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    categories.map((c, index) => (
+      <section class:list={['zsection', { alt: index % 2 === 1 }]} id={c.id} aria-labelledby={c.id + '-title'}>
+        <div class="wrap">
+          <SectionHead plain id={c.id + '-title'} label={c.overline} title={c.title} />
+          {index === 0 && <p class="zintro reveal">{t.historyIntro}</p>}
+          <div class="zentries">
+            {c.items.map((item) => (
+              <article class="zentry reveal" id={item.anchor}>
+                <h3><a href={item.href}>{item.title}<span aria-hidden="true"> →</span></a></h3>
+                <ul>
+                  {item.sources.map((source) => (
+                    <li>
+                      {source.url ? (
+                        <a class="zsource" href={source.url} rel="noopener">
+                          {source.name}<span class="zexternal" aria-hidden="true"> ↗</span>
+                        </a>
+                      ) : (
+                        <span class="zsource">{source.name}</span>
+                      )}
+                      {source.note && <p>{source.note}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="zsection alt" id="notatki" aria-labelledby="notatki-title">
+    <div class="wrap">
+      <SectionHead plain id="notatki-title" label={t.notes.overline} title={t.notes.title} />
+      <dl class="znotes">
+        {
+          notes.map((note) => (
+            <div class="zentry reveal">
+              <dt>{note.href ? <a href={note.href}>{note.title}</a> : note.title}</dt>
+              <dd>{note.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  {
+    author && (
+      <section class="zsection" aria-labelledby="autor-zrodla-title">
+        <div class="wrap">
+          <SectionHead plain id="autor-zrodla-title" label={t.author.overline} title={t.author.title} />
+          <div class="zauthor reveal">
+            <p>{t.author.text}</p>
+            <a href={'/autor#' + author.data.sourcesSection.id}>{t.author.link}</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .hero.zhero {
+    align-items: flex-end;
+    min-height: 25rem;
+    padding: calc(var(--header-height) + 5rem) 0 3.5rem;
+    border-bottom: 1px solid var(--border-hairline-soft);
+  }
+
+  .hero.zhero.with-image {
+    min-height: 65svh;
+  }
+
+  .zhero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      ellipse at 75% 35%,
+      color-mix(in srgb, var(--accent-ember-deep) 32%, var(--surface-deep)),
+      var(--surface-deep) 78%
+    );
+  }
+
+  .zhero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .zhero-bg img.missing {
+    display: none;
+  }
+
+  .hero.zhero > .wrap {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero.zhero .display {
+    max-width: 14ch;
+    margin: 0 0 1.5rem;
+    font-size: clamp(3rem, 7.5vw, 7rem);
+    line-height: 0.98;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .zhero-lead {
+    max-width: 60ch;
+    margin: 0;
+    color: var(--ink-primary);
+    font-size: var(--type-lead);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .zsection {
+    padding: clamp(3.5rem, 8vh, 6rem) 0;
+    scroll-margin-top: var(--subnav-height);
+  }
+
+  .zsection.alt {
+    background: color-mix(in srgb, var(--accent-gold) 2.5%, transparent);
+  }
+
+  .zsection :global(.secthead) {
+    margin-bottom: var(--panel-gap);
+  }
+
+  .zsection :global(.secthead .rule) {
+    width: 100%;
+    height: 1px;
+    margin: 1.1rem 0 0;
+    border: 0;
+    background: linear-gradient(to right, var(--accent-gold-dim), var(--border-hairline-soft) 60%, transparent);
+  }
+
+  .zsection :global(.secthead h2) {
+    margin-top: 1.6rem;
+    font-size: var(--type-title-sm);
+    overflow-wrap: break-word;
+  }
+
+  .zintro {
+    max-width: 68ch;
+    margin: 0 0 var(--panel-gap);
+    color: var(--ink-muted);
+    font-size: 1.25rem;
+  }
+
+  .zbooks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .zbooks a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--panel-pad);
+    border: 1px solid var(--border-hairline-soft);
+    border-top: 1px solid var(--accent-gold-dim);
+    background: var(--surface-panel);
+    color: var(--ink-cream);
+    text-decoration: none;
+    transition:
+      border-color var(--dur-base) var(--ease-out),
+      background-color var(--dur-base) var(--ease-out);
+  }
+
+  .zbooks a:hover {
+    border-color: var(--accent-gold);
+    background: var(--surface-frame);
+  }
+
+  .zbook-number {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    line-height: 1.2;
+    color: var(--accent-gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .zbook-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+
+  .zbook-meta {
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+
+  .zentries,
+  .znotes {
+    margin: 0;
+    border-bottom: 1px solid var(--border-hairline-soft);
+  }
+
+  .zentry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 0.75rem var(--panel-gap);
+    padding: 1.65rem 0;
+    border-top: 1px solid var(--border-hairline-soft);
+    scroll-margin-top: calc(var(--subnav-height) + 1rem);
+  }
+
+  .zentry:target {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent-gold) 10%, transparent),
+      transparent
+    );
+  }
+
+  .zentry h3,
+  .zentry dt {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink-cream);
+    overflow-wrap: break-word;
+  }
+
+  .zentry :is(h3, dt) a {
+    color: var(--ink-cream);
+    text-decoration: none;
+  }
+
+  .zentry ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .zentry li {
+    min-width: 0;
+    padding-left: 1.4rem;
+    position: relative;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+
+  .zentry li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    background: var(--accent-gold-dim);
+    transform: rotate(45deg);
+  }
+
+  .zsource {
+    font-size: 1.3rem;
+    color: var(--ink-primary);
+  }
+
+  a.zsource {
+    color: var(--accent-gold-bright);
+    text-decoration: underline;
+    text-decoration-color: var(--border-hairline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .zexternal {
+    font-size: 0.85em;
+    color: var(--accent-gold-dim);
+  }
+
+  .zentry li p {
+    margin: 0.25rem 0 0;
+    color: var(--ink-faint);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .zentry dd {
+    margin: 0;
+    max-width: 70ch;
+    color: var(--ink-muted);
+  }
+
+  .zauthor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: var(--panel-pad);
+    border: 1px solid var(--border-hairline-soft);
+    background: var(--surface-panel);
+  }
+
+  .zauthor p {
+    margin: 0;
+    max-width: 55ch;
+    color: var(--ink-muted);
+  }
+
+  .zauthor a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent-gold-bright);
+    text-underline-offset: 0.2em;
+  }
+
+  .zentry a,
+  .zauthor a {
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+
+  .zentry a:hover,
+  .zauthor a:hover {
+    color: var(--accent-gold);
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 760px) {
+    .zentry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .zbooks {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .zbooks a {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      column-gap: 1rem;
+      align-items: center;
+      padding: 1rem 1.2rem;
+    }
+
+    .zbook-number {
+      grid-row: span 2;
+      margin: 0;
+      text-align: center;
+    }
+
+    .zbook-title {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero.zhero {
+      padding-top: calc(var(--header-height) + 4rem);
+    }
+
+    :global(html:not([data-spoiler-ack='1'])) .hero.zhero {
+      padding-top: calc(var(--header-height) + 10rem);
+    }
+
+    .hero.zhero .kicker {
+      gap: 0.75rem;
+      letter-spacing: 0.14em;
+    }
+
+    .hero.zhero .kicker::before {
+      width: 1.5rem;
+    }
+
+    .zentry :is(h3, dt) a,
+    a.zsource {
+      display: inline-block;
+      padding-block: 0.2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zbooks a,
+    .zentry a,
+    .zauthor a {
+      transition: none;
+    }
+  }
+</style>

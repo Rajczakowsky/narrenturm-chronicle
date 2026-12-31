@@ -14,6 +14,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { heroTitleSize } from '../../lib/hero';
 import { entryHref, entryTitle, resolveRef } from '../../lib/content';
 import { characterMedia, placeMedia } from '../../lib/media';
+import { counted, tomesLabel } from '../../lib/plural';
 
 export async function getStaticPaths() {
   const places = await getCollection('places');
@@ -199,7 +200,7 @@ const sections = [
 
   <section class="journey band" id="books" aria-labelledby="books-title">
     <div class="wrap">
-      <SectionHead plain id="books-title" label={ui.place.inBooks} title={ui.place.inBooks} />
+      <SectionHead plain id="books-title" label={tomesLabel(place.road.map((tome) => tome.tome)) || ui.overline.accordingToSaga} title={ui.place.inBooks} />
     </div>
 
     {
@@ -269,7 +270,7 @@ const sections = [
           <MediaFrame media={peopleBg} />
         </div>
         <div class="wrap">
-          <SectionHead plain id="people-title" label={ui.place.people} title={ui.place.people} />
+          <SectionHead plain id="people-title" label={counted(people.length, ui.overline.person.one, ui.overline.person.few, ui.overline.person.many)} title={ui.place.people} />
           <ul class="who">
             {people.map(({ person, linked, portrait }) => {
               const Chip = linked ? 'a' : 'div';

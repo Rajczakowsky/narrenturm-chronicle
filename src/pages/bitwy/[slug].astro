@@ -20,6 +20,7 @@ import {
 } from '../../lib/battles';
 import { entryHref, entryTitle, resolveRef } from '../../lib/content';
 import { battleMedia, characterMedia, hasMedia } from '../../lib/media';
+import { counted, tomesLabel } from '../../lib/plural';
 
 export async function getStaticPaths() {
   const battles = await getCollection('battles');
@@ -525,7 +526,7 @@ const sections = [
 
   <section class="section band battle-phases" id="phases" data-act-rail aria-labelledby="phases-title">
     <div class="wrap">
-      <SectionHead plain id="phases-title" label={ui.battle.phases} title={ui.battle.phases} />
+      <SectionHead plain id="phases-title" label={counted(battle.phases.length, ui.overline.phase.one, ui.overline.phase.few, ui.overline.phase.many)} title={ui.battle.phases} />
       <div class="act-bar">
         <div class="act-step" role="tablist" aria-label={ui.battle.phases} style={`--n:${battle.phases.length}`}>
           {
@@ -597,7 +598,7 @@ const sections = [
 
   <section class="section band battle-books" id="books" aria-labelledby="books-title">
     <div class="wrap">
-      <SectionHead plain id="books-title" label={ui.battle.inBooks} title={ui.battle.inBooks} />
+      <SectionHead plain id="books-title" label={tomesLabel(battle.banner.appearsIn.map((item) => item.tome)) || ui.overline.accordingToSaga} title={ui.battle.inBooks} />
       <div class="arc-body">
         <div class="stack">
           <Prose text={battle.inBooks} />
@@ -621,14 +622,14 @@ const sections = [
 
   <section class="section band battle-meaning" id="meaning" aria-labelledby="meaning-title">
     <div class="wrap">
-      <SectionHead plain id="meaning-title" label={ui.battle.changes} title={ui.battle.changes} />
+      <SectionHead plain id="meaning-title" label={ui.overline.battleChanges} title={ui.battle.changes} />
       <Prose text={battle.whatItChanges} />
     </div>
   </section>
 
   <section class="section band battle-history" id="history" aria-labelledby="history-title">
     <div class="wrap stack">
-      <SectionHead plain id="history-title" label={ui.battle.history} title={ui.battle.history} />
+      <SectionHead plain id="history-title" label={ui.overline.battleHistory} title={ui.battle.history} />
       <p>{battle.history.dateAndPlace}</p>
       {battle.history.timeline.length > 0 && (
       <SlideRail
@@ -660,7 +661,7 @@ const sections = [
   <section class="section battle-after" id="after" aria-labelledby="after-title">
     <div class="wrap">
       <SlideRail
-        label={ui.battle.aftermath}
+        label={counted(battle.aftermath.length, ui.overline.event.one, ui.overline.event.few, ui.overline.event.many)}
         title={ui.battle.aftermath}
         titleId="after-title"
         regionLabel={ui.battle.aftermath}

@@ -43,7 +43,7 @@ const [characters, places, battles, factions, nextBook] = await Promise.all([
   Promise.all(
     book.inThisBook.characters.map(async (item) => ({
       item,
-      entry: await resolveRef(item.character, "characters"),
+      entry: await resolveRef(item.character, ["characters", "whos-who"]),
     })),
   ),
   Promise.all(
@@ -117,7 +117,7 @@ const glance = [
 ].filter((item) => item !== null);
 
 const characterCards = characters.map(({ item, entry: person }) => {
-  const linked = person?.collection === "characters" ? person : null;
+  const linked = person ?? null;
   const slug = refId(item.character);
   const name = item.name ?? (linked ? entryTitle(linked) : (slug ?? ""));
   return {

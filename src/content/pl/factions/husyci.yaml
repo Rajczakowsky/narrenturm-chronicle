@@ -126,14 +126,17 @@ whoYoullMeet:
     role: "dowódca lekkiej jazdy Sierotek"
     tomes: [I, II, III]
   - name: "Bohuchval Neplach (Flutek)"
+    person: flutek
     portrait: characters/flutek/portrait
     role: "szef wywiadu Taboru"
     tomes: [II, III]
   - name: "Urban Horn"
+    person: urban-horn
     portrait: characters/urban-horn/portrait
     role: "agent i emisariusz na Śląsku"
     tomes: [I, II, III]
   - name: "Tybald Raabe"
+    person: tybald-raabe
     portrait: characters/tybald-raabe/portrait
     role: "goliard i wywiadowca z Hradca"
     tomes: [I, II]

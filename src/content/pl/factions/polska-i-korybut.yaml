@@ -92,6 +92,7 @@ goalsAndMethods:
 
 whoYoullMeet:
   - name: "Władysław Jagiełło"
+    person: jagiello
     portrait: characters/jagiello/portrait
     role: "król Polski, balansujący między Czechami a Zakonem Krzyżackim"
     tomes: [I, II, III]
@@ -99,10 +100,12 @@ whoYoullMeet:
     role: "biskup krakowski, przeciwnik husytyzmu i obrońca polskiej racji stanu"
     tomes: [I, III]
   - name: "Zygmunt Korybutowicz"
+    person: korybut
     portrait: characters/korybut/portrait
     role: "bratanek Jagiełły, niedoszły król Czech i wódz polskich zaciężnych"
     tomes: [I, II, III]
   - name: "Zawisza Czarny z Garbowa"
+    person: zawisza
     portrait: characters/zawisza/portrait
     role: "słynny polski rycerz i dyplomata w służbie króla"
     tomes: [I, II]

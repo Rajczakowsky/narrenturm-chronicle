@@ -83,20 +83,24 @@ goalsAndMethods:
 
 whoYoullMeet:
   - name: "Birkart von Grellenort (Pomurnik)"
+    person: birkart-grellenort
     portrait: characters/birkart-grellenort/portrait
     role: "metamorf, wódz bractwa i zaufany biskupa"
     tomes: [I, II, III]
   - name: "Skirfir"
+    person: skirfir
     portrait: characters/skirfir/portrait
     role: "sverg, stuletni alchemik na Sensenbergu warzący eliksiry i trucizny"
     tomes: [III]
   - name: "Douce von Pack"
+    person: douce-von-pack
     role: "towarzyszka i kochanka Grellenorta biorąca udział w pościgach"
     tomes: [II, III]
   - name: "Szpitalnicy z Czerwoną Gwiazdą"
     role: "wrocławscy zakonnicy przekazujący donosy Grellenortowi"
     tomes: [I, II]
   - name: "Bruno Schilling"
+    person: bruno-schilling
     portrait: characters/bruno-schilling/portrait
     role: "były Czarny Jeździec, uczestnik mordu na Peterlinie, dezerter"
     tomes: [III]

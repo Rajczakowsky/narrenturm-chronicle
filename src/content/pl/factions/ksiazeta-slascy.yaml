@@ -79,14 +79,17 @@ goalsAndMethods:
 
 whoYoullMeet:
   - name: "Biskup Konrad z Oleśnicy"
+    person: bishop-konrad
     portrait: characters/bishop-konrad/portrait
     role: "biskup wrocławski, landeshauptman i przywódca katolickiego Śląska"
     tomes: [I, II, III]
   - name: "Jan Ziębicki"
+    person: jan-ziebice
     portrait: characters/jan-ziebice/portrait
     role: "książę na Ziębicach, turniejowicz i członek Rudenbandu"
     tomes: [I, II]
   - name: "Konrad Kantner"
+    person: konrad-kantner
     portrait: characters/konrad-kantner/portrait
     role: "książę oleśnicki, brat biskupa Konrada, miłośnik sokołów"
     tomes: [I, III]
@@ -94,6 +97,7 @@ whoYoullMeet:
     role: "książę na Brzegu i Legnicy, mąż Elżbiety brandenburskiej"
     tomes: [I, II]
   - name: "Bolko V Wołoszek"
+    person: bolko-woloszek
     portrait: characters/bolko-woloszek/portrait
     role: "dziedzic Opola i pan na Głogówku, dawny kamrat Reynevana"
     tomes: [I, II, III]
@@ -113,6 +117,7 @@ whoYoullMeet:
     role: "syn Przemka Opawskiego, pasjonat alchemii, wycofuje hufce spod Wielisławia"
     tomes: [II]
   - name: "Ludwik Oławski"
+    person: ludwik-olawski
     role: "brat Ruprechta, najpierw paktuje z husytami, potem ich wydaje"
     tomes: [II, III]
   - name: "Jan Żagański i Henryk Głogowski"

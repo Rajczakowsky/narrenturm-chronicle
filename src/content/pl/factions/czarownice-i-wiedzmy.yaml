@@ -71,7 +71,8 @@ goalsAndMethods:
   arms: "Czarny spiczasty kapelusz i zielony wełniany szal; na sabacie miotły zdobione wstążkami i złote sierpy."
 
 whoYoullMeet:
-  - name: "Rudowłosa (bona femina)"
+  - name: "Ruda czarownica"
+    person: red-witch
     role: "główna wiedźma z leśnego kręgu i przewodniczka na sabat"
     tomes: [I]
   - name: "Jagna"
@@ -81,6 +82,7 @@ whoYoullMeet:
     role: "młoda wieszczka pijąca ziołowe odwary do przepowiedni"
     tomes: [I]
   - name: "Domina (Starucha)"
+    person: domina
     portrait: characters/domina/portrait
     role: "główna czarownica i kapłanka przewodnicząca sabatowi na Grochowej Górze"
     tomes: [I]

@@ -78,7 +78,7 @@ inThisBook:
       name: "Prokop Goły"
       oneLiner: "Naczelny wódz Taboru, były ksiądz i bezwzględny strateg, który prowadzi husycką ofensywę na Śląsk."
       historical: historical
-    - character: bohuchval-neplach
+    - character: flutek
       name: "Bohuchval Neplach, zwany Flutkiem"
       oneLiner: "Szef wywiadu i kontrwywiadu Taboru na Białej Górze, który werbuje i szantażuje Reynevana."
       historical: uncertain
@@ -94,7 +94,7 @@ inThisBook:
       name: "Rupilius Ślązak"
       oneLiner: "Sędziwy mistrz magii uwięziony w ciele sługi na zamku Troski, który pomaga Reynevanowi w ucieczce."
       historical: fictional
-    - character: jan-ziebicki
+    - character: jan-ziebice
       name: "Jan Ziębicki"
       oneLiner: "Ambitny śląski książę, sojusznik Puty z Czastolovic i biskupa Konrada."
       historical: historical

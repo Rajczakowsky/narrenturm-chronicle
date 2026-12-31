@@ -91,6 +91,7 @@ whoYoullMeet:
     role: "starsi prowadzący ting w Kromolinie"
     tomes: [I]
   - name: "Buko von Krossig"
+    person: buko
     portrait: characters/buko/portrait
     role: "głośny raubritter z Bodaka, łupieżca kustosza głogowskiego"
     tomes: [I, II]
@@ -98,10 +99,12 @@ whoYoullMeet:
     role: "pan na Nimmersatt, obrońca kupców Fuggerów"
     tomes: [I, II, III]
   - name: "Notker von Weyrach"
+    person: notker
     portrait: characters/notker/portrait
     role: "przywódca oddziału spod Lutomi i herold"
     tomes: [I, II]
   - name: "Paszko Pakosławic Rymbaba"
+    person: paszko-rymbaba
     portrait: characters/paszko-rymbaba/portrait
     role: "polski raubritter z comitivy Weyracha"
     tomes: [I, III]

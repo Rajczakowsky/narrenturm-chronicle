@@ -1,0 +1,29 @@
+---
+import MediaImage from './MediaImage.astro';
+import { resolvePortrait, type PortraitSubject } from '../../lib/portraits';
+
+interface Props extends PortraitSubject {
+  media?: string | { key: string; alt?: string; position?: string; caption?: string } | null;
+  keys?: readonly string[];
+  alt?: string;
+  sizes?: string;
+  priority?: boolean;
+  /** Use the stricter availability check used by battle cards. */
+  strict?: boolean;
+}
+
+const { media, keys, alt, sizes = '100vw', priority = false, strict = false, kind, id, href, name } = Astro.props;
+const mediaKey = typeof media === 'string' ? media : media?.key;
+const selected = await resolvePortrait(keys ? [...keys, mediaKey] : mediaKey, { kind, id, href, name }, strict);
+---
+
+{
+  selected.key &&
+    (selected.fallback ? (
+      <MediaImage media={selected.key} alt="" sizes={sizes} priority={priority} class="portrait-fallback" />
+    ) : keys ? (
+      <MediaImage media={selected.key} alt={alt} sizes={sizes} priority={priority} />
+    ) : (
+      <MediaImage media={media} alt={alt} sizes={sizes} priority={priority} />
+    ))
+}

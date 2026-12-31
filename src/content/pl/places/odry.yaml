@@ -102,6 +102,7 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 8"
   - name: "Fedko z Ostroga, Kuropatwa i Nadobny"
+    kind: group
     role: "polscy zagonnicy rozmawiający w karczmie o wspólnej wyprawie"
     tomes: [III]
     ref: "LP rozdz. 8"

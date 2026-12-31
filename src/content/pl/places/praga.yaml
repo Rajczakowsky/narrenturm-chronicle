@@ -88,22 +88,27 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 1"
   - name: "Hynek z Kolsztejna i Jan Smiřický"
+    kind: group
     role: "dowódcy zbrojnego zamachu na Staromiejski Rynek"
     tomes: [II]
     ref: "BB rozdz. 2"
   - name: "Jan Bezdiechovsky i Edlinger Brehm"
+    kind: group
     role: "mistrzowie tajnej kongregacji w aptece „Pod Archaniołem”"
     tomes: [II, III]
     ref: "BB rozdz. 3"
   - name: "Benesz Kejval i Szczepan z Drahotusz"
+    kind: group
     role: "aptekarz i bibliotekarz kongregacji przy Sukiennickiej"
     tomes: [II, III]
     ref: "BB rozdz. 3"
   - name: "Svatopluk Fraundinst i Radim Tvrdik"
+    kind: group
     role: "lekarz szpitala przy Kamiennym Moście oraz mag kongregacji"
     tomes: [II]
     ref: "BB rozdz. 3"
   - name: "Joszt Dun (Telesma) i Walter von Teggendorf"
+    kind: group
     role: "twórcy talizmanów i bomb z „Archanioła”"
     tomes: [II]
     ref: "BB rozdz. 3"

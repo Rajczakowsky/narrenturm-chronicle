@@ -74,6 +74,7 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 18"
   - name: Sierotki
+    kind: group
     role: "wojsko polne obozujące pod miastem podczas zimowej rejzy"
     tomes: [III]
     ref: "LP rozdz. 18"

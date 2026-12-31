@@ -126,6 +126,8 @@ const characterCards = characters.map(({ item, entry: person }) => {
     mark: ui.book[item.historical],
     href: linked ? entryHref(linked) : undefined,
     tomes: item.alsoIn,
+    personId: slug,
+    kind: item.kind,
     media: linked
       ? { key: characterMedia(linked.id, "portrait"), alt: name }
       : null,

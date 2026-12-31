@@ -1,4 +1,5 @@
 ---
+import PortraitImage from '../../components/astro/PortraitImage.astro';
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import MediaImage from '../../components/astro/MediaImage.astro';
@@ -173,7 +174,9 @@ const bands = await Promise.all(
         return {
           name: person.name,
           href: linked ? entryHref(linked) : undefined,
-          key: key && resolveMediaSrc(key) ? key : null,
+          key,
+          id: linked?.id,
+          kind: person.kind,
         };
       }),
     );
@@ -407,9 +410,15 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
                           const inner = (
                             <>
                               <span class="av">
-                                {leader.key && (
-                                  <MediaImage media={leader.key} alt="" sizes="4rem" />
-                                )}
+                                <PortraitImage
+                                  media={leader.key}
+                                  id={leader.id}
+                                  kind={leader.kind}
+                                  href={leader.href}
+                                  name={leader.name}
+                                  alt=""
+                                  sizes="4rem"
+                                />
                               </span>
                               <span class="n">{leader.name}</span>
                             </>

@@ -1,4 +1,5 @@
 ---
+import PortraitImage from '../components/astro/PortraitImage.astro';
 import { getCollection } from 'astro:content';
 import { characterMedia, resolveMediaSrc } from '../lib/media';
 import { ui } from '../i18n/pl';
@@ -354,7 +355,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <li class:list={["tcard", "reveal", index === 1 && "d1", index === 2 && "d2"]}>
               <a href={`/postacie/${person.slug}`}>
                 <div class="tph">
-                  <MediaImage keys={person.keys} alt={person.name} sizes="(max-width: 560px) 30vw, 9rem" />
+                  <PortraitImage id={person.slug} name={person.name} keys={person.keys} alt={person.name} sizes="(max-width: 560px) 30vw, 9rem" />
                 </div>
                 <div>
                   <h4>{person.name}</h4>

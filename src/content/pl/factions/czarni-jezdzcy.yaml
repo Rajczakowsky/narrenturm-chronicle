@@ -94,6 +94,7 @@ whoYoullMeet:
     role: "towarzyszka i kochanka Grellenorta biorąca udział w pościgach"
     tomes: [II, III]
   - name: "Szpitalnicy z Czerwoną Gwiazdą"
+    kind: group
     role: "wrocławscy zakonnicy przekazujący donosy Grellenortowi"
     tomes: [I, II]
   - name: "Bruno Schilling"

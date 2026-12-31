@@ -93,6 +93,7 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 14"
   - name: Bartosz Stroczil, Stosz von Priedlanz i Otto Kuhn
+    kind: group
     role: "zbrojni z eskorty wprowadzający jeńca na zamek"
     tomes: [II]
     ref: "BB rozdz. 12–14"

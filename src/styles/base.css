@@ -342,6 +342,13 @@ nav.primary a {
   object-position: 50% 15%;
 }
 
+.frame img.portrait-fallback,
+.person-av img.portrait-fallback,
+.lchip .av img.portrait-fallback,
+.tph img.portrait-fallback {
+  filter: saturate(0.8);
+}
+
 .frame img.missing {
   display: none;
 }

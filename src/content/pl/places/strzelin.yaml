@@ -83,6 +83,7 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 7"
   - name: Ksiądz Filip Granciszek i Dorota Faber
+    kind: group
     role: "przywożą Reynevana oraz rabina swoim wozem do miasta"
     tomes: [I]
     ref: "N rozdz. 6, 7"
@@ -92,10 +93,12 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 8"
   - name: Strzelińscy rajcowie, dominikanie i Bracia Mniejsi
+    kind: group
     role: "uczestniczą w egzekucji oraz naradzie z kanonikiem na zamku"
     tomes: [I]
     ref: "N rozdz. 7"
   - name: Troje skazańców
+    kind: group
     role: "dwaj mężczyźni i kobieta spaleni publicznie na stosie za herezję"
     tomes: [I]
     ref: "N rozdz. 7"

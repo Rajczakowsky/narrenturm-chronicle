@@ -1,5 +1,6 @@
 ---
-import MediaImage from './MediaImage.astro';
+import PortraitImage from './PortraitImage.astro';
+import { resolvePortrait } from '../../lib/portraits';
 import { ui } from '../../i18n/pl';
 
 /** One commander or key figure on a battle page: round portrait (or initials), name, role, H seal. */
@@ -11,6 +12,8 @@ interface Props {
     href?: string;
     portrait?: string;
     initials: string;
+    id?: string;
+    kind?: 'person' | 'group';
   };
   /** Key-figure card: slightly larger portrait. */
   figure?: boolean;
@@ -18,12 +21,14 @@ interface Props {
 
 const { chip, figure = false } = Astro.props;
 const Tag = chip.href ? 'a' : 'div';
+const subject = { id: chip.id, kind: chip.kind, href: chip.href, name: chip.name };
+const selected = await resolvePortrait(chip.portrait, subject, true);
 ---
 
 <Tag class:list={['person-card', { 'is-figure': figure }]} href={chip.href}>
   <span class="person-av" aria-hidden={chip.portrait ? undefined : 'true'}>
     <span class="person-initials">{chip.initials}</span>
-    {chip.portrait && <MediaImage media={chip.portrait} alt="" sizes="5rem" />}
+    {selected.key && <PortraitImage media={chip.portrait} {...subject} alt="" sizes="5rem" strict />}
   </span>
   <span class="person-text">
     <span class="person-name">{chip.name}</span>

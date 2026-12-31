@@ -1,6 +1,8 @@
 ---
 import { ui } from '../../i18n/pl';
 import MediaImage from './MediaImage.astro';
+import PortraitImage from './PortraitImage.astro';
+import type { PortraitSubject } from '../../lib/portraits';
 
 interface Media {
   key: string;
@@ -15,14 +17,21 @@ interface Props {
   priority?: boolean;
   /** `sizes` attribute for the responsive image. */
   sizes?: string;
+  /** Character portrait: use the shared painted fallback when the portrait is missing. */
+  portrait?: PortraitSubject;
 }
 
-const { media, wide = false, priority = false, sizes = '100vw' } = Astro.props;
+const { media, wide = false, priority = false, sizes = '100vw', portrait } = Astro.props;
 ---
 
 <figure class="media-slot">
   <div class:list={['frame', { 'frame-wide': wide }]}>
-    {media && <MediaImage media={media} priority={priority} sizes={sizes} />}
+    {media &&
+      (portrait ? (
+        <PortraitImage media={media} {...portrait} priority={priority} sizes={sizes} />
+      ) : (
+        <MediaImage media={media} priority={priority} sizes={sizes} />
+      ))}
     <span class="media-fallback">{ui.media.missing}</span>
   </div>
   <slot name="caption">

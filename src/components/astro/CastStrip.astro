@@ -1,7 +1,7 @@
 ---
 import { ui } from '../../i18n/pl';
-import MediaImage from './MediaImage.astro';
-import { resolveMediaSrc } from '../../lib/media';
+import PortraitImage from './PortraitImage.astro';
+import { resolvePortrait, type PersonKind } from '../../lib/portraits';
 
 interface Card {
   name: string;
@@ -11,6 +11,8 @@ interface Card {
   tomes?: readonly ('I' | 'II' | 'III')[];
   href?: string;
   media?: { key: string; alt: string } | null;
+  personId?: string | null;
+  kind?: PersonKind;
 }
 
 interface Props {
@@ -72,14 +74,21 @@ function tomeLife(values?: readonly string[]): string {
         </div>
       </div>
       <ul class="cstrip" data-cast-scroller tabindex="0" aria-label={regionLabel}>
-        {cards.map((card) => {
-          const src = card.media ? resolveMediaSrc(card.media.key) : null;
+        {cards.map(async (card) => {
+          const { key: src } = await resolvePortrait(card.media?.key, { id: card.personId, kind: card.kind, href: card.href, name: card.name });
           const life = tomeLife(card.tomes);
           const body = (
             <>
               <div class:list={['frame', { 'is-empty': !src }]}>
-                {src && card.media && (
-                  <MediaImage media={card.media} sizes="(max-width: 760px) 62vw, 15.625rem" />
+                {src && (
+                  <PortraitImage
+                    media={card.media}
+                    id={card.personId}
+                    kind={card.kind}
+                    href={card.href}
+                    name={card.name}
+                    sizes="(max-width: 760px) 62vw, 15.625rem"
+                  />
                 )}
                 <span class="sil" aria-hidden="true"></span>
                 <span class="vig" aria-hidden="true"></span>

@@ -26,7 +26,7 @@ whoFought:
   heading: "Taboryci Jakuba Kromieszyna kontra rada i mieszczanie Bolesławca"
   sides:
     - name: "Taboryci i prażanie"
-      commanders: ["Jakub Kromieszyn", "Otik z Lozy", "Mikulasz Sokół z Lamberka", "Wacław Carda", "Brus z Klinsztejna"]
+      commanders: ["Jakub Kromieszyn", "Otik z Lozy", "Mikulasz Sokół z Lamberka", "Wacław Carda", "Brazda z Klinsztejna"]
       strength: "sześć tysięcy bojowników Taboru oraz bombardy"
       goal: "pomścić klęskę pod Kratzau i złupić dolnośląskie miasto (LP rozdz. 14)."
     - name: "Miasto Bolesławiec"
@@ -57,7 +57,7 @@ whoFought:
 
 phases:
   - title: "Ostrzał i kapitulacja"
-    description: "Ostrzał z bombard milknie, a Reynevan z towarzyszami i Brusem z Klinsztejna wjeżdżają od Bramy Górnej do poddającego się miasta. Szyk Taboru stoi już na rynku wokół ratusza, a poselstwo z burmistrzem Ottonem Arnoldusem oferuje okup (LP rozdz. 14)."
+    description: "Ostrzał z bombard milknie, a Reynevan z towarzyszami i Brazdą z Klinsztejna wjeżdżają od Bramy Górnej do poddającego się miasta. Szyk Taboru stoi już na rynku wokół ratusza, a poselstwo z burmistrzem Ottonem Arnoldusem oferuje okup (LP rozdz. 14)."
     diagramNote: "Oddziały Taboru zajmują rynek wokół ratusza za Bramą Górną, a poselstwo miejskie wychodzi przed hejtmana Kromieszyna."
   - title: "Egzekucja poselstwa"
     description: "Jakub Kromieszyn odrzuca wykup w odwecie za drwiny z murów i klęskę pod Kratzau. Otyłemu księdzu z poselstwa taboryci wbijają obuchami sześciocalowy gwóźdź w potylicę, burmistrza Arnoldusa ścinają toporem na dyszlu, a tuzin rajców zabijają w portalu ratusza (LP rozdz. 14)."

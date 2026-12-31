@@ -103,14 +103,26 @@ whoYoullMeet:
     role: "giermek Buka von Krossig na zamku Bodak"
     tomes: [I]
     ref: "N rozdz. 24"
-  - name: Notker von Weyrach i Tassilo de Tresckow
-    kind: group
-    role: "raubritterzy z comitivy Buka ucztujący w hali"
+  - name: "Notker von Weyrach"
+    character: notker
+    role: "raubritter z comitivy Buka ucztujący w hali"
     tomes: [I]
     ref: "N rozdz. 24"
-  - name: Paszko Rymbaba, Kuno Wittram i Woldan z Osin
-    kind: group
-    role: "raubritterzy z comitivy Buka ucztujący na zamku"
+  - name: "Tassilo de Tresckow"
+    role: "raubritter z comitivy Buka ucztujący w hali"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: "Paszko Pakosławic Rymbaba"
+    character: paszko-rymbaba
+    role: "raubritter z comitivy Buka ucztujący na zamku"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: "Kuno Wittram"
+    role: "raubritter z comitivy Buka ucztujący na zamku"
+    tomes: [I]
+    ref: "N rozdz. 24"
+  - name: "Woldan z Osin"
+    role: "raubritter z comitivy Buka ucztujący na zamku"
     tomes: [I]
     ref: "N rozdz. 24"
 

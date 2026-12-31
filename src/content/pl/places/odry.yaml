@@ -101,9 +101,18 @@ whoYoullMeet:
     role: "przybywa w kwietniu z Reynevanem na rozmowy z najemnikami"
     tomes: [III]
     ref: "LP rozdz. 8"
-  - name: "Fedko z Ostroga, Kuropatwa i Nadobny"
-    kind: group
-    role: "polscy zagonnicy rozmawiający w karczmie o wspólnej wyprawie"
+  - name: "Fedko z Ostroga"
+    role: "polski zagonnik rozmawiający w karczmie o wspólnej wyprawie"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Jan Kuropatwa z Łańcuchowa"
+    character: jan-kuropatwa
+    role: "polski zagonnik rozmawiający w karczmie o wspólnej wyprawie"
+    tomes: [III]
+    ref: "LP rozdz. 8"
+  - name: "Jakub Nadobny z Rogowa"
+    character: jakub-nadobny
+    role: "polski zagonnik rozmawiający w karczmie o wspólnej wyprawie"
     tomes: [III]
     ref: "LP rozdz. 8"
 

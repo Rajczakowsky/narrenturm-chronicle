@@ -82,9 +82,13 @@ whoYoullMeet:
     role: "brzeski rabin proszący kanonika o ochronę gminy przed pogromami"
     tomes: [I]
     ref: "N rozdz. 7"
-  - name: Ksiądz Filip Granciszek i Dorota Faber
-    kind: group
-    role: "przywożą Reynevana oraz rabina swoim wozem do miasta"
+  - name: "Ksiądz Filip Granciszek"
+    role: "przywozi Reynevana oraz rabina swoim wozem do miasta"
+    tomes: [I]
+    ref: "N rozdz. 6, 7"
+  - name: "Dorota Faber"
+    character: dorota-faber
+    role: "przywozi Reynevana oraz rabina swoim wozem do miasta"
     tomes: [I]
     ref: "N rozdz. 6, 7"
   - name: Ojciec Felicjan

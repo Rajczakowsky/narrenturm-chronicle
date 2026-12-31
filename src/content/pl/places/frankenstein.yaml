@@ -100,9 +100,13 @@ whoYoullMeet:
     role: "diakon od Podwyższenia Świętego Krzyża wydający Reynevana i zabity w szturmie"
     tomes: [I, II]
     ref: "N rozdz. 25, BB rozdz. 5, 20"
-  - name: "Żelaznooki ksiądz (Vlk) i Pomurnik"
-    kind: group
-    role: "kolejno odwiedzają Andrzeja Kantora pod klasztorem"
+  - name: "Żelaznooki ksiądz (Vlk)"
+    role: "odwiedza Andrzeja Kantora pod klasztorem"
+    tomes: [II]
+    ref: "BB rozdz. 5"
+  - name: "Birkart von Grellenort"
+    character: birkart-grellenort
+    role: "odwiedza Andrzeja Kantora pod klasztorem"
     tomes: [II]
     ref: "BB rozdz. 5"
   - name: "Jan Královec z Hradku"

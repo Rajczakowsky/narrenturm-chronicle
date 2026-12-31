@@ -104,9 +104,13 @@ whoYoullMeet:
     role: "neufra żyjąca we Wrocławiu od najazdu tatarskiego i doradczyni Pomurnika"
     tomes: [III]
     ref: "LP rozdz. 7"
-  - name: Grajcarek i Rixa Cartafila de Fonseca
-    kind: group
-    role: "szpieg i agentka ścierający się w wielkanocnym tłumie"
+  - name: "Grajcarek"
+    role: "szpieg ścierający się z Rixą w wielkanocnym tłumie"
+    tomes: [III]
+    ref: "LP rozdz. 1"
+  - name: "Rixa Cartafila de Fonseca"
+    character: rixa
+    role: "agentka ścierająca się z Grajcarkiem w wielkanocnym tłumie"
     tomes: [III]
     ref: "LP rozdz. 1"
 

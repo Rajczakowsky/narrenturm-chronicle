@@ -98,6 +98,7 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 22"
   - name: Jan Kolda z Żampachu i Jan Rohacz z Dube
+    kind: group
     role: "hejtmani obozu taborsko-sierocego na stoku Lipskiej Góry"
     tomes: [III]
     ref: "LP rozdz. 22"

@@ -241,10 +241,10 @@ let number = 0;
                     <div class="wp-fig">
                       {panel.pageHref ? (
                         <a class="wp-figlink" href={panel.pageHref} tabindex="-1" aria-hidden="true">
-                          <MediaFrame media={{ key: panel.portrait, alt: '' }} sizes="(max-width: 760px) 104px, 290px" />
+                          <MediaFrame portrait={{ id: panel.id, name: panel.name }} media={{ key: panel.portrait, alt: '' }} sizes="(max-width: 760px) 104px, 290px" />
                         </a>
                       ) : (
-                        <MediaFrame media={{ key: panel.portrait, alt: `${panel.name}, ${ui.whosWho.portraitAlt}` }} sizes="(max-width: 760px) 104px, 290px" />
+                        <MediaFrame portrait={{ id: panel.id, name: panel.name }} media={{ key: panel.portrait, alt: `${panel.name}, ${ui.whosWho.portraitAlt}` }} sizes="(max-width: 760px) 104px, 290px" />
                       )}
                     </div>
                     <div class="wp-body">

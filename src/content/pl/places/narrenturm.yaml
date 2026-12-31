@@ -79,14 +79,17 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 27"
   - name: Bonawentura i Institor
+    kind: group
     role: "pisarz grodzki i kupiec parający się alchemią"
     tomes: [I]
     ref: "N rozdz. 27"
   - name: Kameduła i Izajasz
+    kind: group
     role: "milczący duchowny oraz młody prorok z celi"
     tomes: [I]
     ref: "N rozdz. 27"
   - name: Grzegorz Hejncze i brat Arnulf
+    kind: group
     role: "inkwizytor i dominikanin prowadzący przesłuchania"
     tomes: [I]
     ref: "N rozdz. 28"

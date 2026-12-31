@@ -105,6 +105,7 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 7"
   - name: Grajcarek i Rixa Cartafila de Fonseca
+    kind: group
     role: "szpieg i agentka ścierający się w wielkanocnym tłumie"
     tomes: [III]
     ref: "LP rozdz. 1"

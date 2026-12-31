@@ -54,6 +54,8 @@ const bookSchema = z.object({
   inThisBook: z.object({
     characters: z.array(
       z.object({
+        /** Set to 'group' for families, orders and other collective entries. */
+        kind: z.enum(['person', 'group']).optional(),
         character: z.string(),
         name: z.string().optional(),
         oneLiner: z.string(),
@@ -120,6 +122,8 @@ const characterSchema = z.object({
     role: z.string(),
     appearsIn: z.array(tomeSchema),
   }),
+  /** Set to 'group' for families, orders and other collective entries. */
+  kind: z.enum(['person', 'group']).optional(),
   whoIs: z.string(), // narrative panel
   /** Stacked profile title. Wrap a phrase in *asterisks* for the gold italic. */
   profileEpithet: z.array(z.string()).max(3).optional(),
@@ -189,6 +193,8 @@ const whosWhoSchema = z.object({
   circle: whosWhoCircleSchema,
   /** Aliases and other spellings; also matched by the page search. */
   otherNames: z.array(z.string()).optional(),
+  /** Set to 'group' for families, orders and other collective entries. */
+  kind: z.enum(['person', 'group']).optional(),
   /** Optional portrait key override. Defaults to `characters/<slug>/portrait`. */
   portrait: z.string().optional(),
   /** Real historical person. Falls back to `Boolean(history)` when omitted. */
@@ -266,6 +272,8 @@ const placeSchema = z.object({
       z.object({
         /** Always present so unindexed names still render as plain text. */
         name: z.string(),
+        /** Set to 'group' for families, orders and other collective entries. */
+        kind: z.enum(['person', 'group']).optional(),
         /** Optional slug in `characters` or `whos-who`. Missing files render as `name`. */
         character: entityRefSchema.optional(),
         role: z.string(),
@@ -343,6 +351,8 @@ const battleSchema = z.object({
       z.object({
         name: z.string(),
         side: z.string(),
+        /** Set to 'group' for families, orders and other collective entries. */
+        kind: z.enum(['person', 'group']).optional(),
         role: z.string(),
         historical: z.boolean(),
         ref: z.string().optional(),
@@ -461,6 +471,8 @@ const factionSchema = z.object({
       z.object({
         /** Always present so unindexed names still render as plain text. */
         name: z.string(),
+        /** Set to 'group' for families, orders and other collective entries. */
+        kind: z.enum(['person', 'group']).optional(),
         /** Optional slug in `characters` or `whos-who`. Missing files render as `name`. */
         person: entityRefSchema.optional(),
         /** Logical portrait key when the painting is not filed under the person slug. */

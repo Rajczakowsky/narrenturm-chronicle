@@ -82,14 +82,17 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 9"
   - name: "Lotar von Gersdorf, Hartung von Klux, Lutpold von Köckeritz"
+    kind: group
     role: "Rycerze Sześciu Miast targujący się o jeńców."
     tomes: [II]
     ref: "BB rozdz. 9"
   - name: "Ulryk von Biberstein i Janko Schaff"
+    kind: group
     role: "Panowie śląscy obecni przy licytacji Reynevana na przedzamczu."
     tomes: [II]
     ref: "BB rozdz. 9"
   - name: "Zbrojni i strażnicy Bergowa"
+    kind: group
     role: "Załoga strzegąca bramy i lochu hladomorny."
     tomes: [II]
     ref: "BB rozdz. 9, 10"

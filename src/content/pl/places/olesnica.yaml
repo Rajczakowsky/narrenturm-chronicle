@@ -70,10 +70,12 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 1"
   - name: "Wolfher, Morold i Wittich Sterczowie"
+    kind: group
     role: "biorą udział w zasadzce i pościgu przez miasto"
     tomes: [I]
     ref: "N rozdz. 1"
   - name: "Jencz von Knobelsdorf (Puchacz) i Dieter Haxt"
+    kind: group
     role: "towarzyszą braciom Sterczom w napaści pod klasztorem"
     tomes: [I]
     ref: "N rozdz. 1"

@@ -82,6 +82,7 @@ whoYoullMeet:
     tomes: [III]
     ref: "LP rozdz. 12"
   - name: "Dwaj obcy agitatorzy"
+    kind: group
     role: "mężczyzna w łatanym kubraku i kręcony podżegają przeciw Żydom"
     tomes: [III]
     ref: "LP rozdz. 12"

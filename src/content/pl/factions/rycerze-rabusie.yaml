@@ -88,6 +88,7 @@ goalsAndMethods:
 
 whoYoullMeet:
   - name: "Markwart von Stolberg i Traugott von Barnhelm"
+    kind: group
     role: "starsi prowadzący ting w Kromolinie"
     tomes: [I]
   - name: "Buko von Krossig"
@@ -106,6 +107,7 @@ whoYoullMeet:
     role: "polski raubritter z comitivy Weyracha"
     tomes: [I, III]
   - name: "Kuno von Wittram i Tassilo de Tresckow"
+    kind: group
     role: "młodzi rycerze z drużyny spod Lutomi"
     tomes: [I]
   - name: "Woldan z Osin"

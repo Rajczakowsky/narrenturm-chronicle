@@ -281,7 +281,7 @@ const sections = [
                   >
                     {portrait && (
                       <span class="av">
-                        <MediaFrame media={portrait} sizes="4rem" />
+                        <MediaFrame portrait={{ kind: person.kind, id: linked?.id, name: linked ? entryTitle(linked) : person.name }} media={portrait} sizes="4rem" />
                       </span>
                     )}
                     <span class="wt">

@@ -121,6 +121,7 @@ whoYoullMeet:
     role: "brat Ruprechta, najpierw paktuje z husytami, potem ich wydaje"
     tomes: [II, III]
   - name: "Jan Żagański i Henryk Głogowski"
+    kind: group
     role: "bracia, walczą pod Kratzau, potem szukają polskiej opieki"
     tomes: [II, III]
 

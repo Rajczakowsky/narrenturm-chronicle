@@ -104,10 +104,12 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 24"
   - name: Notker von Weyrach i Tassilo de Tresckow
+    kind: group
     role: "raubritterzy z comitivy Buka ucztujący w hali"
     tomes: [I]
     ref: "N rozdz. 24"
   - name: Paszko Rymbaba, Kuno Wittram i Woldan z Osin
+    kind: group
     role: "raubritterzy z comitivy Buka ucztujący na zamku"
     tomes: [I]
     ref: "N rozdz. 24"

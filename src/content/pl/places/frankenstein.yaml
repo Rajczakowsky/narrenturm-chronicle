@@ -101,6 +101,7 @@ whoYoullMeet:
     tomes: [I, II]
     ref: "N rozdz. 25, BB rozdz. 5, 20"
   - name: "Żelaznooki ksiądz (Vlk) i Pomurnik"
+    kind: group
     role: "kolejno odwiedzają Andrzeja Kantora pod klasztorem"
     tomes: [II]
     ref: "BB rozdz. 5"
@@ -109,6 +110,7 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 20"
   - name: "Jan Buda i Mikołaj Karpentariusz"
+    kind: group
     role: "dominikanie z miejscowego klasztoru Podwyższenia Świętego Krzyża"
     tomes: [II]
     ref: "BB rozdz. 5"

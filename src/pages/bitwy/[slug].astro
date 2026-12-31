@@ -42,6 +42,8 @@ interface CommanderChip {
   portrait?: string;
   /** False only for commander entries explicitly marked kind: group; key figures are always people. */
   person: boolean;
+  kind?: 'person' | 'group';
+  id?: string;
   initials: string;
 }
 
@@ -74,6 +76,7 @@ function nameKey(value: string): string {
 }
 
 interface PersonHit {
+  id: string;
   href: string;
   /** Who's Who portraits live under the same key as character portraits: characters/<slug>/portrait. */
   portrait: string;
@@ -83,6 +86,7 @@ interface PersonHit {
 const peopleByName = new Map<string, PersonHit>();
 for (const person of whosWho) {
   const hit: PersonHit = {
+    id: person.id,
     href: entryHref(person),
     portrait: person.data.portrait ?? characterMedia(person.id, 'portrait'),
   };
@@ -94,6 +98,7 @@ for (const person of whosWho) {
 }
 for (const person of characters) {
   const hit: PersonHit = {
+    id: person.id,
     href: entryHref(person),
     portrait: characterMedia(person.id, 'portrait'),
   };
@@ -181,6 +186,8 @@ function commanderChip(item: CommanderEntry): CommanderChip {
     href: person?.href,
     portrait,
     person: true,
+    id: person?.id,
+    kind: figure?.kind ?? (typeof item !== 'string' ? item.kind : undefined),
     initials: initialsOf(figure?.name ?? name),
   };
 }

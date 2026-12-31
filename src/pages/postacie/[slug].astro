@@ -198,7 +198,7 @@ const following =
       </div>
       <aside class="info" aria-label={ui.character.inShort}>
         <div class="thumbs">
-          <MediaFrame media={portraitMedia} sizes="(max-width: 900px) 60vw, 20rem" />
+          <MediaFrame portrait={{ id: entry.id, kind: entry.data.kind, name: person.banner.name }} media={portraitMedia} sizes="(max-width: 900px) 60vw, 20rem" />
         </div>
         <h2 class="label">{ui.character.inShort}</h2>
         <dl>
@@ -371,6 +371,7 @@ const following =
       role: item.note,
       href: item.href,
       media: item.media,
+      personId: item.id,
     }))}
   />
 

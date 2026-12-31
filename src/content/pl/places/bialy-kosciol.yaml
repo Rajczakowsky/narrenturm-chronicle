@@ -79,6 +79,7 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 23"
   - name: "Bisclavret i Rzehors"
+    kind: group
     role: "czekają przy studni w grangii, wzywając Reynevana do dywersji"
     tomes: [II]
     ref: "BB rozdz. 23"
@@ -93,10 +94,12 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 24"
   - name: "Hyncze Borschnitz i Seiffersdorf"
+    kind: group
     role: "towarzyszą księciu Janowi na terenie klasztoru"
     tomes: [II]
     ref: "BB rozdz. 24"
   - name: "Klaryski i konwersy"
+    kind: group
     role: "zachowują regułę, studiują zakazane księgi i strzegą furty"
     tomes: [II]
     ref: "BB rozdz. 16"

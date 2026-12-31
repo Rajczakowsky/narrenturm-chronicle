@@ -91,6 +91,8 @@ const people = await Promise.all(
       tomes: person.tomes,
       href: linked ? entryHref(linked) : undefined,
       media: key ? { key, alt: name } : null,
+      personId,
+      kind: person.kind,
     };
   }),
 );

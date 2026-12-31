@@ -104,6 +104,7 @@ whoYoullMeet:
     tomes: [II]
     ref: "BB rozdz. 5"
   - name: "Żelaznooki dominikanin i Tybald Raabe"
+    kind: group
     role: "Odwiedzają Elenczę w przytułku za Furtą Tkacką"
     tomes: [II]
     ref: "BB rozdz. 5"

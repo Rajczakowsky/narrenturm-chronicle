@@ -82,6 +82,7 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 17"
   - name: "Traugott von Barnhelm i pater Hiacynt"
+    kind: group
     role: "ogłaszają w karczmie krucjatę przeciw husytom"
     tomes: [I]
     ref: "N rozdz. 17"
@@ -90,10 +91,12 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 17, 18"
   - name: "Błażej Poraj Jakubowski i Tybald Raabe"
+    kind: group
     role: "polski rycerz oraz goliard czytający Cztery Artykuły Praskie"
     tomes: [I]
     ref: "N rozdz. 17, 21"
   - name: "Bracia Sterczowie"
+    kind: group
     role: "Wolfher, Morold i Wittich szukają w osadzie Reynevana"
     tomes: [I]
     ref: "N rozdz. 17, 18"

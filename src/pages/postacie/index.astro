@@ -2,8 +2,10 @@
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import MediaImage from '../../components/astro/MediaImage.astro';
+import PortraitImage from '../../components/astro/PortraitImage.astro';
 import { hrefFor } from '../../lib/content';
 import { characterMedia, resolveMediaSrc } from '../../lib/media';
+import { resolvePortrait, type PersonKind } from '../../lib/portraits';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -132,6 +134,7 @@ interface Person {
   circle: Circle | undefined;
   href: string;
   portrait: string;
+  personKind?: PersonKind;
 }
 
 const collator = new Intl.Collator('pl');
@@ -146,6 +149,7 @@ const pages: Person[] = (await getCollection('characters')).map((entry) => ({
   circle: entry.data.circle ?? CIRCLE_FALLBACK[entry.id],
   href: hrefFor('characters', entry.id),
   portrait: characterMedia(entry.id, 'portrait'),
+  personKind: entry.data.kind,
 }));
 
 const pageIds = new Set(pages.map((person) => person.id));
@@ -162,6 +166,7 @@ const minors: Person[] = (await getCollection('whos-who'))
     circle: entry.data.circle,
     href: hrefFor('whos-who', entry.id),
     portrait: entry.data.portrait ?? characterMedia(entry.id, 'portrait'),
+    personKind: entry.data.kind,
   }));
 
 const people = [...pages, ...minors];
@@ -317,14 +322,15 @@ const whosWhoHref = '/kto-jest-kim';
             </div>
 
             <ul class="cstrip reveal" data-scroller role="region" aria-label={`${group.title}, ${ui.character.scrollSideways}`} tabindex="0">
-              {group.cards.map((person) => {
-                const src = resolveMediaSrc(person.portrait);
+              {group.cards.map(async (person) => {
+                const { key: src } = await resolvePortrait(person.portrait, { kind: person.personKind, id: person.id, name: person.name });
                 return (
                   <li class:list={['ccard', { 'feat-card': featured && person.id === featured.id }]} id={person.id}>
                     <a href={person.href}>
                       <div class:list={['frame', { 'is-empty': !src }]}>
                         {src && (
-                          <MediaImage
+                          <PortraitImage
+                            id={person.id} kind={person.personKind} name={person.name}
                             media={person.portrait}
                             alt={`${person.name}, ${ui.whosWho.portraitAlt}`}
                             sizes="(max-width: 760px) 62vw, 15.625rem"
@@ -370,14 +376,15 @@ const whosWhoHref = '/kto-jest-kim';
             <h2 class="label" id="t-other">{ui.character.otherPeople}</h2>
           </div>
           <ul class="cstrip reveal" data-scroller role="region" aria-label={`${ui.character.otherPeople}, ${ui.character.scrollSideways}`} tabindex="0">
-            {unplaced.map((person) => {
-              const src = resolveMediaSrc(person.portrait);
+            {unplaced.map(async (person) => {
+              const { key: src } = await resolvePortrait(person.portrait, { kind: person.personKind, id: person.id, name: person.name });
               return (
                 <li class="ccard" id={person.id}>
                   <a href={person.href}>
                     <div class:list={['frame', { 'is-empty': !src }]}>
                       {src && (
-                        <MediaImage
+                        <PortraitImage
+                          id={person.id} kind={person.personKind} name={person.name}
                           media={person.portrait}
                           alt={`${person.name}, ${ui.whosWho.portraitAlt}`}
                           sizes="(max-width: 760px) 62vw, 15.625rem"

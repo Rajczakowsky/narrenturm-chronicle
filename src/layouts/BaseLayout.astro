@@ -9,9 +9,6 @@ import { ui, type FooterLink, type FooterSource } from '../i18n/pl';
 interface FooterProps {
   prev?: FooterLink;
   next?: FooterLink;
-  sources?: FooterSource[];
-  sourcesLabel?: string;
-  note?: string;
   pagerLabel?: string;
 }
 
@@ -25,7 +22,7 @@ interface Props {
 }
 
 const { title, description = ui.disclaimer, sources, footer = {} } = Astro.props;
-const footerSources = footer.sources ?? sources;
+const hasSources = Boolean(sources?.length);
 const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
 ---
 
@@ -90,11 +87,24 @@ const fullTitle = title === ui.siteName ? title : `${title} · ${ui.siteName}`;
     <SiteFooter
       prev={footer.prev}
       next={footer.next}
-      sources={footerSources}
-      sourcesLabel={footer.sourcesLabel}
-      note={footer.note}
+      hasSources={hasSources}
       pagerLabel={footer.pagerLabel}
     />
+    <script is:inline>
+      (function () {
+        var reset = document.querySelector('[data-spoiler-reset]');
+        var ack = document.querySelector('.spoiler-banner [data-spoiler-ack]');
+        if (!reset || !ack) return;
+        reset.hidden = false;
+        reset.addEventListener('click', function () {
+          // Only the general notice is reset; individually opened spoiler latches stay as they are.
+          try { localStorage.removeItem('nc_spoiler_ack'); } catch (e) {}
+          document.documentElement.removeAttribute('data-spoiler-ack');
+          ack.focus({ preventScroll: true });
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+      })();
+    </script>
     <script is:inline>
       (function () {
         if (!('IntersectionObserver' in window)) return;

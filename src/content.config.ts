@@ -166,6 +166,17 @@ const characterSchema = z.object({
       })
     )
     .optional(),
+  /** Curated, ordered people for the "Ludzie wokół niego" strip. Omitted: automatic list. */
+  around: z
+    .array(
+      z.object({
+        /** Slug in characters or whos-who. */
+        character: z.string().min(1),
+        /** Visible without a spoiler latch: keep free of major spoilers. Falls back to the book cast oneLiner or Who's Who idline. */
+        note: z.string().min(1).optional(),
+      })
+    )
+    .optional(),
   whatSapkowskiDoes: z.string(),
   heroMedia: mediaSlotSchema.optional(),
   /** Optional circle for grouping on /postacie (same values as Who's Who `circle`). */

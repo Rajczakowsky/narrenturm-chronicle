@@ -52,6 +52,32 @@ road:
       scope: III
       text: "Po powrocie z Wielkiej Rejzy i narastających rozłamach w łonie ruchu husyckiego dochodzi w maju 1434 roku do bitwy pod Lipanami, gdzie armia taborycko-sieroca zostaje rozbita przez kalikstynów i katolików — Prokop Goły ginie na polu walki wraz z niemal dwoma tysiącami Bożych bojowników (LP rozdz. 22)."
 
+around:
+  - character: flutek
+    note: "Szef husyckiego wywiadu w służbie Prokopa."
+  - character: urban-horn
+    note: "Emisariusz Prokopa między Śląskiem, Czechami i Polską."
+  - character: jaroslaw-z-bukoviny
+    note: "Naczelny wódz wojsk polnych Taboru, służący pod Prokopem."
+  - character: zizka
+    note: "Legendarny husycki wódz, poprzednik Prokopa."
+  - character: reynevan
+    note: "Medyk i wywiadowca w służbie Taboru."
+  - character: jan-capek
+    note: "Twardy hejtman Sierotek, walczący u boku wojsk Taboru."
+  - character: jan-bleh
+    note: "Taborycki hejtman z grona dowódców Prokopa."
+  - character: bishop-konrad
+    note: "Biskup wrocławski, główny przeciwnik Prokopa na Śląsku."
+  - character: szarlej
+    note: "Żołnierz wojsk polnych Taboru."
+  - character: otik-z-lozy
+    note: "Dowódca jazdy z Nymburka, uczestnik wypraw Prokopa."
+  - character: korybut
+    note: "Litewski książę i pretendent do czeskiego tronu."
+  - character: puta-castolovice
+    note: "Katolicki możnowładca, który występuje przeciw wojskom Prokopa."
+
 whatSapkowskiDoes: |
   Sapkowski buduje postać Prokopa Gołego na ostrym, niepokojącym kontraście. Hetman Taboru nie przypomina rozgorączkowanego fanatyka: jest wykształconym mieszczaninem, który goli brodę wbrew obyczajowi braci, troszczy się o prostych żołnierzy, żartuje przy kotłach i unika niepotrzebnego burzenia czeskich miast. Zarazem jednak ten sam człowiek z całkowitym spokojem wydaje rozkazy rzezi, przytacza biblijne wersety na usprawiedliwienie zagłady i je zacierkę z drewnianej łyżki na tle płonących Głuchołazów. W zamyśle autora Prokop uosabia dojrzałą, zinstytucjonalizowaną fazę rewolucji — moment, w którym religijny zapał zamienia się w sprawną machinę wojenną i chłodną rację stanu, niepozostawiającą miejsca na jednostkowe sumienie ani prywatną zemstę.
 

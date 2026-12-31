@@ -80,15 +80,85 @@ const books = (await getCollection("books")).sort(
 );
 const booksByTome = bookByTome(books);
 
+const PEOPLE_LIMIT = 12;
 const people: PersonCard[] = [];
-const seen = new Set<string>();
+const seen = new Set<string>([entry.id]);
 
-for (const book of books) {
-  const cast = book.data.inThisBook.characters;
-  if (!cast.some((item) => item.character === entry.id)) continue;
-  for (const item of cast) {
-    if (item.character === entry.id || seen.has(item.character)) continue;
+async function personCard(id: string, customNote?: string): Promise<PersonCard> {
+  const related = await resolveRef(id, ["characters", "whos-who"]);
+  if (!related) {
+    throw new Error(
+      `${entry.id}: unknown person "${id}" in around; use a slug from characters or whos-who.`,
+    );
+  }
+  // Prefer the earliest book description: later volumes may contain spoilers.
+  const castNote = books
+    .flatMap((book) => book.data.inThisBook.characters)
+    .find((item) => item.character === id)?.oneLiner;
+  const fallbackNote =
+    castNote ??
+    (related.collection === "whos-who"
+      ? related.data.idline
+      : related.collection === "characters"
+        ? related.data.banner.role
+        : "");
+  const name = entryTitle(related);
+  return {
+    id,
+    name,
+    note: customNote ?? fallbackNote,
+    href: hrefFor(related.collection, related.id),
+    media: { key: characterMedia(id, "portrait"), alt: name },
+  };
+}
+
+if (person.around) {
+  for (const item of person.around) {
+    if (people.length >= PEOPLE_LIMIT) break;
+    if (seen.has(item.character)) continue;
     seen.add(item.character);
+    people.push(await personCard(item.character, item.note));
+  }
+} else {
+  const shared = new Map<string, number>();
+  const castEntries = new Map<
+    string,
+    (typeof books)[number]["data"]["inThisBook"]["characters"][number]
+  >();
+  for (const book of books) {
+    const bookCast = book.data.inThisBook.characters;
+    if (!bookCast.some((item) => item.character === entry.id)) continue;
+    const inBook = new Set<string>();
+    for (const item of bookCast) {
+      if (item.character === entry.id || inBook.has(item.character)) continue;
+      inBook.add(item.character);
+      shared.set(item.character, (shared.get(item.character) ?? 0) + 1);
+      if (!castEntries.has(item.character)) castEntries.set(item.character, item);
+    }
+  }
+
+  const whoCards = (await getCollection("whos-who"))
+    .filter(
+      (card) =>
+        card.id !== entry.id &&
+        (card.data.related?.some((item) => refId(item) === entry.id) ?? false),
+    );
+  const mentioning = new Set(whoCards.map((card) => card.id));
+
+  // Most shared books first; ties go to people explicitly related in Who's Who.
+  // The sort is stable, so otherwise the original book and cast order remains.
+  const ranked = [...castEntries.values()].sort(
+    (a, b) =>
+      (shared.get(b.character) ?? 0) - (shared.get(a.character) ?? 0) ||
+      Number(mentioning.has(b.character)) - Number(mentioning.has(a.character)),
+  );
+
+  for (const item of ranked) {
+    if (people.length >= PEOPLE_LIMIT) break;
+    seen.add(item.character);
+    const earliest = books
+      .flatMap((book) => book.data.inThisBook.characters)
+      .find((candidate) => candidate.character === item.character);
     const related = await resolveRef(item.character, [
       "characters",
       "whos-who",
@@ -96,7 +166,7 @@ for (const book of books) {
     people.push({
       id: item.character,
       name: related ? entryTitle(related) : readableId(item.character),
-      note: item.oneLiner,
+      note: earliest?.oneLiner ?? item.oneLiner,
       href: related ? hrefFor(related.collection, related.id) : undefined,
       media: {
         key: characterMedia(item.character, "portrait"),
@@ -104,20 +174,19 @@ for (const book of books) {
       },
     });
   }
-}
 
-for (const card of await getCollection("whos-who")) {
-  const mentions =
-    card.data.related?.some((item) => refId(item) === entry.id) ?? false;
-  if (!mentions || seen.has(card.id)) continue;
-  seen.add(card.id);
-  people.push({
-    id: card.id,
-    name: card.data.name,
-    note: card.data.idline,
-    href: hrefFor("whos-who", card.id),
-    media: { key: characterMedia(card.id, "portrait"), alt: card.data.name },
-  });
+  for (const card of whoCards) {
+    if (people.length >= PEOPLE_LIMIT) break;
+    if (seen.has(card.id)) continue;
+    seen.add(card.id);
+    people.push({
+      id: card.id,
+      name: card.data.name,
+      note: card.data.idline,
+      href: hrefFor("whos-who", card.id),
+      media: { key: characterMedia(card.id, "portrait"), alt: card.data.name },
+    });
+  }
 }
 
 const cast = (await getCollection("characters")).sort((a, b) =>
@@ -376,6 +445,7 @@ const following =
       media: item.media,
       personId: item.id,
     }))}
+    endLink={{ href: "/kto-jest-kim", label: ui.character.aroundAll }}
   />
 
 </BaseLayout>

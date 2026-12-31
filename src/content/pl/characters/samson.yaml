@@ -51,6 +51,28 @@ road:
       scope: III
       text: "Podczas walk pod Chebem wynosi dzieci z płonącego domu i ginie od postrzału ze strzelby przy bramie, żegnając się słowami o wiekuistej światłości, czemu towarzyszy tajemnicze pożegnanie Markety w Szumperku (LP rozdz. 19)."
 
+around:
+  - character: reynevan
+    note: "Najbliższy przyjaciel i towarzysz wędrówki."
+  - character: szarlej
+    note: "Cyniczny demeryt, drugi z nierozłącznych druhów Samsona."
+  - character: marketa
+    note: "Ukochana Samsona, która trzyma się tylko jego."
+  - character: blazena-pospichalova
+    note: "Praska wdowa, gospodyni Samsona i Reynevana."
+  - character: elencza
+    note: "Opiekunka chorych, która pielęgnuje Samsona."
+  - character: tybald-raabe
+    note: "Husycki kurier, który pomaga Samsonowi szukać przyjaciela."
+  - character: birkart-grellenort
+    note: "Czarnoksiężnik ścigający Samsona i jego przyjaciół."
+  - character: dorota-faber
+    note: "Ochotniczka ze szpitala w Oławie; pomaga Samsonowi i Reynevanowi."
+  - character: nicoletta
+    note: "Ukochana Reynevana, spotkana przez Samsona na zamku Bodak."
+  - character: rixa
+    note: "Wywiadowczyni, która wędruje z Samsonem i jego druhami."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski konstruuje postać Samsona Miodka jako moralne sumienie trylogii oraz uosobienie ewangelicznego miłosierdzia w świecie pogrążonym w religijnej nienawiści. Celowy kontrast pomiędzy pozornie prostoduszną powierzchownością a subtelnym umysłem, erudycją i wrażliwością służy przełamaniu powierzchownych sądów i pokazaniu, że prawdziwa mądrość nie zależy od zewnętrznych pozorów. Poprzez jego opowieści, cytaty z Dantego oraz cichą gotowość do niesienia pomocy słabszym autor przeciwstawia humanistyczną dobroć bezdusznemu fanatyzmowi zarówno strony katolickiej, jak i husyckiej. Samson staje się tym samym cichym punktem odniesienia dla moralnych wyborów bohaterów, wnosząc w brutalną rzeczywistość XV-wiecznych wojen promień łagodności, nadziei i transcendencji.
 

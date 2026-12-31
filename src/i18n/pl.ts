@@ -345,6 +345,7 @@ export const ui = {
     booksAndHistory: 'Książki a historia',
     related: 'Powiązania',
     around: 'Ludzie wokół niego',
+    aroundAll: 'Wszyscy w Kto jest kim →',
     otherNames: 'Inne imiona',
     previous: 'Poprzednia',
     nextCharacter: 'Następna postać',

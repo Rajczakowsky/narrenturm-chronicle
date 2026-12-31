@@ -51,6 +51,24 @@ road:
       scope: III
       text: "Podczas nocnego najazdu Pomurnika i Czarnych Jeźdźców na Skałkę ukrywa Elenczę w tajnym przejściu i mimo chłosty, spalenia stadniny wraz ze służbą oraz wleczenia za koniem nie wydaje dziewczyny; uratowana przez sąsiedzką odsiecz Tristrama von Rachenau, przeżywa ciężkie rany i odbudowuje majątek (LP rozdz. 10)."
 
+around:
+  - character: reynevan
+    note: "Krewny Dzierżki, którego wspiera i któremu pomaga w ucieczce."
+  - character: elencza
+    note: "Młoda opiekunka chorych, która znajduje u Dzierżki dom."
+  - character: szarlej
+    note: "Towarzysz Reynevana; Dzierżka odstępuje mu konia na kredyt."
+  - character: peterlin
+    note: "Brat Reynevana, przyjaciel zmarłego męża Dzierżki."
+  - character: birkart-grellenort
+    note: "Czarnoksiężnik, którego ludzie napadają na handel Dzierżki z Czechami."
+  - character: the-black-riders
+    note: "Rota śmierci napadająca na kupców handlujących z Czechami i ludzi Dzierżki."
+  - character: felicjan
+    note: "Donosiciel zainteresowany wieściami ze stadniny Dzierżki."
+  - character: tybald-raabe
+    note: "Husycki kurier; dzięki jego ostrzeżeniu Elencza szuka opieki u Dzierżki."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski buduje postać Dzierżki de Wirsing jako wzorzec trzeźwej, samodzielnej kobiety, która z powodzeniem utrzymuje swój majątek i pozycję w świecie rządzonym przez mężczyzn, rycerzy i duchownych. Jej jędrny język, przyziemny pragmatyzm oraz brak złudzeń stanowią wyraźną przeciwwagę dla rycerskich gestów i romantycznych uniesień Reynevana. Jednocześnie w jej postawie łączy się chłodna kalkulacja kupca z bezinteresowną solidarnością wobec krewnych, uchodźców i słabszych. Poprzez losy gospodyni ze Skałki autor pokazuje, że w obliczu wojennej przemocy i fanatyzmu nawet ludzie szukający spokoju i neutralności nie mogą pozostać bezpieczni, jeśli odmawiają wydania bliźniego na zgubę.
 

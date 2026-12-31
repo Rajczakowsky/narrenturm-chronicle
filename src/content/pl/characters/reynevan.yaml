@@ -69,6 +69,32 @@ road:
       caption: "Reynevan z przyjaciółmi szuka Jutty w zamieci."
       alt: "Reynevan i jego towarzysze na zaśnieżonym trakcie w poszukiwaniu Jutty"
 
+around:
+  - character: szarlej
+    note: "Pierwszy towarzysz ucieczki, przewodnik i najbliższy przyjaciel."
+  - character: samson
+    note: "Wierny druh; razem z Szarlejem tworzą z Reynevanem nierozłączną trójkę."
+  - character: nicoletta
+    note: "Tajemnicza nieznajoma, która odciąga od niego pościg; jego wielka miłość."
+  - character: adela
+    note: "Burgundzka szlachcianka, pierwsza miłość Reynevana."
+  - character: birkart-grellenort
+    note: "Czarnoksiężnik i dowódca czarnych jeźdźców, główny wróg Reynevana."
+  - character: peterlin
+    note: "Starszy brat Reynevana, sukiennik z Bielawy."
+  - character: elencza
+    note: "Córka zubożałego rycerza, cicha i wierna opiekunka."
+  - character: dzierzka-de-wirsing
+    note: "Krewna Reynevana, która gości i wspiera uciekinierów."
+  - character: urban-horn
+    note: "Tajemniczy emisariusz, który wprowadza Reynevana w świat spisków."
+  - character: rixa
+    note: "Tajemnicza wywiadowczyni i sojuszniczka Reynevana."
+  - character: prokop-goly
+    note: "Naczelny wódz Taboru, w którego wojskach służy Reynevan."
+  - character: hejncze
+    note: "Inkwizytor, dawny znajomy z praskich studiów."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski nie czyni z Reynevana prostego, nieskazitelnego herosa. Jego lekarskie powołanie nakazuje nieść pomoc i chronić życie, lecz romantyczny idealizm, porywcze decyzje oraz głód odwetu nieustannie wpychają go w sam środek przemocy. Szarlej zderza jego wiarę w wielkie idee ze sceptycyzmem doświadczonego realisty, natomiast Samson Miodek wprowadza perspektywę wykraczającą poza ludzkie spory. Poprzez losy medyka autor poddaje rycerski romans próbie w świecie rządzonym przez rodowe wróżdy, inkwizycyjne śledztwa, siatki wywiadowcze i zmienne sojusze polityczne. Jego zaangażowanie po stronie husytów nie przynosi łatwych odpowiedzi moralnych, pokazując, że obóz reform potrafi być równie bezwzględny jak jego przeciwnicy, a śląskie pochodzenie bohatera osadza opowieść na pograniczu, gdzie język, wiara i polityczna lojalność rzadko idą w parze.
 

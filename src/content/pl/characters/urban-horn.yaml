@@ -50,6 +50,30 @@ road:
       scope: III
       text: "Po akcji wymiany jeńców nad Olzą i przesłuchaniu dezertera Bruna Schillinga na Sowińcu wyjawia Reynevanowi, że naprawdę nazywa się Bernhard Roth i szuka zemsty na biskupie Konradzie za spalenie matki Małgorzaty Roth; po bójce z Szarlejem oraz rozmowie z Reynevanem w Odrach o sojuszu polsko-czeskim wpada w ręce inkwizytora Grzegorza Hejnczego, z którym zawiera tymczasowy rozejm i wspólnie zdobywa oraz pali zamek Sensenberg (LP rozdz. 6, 13)."
 
+around:
+  - character: reynevan
+    note: "Młody medyk, którego Horn wprowadza w świat tajnych misji."
+  - character: prokop-goly
+    note: "Wódz Taboru, którego Horn jest emisariuszem."
+  - character: flutek
+    note: "Szef wywiadu Taboru, zlecający Hornowi zadania."
+  - character: szarlej
+    note: "Przyjaciel i towarzysz rozmów o polityce."
+  - character: hejncze
+    note: "Inkwizytor tropiący Horna i jego ludzi."
+  - character: bishop-konrad
+    note: "Biskup wrocławski, przywódca prześladowań husytów."
+  - character: bolko-woloszek
+    note: "Śląski książę, z którym Horn prowadzi rozmowy."
+  - character: bruno-schilling
+    note: "Więzień Horna, były członek roty śmierci."
+  - character: tybald-raabe
+    note: "Husycki kurier i dawny znajomy Horna."
+  - character: birkart-grellenort
+    note: "Czarnoksiężnik polujący na sieć husyckich wywiadowców."
+  - character: lukasz-bozyczko
+    note: "Agent Inkwizycji, który wie wiele o ludziach Horna."
+
 whatSapkowskiDoes: |
   Andrzej Sapkowski konstruuje postać Urbana Horna jako ucieleśnienie chłodnego pragmatyzmu politycznego i profesjonalnego wywiadu w świecie zdominowanym przez religijne hasła oraz rycerskie mity. Podczas gdy inni bohaterowie kierują się wiarą, honorem albo porywami serca, Horn patrzy na konflikt jak na grę sił, w której racja moralna ustępuje miejsca interesom, pieniądzom i propagandzie. Poprzez jego rozmowy z Reynevanem i duchownymi autor obnaża mechanizmy władzy kościelnej, okrucieństwo wojen religijnych oraz dwuznaczność rewolucyjnych przemian, pokazując, że za wielkimi sztandarami kryją się konkretne ludzkie krzywdy i bezwzględna kalkulacja.
 

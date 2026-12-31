@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import HistoryComparison from '../../components/astro/HistoryComparison.astro';
 import BattlePersonCard from '../../components/astro/BattlePersonCard.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
@@ -338,16 +339,6 @@ function placeSegments(text: string): PlaceSegment[] {
 
 const placeLinks = placeSegments(battle.summary.place);
 
-/** Verdict colour class for the "Historia a książki" table. */
-function verdictKind(verdict: string): string {
-  const key = normalizeName(verdict);
-  if (key.startsWith('zgodne')) return 'same';
-  if (key.includes('rozni')) return 'differs';
-  if (key.includes('dodaje')) return 'adds';
-  if (key.startsWith('otwarte')) return 'open';
-  return 'other';
-}
-
 const heroMedia = battle.heroMedia ?? {
   key: battleMedia(entry.id, 'hero'),
   alt: battle.banner.name,
@@ -662,32 +653,7 @@ const sections = [
         }
       </SlideRail>
       )}
-      <div class="table-scroll keep-scroll">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>{ui.battle.aspect}</th>
-              <th>{ui.battle.inBook}</th>
-              <th>{ui.battle.inHistory}</th>
-              <th>{ui.battle.verdict}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              battle.booksVsHistory.map((row) => (
-                <tr>
-                  <th scope="row">{row.aspect}</th>
-                  <td>{row.inBooks}</td>
-                  <td>{row.inHistory}</td>
-                  <td>
-                    <span class:list={['chip', 'book-verdict', 'verdict-' + verdictKind(row.verdict)]}>{row.verdict}</span>
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
+      <HistoryComparison rows={battle.booksVsHistory} />
     </div>
   </section>
 

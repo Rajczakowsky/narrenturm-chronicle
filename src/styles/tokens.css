@@ -29,6 +29,15 @@
   --accent-tome-ii: #e99568;
   --accent-tome-iii: #a4bba5;
 
+  /* Book and history comparison */
+  --verdict-same: var(--accent-tome-iii);
+  --verdict-differs: var(--accent-tome-ii);
+  --verdict-adds: var(--accent-gold-bright);
+  --verdict-open: #b5b0a6;
+  --surface-comparison-book: #291c0f;
+  --surface-comparison-history: #111416;
+  --comparison-spine-shadow: rgba(0, 0, 0, 0.45);
+
   /* Borders and hairlines */
   --border-hairline: rgba(224, 192, 117, 0.34);
   --border-hairline-soft: rgba(224, 192, 117, 0.16);

@@ -2742,14 +2742,6 @@ html.js .reveal.in.d3 {
   border-top: 3px solid var(--accent-gold-dim);
 }
 
-.book-col {
-  display: none;
-}
-
-.book-verdict {
-  display: inline-block;
-}
-
 .nextb {
   position: relative;
   isolation: isolate;
@@ -2880,52 +2872,6 @@ html.js .reveal.in.d3 {
 
   .book-tabs button[aria-selected='true'] {
     box-shadow: inset 3px 0 0 var(--accent-gold);
-  }
-}
-
-@media (max-width: 860px) {
-  #history .table-scroll {
-    overflow: visible;
-    border: 0;
-  }
-
-  #history .table {
-    display: block;
-    min-width: 0;
-  }
-
-  #history .table thead {
-    display: none;
-  }
-
-  #history .table tbody,
-  #history .table tr,
-  #history .table th,
-  #history .table td {
-    display: block;
-    width: auto;
-  }
-
-  #history .table tr {
-    margin-bottom: 1rem;
-    padding: 0.4rem 0 1rem;
-    border: 1px solid var(--border-hairline);
-  }
-
-  #history .table th,
-  #history .table td {
-    padding: 0.55rem 1.1rem;
-    border: 0;
-  }
-
-  .book-col {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-family: var(--font-heading);
-    font-size: var(--type-caption);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent-gold);
   }
 }
 
@@ -3269,28 +3215,6 @@ blockquote.pull.pull-rule footer {
   margin-top: 0.4rem;
 }
 
-/* Verdict colours in "Historia a książki". */
-.book-verdict.verdict-same {
-  color: var(--accent-tome-iii);
-  border-color: color-mix(in srgb, var(--accent-tome-iii) 55%, transparent);
-}
-
-.book-verdict.verdict-differs {
-  color: var(--accent-tome-ii);
-  border-color: color-mix(in srgb, var(--accent-tome-ii) 60%, transparent);
-}
-
-.book-verdict.verdict-adds {
-  color: var(--accent-gold-bright);
-  border-color: var(--accent-gold-dim);
-}
-
-.book-verdict.verdict-open {
-  color: var(--ink-faint);
-  border-color: color-mix(in srgb, var(--ink-faint) 45%, transparent);
-  border-style: dashed;
-}
-
 /* Subtle section shading, alternating corners, as on the profile/people sections. */
 .battle-sides,
 .battle-books,
@@ -3399,42 +3323,6 @@ blockquote.pull.pull-rule footer {
 
   .dside.r .side-flag {
     margin-left: 0;
-  }
-}
-
-@media (max-width: 860px) {
-  #history .table-scroll.keep-scroll {
-    overflow-x: auto;
-    border: 1px solid var(--border-hairline-soft);
-  }
-
-  #history .table-scroll.keep-scroll .table {
-    display: table;
-    min-width: 42rem;
-  }
-
-  #history .table-scroll.keep-scroll .table thead {
-    display: table-header-group;
-  }
-
-  #history .table-scroll.keep-scroll .table tbody {
-    display: table-row-group;
-  }
-
-  #history .table-scroll.keep-scroll .table tr {
-    display: table-row;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  #history .table-scroll.keep-scroll .table th,
-  #history .table-scroll.keep-scroll .table td {
-    display: table-cell;
-    width: auto;
-    padding: 0.75rem 0.6rem;
-    border: 0;
-    border-bottom: 1px solid var(--border-hairline-soft);
   }
 }
 

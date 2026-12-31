@@ -13,7 +13,7 @@ import {
 } from '../../lib/battles';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import MediaImage from '../../components/astro/MediaImage.astro';
-import { battleMedia, resolveMediaSrc } from '../../lib/media';
+import { battleMedia, hasMedia, resolveMediaSrc } from '../../lib/media';
 
 const battles = sortBattlesChronologically(await getCollection('battles'));
 const byId = new Map(battles.map((battle) => [battle.id, battle]));
@@ -53,10 +53,14 @@ function view(battle: Battle) {
     railLabel: rail?.label ?? data.banner.name,
     tomes: data.banner.appearsIn,
     art: firstKey(data.heroMedia?.key, battleMedia(battle.id, 'hero')),
-    sides: data.whoFought.sides.slice(0, 2).map((side, index) => ({
-      name: side.name,
-      pennant: sidePennant(battle.id, index),
-    })),
+    sides: data.whoFought.sides.slice(0, 2).map((side, index) => {
+      const flagKey = battleMedia(battle.id, `side-${index + 1}`);
+      return {
+        name: side.name,
+        pennant: sidePennant(battle.id, index),
+        flag: hasMedia(flagKey) ? flagKey : null,
+      };
+    }),
   };
 }
 
@@ -213,13 +217,19 @@ for (const battle of battles) {
                         {sideIndex === 1 && <span class="vs-b" aria-hidden="true">vs</span>}
                         <figure class:list={['sidec', sideIndex === 0 ? 'l' : 'r']}>
                           <div class="emb">
-                            <div
-                              class:list={['flagp', { solid: side.pennant.solid }]}
-                              style={`--c0:${side.pennant.flag[0]};--c1:${side.pennant.flag[1]};--c2:${side.pennant.flag[2]}`}
-                              aria-hidden="true"
-                            >
-                              <svg viewBox="0 0 100 100" set:html={side.pennant.glyph} />
-                            </div>
+                            {
+                              side.flag ? (
+                                <MediaImage class="side-image" media={side.flag} alt="" sizes="(max-width: 620px) 8.4rem, 11rem" />
+                              ) : (
+                                <div
+                                  class:list={['flagp', { solid: side.pennant.solid }]}
+                                  style={`--c0:${side.pennant.flag[0]};--c1:${side.pennant.flag[1]};--c2:${side.pennant.flag[2]}`}
+                                  aria-hidden="true"
+                                >
+                                  <svg viewBox="0 0 100 100" set:html={side.pennant.glyph} />
+                                </div>
+                              )
+                            }
                           </div>
                           <figcaption>
                             <b>{side.name}</b>
@@ -892,6 +902,7 @@ for (const battle of battles) {
   }
 
   .sidec .emb {
+    position: relative;
     aspect-ratio: 3 / 4;
     width: min(100%, 11rem);
     margin: 0 auto;
@@ -904,6 +915,17 @@ for (const battle of battles) {
     display: grid;
     place-items: center;
     overflow: hidden;
+  }
+
+  .sidec .emb :global(.side-image) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
   }
 
   .flagp {

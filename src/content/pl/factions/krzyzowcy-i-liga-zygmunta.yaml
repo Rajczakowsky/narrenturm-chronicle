@@ -96,10 +96,12 @@ goalsAndMethods:
 
 whoYoullMeet:
   - name: "Zygmunt Luksemburski"
+    person: emperor-sigismund
     portrait: characters/emperor-sigismund/portrait
     role: "król rzymski, węgierski i czeski, zwierzchnik obozu katolickiego"
     tomes: [I, II, III]
   - name: "Konrad z Oleśnicy"
+    person: bishop-konrad
     portrait: characters/bishop-konrad/portrait
     role: "biskup wrocławski, namiestnik Zygmunta na Śląsku i organizator wypraw"
     tomes: [I, II, III]
@@ -116,6 +118,7 @@ whoYoullMeet:
     role: "arcybiskup Trewiru, wódz krucjaty spod Tachowa"
     tomes: [II]
   - name: "Puta z Czastolovic"
+    person: puta-castolovice
     portrait: characters/puta-castolovice/portrait
     role: "starosta kłodzki i dowódca katolickich wypraw"
     tomes: [I, II]
@@ -126,6 +129,7 @@ whoYoullMeet:
     role: "pan na Troskach, przywódca landfrydu zwany Husytobójcą"
     tomes: [II]
   - name: "Jan Ziębicki"
+    person: jan-ziebice
     portrait: characters/jan-ziebice/portrait
     role: "książę śląski dowodzący kontratakiem pod Wielisławiem"
     tomes: [I, II]

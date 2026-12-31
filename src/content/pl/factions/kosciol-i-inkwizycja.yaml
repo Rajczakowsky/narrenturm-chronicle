@@ -91,7 +91,7 @@ whoYoullMeet:
     role: "książę-biskup wrocławski i landeshauptmann Śląska"
     tomes: [I, II, III]
   - name: "Grzegorz Hejncze"
-    person: grzegorz-hejncze
+    person: hejncze
     portrait: characters/hejncze/portrait
     role: "papieski inkwizytor i przeor dominikanów"
     tomes: [I, II, III]
@@ -108,7 +108,7 @@ whoYoullMeet:
     role: "proboszcz oleśnicki i sekretarz biskupi"
     tomes: [I]
   - name: "Łukasz Bożyczko"
-    # no person reference — minor figure without a dedicated file
+    person: lukasz-bozyczko
     portrait: characters/lukasz-bozyczko/portrait
     role: "diakon i pomocnik inkwizytora Hejnczego"
     tomes: [III]

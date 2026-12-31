@@ -85,13 +85,16 @@ whoYoullMeet:
     role: "kapłan prowadzący zgromadzenie na Kręgu"
     tomes: [I]
     ref: "N rozdz. 25"
-  - name: "Jagna i rudowłosa wiedźma"
-    kind: group
-    role: "lecą na sabat i uczestniczą w obrzędach na polanie"
+  - name: "Jagna"
+    role: "leci na sabat i uczestniczy w obrzędach na polanie"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Ruda czarownica"
+    character: red-witch
+    role: "leci na sabat i uczestniczy w obrzędach na polanie"
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Alp i hamadriada"
-    kind: group
     role: "prowadzą Reynevana o świcie w dół zbocza"
     tomes: [I]
     ref: "N rozdz. 25"

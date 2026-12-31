@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
+import HistoryComparison from "../../components/astro/HistoryComparison.astro";
 import CastStrip from "../../components/astro/CastStrip.astro";
 import MediaFrame from "../../components/astro/MediaFrame.astro";
 import Prose from "../../components/astro/Prose.astro";
@@ -584,37 +585,16 @@ const tabs = [
         label={ui.book.history}
         title={ui.book.history}
       />
-      <div class="table-scroll">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>{ui.book.topic}</th>
-              <th>{ui.book.inBook}</th>
-              <th>{ui.book.inHistory}</th>
-              <th>{ui.book.verdict}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {book.historyInThisBook.map((row) => (
-              <tr>
-                <th scope="row">{row.topic}</th>
-                <td>
-                  <span class="book-col">{ui.book.inBook}</span>
-                  {row.inBook}
-                </td>
-                <td>
-                  <span class="book-col">{ui.book.inHistory}</span>
-                  {row.inHistory}
-                </td>
-                <td>
-                  <span class="book-col">{ui.book.verdict}</span>
-                  <span class="chip book-verdict">{row.interpretation}</span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <HistoryComparison
+        rows={book.historyInThisBook.map((row) => ({
+          aspect: row.topic,
+          inBooks: row.inBook,
+          inHistory: row.inHistory,
+          verdict: row.interpretation,
+        }))}
+        bookLabel={ui.book.inBook}
+        historyLabel={ui.book.inHistory}
+      />
     </div>
   </section>
 

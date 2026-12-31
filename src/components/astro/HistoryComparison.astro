@@ -1,0 +1,624 @@
+---
+import { ui } from '../../i18n/pl';
+import { normalizeName } from '../../lib/battles';
+
+interface Row {
+  aspect: string;
+  inBooks: string;
+  inHistory: string;
+  verdict: string;
+}
+
+interface Props {
+  rows: Row[];
+  bookLabel?: string;
+  historyLabel?: string;
+  id?: string;
+}
+
+type Kind = 'same' | 'differs' | 'sources' | 'adds' | 'open' | 'other';
+type Group = 'same' | 'differs' | 'adds' | 'open' | 'other';
+
+const {
+  rows,
+  bookLabel = ui.historyComparison.inBooks,
+  historyLabel = ui.historyComparison.inHistory,
+  id = 'history-comparison',
+} = Astro.props;
+const t = ui.historyComparison;
+
+function verdictKind(verdict: string): Kind {
+  const key = normalizeName(verdict);
+  if (key.startsWith('zgodne')) return 'same';
+  if (key.includes('rozni')) return key.startsWith('zrodla') ? 'sources' : 'differs';
+  if (key.includes('dodaje')) return 'adds';
+  if (key.startsWith('otwarte')) return 'open';
+  return 'other';
+}
+
+const groupOf = (kind: Kind): Group => (kind === 'sources' ? 'differs' : kind);
+
+const icons: Record<Kind, string[]> = {
+  same: ['M5 12.5l4.2 4.2L19 7.5'],
+  differs: ['M5 9h14', 'M5 15h14', 'M15.5 4.5l-7 15'],
+  sources: ['M4 8h15', 'M15 4l4 4-4 4', 'M20 16H5', 'M9 12l-4 4 4 4'],
+  adds: ['M12 5v14', 'M5 12h14'],
+  open: ['M9.2 9a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.3-2.8 4.2', 'M12 18.2v.1'],
+  other: ['M8 3.5h6l4 4V20a.5.5 0 0 1-.5.5h-11A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5H8', 'M14 3.5V8h4', 'M8.5 12h6', 'M8.5 16h6'],
+};
+
+const wax = '47.70,24.00 47.33,25.53 46.41,26.95 45.40,28.26 44.77,29.56 44.66,31.01 44.88,32.65 44.97,34.34 44.52,35.85 43.44,36.99 41.93,37.76 40.41,38.39 39.20,39.20 38.39,40.41 37.76,41.93 36.99,43.44 35.85,44.52 34.34,44.97 32.65,44.88 31.01,44.66 29.56,44.77 28.26,45.40 26.95,46.41 25.53,47.33 24.00,47.70 22.47,47.33 21.05,46.41 19.74,45.40 18.44,44.77 16.99,44.66 15.35,44.88 13.66,44.97 12.15,44.52 11.01,43.44 10.24,41.93 9.61,40.41 8.80,39.20 7.59,38.39 6.07,37.76 4.56,36.99 3.48,35.85 3.03,34.34 3.12,32.65 3.34,31.01 3.23,29.56 2.60,28.26 1.59,26.95 0.67,25.53 0.30,24.00 0.67,22.47 1.59,21.05 2.60,19.74 3.23,18.44 3.34,16.99 3.12,15.35 3.03,13.66 3.48,12.15 4.56,11.01 6.07,10.24 7.59,9.61 8.80,8.80 9.61,7.59 10.24,6.07 11.01,4.56 12.15,3.48 13.66,3.03 15.35,3.12 16.99,3.34 18.44,3.23 19.74,2.60 21.05,1.59 22.47,0.67 24.00,0.30 25.53,0.67 26.95,1.59 28.26,2.60 29.56,3.23 31.01,3.34 32.65,3.12 34.34,3.03 35.85,3.48 36.99,4.56 37.76,6.07 38.39,7.59 39.20,8.80 40.41,9.61 41.93,10.24 43.44,11.01 44.52,12.15 44.97,13.66 44.88,15.35 44.66,16.99 44.77,18.44 45.40,19.74 46.41,21.05 47.33,22.47';
+
+const items = rows.map((row, index) => {
+  // Some book pages give a full written interpretation instead of a short verdict.
+  const commentary = row.verdict.length > 48;
+  const kind: Kind = commentary ? 'other' : verdictKind(row.verdict);
+  return { ...row, index, commentary, kind, group: groupOf(kind) };
+});
+
+const order: Group[] = ['same', 'differs', 'adds', 'open', 'other'];
+const summary = order
+  .map((group) => ({ group, count: items.filter((item) => item.group === group).length }))
+  .filter((segment) => segment.count > 0);
+// A summary of only free-text commentary would not help the reader.
+const showSummary = items.some((item) => item.kind !== 'other');
+---
+
+{
+  items.length > 0 && (
+    <div class="hc" data-history-comparison>
+      {showSummary && (
+        <div class="hc-summary">
+          <div class="hc-mobile-bar" aria-hidden="true">
+            {summary.map((segment) => (
+              <span class={'hc-v-' + segment.group} style={`flex-grow: ${segment.count}`} />
+            ))}
+          </div>
+          <div class="hc-segments" role="group" aria-label={t.filterLabel}>
+            {summary.map((segment) => (
+              <button
+                type="button"
+                class={'hc-segment hc-v-' + segment.group}
+                style={`flex-grow: ${segment.count}`}
+                aria-pressed="false"
+                aria-controls={id}
+                data-filter-verdict={segment.group}
+                disabled
+              >
+                <span class="hc-segment-count">{segment.count}</span>{' '}
+                <span>{t.summary[segment.group]}</span>
+              </button>
+            ))}
+          </div>
+          <p class="hc-sr" role="status" aria-live="polite" data-filter-status
+            data-active={t.filterActive} data-cleared={t.filterCleared} />
+        </div>
+      )}
+
+      <ul class="hc-list" id={id} role="list">
+        {items.map((item) => (
+          <li>
+            <article
+              class:list={['hc-card', 'hc-v-' + item.group, {
+                'hc-contrast': item.group === 'differs' || item.group === 'adds',
+              }]}
+              data-verdict={item.group}
+              aria-labelledby={`${id}-${item.index}`}
+            >
+              <h3 class="hc-aspect" id={`${id}-${item.index}`}>{item.aspect}</h3>
+              <dl class:list={['hc-spread', { 'hc-spread-note': item.commentary }]}>
+                <div class="hc-side hc-book">
+                  <dt>{bookLabel}</dt>
+                  <dd>{item.inBooks}</dd>
+                </div>
+                {!item.commentary && (
+                  <div class="hc-verdict">
+                    <dt class="hc-sr">{t.verdict}</dt>
+                    <dd>
+                      <span class="hc-seal" aria-hidden="true">
+                        <svg class="hc-wax" viewBox="0 0 48 48" focusable="false">
+                          {item.kind === 'open' ? (
+                            <circle class="hc-wax-open" cx="24" cy="24" r="22.5" />
+                          ) : (
+                            <polygon points={wax} />
+                          )}
+                          <circle class="hc-wax-inner" cx="24" cy="24" r="17.5" />
+                        </svg>
+                        <svg class="hc-icon" viewBox="0 0 24 24" focusable="false">
+                          {icons[item.kind].map((path) => <path d={path} />)}
+                        </svg>
+                      </span>
+                      <span class="hc-verdict-label">{item.verdict}</span>
+                    </dd>
+                  </div>
+                )}
+                <div class="hc-side hc-history">
+                  <dt>{historyLabel}</dt>
+                  <dd>{item.inHistory}</dd>
+                </div>
+                {item.commentary && (
+                  <div class="hc-commentary">
+                    <dt>{t.verdict}</dt>
+                    <dd>{item.verdict}</dd>
+                  </div>
+                )}
+              </dl>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<script>
+  import { onReducedMotionChange, prefersReducedMotion } from '../../lib/motion';
+
+  document.querySelectorAll<HTMLElement>('[data-history-comparison]').forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-verdict]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-verdict]')];
+    const status = root.querySelector<HTMLElement>('[data-filter-status]');
+    let active: string | null = null;
+
+    const syncMotion = () => {
+      root.toggleAttribute('data-reduced-motion', prefersReducedMotion());
+    };
+    syncMotion();
+
+    buttons.forEach((button) => {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        syncMotion();
+        const value = button.dataset.filterVerdict ?? '';
+        active = active === value ? null : value;
+        root.toggleAttribute('data-filtering', active !== null);
+        buttons.forEach((other) => {
+          other.setAttribute('aria-pressed', String(other.dataset.filterVerdict === active));
+        });
+        cards.forEach((card) => {
+          card.toggleAttribute('data-match', active !== null && card.dataset.verdict === active);
+        });
+        if (status) {
+          status.textContent =
+            active === null
+              ? (status.dataset.cleared ?? '')
+              : (status.dataset.active ?? '').replace('{filter}', button.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+        }
+      });
+    });
+
+    if (buttons.length > 0) onReducedMotionChange(syncMotion);
+  });
+
+</script>
+
+<style>
+  .hc {
+    --hc-center: 9.5rem;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .hc-v-same { --verdict: var(--verdict-same); }
+  .hc-v-differs { --verdict: var(--verdict-differs); }
+  .hc-v-adds { --verdict: var(--verdict-adds); }
+  .hc-v-open { --verdict: var(--verdict-open); }
+  .hc-v-other { --verdict: var(--ink-muted); }
+
+  .hc-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hc-summary {
+    margin-bottom: var(--panel-stack-gap);
+  }
+
+  .hc-segments {
+    display: flex;
+    gap: 3px;
+  }
+
+  .hc-segment {
+    flex: 0 1 0;
+    min-width: 0;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--verdict) 38%, transparent);
+    border-bottom: 3px solid var(--verdict);
+    border-radius: 1px;
+    background: color-mix(in srgb, var(--verdict) 13%, var(--surface-raised));
+    color: var(--verdict);
+    font-family: var(--font-heading);
+    font-size: var(--type-label);
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .hc-segment-count {
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .hc-segment:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+
+  .hc-segment:not(:disabled):hover,
+  .hc-segment[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--verdict) 25%, var(--surface-raised));
+    border-color: var(--verdict);
+    color: var(--ink-cream);
+  }
+
+  .hc-segment[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 1px var(--verdict);
+  }
+
+  .hc[data-filtering] .hc-segment[aria-pressed='false'] {
+    opacity: 0.65;
+  }
+
+  .hc-segment:focus-visible {
+    position: relative;
+    outline-offset: -4px;
+  }
+
+  .hc-mobile-bar {
+    display: none;
+  }
+
+  .hc-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hc-list > li {
+    min-width: 0;
+  }
+
+  .hc-card {
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--border-hairline-soft);
+    background: var(--surface-raised);
+    overflow-wrap: anywhere;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .hc-contrast {
+    border-color: color-mix(in srgb, var(--verdict) 58%, transparent);
+    box-shadow:
+      inset 0 0 22px color-mix(in srgb, var(--verdict) 9%, transparent),
+      0 0 18px color-mix(in srgb, var(--verdict) 12%, transparent);
+  }
+
+  .hc[data-filtering] .hc-card:not([data-match]) {
+    opacity: 0.48;
+  }
+
+  .hc-card[data-match] {
+    border-color: var(--verdict);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--verdict) 55%, transparent),
+      0 0 20px color-mix(in srgb, var(--verdict) 20%, transparent);
+  }
+
+  .hc-aspect {
+    margin: 0;
+    padding: 0.65rem 1.5rem;
+    border-bottom: 1px solid var(--border-hairline-soft);
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: var(--type-label);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .hc-spread {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--hc-center) minmax(0, 1fr);
+    margin: 0;
+    background: linear-gradient(
+      to right,
+      var(--surface-comparison-book) 0 50%,
+      var(--surface-comparison-history) 50% 100%
+    );
+  }
+
+  .hc-spread::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      var(--border-hairline),
+      var(--border-hairline-soft) 50%,
+      var(--border-hairline)
+    );
+    box-shadow: 0 0 14px 3px var(--comparison-spine-shadow);
+    pointer-events: none;
+  }
+
+  .hc-side {
+    position: relative;
+    min-width: 0;
+    padding: 1rem 0 1.15rem;
+  }
+
+  .hc-book {
+    grid-column: 1;
+    grid-row: 1;
+    padding-left: 1.5rem;
+  }
+
+  .hc-history {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .hc-side dt,
+  .hc-commentary dt {
+    margin-bottom: 0.3rem;
+    color: var(--ink-muted);
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .hc-spread dd {
+    margin: 0;
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  .hc-verdict {
+    position: relative;
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    padding: 0.8rem 0.25rem;
+    text-align: center;
+  }
+
+  .hc-verdict dd {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .hc-seal {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3.1rem;
+    height: 3.1rem;
+    color: var(--verdict);
+    filter: drop-shadow(0 2px 4px var(--comparison-spine-shadow));
+  }
+
+  .hc-wax {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hc-wax polygon,
+  .hc-wax-open {
+    fill: color-mix(in srgb, var(--verdict) 19%, var(--surface-deep));
+    stroke: color-mix(in srgb, var(--verdict) 78%, transparent);
+    stroke-width: 1;
+  }
+
+  .hc-wax-inner {
+    fill: none;
+    stroke: color-mix(in srgb, var(--verdict) 40%, transparent);
+    stroke-width: 0.8;
+  }
+
+  .hc-wax-open {
+    stroke-dasharray: 3 3;
+  }
+
+  .hc-icon {
+    position: relative;
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hc-verdict-label {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.05rem 0.35rem;
+    background: var(--surface-raised);
+    color: var(--verdict);
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .hc-commentary {
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0.8rem 1.5rem;
+    border-top: 1px solid var(--border-hairline-soft);
+    background: var(--surface-raised);
+  }
+
+  @media (min-width: 761px) {
+    .hc-spread-note .hc-book {
+      grid-column: 1 / 3;
+      padding-right: calc(var(--hc-center) / 2 + 1.5rem);
+    }
+
+    .hc-spread-note .hc-history {
+      grid-column: 2 / 4;
+      padding-left: calc(var(--hc-center) / 2 + 1.5rem);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .hc-segment:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    .hc-mobile-bar {
+      display: flex;
+      gap: 2px;
+      height: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hc-mobile-bar > span {
+      flex-basis: 0;
+      background: var(--verdict);
+    }
+
+    .hc-segments {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .hc-aspect {
+      padding: 0.6rem 1rem;
+    }
+
+    .hc-spread {
+      grid-template-columns: minmax(0, 1fr);
+      background: none;
+    }
+
+    .hc-spread::before {
+      display: none;
+    }
+
+    .hc-side {
+      padding: 0.9rem 1rem 1rem;
+    }
+
+    .hc-book {
+      grid-column: 1;
+      grid-row: 1;
+      background: var(--surface-comparison-book);
+    }
+
+    .hc-verdict {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: stretch;
+      padding: 0 1rem;
+      background: linear-gradient(
+        to bottom,
+        var(--surface-comparison-book) 0 50%,
+        var(--surface-comparison-history) 50% 100%
+      );
+    }
+
+    .hc-verdict::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        var(--border-hairline),
+        var(--border-hairline-soft)
+      );
+    }
+
+    .hc-verdict dd {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0;
+    }
+
+    .hc-seal {
+      grid-column: 2;
+      position: relative;
+      z-index: 1;
+      width: 2.8rem;
+      height: 2.8rem;
+      margin-block: 0.15rem;
+    }
+
+    .hc-verdict-label {
+      justify-self: start;
+      padding-inline: 0.5rem;
+      text-align: left;
+    }
+
+    .hc-history {
+      grid-column: 1;
+      grid-row: 3;
+      padding-right: 1rem;
+      background: var(--surface-comparison-history);
+    }
+
+    .hc-commentary {
+      grid-row: 4;
+      padding: 0.8rem 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hc-card {
+      transition: opacity var(--dur-fast) var(--ease-standard);
+    }
+  }
+
+  .hc[data-reduced-motion] .hc-card {
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
+</style>

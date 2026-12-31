@@ -11,6 +11,7 @@ import { ui } from "../../i18n/pl";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { heroTitleSize } from '../../lib/hero';
 import { bookTome, sortBooksByTome } from "../../lib/books";
+import { counted } from "../../lib/plural";
 import { entryHref, entryTitle, refId, resolveRef } from "../../lib/content";
 import { bookMedia, characterMedia } from "../../lib/media";
 
@@ -171,6 +172,22 @@ const tabs = [
     moreLabel: ui.book.moreFactions,
   },
 ];
+
+// Overline for "W tej książce": counts of the kinds this book lists.
+const inThisKinds = {
+  characters: ui.overline.character,
+  places: ui.overline.place,
+  battles: ui.overline.battle,
+  factions: ui.overline.faction,
+} as const;
+const inThisOverline =
+  tabs
+    .filter((tab) => tab.count > 0)
+    .map((tab) => {
+      const forms = inThisKinds[tab.id as keyof typeof inThisKinds];
+      return counted(tab.count, forms.one, forms.few, forms.many);
+    })
+    .join(" · ") || ui.overline.accordingToSaga;
 ---
 
 <BaseLayout
@@ -282,7 +299,7 @@ const tabs = [
     <div class="wrap">
       <SectionHead
         id="before-title"
-        label={ui.book.before}
+        label={`${counted(book.beforeYouStart.length, ui.overline.question.one, ui.overline.question.few, ui.overline.question.many)} ${ui.overline.beforeReading}`}
         title={ui.book.before}
       />
       <ol class="book-notes">
@@ -314,7 +331,7 @@ const tabs = [
 
   <section class="section" id="acts" data-act-rail aria-labelledby="acts-title">
     <div class="wrap">
-      <SectionHead id="acts-title" label={ui.book.acts} title={ui.book.acts} />
+      <SectionHead id="acts-title" label={counted(book.plotActs.length, ui.overline.act.one, ui.overline.act.few, ui.overline.act.many)} title={ui.book.acts} />
     </div>
     <div class="gate" data-act-gate>
       <p class="gate-t">{`${ui.book.actsGateTitle} ${volume}.`}</p>
@@ -441,7 +458,7 @@ const tabs = [
     <div class="wrap">
       <SectionHead
         id="inthis-title"
-        label={ui.book.inThis}
+        label={inThisOverline}
         title={ui.book.inThis}
       />
       <div class="book-tabs" role="tablist" aria-label={ui.book.inThis}>
@@ -582,7 +599,7 @@ const tabs = [
     <div class="wrap">
       <SectionHead
         id="history-title"
-        label={ui.book.history}
+        label={counted(book.historyInThisBook.length, ui.overline.topic.one, ui.overline.topic.few, ui.overline.topic.many)}
         title={ui.book.history}
       />
       <HistoryComparison
@@ -600,7 +617,7 @@ const tabs = [
 
   <section class="section" id="why" aria-labelledby="why-title">
     <div class="wrap">
-      <SectionHead id="why-title" label={ui.book.kind} title={ui.book.kind} />
+      <SectionHead id="why-title" label={ui.overline.bookKind} title={ui.book.kind} />
       <div class="book-kind">
         {kind.map((item) => (
           <article class="panel">

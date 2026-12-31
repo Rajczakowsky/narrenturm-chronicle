@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import CastStrip from '../../components/astro/CastStrip.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
+import MediaImage from '../../components/astro/MediaImage.astro';
 import Prose from '../../components/astro/Prose.astro';
 import QuoteBreak from '../../components/astro/QuoteBreak.astro';
 import SectionHead from '../../components/astro/SectionHead.astro';
@@ -14,7 +15,8 @@ import { bookByTome, tomeSlot } from '../../lib/books';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { heroTitleSize } from '../../lib/hero';
 import { entryHref, entryTitle, refId, resolveRef } from '../../lib/content';
-import { characterMedia, factionMedia } from '../../lib/media';
+import { characterMedia, factionMedia, hasMedia } from '../../lib/media';
+import { counted } from '../../lib/plural';
 
 export async function getStaticPaths() {
   const factions = await getCollection('factions');
@@ -92,12 +94,79 @@ const people = await Promise.all(
     };
   }),
 );
+const allFactions = await getCollection('factions');
+
+/** Relation labels that name a faction without carrying its slug (same aliases as the /frakcje index). */
+const RELATION_ALIASES: Record<string, string> = {
+  'liga zygmunta': 'krzyzowcy-i-liga-zygmunta',
+  'czarownicy i znachorki': 'czarownice-i-wiedzmy',
+};
+const factionByName = new Map<string, (typeof allFactions)[number]>();
+for (const item of allFactions) {
+  factionByName.set(item.data.banner.name.trim().toLowerCase(), item);
+  for (const other of item.data.banner.otherNames ?? []) {
+    if (!factionByName.has(other.trim().toLowerCase())) factionByName.set(other.trim().toLowerCase(), item);
+  }
+}
+for (const [alias, id] of Object.entries(RELATION_ALIASES)) {
+  const item = allFactions.find((f) => f.id === id);
+  if (item) factionByName.set(alias, item);
+}
+
+type RelationType = 'ally' | 'complex' | 'enemy';
 const relations = await Promise.all(
-  (faction.relations ?? []).map(async (relation) => ({
-    relation,
-    linked: relation.faction ? await resolveRef(relation.faction, 'factions') : null,
-  })),
+  (faction.relations ?? []).map(async (relation) => {
+    const linked =
+      (relation.faction ? await resolveRef(relation.faction, 'factions') : null) ??
+      factionByName.get(relation.with.trim().toLowerCase()) ??
+      null;
+    const name = linked ? entryTitle(linked) : relation.with;
+    // A small crest or emblem of the target faction, when one has been synced.
+    const crest = linked
+      ? [factionMedia(linked.id, 'arms'), factionMedia(linked.id, 'emblem'), factionMedia(linked.id, 'crest')].find(
+          (key) => hasMedia(key),
+        ) ?? null
+      : null;
+    return {
+      type: relation.type as RelationType,
+      name,
+      note: relation.note,
+      href: linked ? entryHref(linked) : undefined,
+      crest,
+      initial: name.trim().charAt(0).toLocaleUpperCase('pl'),
+    };
+  }),
 );
+
+const RELATION_ORDER: RelationType[] = ['ally', 'complex', 'enemy'];
+const relationGroups = RELATION_ORDER.map((type) => ({
+  type,
+  label: ui.faction.relationGroups[type],
+  items: relations.filter((item) => item.type === type),
+})).filter((group) => group.items.length > 0);
+
+const relationsOverline = [
+  counted(relations.length, ui.faction.relationCount.one, ui.faction.relationCount.few, ui.faction.relationCount.many),
+  ...RELATION_ORDER.map((type) => {
+    const n = relations.filter((item) => item.type === type).length;
+    const forms = ui.faction.relationStanceCount[type];
+    return n > 0 ? counted(n, forms.one, forms.few, forms.many) : null;
+  }),
+]
+  .filter(Boolean)
+  .join(' · ');
+
+const peopleOverline = counted(
+  people.length,
+  ui.overline.person.one,
+  ui.overline.person.few,
+  ui.overline.person.many,
+);
+const branchCount = faction.branches?.length ?? 0;
+const branchesOverline =
+  branchCount > 0
+    ? counted(branchCount, ui.faction.branchCount.one, ui.faction.branchCount.few, ui.faction.branchCount.many)
+    : ui.faction.branchesSplit;
 
 const books = (await getCollection('books')).sort(
   (a, b) => a.data.firstPublished - b.data.firstPublished,
@@ -334,7 +403,7 @@ const sections = [
     showBranches && (
       <section class="journey band" id="branches" aria-labelledby="branches-title">
         <div class="wrap">
-          <SectionHead plain id="branches-title" label={ui.faction.branches} title={ui.faction.branches} />
+          <SectionHead plain id="branches-title" label={branchesOverline} title={ui.faction.branches} />
           {faction.schism && <Prose text={faction.schism} />}
         </div>
         {faction.branches?.map((branch, index) => {
@@ -425,7 +494,7 @@ const sections = [
   <CastStrip
     id="people"
     titleId="people-title"
-    label={ui.faction.people}
+    label={peopleOverline}
     title={ui.faction.people}
     regionLabel={ui.faction.peopleStrip}
     cards={people}
@@ -435,18 +504,47 @@ const sections = [
     relations.length > 0 && (
       <section class="profile band" id="relations" aria-labelledby="relations-title">
         <div class="wrap">
-          <SectionHead plain id="relations-title" label={ui.faction.relations} title={ui.faction.relations} />
-          <ul class="relgrid">
-            {relations.map(({ relation, linked }) => (
-              <li class:list={['relcard', relation.type]}>
-                <p class="label">{ui.relation[relation.type]}</p>
-                <h3>
-                  {linked ? <a href={entryHref(linked)}>{entryTitle(linked)}</a> : relation.with}
+          <SectionHead plain id="relations-title" label={relationsOverline} title={ui.faction.relations} />
+          <div class="relgroups">
+            {relationGroups.map((group) => (
+              <section class:list={['relgroup', group.type]} aria-labelledby={`relations-${group.type}`}>
+                <h3 class="relgroup-title" id={`relations-${group.type}`}>
+                  <span>{group.label}</span>
+                  <span class="relgroup-count" aria-hidden="true">{group.items.length}</span>
                 </h3>
-                <p>{relation.note}</p>
-              </li>
+                <ul class="rellist">
+                  {group.items.map((item) => {
+                    const body = (
+                      <>
+                        <span class="reldisc" aria-hidden="true">
+                          {item.crest ? (
+                            <MediaImage media={item.crest} alt="" sizes="44px" />
+                          ) : (
+                            item.initial
+                          )}
+                        </span>
+                        <span class="reltext">
+                          <span class="relname">{item.name}</span>
+                          <span class="relnote">{item.note}</span>
+                        </span>
+                      </>
+                    );
+                    return (
+                      <li>
+                        {item.href ? (
+                          <a class="relrow" href={item.href}>
+                            {body}
+                          </a>
+                        ) : (
+                          <div class="relrow">{body}</div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
     )
@@ -697,69 +795,137 @@ const sections = [
     color: var(--ink-primary);
   }
 
-  .relgrid {
+  .relgroups {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--panel-gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(1.8rem, 3.4vw, 3.2rem);
+  }
+
+  .relgroup {
+    --rel-tone: var(--accent-gold-dim);
+    min-width: 0;
+    padding-top: 0.9rem;
+    border-top: 3px solid var(--rel-tone);
+  }
+
+  .relgroup.ally {
+    --rel-tone: var(--verdict-same);
+  }
+
+  .relgroup.complex {
+    --rel-tone: var(--verdict-differs);
+  }
+
+  .relgroup.enemy {
+    --rel-tone: var(--accent-ember);
+  }
+
+  .relgroup-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.4rem;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: var(--type-label);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rel-tone);
+  }
+
+  .relgroup-count {
+    font-family: var(--font-body);
+    font-size: var(--type-small);
+    letter-spacing: 0;
+    color: var(--ink-faint);
+  }
+
+  .rellist {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .relcard {
+  .rellist li + li {
+    border-top: 1px solid var(--border-hairline-soft);
+  }
+
+  .relrow {
     display: grid;
-    gap: 0.7rem;
-    align-content: start;
-    margin: 0;
-    padding: var(--panel-pad);
-    border: 1px solid var(--border-hairline);
-    border-top: 3px solid var(--accent-gold-dim);
-    background: color-mix(in srgb, var(--surface-deep) 55%, transparent);
-  }
-
-  .relcard.enemy {
-    border-top-color: var(--accent-ember);
-  }
-
-  .relcard.ally {
-    border-top-color: var(--accent-gold);
-  }
-
-  .relcard.complex {
-    border-top-color: var(--ink-muted);
-  }
-
-  .relcard .label,
-  .relcard p {
-    margin: 0;
-  }
-
-  .relcard p {
-    color: var(--ink-muted);
-    line-height: 1.45;
-  }
-
-  .relcard h3 {
-    margin: 0;
-    font-family: var(--font-body);
-    font-weight: 500;
-    font-size: var(--type-title-sm);
-    line-height: 1.1;
-    color: var(--ink-cream);
-  }
-
-  .relcard a {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+    margin-inline: -0.6rem;
+    padding: 0.8rem 0.6rem;
     color: inherit;
     text-decoration: none;
   }
 
-  .relcard a:hover {
+  .reldisc {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--rel-tone) 60%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface-deep) 70%, transparent);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    line-height: 1;
+    color: var(--rel-tone);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .reldisc :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .reltext {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .relname {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1.5vw, 1.45rem);
+    line-height: 1.15;
+    color: var(--ink-cream);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .relnote {
+    font-size: var(--type-small);
+    line-height: 1.4;
+    color: var(--ink-muted);
+  }
+
+  a.relrow:is(:hover, :focus-visible) .relname {
     color: var(--accent-gold-bright);
   }
 
+  a.relrow:is(:hover, :focus-visible) .reldisc {
+    border-color: var(--rel-tone);
+  }
+
+  a.relrow:focus-visible {
+    outline-offset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .relname,
+    .reldisc {
+      transition: none;
+    }
+  }
+
   @media (max-width: 1100px) {
-    .goals-grid,
-    .relgrid {
+    .goals-grid {
       grid-template-columns: 1fr;
     }
   }

@@ -6,6 +6,7 @@ import SpoilerLatch from '../components/astro/SpoilerLatch.astro';
 import { ui } from '../i18n/pl';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { paragraphs } from '../lib/content';
+import { counted } from '../lib/plural';
 import MediaImage from '../components/astro/MediaImage.astro';
 import { resolveMediaSrc } from '../lib/media';
 
@@ -173,7 +174,7 @@ const blocks = (text: string | undefined) => paragraphs(text).map(rich);
 
   <section class="section autor-sec sources-sec" id={page.sourcesSection.id} aria-labelledby="zrodla-title">
     <div class="wrap">
-      <SectionHead plain id="zrodla-title" label={page.sourcesSection.label} title={page.sourcesSection.title} />
+      <SectionHead plain id="zrodla-title" label={counted(page.sourcesSection.items.length, ui.overline.source.one, ui.overline.source.few, ui.overline.source.many)} title={page.sourcesSection.title} />
       <ol class="source-list">
         {
           page.sourcesSection.items.map((source) => (

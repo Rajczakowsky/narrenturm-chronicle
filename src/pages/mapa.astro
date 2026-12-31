@@ -1489,6 +1489,18 @@ const f = (n: number) => n.toFixed(1);
   .mhero.hero:has(.frame) > .wrap {
     padding: calc(var(--header-height) + 1.1rem) 0 1.35rem;
   }
+  /* Responsive review: on phones the spoiler banner wraps to several lines and
+     covered the hero kicker and title. Leave room for it while it is shown. */
+  @media (max-width: 700px) {
+    html:not([data-spoiler-ack='1']) .mhero.hero:has(.frame) > .wrap {
+      padding-top: calc(var(--header-height) + 6.6rem);
+    }
+  }
+  @media (max-width: 380px) {
+    html:not([data-spoiler-ack='1']) .mhero.hero:has(.frame) > .wrap {
+      padding-top: calc(var(--header-height) + 10.8rem);
+    }
+  }
   .mhero .kicker { margin-bottom: 0.55rem; }
   .mhero .display { font-size: clamp(2.6rem, 6vw, 4.4rem); }
   .mhero .role { margin-top: 0.55rem; }

@@ -3467,3 +3467,64 @@ footer.site .fine {
     text-align: left;
   }
 }
+
+/* Responsive review: phones. Long single words in hero titles ("Frankensteinu")
+   were clipped by the hero at ~390px. Scale the title with the viewport so the
+   longest word fits; long titles keep their own smaller size. */
+@media (max-width: 480px) {
+  .hero.chero .display:not([data-title-size='long']) {
+    font-size: min(var(--type-display), 15vw);
+  }
+}
+
+/* Responsive review: tablet and small laptop. Below 1100px the hero content
+   sits at the bottom, where the scroll cue ("Przewiń") is drawn, so the cue
+   crossed the chips row, the real-place tag and the book buttons. Keep the
+   content above the cue. The cue is hidden at 560px and below. */
+@media (min-width: 561px) and (max-width: 1100px) {
+  .hero:not(.hhero):has(> .cue) > .wrap {
+    padding-bottom: 8.75rem;
+  }
+}
+
+/* Hero image captions sit bottom-right and ran under the cue line on tablets. */
+@media (min-width: 561px) and (max-width: 1199px) {
+  .hero:has(> .cue) .media-slot figcaption {
+    bottom: 8.75rem;
+  }
+}
+
+/* Responsive review: narrow phones. The spoiler banner wraps to 3-5 lines and
+   covered the top of the hero text on the home page, faction pages and the
+   taller book heroes. Pad the hero from the top while the banner is shown;
+   bottom-aligned heroes that fit keep their position. */
+@media (max-width: 414px) {
+  html:not([data-spoiler-ack='1']) .hero[aria-labelledby='book-title'] {
+    padding-top: 4.5rem;
+  }
+}
+@media (max-width: 345px) {
+  html:not([data-spoiler-ack='1']) .hero[aria-labelledby='book-title'] {
+    padding-top: 6rem;
+  }
+}
+@media (max-width: 370px) {
+  html:not([data-spoiler-ack='1']) .hero[aria-labelledby='faction-title'] {
+    padding-top: 4.5rem;
+  }
+}
+@media (max-width: 345px) {
+  html:not([data-spoiler-ack='1']) .hero[aria-labelledby='faction-title'] {
+    padding-top: 6rem;
+  }
+}
+@media (max-width: 380px) {
+  html:not([data-spoiler-ack='1']) .hero.hhero {
+    padding-top: 4rem;
+  }
+}
+@media (max-width: 345px) {
+  html:not([data-spoiler-ack='1']) .hero.hhero {
+    padding-top: 9rem;
+  }
+}

@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import Prose from '../../components/astro/Prose.astro';
+import SpoilerAliases from '../../components/astro/SpoilerAliases.astro';
+import { allAliasNames, visibleAliasNames, spoilerAliasGroups, type SpoilerAliasGroup } from '../../lib/aliases';
 import { entryHref, entryTitle, hrefFor, refId, resolveRef } from '../../lib/content';
 import { characterMedia } from '../../lib/media';
 import { ui } from '../../i18n/pl';
@@ -29,7 +31,7 @@ const CIRCLE_FALLBACK: Record<string, Circle> = {
   reynevan: 'companions',
   szarlej: 'companions',
   samson: 'companions',
-  'jutta-de-apolda': 'companions',
+  'nicoletta': 'companions',
   'prokop-goly': 'hussites',
   'urban-horn': 'hussites',
   'bishop-konrad': 'church',
@@ -47,6 +49,7 @@ interface Panel {
   circle: Circle | undefined;
   name: string;
   otherNames: string[];
+  spoilerAliases: SpoilerAliasGroup[];
   role: string;
   summary: string;
   tomes: Tome[];
@@ -69,20 +72,21 @@ const pageIds = new Set(pageEntries.map((entry) => entry.id));
 
 const pagePanels: Panel[] = pageEntries.map((entry) => {
   const { banner } = entry.data;
-  const otherNames = banner.otherNames ?? [];
+  const otherNames = visibleAliasNames(banner.otherNames);
   return {
     id: entry.id,
     pageHref: hrefFor('characters', entry.id),
     circle: entry.data.circle ?? CIRCLE_FALLBACK[entry.id],
     name: banner.name,
     otherNames,
+    spoilerAliases: spoilerAliasGroups(banner.otherNames),
     role: banner.role,
     summary: '',
     tomes: banner.appearsIn,
     // Character pages carry no flag; a "W historii" section marks a real historical person.
     historical: Boolean(entry.data.history),
     portrait: characterMedia(entry.id, 'portrait'),
-    search: [banner.name, ...otherNames, banner.role].join(' '),
+    search: [banner.name, ...allAliasNames(banner.otherNames), banner.role].join(' '),
     books: [],
     hasLater: false,
     hasHistory: false,
@@ -114,13 +118,14 @@ const whoPanels: Panel[] = await Promise.all(
         pageHref: undefined,
         circle: data.circle,
         name: data.name,
-        otherNames: data.otherNames ?? [],
+        otherNames: visibleAliasNames(data.otherNames),
+        spoilerAliases: spoilerAliasGroups(data.otherNames),
         role: data.idline,
         summary: data.summary,
         tomes: data.tomes,
         historical: data.historical ?? Boolean(data.history),
         portrait: data.portrait ?? characterMedia(card.id, 'portrait'),
-        search: [data.name, ...(data.otherNames ?? []), data.idline].join(' '),
+        search: [data.name, ...allAliasNames(data.otherNames), data.idline].join(' '),
         books,
         hasLater: books.some((book) => book.tome !== 'I'),
         hasHistory,
@@ -258,6 +263,7 @@ let number = 0;
                             <span class="wp-alias">{panel.otherNames.join(' · ')}</span>
                           )}
                         </h3>
+                        <SpoilerAliases groups={panel.spoilerAliases} />
                         <p class="wp-role">{panel.role}</p>
                         <div class="wp-chips">
                           <span class="lab">{ui.whosWho.appearsIn}</span>

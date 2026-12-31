@@ -72,7 +72,7 @@ whoYoullMeet:
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Nikoletta"
-    character: jutta-de-apolda
+    character: nicoletta
     role: "przylatuje z Reynevanem na nocny sabat Mabon"
     tomes: [I]
     ref: "N rozdz. 25"
@@ -94,8 +94,13 @@ whoYoullMeet:
     role: "leci na sabat i uczestniczy w obrzędach na polanie"
     tomes: [I]
     ref: "N rozdz. 25"
-  - name: "Alp i hamadriada"
-    role: "prowadzą Reynevana o świcie w dół zbocza"
+  - name: "Alp"
+    role: "prowadzi Reynevana o świcie w dół zbocza"
+    tomes: [I]
+    ref: "N rozdz. 25"
+  - name: "Hamadriada"
+    character: hamadryad
+    role: "prowadzi Reynevana o świcie w dół zbocza"
     tomes: [I]
     ref: "N rozdz. 25"
   - name: "Istota ze Starszego Plemienia"

@@ -103,9 +103,13 @@ whoYoullMeet:
     role: "Opiekunka chorych w przytułku Serca Jezusowego"
     tomes: [II]
     ref: "BB rozdz. 5"
-  - name: "Żelaznooki dominikanin i Tybald Raabe"
-    kind: group
-    role: "Odwiedzają Elenczę w przytułku za Furtą Tkacką"
+  - name: "Żelaznooki dominikanin"
+    role: "Odwiedza Elenczę w przytułku za Furtą Tkacką"
+    tomes: [II]
+    ref: "BB rozdz. 5"
+  - name: "Tybald Raabe"
+    character: tybald-raabe
+    role: "Odwiedza Elenczę w przytułku za Furtą Tkacką"
     tomes: [II]
     ref: "BB rozdz. 5"
   - name: "Mikołaj Kappitz"

@@ -88,9 +88,13 @@ whoYoullMeet:
     role: "milczący duchowny oraz młody prorok z celi"
     tomes: [I]
     ref: "N rozdz. 27"
-  - name: Grzegorz Hejncze i brat Arnulf
-    kind: group
-    role: "inkwizytor i dominikanin prowadzący przesłuchania"
+  - name: "Grzegorz Hejncze"
+    character: hejncze
+    role: "inkwizytor prowadzący przesłuchania"
+    tomes: [I]
+    ref: "N rozdz. 28"
+  - name: "Brat Arnulf"
+    role: "dominikanin prowadzący przesłuchania"
     tomes: [I]
     ref: "N rozdz. 28"
 

@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { allAliasNames } from './aliases';
 import { characterMedia, hasMedia, resolveMediaSrc } from './media';
 
 export const PORTRAIT_FALLBACK = 'site/portrait-fallback';
@@ -33,12 +34,12 @@ async function readIndex() {
 
   for (const entry of who) {
     const d = entry.data;
-    add(entry.id, d.portrait ?? characterMedia(entry.id, 'portrait'), [d.name, ...(d.otherNames ?? [])], d.kind ?? 'person');
+    add(entry.id, d.portrait ?? characterMedia(entry.id, 'portrait'), [d.name, ...allAliasNames(d.otherNames)], d.kind ?? 'person');
   }
   // Full character pages win over Who's Who cards with the same slug.
   for (const entry of characters) {
     const d = entry.data;
-    add(entry.id, characterMedia(entry.id, 'portrait'), [d.banner.name, ...(d.banner.otherNames ?? [])], d.kind ?? 'person');
+    add(entry.id, characterMedia(entry.id, 'portrait'), [d.banner.name, ...allAliasNames(d.banner.otherNames)], d.kind ?? 'person');
   }
   return { byId, byMedia, byName };
 }

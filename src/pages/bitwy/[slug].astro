@@ -12,6 +12,7 @@ import SpoilerLatch from '../../components/astro/SpoilerLatch.astro';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { heroTitleSize } from '../../lib/hero';
+import { allAliasNames } from '../../lib/aliases';
 import {
   normalizeName,
   resolveNextBattle,
@@ -91,7 +92,7 @@ for (const person of whosWho) {
     portrait: person.data.portrait ?? characterMedia(person.id, 'portrait'),
   };
   peopleByName.set(nameKey(person.data.name), hit);
-  for (const alias of person.data.otherNames ?? []) {
+  for (const alias of allAliasNames(person.data.otherNames)) {
     const key = nameKey(alias);
     if (key && !peopleByName.has(key)) peopleByName.set(key, hit);
   }
@@ -103,7 +104,7 @@ for (const person of characters) {
     portrait: characterMedia(person.id, 'portrait'),
   };
   peopleByName.set(nameKey(person.data.banner.name), hit);
-  for (const alias of person.data.banner.otherNames ?? []) {
+  for (const alias of allAliasNames(person.data.banner.otherNames)) {
     const key = nameKey(alias);
     if (key && !peopleByName.has(key)) peopleByName.set(key, hit);
   }

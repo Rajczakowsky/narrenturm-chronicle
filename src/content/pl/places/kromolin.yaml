@@ -90,9 +90,13 @@ whoYoullMeet:
     role: "domaga się krucjaty i wyzywa Czirnego na samopały"
     tomes: [I]
     ref: "N rozdz. 17, 18"
-  - name: "Błażej Poraj Jakubowski i Tybald Raabe"
-    kind: group
-    role: "polski rycerz oraz goliard czytający Cztery Artykuły Praskie"
+  - name: "Błażej Poraj Jakubowski"
+    role: "polski rycerz"
+    tomes: [I]
+    ref: "N rozdz. 17, 21"
+  - name: "Tybald Raabe"
+    character: tybald-raabe
+    role: "goliard czytający Cztery Artykuły Praskie"
     tomes: [I]
     ref: "N rozdz. 17, 21"
   - name: "Bracia Sterczowie"

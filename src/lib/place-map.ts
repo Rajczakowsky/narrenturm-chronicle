@@ -6,14 +6,13 @@
  * Only the framing (viewBox), the choice of stops and their labels differ.
  */
 import { getCollection } from 'astro:content';
-import type { MapCanvasView, MapLabelPos, MapRoutePoint, MapStop } from '../components/astro/MapCanvas.astro';
+import type { MapCanvasView, MapLabelPos, MapStop } from '../components/astro/MapCanvas.astro';
 import {
   CONTEXT_TOWNS,
   KM_PER_UNIT,
   REGION_LABELS,
   RIDGES,
   RIVERS,
-  TOMES,
   inView,
   kmToUnits,
   project,
@@ -85,7 +84,6 @@ interface StopPoint {
 
 export interface PlaceMap {
   view: MapCanvasView;
-  routes: MapRoutePoint[][];
   /** Link to /mapa with this stop selected, when the place is a map stop. */
   mapaHref: string;
   name: string;
@@ -95,7 +93,6 @@ export interface PlaceMap {
 
 interface MapData {
   stops: StopPoint[];
-  routes: Record<Tome, MapRoutePoint[]>;
   byPlace: Map<string, StopPoint>;
 }
 
@@ -105,7 +102,6 @@ async function loadMapData(): Promise<MapData> {
   const raw = await getCollection('map-stops');
   const places = new Set((await getCollection('places')).map((p) => p.id));
   const stops: StopPoint[] = [];
-  const routes: Record<Tome, MapRoutePoint[]> = { I: [], II: [], III: [] };
   const byPlace = new Map<string, StopPoint>();
   for (const entry of raw) {
     const d = entry.data;
@@ -125,13 +121,8 @@ async function loadMapData(): Promise<MapData> {
     };
     stops.push(stop);
     if (stop.place) byPlace.set(stop.place, stop);
-    for (const r of d.bookRoutes) {
-      if (r.offRoute) continue;
-      routes[r.book as Tome].push({ x: p.x, y: p.y, order: r.order });
-    }
   }
-  for (const t of TOMES) routes[t].sort((a, b) => a.order - b.order);
-  return { stops, routes, byPlace };
+  return { stops, byPlace };
 }
 
 function mapData() {
@@ -150,88 +141,25 @@ export interface PlaceMapInput {
   coordinates?: { lat: number; lon: number };
 }
 
-/**
- * Build the zoomed map for a place, or null when the place has no coordinates
- * (neither a linked map stop nor `summary.coordinates`).
- */
-export async function buildPlaceMap(input: PlaceMapInput): Promise<PlaceMap | null> {
-  const data = await mapData();
-  const own = data.byPlace.get(input.slug) ?? data.stops.find((s) => s.slug === input.slug);
-  const centre = own ? { x: own.x, y: own.y } : input.coordinates ? project(input.coordinates.lat, input.coordinates.lon) : null;
-  if (!centre) return null;
+type Item = {
+  id: string;
+  stop: StopPoint | null;
+  x: number;
+  y: number;
+  r: number;
+  text: string;
+  size: number;
+  bold: boolean;
+  priority: number;
+  dist: number;
+  here: boolean;
+  marker?: number;
+  member?: boolean;
+  href?: string;
+};
 
-  const others = data.stops
-    .filter((s) => s !== own)
-    .map((s) => ({ s, need: widthNeeded(s.x - centre.x, s.y - centre.y), dist: Math.hypot(s.x - centre.x, s.y - centre.y) }))
-    .sort((a, b) => a.need - b.need);
-  // Zoom so that at least the three nearest stops fit, within limits.
-  const third = others[2]?.need ?? MIN_WIDTH;
-  const w = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, third));
-  const h = w / ASPECT;
-  const view: ViewBox = { x: centre.x - w / 2, y: centre.y - h / 2, w, h };
-  const u = w / 100;
-
-  type Item = {
-    id: string;
-    stop: StopPoint | null;
-    x: number;
-    y: number;
-    r: number;
-    text: string;
-    size: number;
-    bold: boolean;
-    priority: number;
-    dist: number;
-    here: boolean;
-  };
-
-  const items: Item[] = [];
-  const focus: StopPoint = own ?? {
-    slug: input.slug,
-    name: input.name,
-    x: centre.x,
-    y: centre.y,
-    approximate: false,
-    main: true,
-    offRoute: false,
-    mentioned: false,
-    books: [],
-  };
-  const focusR = 1.9 * u;
-  items.push({
-    id: focus.slug,
-    stop: focus,
-    x: centre.x,
-    y: centre.y,
-    r: focus.approximate ? focusR + 0.45 * u : focusR,
-    text: focus.name,
-    size: HERE_LABEL_SIZE * u,
-    bold: true,
-    priority: -1,
-    dist: 0,
-    here: true,
-  });
-
-  const visible = others.filter((o) => inView({ x: o.s.x, y: o.s.y }, view, 1.5 * u)).sort((a, b) => a.dist - b.dist);
-  visible.forEach((o, i) => {
-    const r = (o.s.main ? 1.35 : 0.9) * u;
-    items.push({
-      id: o.s.slug,
-      stop: o.s,
-      x: o.s.x,
-      y: o.s.y,
-      r: o.s.approximate ? r + 0.45 * u : r,
-      text: o.s.name,
-      size: LABEL_SIZE * u,
-      bold: o.s.main,
-      priority: i,
-      dist: o.dist,
-      here: false,
-    });
-  });
-
-  // Wider crops get fewer labels: the place itself, then the nearest stops.
-  const labelBudget = w <= 260 ? 9 : w <= 420 ? 7 : 5;
+function layoutLocalMap(data: MapData, view: ViewBox, items: Item[], labelBudget: number): MapCanvasView {
+  const u = view.w / 100;
 
   const fixed: Box[] = [];
   const addCentred = (lat: number, lon: number, text: string, size: number, charW: number, spacing = 0) => {
@@ -298,7 +226,7 @@ export async function buildPlaceMap(input: PlaceMapInput): Promise<PlaceMap | nu
 
   const orderItems = [...items].sort((a, b) => a.priority - b.priority);
   for (const it of orderItems) {
-    if (!it.here && labelled.size >= labelBudget) break;
+    if (!it.here && !it.member && labelled.size >= labelBudget) break;
     const list = cands.get(it.id)!;
     let best = 0;
     let bestCost = Infinity;
@@ -310,7 +238,7 @@ export async function buildPlaceMap(input: PlaceMapInput): Promise<PlaceMap | nu
       }
     });
     // Drop a neighbour label that would still sit on another label or marker.
-    if (!it.here && bestCost >= 40) continue;
+    if (!it.here && !it.member && bestCost >= 40) continue;
     choice.set(it.id, best);
     labelled.add(it.id);
   }
@@ -372,6 +300,7 @@ export async function buildPlaceMap(input: PlaceMapInput): Promise<PlaceMap | nu
       for (let j = i + 1; j < shown.length; j++) {
         if (hits(finalBox(shown[i]!), finalBox(shown[j]!))) {
           // shown is in priority order, so j is the less important label.
+          if (shown[j]!.member || shown[j]!.here) continue;
           labelled.delete(shown[j]!.id);
           dropped = true;
           break outer;
@@ -395,27 +324,166 @@ export async function buildPlaceMap(input: PlaceMapInput): Promise<PlaceMap | nu
       main: it.here ? true : s.main,
       offRoute: it.here ? false : s.offRoute,
       mentioned: it.here ? false : s.mentioned,
-      r: it.here ? focusR : (s.main ? 1.35 : 0.9) * u,
+      r: it.marker ?? (it.here ? 1.9 * u : (s.main ? 1.35 : 0.9) * u),
       fontSize: it.size,
       label: labelFor(it),
       here: it.here,
       hideLabel: !labelled.has(it.id),
+      ...(it.member ? { member: true } : {}),
+      ...(it.href ? { href: it.href } : {}),
     };
   });
   // Draw the place itself last so its marker sits on top.
   stops.sort((a, b) => Number(a.here ?? false) - Number(b.here ?? false));
 
   const scaleKm = scaleBarKm(view);
+  return { view, u, stops, events: [], scaleKm, scaleUnits: kmToUnits(scaleKm) };
+}
+
+/**
+ * Build the zoomed map for a place, or null when the place has no coordinates
+ * (neither a linked map stop nor `summary.coordinates`).
+ */
+export async function buildPlaceMap(input: PlaceMapInput): Promise<PlaceMap | null> {
+  const data = await mapData();
+  const own = data.byPlace.get(input.slug) ?? data.stops.find((s) => s.slug === input.slug);
+  const centre = own ? { x: own.x, y: own.y } : input.coordinates ? project(input.coordinates.lat, input.coordinates.lon) : null;
+  if (!centre) return null;
+
+  const others = data.stops
+    .filter((s) => s !== own)
+    .map((s) => ({ s, need: widthNeeded(s.x - centre.x, s.y - centre.y), dist: Math.hypot(s.x - centre.x, s.y - centre.y) }))
+    .sort((a, b) => a.need - b.need);
+  // Zoom so that at least the three nearest stops fit, within limits.
+  const third = others[2]?.need ?? MIN_WIDTH;
+  const w = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, third));
+  const h = w / ASPECT;
+  const view: ViewBox = { x: centre.x - w / 2, y: centre.y - h / 2, w, h };
+  const u = w / 100;
+
+  const items: Item[] = [];
+  const focus: StopPoint = own ?? {
+    slug: input.slug,
+    name: input.name,
+    x: centre.x,
+    y: centre.y,
+    approximate: false,
+    main: true,
+    offRoute: false,
+    mentioned: false,
+    books: [],
+  };
+  const focusR = 1.9 * u;
+  items.push({
+    id: focus.slug,
+    stop: focus,
+    x: centre.x,
+    y: centre.y,
+    r: focus.approximate ? focusR + 0.45 * u : focusR,
+    text: focus.name,
+    size: HERE_LABEL_SIZE * u,
+    bold: true,
+    priority: -1,
+    dist: 0,
+    here: true,
+  });
+
+  const visible = others.filter((o) => inView({ x: o.s.x, y: o.s.y }, view, 1.5 * u)).sort((a, b) => a.dist - b.dist);
+  visible.forEach((o, i) => {
+    const r = (o.s.main ? 1.35 : 0.9) * u;
+    items.push({
+      id: o.s.slug,
+      stop: o.s,
+      x: o.s.x,
+      y: o.s.y,
+      r: o.s.approximate ? r + 0.45 * u : r,
+      text: o.s.name,
+      size: LABEL_SIZE * u,
+      bold: o.s.main,
+      priority: i,
+      dist: o.dist,
+      here: false,
+    });
+  });
+
+  // Wider crops get fewer labels: the place itself, then the nearest stops.
+  const labelBudget = w <= 260 ? 10 : w <= 420 ? 8 : 6;
+  const mapped = layoutLocalMap(data, view, items, labelBudget);
+
   const book = own?.books[0];
   const mapaHref = own && book ? `/mapa?tom=${book}&stop=${encodeURIComponent(own.slug)}` : '/mapa';
 
   return {
-    view: { view, u, stops, events: [], scaleKm, scaleUnits: kmToUnits(scaleKm) },
-    routes: TOMES.map((t) => data.routes[t]).filter((r) => r.length > 1),
+    view: mapped,
     mapaHref,
     name: focus.name,
-    stopSlugs: stops.map((s) => s.slug),
+    stopSlugs: mapped.stops.map((s) => s.slug),
   };
+}
+
+export interface RegionMapInput {
+  members: PlaceMapInput[];
+  featuredId?: string;
+}
+
+/** A shared-map crop fitted around all places of one region on the /miejsca index. */
+export async function buildRegionMap(input: RegionMapInput): Promise<MapCanvasView | null> {
+  const data = await mapData();
+  const points = input.members.flatMap((member) => {
+    const own = data.byPlace.get(member.slug) ?? data.stops.find((s) => s.slug === member.slug);
+    const p = member.coordinates ? project(member.coordinates.lat, member.coordinates.lon) : own ? { x: own.x, y: own.y } : null;
+    if (!p) return [];
+    const stop: StopPoint = {
+      slug: member.slug,
+      place: member.slug,
+      name: member.name,
+      x: p.x,
+      y: p.y,
+      approximate: own?.approximate ?? false,
+      main: true,
+      offRoute: false,
+      mentioned: false,
+      books: own?.books ?? [],
+    };
+    return [{ stop, featured: member.slug === input.featuredId }];
+  });
+  if (points.length === 0) return null;
+
+  const xs = points.map((p) => p.stop.x);
+  const ys = points.map((p) => p.stop.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  // Leave room around the outer markers for their labels and the scale bar.
+  const w = Math.max(MIN_WIDTH, (maxX - minX) / 0.62, ((maxY - minY) * ASPECT) / 0.64);
+  const h = w / ASPECT;
+  const u = w / 100;
+  const view: ViewBox = {
+    x: (minX + maxX) / 2 - w / 2,
+    y: (minY + maxY) / 2 - h / 2,
+    w,
+    h,
+  };
+
+  const items: Item[] = points.map(({ stop, featured }, index) => {
+    const marker = (featured ? 1.9 : 1.45) * u;
+    return {
+      id: stop.slug,
+      stop,
+      x: stop.x,
+      y: stop.y,
+      r: featured ? marker + 1.1 * u : stop.approximate ? marker + 0.45 * u : marker,
+      marker,
+      text: stop.name,
+      size: (featured ? HERE_LABEL_SIZE : 3.2) * u,
+      bold: true,
+      priority: featured ? -1 : index,
+      dist: 0,
+      here: featured,
+      member: !featured,
+      href: '/miejsca/' + stop.slug,
+    };
+  });
+  return layoutLocalMap(data, view, items, items.length);
 }
 
 export { KM_PER_UNIT };

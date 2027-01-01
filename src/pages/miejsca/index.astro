@@ -1,9 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
+import MapCanvas from '../../components/astro/MapCanvas.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import { ui } from '../../i18n/pl';
 import { bookByTome } from '../../lib/books';
 import { placeMedia, resolveMediaSrc } from '../../lib/media';
+import { buildRegionMap } from '../../lib/place-map';
 import {
   PLACE_REGIONS,
   TOMES,
@@ -48,8 +50,6 @@ function view(place: Place) {
     chapters: tomeChapters(data.summary.tomes),
   };
 }
-
-type Item = ReturnType<typeof view>;
 
 const placed = new Set<string>();
 const regions = PLACE_REGIONS.map((region) => {
@@ -138,98 +138,18 @@ const road = TOMES.map((tome) => {
   };
 });
 
-/* Schematic maps from the coordinates in the place files. */
-const MAP_W = 640;
-const MAP_H = 220;
-
-function buildMap(members: Item[], featuredId: string | undefined) {
-  const pts = members.filter(
-    (item): item is Item & { coords: { lat: number; lon: number } } => item.coords !== undefined,
-  );
-  if (pts.length === 0) return null;
-  const meanLat = pts.reduce((sum, p) => sum + p.coords.lat, 0) / pts.length;
-  const kx = Math.cos((meanLat * Math.PI) / 180);
-  const xy = pts.map((p) => ({ item: p, x: p.coords.lon * kx, y: -p.coords.lat }));
-  let minX = Math.min(...xy.map((p) => p.x));
-  let maxX = Math.max(...xy.map((p) => p.x));
-  let minY = Math.min(...xy.map((p) => p.y));
-  let maxY = Math.max(...xy.map((p) => p.y));
-  // Keep a single point or a tight cluster from filling the frame edge to edge.
-  const spanX = Math.max(maxX - minX, 0.25);
-  const spanY = Math.max(maxY - minY, 0.12);
-  const cx = (minX + maxX) / 2;
-  const cy = (minY + maxY) / 2;
-  minX = cx - spanX / 2;
-  maxX = cx + spanX / 2;
-  minY = cy - spanY / 2;
-  maxY = cy + spanY / 2;
-  const left = 40;
-  const right = MAP_W - 150;
-  const top = 34;
-  const bottom = MAP_H - 40;
-  const scale = Math.min((right - left) / (maxX - minX), (bottom - top) / (maxY - minY));
-  const offX = (left + right) / 2 - ((minX + maxX) / 2) * scale;
-  const offY = (top + bottom) / 2 - ((minY + maxY) / 2) * scale;
-  const pins = xy
-    .map((p) => ({
-      id: p.item.id,
-      name: p.item.name,
-      featured: p.item.id === featuredId,
-      x: p.x * scale + offX,
-      y: p.y * scale + offY,
-    }))
-    .sort((a, b) => a.y - b.y);
-  // Place each label in the first free slot around its pin: right, left, above, below,
-  // then the diagonals. Slots that leave the frame or cover another pin or label lose.
-  type Box = { x1: number; y1: number; x2: number; y2: number };
-  const hits = (a: Box, b: Box) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
-  const pinBoxes: Box[] = pins.map((pin) => {
-    const r = pin.featured ? 9 : 6.5;
-    return { x1: pin.x - r, y1: pin.y - r, x2: pin.x + r, y2: pin.y + r };
-  });
-  const labelBoxes: Box[] = [];
-  const labelled = pins.map((pin, index) => {
-    const size = pin.featured ? 22 : 19;
-    const width = pin.name.length * (pin.featured ? 11 : 9.5);
-    const gap = pin.featured ? 13 : 11;
-    const slots: { anchor: 'start' | 'end' | 'middle'; dx: number; dy: number }[] = [
-      { anchor: 'start', dx: gap, dy: 5 },
-      { anchor: 'end', dx: -gap, dy: 5 },
-      { anchor: 'middle', dx: 0, dy: -gap - 2 },
-      { anchor: 'middle', dx: 0, dy: gap + size - 2 },
-      { anchor: 'start', dx: gap - 3, dy: -gap + 2 },
-      { anchor: 'end', dx: -gap + 3, dy: -gap + 2 },
-      { anchor: 'start', dx: gap - 3, dy: gap + size - 6 },
-      { anchor: 'end', dx: -gap + 3, dy: gap + size - 6 },
-    ];
-    let best: { anchor: 'start' | 'end' | 'middle'; lx: number; ly: number; box: Box; score: number } | null = null;
-    slots.forEach((slot, order) => {
-      const lx = pin.x + slot.dx;
-      const ly = pin.y + slot.dy;
-      const x1 = slot.anchor === 'start' ? lx : slot.anchor === 'end' ? lx - width : lx - width / 2;
-      const box = { x1, y1: ly - size + 3, x2: x1 + width, y2: ly + 4 };
-      let score = order * 0.1;
-      if (box.x1 < 16 || box.x2 > MAP_W - 16 || box.y1 < 16 || box.y2 > MAP_H - 30) score += 100;
-      pinBoxes.forEach((other, j) => {
-        if (j !== index && hits(box, other)) score += 10;
+/* Region maps: crops of the shared /mapa map around each region's places. */
+const regionMaps = new Map(
+  await Promise.all(
+    regions.map(async (region) => {
+      const map = await buildRegionMap({
+        members: region.members.map((member) => ({ slug: member.id, name: member.name, coordinates: member.coords })),
+        featuredId: region.featured?.id,
       });
-      labelBoxes.forEach((other) => {
-        if (hits(box, other)) score += 10;
-      });
-      if (!best || score < best.score) best = { anchor: slot.anchor, lx, ly, box, score };
-    });
-    const chosen = best!;
-    labelBoxes.push(chosen.box);
-    return { ...pin, anchor: chosen.anchor, lx: chosen.lx, ly: chosen.ly };
-  });
-  // Scale bar: a round distance that fits the map.
-  const kmPerUnit = 111.2 / scale; // one degree of latitude ≈ 111.2 km
-  const target = 110 * kmPerUnit;
-  const nice = [5, 10, 20, 25, 50, 100, 200].reduce((best, n) =>
-    Math.abs(n - target) < Math.abs(best - target) ? n : best,
-  );
-  return { pins: labelled, scaleKm: nice, scaleWidth: nice / kmPerUnit };
-}
+      return [region.id, map] as const;
+    }),
+  ),
+);
 ---
 
 <BaseLayout title={ui.place.indexTitle} description={ui.place.indexLead}>
@@ -262,7 +182,7 @@ function buildMap(members: Item[], featuredId: string | undefined) {
     <div id="view-region" class="view">
       {
         regions.map((region, index) => {
-          const map = buildMap(region.members, region.featured?.id);
+          const map = regionMaps.get(region.id);
           const featured = region.featured!;
           return (
             <section class="rband" id={'r-' + region.id} aria-labelledby={'rt-' + region.id}>
@@ -284,58 +204,22 @@ function buildMap(members: Item[], featuredId: string | undefined) {
                   <div class="rrest">
                     {map && (
                       <figure class="mapfig reveal d1">
-                        <div
-                          class="mapscroll"
-                          tabindex="0"
-                          role="region"
-                          aria-label={ui.place.mapLabel + ': ' + region.copy.title}
-                        >
-                          <svg
-                            class="pmap"
-                            viewBox={'0 0 ' + MAP_W + ' ' + MAP_H}
-                            role="img"
-                            aria-label={
+                        <div class="mapframe">
+                          <MapCanvas
+                            v={map}
+                            uid={'region-' + region.id}
+                            variant="place"
+                            role="group"
+                            ariaLabel={
                               ui.place.mapLabel +
-                              ': ' +
-                              region.members.map((member) => member.name).join(', ')
+                                ': ' +
+                                region.members.map((member) => member.name).join(', ')
                             }
-                            preserveAspectRatio="xMidYMid meet"
-                          >
-                            <rect width={MAP_W} height={MAP_H} class="paper" />
-                            <rect x="8" y="8" width={MAP_W - 16} height={MAP_H - 16} fill="none" class="frm" />
-                            <rect
-                              x="13"
-                              y="13"
-                              width={MAP_W - 26}
-                              height={MAP_H - 26}
-                              fill="none"
-                              class="frm2"
-                            />
-                            <g class="sbar">
-                              <path d={'M22 ' + (MAP_H - 26) + 'v6 M22 ' + (MAP_H - 23) + 'h' + map.scaleWidth.toFixed(1) + ' M' + (22 + map.scaleWidth).toFixed(1) + ' ' + (MAP_H - 26) + 'v6'} />
-                              <text x={28 + map.scaleWidth} y={MAP_H - 19}>{map.scaleKm} km</text>
-                            </g>
-                            <g class="north" transform={'translate(' + (MAP_W - 34) + ',34)'}>
-                              <path d="M0 14V-6 M-5 0L0 -7L5 0" />
-                              <text y="-16" text-anchor="middle">N</text>
-                            </g>
-                            {map.pins.map((pin) => (
-                              <a href={'/miejsca/' + pin.id} class="plink" aria-label={pin.name}>
-                                <g class:list={['pin', { f: pin.featured }]}>
-                                  <circle cx={pin.x} cy={pin.y} r={pin.featured ? 13 : 10.5} class="halo" />
-                                  <circle cx={pin.x} cy={pin.y} r={pin.featured ? 8 : 5.5} />
-                                </g>
-                                <text
-                                  class:list={['pl', { f: pin.featured }]}
-                                  x={pin.lx}
-                                  y={pin.ly}
-                                  text-anchor={pin.anchor}
-                                >
-                                  {pin.name}
-                                </text>
-                              </a>
-                            ))}
-                          </svg>
+                            decor={false}
+                            routes={false}
+                            interactive={false}
+                            showNumbers={false}
+                          />
                         </div>
                         <figcaption>{ui.place.mapCaption}</figcaption>
                       </figure>
@@ -871,77 +755,10 @@ function buildMap(members: Item[], featuredId: string | undefined) {
     margin: 0 0 1.8rem;
     max-width: 44rem;
   }
-  .mapscroll {
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent-gold-dim) transparent;
-  }
-  .pmap {
-    display: block;
-    width: 100%;
-    height: auto;
+  .mapframe {
     border: 1px solid var(--accent-gold-dim);
     box-shadow: 0 18px 40px rgb(0 0 0 / 45%);
-  }
-  .pmap .paper {
-    fill: #352816;
-  }
-  .pmap .frm {
-    stroke: rgb(224 192 117 / 45%);
-    stroke-width: 1;
-  }
-  .pmap .frm2 {
-    stroke: rgb(224 192 117 / 18%);
-    stroke-width: 1;
-    stroke-dasharray: 3 4;
-  }
-  .pmap .pin circle {
-    fill: #d9763a;
-    stroke: var(--ink-cream);
-    stroke-width: 1.5;
-  }
-  .pmap .pin .halo {
-    fill: rgb(224 120 50 / 18%);
-    stroke: none;
-  }
-  .pmap .pin.f circle {
-    fill: var(--accent-gold-bright);
-  }
-  .pmap .pin.f .halo {
-    fill: rgb(243 221 154 / 22%);
-  }
-  .pmap .pl {
-    font-family: var(--font-body);
-    font-size: 19px;
-    fill: var(--ink-cream);
-    paint-order: stroke;
-    stroke: #241a0e;
-    stroke-width: 4px;
-    stroke-linejoin: round;
-  }
-  .pmap .pl.f {
-    font-size: 22px;
-    font-weight: 600;
-    fill: #fff3d0;
-  }
-  .pmap .plink {
-    cursor: pointer;
-  }
-  .pmap .plink:is(:hover, :focus-visible) .pl {
-    fill: var(--accent-gold-bright);
-  }
-  .pmap .sbar path,
-  .pmap .north path {
-    stroke: var(--ink-muted);
-    fill: none;
-    stroke-width: 1.4;
-  }
-  .pmap .sbar text,
-  .pmap .north text {
-    font-family: var(--font-heading);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    fill: var(--ink-muted);
+    overflow: hidden;
   }
   .mapfig figcaption {
     margin-top: 0.6rem;
@@ -1293,11 +1110,6 @@ function buildMap(members: Item[], featuredId: string | undefined) {
     .numeral {
       font-size: 6rem;
       line-height: 0.8;
-    }
-  }
-  @media (max-width: 620px) {
-    .pmap {
-      min-width: 560px;
     }
   }
   @media (max-width: 560px) {

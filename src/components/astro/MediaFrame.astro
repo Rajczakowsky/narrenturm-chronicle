@@ -1,6 +1,8 @@
 ---
 import { ui } from '../../i18n/pl';
 import MediaImage from './MediaImage.astro';
+import { placeCardMedia } from '../../lib/card-media';
+import { resolveMediaSrc } from '../../lib/media';
 import PortraitImage from './PortraitImage.astro';
 import type { PortraitSubject } from '../../lib/portraits';
 
@@ -17,11 +19,15 @@ interface Props {
   priority?: boolean;
   /** `sizes` attribute for the responsive image. */
   sizes?: string;
+  /** Place index thumbnail: use the shared place fallback when its image is missing. */
+  placeCard?: boolean;
   /** Character portrait: use the shared painted fallback when the portrait is missing. */
   portrait?: PortraitSubject;
 }
 
-const { media, wide = false, priority = false, sizes = '100vw', portrait } = Astro.props;
+const { media: originalMedia, wide = false, priority = false, sizes = '100vw', portrait, placeCard = false } = Astro.props;
+const placeFallback = placeCard && originalMedia && !resolveMediaSrc(originalMedia.key) ? placeCardMedia(originalMedia.key) : null;
+const media = originalMedia && placeFallback ? { ...originalMedia, key: placeFallback, alt: '' } : originalMedia;
 ---
 
 <figure class="media-slot">

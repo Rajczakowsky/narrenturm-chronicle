@@ -125,7 +125,7 @@ const relations = await Promise.all(
     const name = linked ? entryTitle(linked) : relation.with;
     // A small crest or emblem of the target faction, when one has been synced.
     const crest = linked
-      ? [factionMedia(linked.id, 'arms'), factionMedia(linked.id, 'emblem'), factionMedia(linked.id, 'crest')].find(
+      ? [factionMedia(linked.id, 'banner'), factionMedia(linked.id, 'emblem'), factionMedia(linked.id, 'crest')].find(
           (key) => hasMedia(key),
         ) ?? null
       : null;
@@ -135,6 +135,7 @@ const relations = await Promise.all(
       note: relation.note,
       href: linked ? entryHref(linked) : undefined,
       crest,
+      crestPosition: linked && crest === factionMedia(linked.id, 'banner') ? '50% 30%' : undefined,
       initial: name.trim().charAt(0).toLocaleUpperCase('pl'),
     };
   }),
@@ -523,7 +524,7 @@ const sections = [
                       <>
                         <span class="reldisc" aria-hidden="true">
                           {item.crest ? (
-                            <MediaImage media={item.crest} alt="" sizes="44px" />
+                            <MediaImage media={item.crest} alt="" sizes="44px" position={item.crestPosition} />
                           ) : (
                             item.initial
                           )}

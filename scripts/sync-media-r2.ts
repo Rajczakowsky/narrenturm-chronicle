@@ -211,7 +211,7 @@ export function collectReferencedKeys(): { keys: Map<string, Set<string>>; notes
 
   for (const { id, data } of entries('factions')) {
     const base = `factions/${id}`;
-    for (const slot of ['hero', 'goals', 'arms']) add(`${base}/${slot}`, 'factions');
+    for (const slot of ['hero', 'goals', 'arms', 'banner']) add(`${base}/${slot}`, 'factions');
     if (data.quote) add(`${base}/quote`, 'factions');
     for (const slot of roadSlots(data)) {
       add(`${base}/${slot}`, 'factions road');

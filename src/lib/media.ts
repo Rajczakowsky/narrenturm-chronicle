@@ -124,9 +124,7 @@ export function hasMedia(key: string): boolean {
   // An empty manifest makes production resolveMediaSrc return a URL for any key.
   // Keep checking the local file, as before, until media has been synced.
   if (manifestEmpty) {
-    return EXTENSIONS.some((ext) =>
-      existsSync(join(process.cwd(), 'public', 'dev-media', `${key}${ext}`)),
-    );
+    return findDevFile(key) !== null;
   }
 
   if (import.meta.env.DEV) return findDevFile(key) !== null;

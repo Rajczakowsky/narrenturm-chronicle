@@ -41,7 +41,7 @@ const followingVolume =
     ? volumes[volumeIndex + 1]
     : undefined;
 
-const [characters, places, battles, factions, nextBook] = await Promise.all([
+const [characters, places, battles, factions] = await Promise.all([
   Promise.all(
     book.inThisBook.characters.map(async (item) => ({
       item,
@@ -66,9 +66,6 @@ const [characters, places, battles, factions, nextBook] = await Promise.all([
       entry: await resolveRef(item.faction, "factions"),
     })),
   ),
-  book.nextVolume
-    ? resolveRef(book.nextVolume.book, "books")
-    : Promise.resolve(null),
 ]);
 
 /**
@@ -120,7 +117,6 @@ const sections = [
   { id: "inthis", label: ui.book.inThis },
   { id: "history", label: ui.book.history },
   { id: "why", label: ui.book.kind },
-  ...(book.nextVolume ? [{ id: "next", label: ui.book.next }] : []),
 ];
 
 const kind = [
@@ -178,15 +174,15 @@ const characterCards = characters.map(({ item, entry: person }) => {
   };
 });
 
-const nextSlug = book.nextVolume ? refId(book.nextVolume.book) : null;
-const nextKey = nextSlug ? bookMedia(nextSlug, "hero") : null;
-const listedNext = nextKey
-  ? ui.home.forthcoming.find((item) => item.mediaKey === nextKey)
+const [followingFrom, followingUntil] =
+  followingVolume?.data.actionSpan.match(/\b1\d{3}\b/g) ?? [];
+const followingPeriod =
+  followingFrom && followingUntil && followingFrom !== followingUntil
+    ? ui.footer.years(followingFrom, followingUntil)
+    : (followingFrom ?? followingVolume?.data.actionSpan);
+const followingTeaser = followingVolume
+  ? `${ui.tome[bookTome(followingVolume.id)]} · ${followingPeriod}`
   : undefined;
-const nextTitle = nextBook ? entryTitle(nextBook) : (listedNext?.title ?? null);
-const nextHero = nextKey
-  ? { key: nextKey, alt: nextTitle || nextSlug || book.title }
-  : null;
 
 const tabs = [
   {
@@ -256,6 +252,7 @@ const inThisOverline =
           label: ui.footer.nextVolume,
           title: `${followingVolume.data.title} →`,
           href: `/ksiazki/${followingVolume.id}`,
+          teaser: followingTeaser,
         }
       : { label: ui.footer.nextVolume, title: ui.footer.lastVolume },
     pagerLabel: ui.footer.volumePager,
@@ -685,37 +682,6 @@ const inThisOverline =
     </div>
   </section>
 
-  {book.nextVolume && (
-    <section
-      class="nextb"
-      id="next"
-      aria-labelledby={nextTitle ? "next-title" : undefined}
-      aria-label={nextTitle ? undefined : ui.book.next}
-    >
-      {nextHero && (
-        <div class="nextb-media">
-          <MediaFrame media={nextHero} />
-        </div>
-      )}
-      <div class="wrap nextb-copy">
-        <p class="label nextb-kicker">
-          <span>{ui.book.next}</span>
-          {nextBook ? (
-            <a href={`/ksiazki/${nextBook.id}`}>{ui.home.openBook}</a>
-          ) : (
-            <span class="soon-tag">{ui.soon}</span>
-          )}
-        </p>
-        <hr class="rule" />
-        {nextTitle && (
-          <h2 class="nextb-title" id="next-title">
-            {nextTitle}
-          </h2>
-        )}
-        <p class="lead">{book.nextVolume.note}</p>
-      </div>
-    </section>
-  )}
 </BaseLayout>
 
 <script>

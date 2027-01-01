@@ -76,6 +76,7 @@ export const ui = {
     threeVolumes: 'Trzy tomy',
     lastVolume: 'To ostatni tom',
     volumePager: 'Poprzedni i następny tom',
+    years: (from: string, until: string) => `lata ${from}–${until}`,
   },
   home: {
     kicker: 'Przewodnik po Trylogii husyckiej Andrzeja Sapkowskiego',
@@ -282,7 +283,6 @@ export const ui = {
     humor: 'Humor',
     themes: 'Wątki',
     warnings: 'Ostrzeżenia',
-    next: 'Następny tom',
     newHere: 'Nowy tutaj? Zacznij od podstaw',
     toActs: 'Fabuła w aktach',
     where: 'Gdzie',
@@ -717,6 +717,7 @@ export const ui = {
 export interface FooterLink {
   label: string;
   title: string;
+  teaser?: string;
   href?: string;
   soon?: boolean;
 }

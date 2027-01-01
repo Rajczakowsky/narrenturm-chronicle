@@ -352,7 +352,9 @@ const sections = [
         const sceneCaption = tome.scene?.caption?.trim() ? tome.scene.caption.trim() : undefined;
         const sceneChapter = tome.scene?.chapter;
         const sceneMedia = {
-          key: factionMedia(entry.id, `${slot}-scene`),
+          key: hasMedia(factionMedia(entry.id, `${slot}-scene`))
+            ? factionMedia(entry.id, `${slot}-scene`)
+            : stripMedia.key,
           alt: sceneAlt,
         };
         return (
@@ -415,7 +417,9 @@ const sections = [
             alt: branch.name,
           };
           const sceneMedia = {
-            key: factionMedia(entry.id, `branch-${number}-scene`),
+            key: hasMedia(factionMedia(entry.id, `branch-${number}-scene`))
+              ? factionMedia(entry.id, `branch-${number}-scene`)
+              : stripMedia.key,
             alt: branch.name,
           };
           return (

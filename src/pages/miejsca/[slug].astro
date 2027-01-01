@@ -13,7 +13,7 @@ import { bookByTome, tomeSlot } from '../../lib/books';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { heroTitleSize } from '../../lib/hero';
 import { entryHref, entryTitle, resolveRef } from '../../lib/content';
-import { characterMedia, placeMedia } from '../../lib/media';
+import { characterMedia, hasMedia, placeMedia } from '../../lib/media';
 import { counted, tomesLabel } from '../../lib/plural';
 
 export async function getStaticPaths() {
@@ -215,7 +215,9 @@ const sections = [
         const sceneCaption = tome.scene?.caption?.trim() ? tome.scene.caption.trim() : undefined;
         const sceneChapter = tome.scene?.chapter;
         const sceneMedia = {
-          key: placeMedia(entry.id, `${slot}-scene`),
+          key: hasMedia(placeMedia(entry.id, `${slot}-scene`))
+            ? placeMedia(entry.id, `${slot}-scene`)
+            : stripMedia.key,
           alt: sceneAlt,
         };
         return (

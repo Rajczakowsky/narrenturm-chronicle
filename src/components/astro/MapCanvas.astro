@@ -15,6 +15,7 @@
  * Layers that only make sense on the full map (frame and compass; the legend is
  * HTML outside the SVG) are separate groups switched by `decor`.
  */
+import MapRegionLink from './MapRegionLink.astro';
 import {
   BORDERS,
   CONTEXT_TOWNS,
@@ -56,6 +57,10 @@ export interface MapStop {
   here?: boolean;
   /** Place maps: marker kept, label dropped to avoid collisions. */
   hideLabel?: boolean;
+  /** Region maps: one of the region's places. */
+  member?: boolean;
+  /** Region maps: link to the place page. */
+  href?: string;
 }
 
 export interface MapEvent {
@@ -104,8 +109,9 @@ interface Props {
   hidden?: boolean;
   /** Frame and compass. Off for zoomed place maps. */
   decor?: boolean;
-  /** Reynevan's routes, one polyline per book. Defaults to this view's own on-route stops in order. */
-  routes?: MapRoutePoint[][];
+  /** Reynevan's routes, one polyline per book. Defaults to this view's own on-route stops in order.
+   * false hides both Reynevan's routes and the campaign lines. */
+  routes?: MapRoutePoint[][] | false;
   campaigns?: MapCampaign[];
   /** Focusable, clickable markers with tooltips (/mapa). Off for static place maps. */
   interactive?: boolean;
@@ -129,7 +135,7 @@ const {
   variant = 'full',
 } = Astro.props;
 
-const routeLines: MapRoutePoint[][] = routes ?? [v.stops.filter((s) => !s.offRoute)];
+const routeLines: MapRoutePoint[][] = routes === false ? [] : routes ?? [v.stops.filter((s) => !s.offRoute)];
 const hachures = ridgeHachures(8);
 const f = (n: number) => n.toFixed(1);
 ---
@@ -214,7 +220,7 @@ const f = (n: number) => n.toFixed(1);
     </g>
   </g>
 
-  {campaigns.map((c) =>
+  {(routes === false ? [] : campaigns).map((c) =>
     v.events.some((e) => e.ev.id === c.id) ? (
       <g class="campaign" aria-hidden="true">
         <path d={c.campaignStops.map((p, i) => (i === 0 ? 'M' : 'L') + f(p.x) + ' ' + f(p.y)).join(' ')} />
@@ -275,7 +281,7 @@ const f = (n: number) => n.toFixed(1);
   <g class="stops">
     {v.stops.map((s) => (
       <g
-        class:list={['stop', s.main ? 'h' : 's', { unc: s.approximate, off: s.offRoute, ment: s.mentioned, here: s.here, nolab: s.hideLabel }]}
+        class:list={['stop', s.main ? 'h' : 's', { unc: s.approximate, off: s.offRoute, ment: s.mentioned, here: s.here, member: s.member, nolab: s.hideLabel }]}
         data-kind="s"
         data-book={s.book}
         data-id={s.slug}
@@ -286,6 +292,7 @@ const f = (n: number) => n.toFixed(1);
         role={interactive ? 'button' : undefined}
         aria-label={(s.offRoute ? 'Przed drogą' : 'Przystanek ' + s.order) + ': ' + s.name}
       >
+        <MapRegionLink href={s.href} label={s.name}>
         {!s.hideLabel && s.label.leader && (
           <line class="ll" x1={f(s.label.leader.x1 - s.x)} y1={f(s.label.leader.y1 - s.y)} x2={f(s.label.leader.x2 - s.x)} y2={f(s.label.leader.y2 - s.y)} />
         )}
@@ -310,6 +317,7 @@ const f = (n: number) => n.toFixed(1);
           {s.name}
         </text>
         )}
+        </MapRegionLink>
       </g>
     ))}
   </g>
@@ -426,5 +434,23 @@ const f = (n: number) => n.toFixed(1);
   .mapsvg .stop.here .lab {
     font-weight: 700;
     fill: #fff6dc;
+  }
+</style>
+
+<style>
+  /* Region maps on the /miejsca index. The featured place uses the same highlight as place maps. */
+  .mapsvg .stop.member .dot {
+    fill: var(--ink-cream);
+    stroke: #d9763a;
+    stroke-width: calc(var(--u) * 0.4);
+  }
+  .mapsvg .stop.member .lab {
+    font-weight: 600;
+    fill: #fff3d0;
+  }
+  .mapsvg :global(.region-link) { cursor: pointer; }
+  .mapsvg :global(.region-link):is(:hover, :focus-visible) .lab {
+    fill: var(--accent-gold-bright);
+    text-decoration: underline;
   }
 </style>

@@ -1,0 +1,10 @@
+---
+/** Keeps region-map markers linked to their place pages; other maps render the marker unchanged. */
+interface Props {
+  href?: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+
+{href ? <a class="region-link" href={href} aria-label={label}><slot /></a> : <slot />}

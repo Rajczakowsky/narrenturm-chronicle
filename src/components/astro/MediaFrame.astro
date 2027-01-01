@@ -23,22 +23,33 @@ interface Props {
   placeCard?: boolean;
   /** Character portrait: use the shared painted fallback when the portrait is missing. */
   portrait?: PortraitSubject;
+  /** Round portrait: use a textless ornamental disc when no portrait image is available. */
+  roundPortrait?: boolean;
 }
 
-const { media: originalMedia, wide = false, priority = false, sizes = '100vw', portrait, placeCard = false } = Astro.props;
+const { media: originalMedia, wide = false, priority = false, sizes = '100vw', portrait, placeCard = false, roundPortrait = false } = Astro.props;
 const placeFallback = placeCard && originalMedia && !resolveMediaSrc(originalMedia.key) ? placeCardMedia(originalMedia.key) : null;
 const media = originalMedia && placeFallback ? { ...originalMedia, key: placeFallback, alt: '' } : originalMedia;
 ---
 
 <figure class="media-slot">
   <div class:list={['frame', { 'frame-wide': wide }]}>
-    {media &&
+    {(media || portrait) &&
       (portrait ? (
         <PortraitImage media={media} {...portrait} priority={priority} sizes={sizes} />
       ) : (
         <MediaImage media={media} priority={priority} sizes={sizes} />
       ))}
-    <span class="media-fallback">{ui.media.missing}</span>
+    {roundPortrait ? (
+      <span class="media-fallback round-portrait-fallback" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" focusable="false">
+          <circle cx="32" cy="32" r="20" />
+          <path d="M32 20l3.5 8.5L44 32l-8.5 3.5L32 44l-3.5-8.5L20 32l8.5-3.5L32 20Z" />
+        </svg>
+      </span>
+    ) : (
+      <span class="media-fallback">{ui.media.missing}</span>
+    )}
   </div>
   <slot name="caption">
     {media?.caption && <figcaption>{media.caption}</figcaption>}

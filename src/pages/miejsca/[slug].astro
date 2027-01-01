@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import MapCanvas from '../../components/astro/MapCanvas.astro';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import SlideRail from '../../components/astro/SlideRail.astro';
 import Prose from '../../components/astro/Prose.astro';
@@ -14,6 +15,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { heroTitleSize } from '../../lib/hero';
 import { entryHref, entryTitle, resolveRef } from '../../lib/content';
 import { characterMedia, hasMedia, placeMedia } from '../../lib/media';
+import { buildPlaceMap } from '../../lib/place-map';
 import { counted, tomesLabel } from '../../lib/plural';
 
 export async function getStaticPaths() {
@@ -40,6 +42,13 @@ const mapMedia = {
   key: placeMedia(entry.id, 'map'),
   alt: place.banner.name,
 };
+// A real image at places/<slug>/map wins; otherwise a zoomed crop of the /mapa map,
+// unless the place has no coordinates, in which case the slot stays as before.
+const mapImage = hasMedia(mapMedia.key);
+const placeMap = mapImage
+  ? null
+  : await buildPlaceMap({ slug: entry.id, name: place.banner.name, coordinates: place.summary.coordinates });
+
 const peopleBg = {
   key: placeMedia(entry.id, 'hero'),
   alt: place.banner.name,
@@ -147,7 +156,31 @@ const sections = [
       <div class="pgrid">
         <div>
           <div class="place-map">
-            <MediaFrame media={mapMedia} wide />
+            {
+              placeMap ? (
+                <figure class="media-slot place-map-figure">
+                  <div class="frame frame-wide place-map-canvas">
+                    <MapCanvas
+                      v={placeMap.view}
+                      uid={'place-' + entry.id}
+                      variant="place"
+                      role="img"
+                      ariaLabel={'Mapa okolic: ' + place.banner.name}
+                      decor={false}
+                      routes={placeMap.routes}
+                      interactive={false}
+                      showNumbers={false}
+                    />
+                  </div>
+                  <figcaption class="place-map-caption">
+                    <span>Mapa schematyczna, położenia według współrzędnych.</span>
+                    <a href={placeMap.mapaHref}>Zobacz na dużej mapie <span aria-hidden="true">→</span></a>
+                  </figcaption>
+                </figure>
+              ) : (
+                <MediaFrame media={mapMedia} wide />
+              )
+            }
           </div>
           <Prose text={place.whereLies.profile} drop />
         </div>
@@ -399,6 +432,30 @@ const sections = [
 <style>
   .place-map {
     margin-bottom: var(--panel-gap);
+  }
+
+  .place-map-figure {
+    margin: 0;
+  }
+
+  .place-map-canvas {
+    overflow: hidden;
+  }
+
+  .place-map-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.2rem 1rem;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+
+  .place-map-caption a {
+    font-style: normal;
+    color: var(--accent-gold-bright);
   }
 
   .whop {

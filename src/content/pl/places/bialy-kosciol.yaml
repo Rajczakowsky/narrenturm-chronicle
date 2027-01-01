@@ -56,7 +56,7 @@ road:
 whoYoullMeet:
   - name: "Reynevan z Bielawy"
     character: reynevan
-    role: "leczy rany, mieszka z Juttą i poznaje naukę opatki"
+    role: "leczy rany, mieszka z Nicolettą i poznaje naukę opatki"
     tomes: [II]
     ref: "BB rozdz. 23"
   - name: "Jutta de Apolda"
@@ -109,10 +109,10 @@ events:
     text: "Mamun Malevolt wyjawia Reynevanowi, że Biały Kościół to utajony uniwersytet dla wolnomyślicielek"
     ref: "BB rozdz. 16"
   - date: "zima 1427/1428"
-    text: "Po trzeciej niedzieli Adwentu Reynevan kilka razy jeździ do Białego Kościoła na schadzki z Juttą w przyklasztornym ogrodzie"
+    text: "Po trzeciej niedzieli Adwentu Reynevan kilka razy jeździ do Białego Kościoła na schadzki z Nicolettą w przyklasztornym ogrodzie"
     ref: "BB rozdz. 16"
   - date: "maj 1428"
-    text: "Ranny Reynevan z Samsonem i Elenczą docierają o świcie do klasztoru, gdzie odnajdują Juttę"
+    text: "Ranny Reynevan z Samsonem i Elenczą docierają o świcie do klasztoru, gdzie odnajdują Nicolettę"
     ref: "BB rozdz. 23"
   - date: "lato 1428"
     text: "Reynevan odkrywa, że opatka odprawia mszę, czci Wielką Matkę i uprawia białą magię"

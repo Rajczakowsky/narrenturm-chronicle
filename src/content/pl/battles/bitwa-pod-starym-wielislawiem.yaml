@@ -114,14 +114,14 @@ phases:
 result: "Sierotki odnoszą miażdżące zwycięstwo; ginie książę Jan Ziębicki (wygasa męska linia Piastów ziębickich), a niedobitki śląskiego rycerstwa idą w rozsypkę (BB rozdz. 25)."
 
 inBooks: |
-  Reynevan, szantażowany przez Jana Ziębickiego losem uwięzionej Jutty, ma wciągnąć Sierotki w zasadzkę w dolinie Ścinawki, lecz wyjawia prawdę Královcowi. Prosi o miejsce na wozie w pierwszej linii, ale hejtman odmawia i zatrzymuje go przy sobie, by ruszył z jazdą. W pościgu pędzi między Salavą a Brazdą ku miejscu, gdzie ugrzązł w oparzelisku książę Jan ze swoimi towarzyszami (BB rozdz. 25).
+  Reynevan, szantażowany przez Jana Ziębickiego losem uwięzionej Nicoletty, ma wciągnąć Sierotki w zasadzkę w dolinie Ścinawki, lecz wyjawia prawdę Královcowi. Prosi o miejsce na wozie w pierwszej linii, ale hejtman odmawia i zatrzymuje go przy sobie, by ruszył z jazdą. W pościgu pędzi między Salavą a Brazdą ku miejscu, gdzie ugrzązł w oparzelisku książę Jan ze swoimi towarzyszami (BB rozdz. 25).
 
 quote:
   text: "Wagenburg rozbłysnął ogniem tysiąca luf. I ogłuszającym gruchotem tysiąca wystrzałów. – Wśród kwiku koni, wśród wrzasku, wśród zgiełku i szczęku, ciemności rozjaśnił nagle ogień."
   ref: "BB rozdz. 25"
 
 whatItChanges: |
-  Dla Reynevana bitwa jest momentem odrzucenia zdrady — ostrzega Sierotki kosztem bezpieczeństwa uwięzionej Jutty. W skali wojny klęska koalicji łamie opór śląskiego rycerstwa, oddaje Dolny Śląsk pod zimową rejzę Královca i przekreśla plan biskupa Konrada, by po Kratzau przełamać mit niezwyciężoności husytów (BB rozdz. 25).
+  Dla Reynevana bitwa jest momentem odrzucenia zdrady — ostrzega Sierotki kosztem bezpieczeństwa uwięzionej Nicoletty. W skali wojny klęska koalicji łamie opór śląskiego rycerstwa, oddaje Dolny Śląsk pod zimową rejzę Královca i przekreśla plan biskupa Konrada, by po Kratzau przełamać mit niezwyciężoności husytów (BB rozdz. 25).
 
 aftermath:
   - when: "Bezpośrednio po bitwie"

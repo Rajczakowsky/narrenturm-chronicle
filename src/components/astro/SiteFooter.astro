@@ -60,6 +60,7 @@ const sides = [
               <>
                 <span class="l">{item.label}</span>
                 <span class="n">{item.title}</span>
+                {item.teaser && <span class="teaser">{item.teaser}</span>}
                 {item.soon && <span class="soon">{ui.footer.soon}</span>}
               </>
             );

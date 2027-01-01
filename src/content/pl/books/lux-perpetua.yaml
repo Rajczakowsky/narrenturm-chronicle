@@ -1,6 +1,6 @@
 title: "Lux perpetua"
 englishTitle: "Light Perpetual"
-tagline: "Finał trylogii: Wielka Rejza w głąb Rzeszy, wyścig o życie Jutty i zmierzch epoki."
+tagline: "Finał trylogii: Wielka Rejza w głąb Rzeszy, wyścig o życie Nicoletty i zmierzch epoki."
 firstPublished: 2006
 actionSpan: "1429–1434 (epilog do 1437)"
 setting: "Śląsk, Morawy, Czechy, Łużyce, Saksonia, Turyngia, Frankonia i Małopolska"
@@ -14,13 +14,13 @@ summary:
 about:
   heading: "Ostatnia podróż przez ogień, ciemność i światło."
   body: |
-    Zima 1429 roku przynosi Reynevanowi kościelną anatemę we Wrocławiu, szantaż Inkwizycji i rozpaczliwe poszukiwania uwięzionej Jutty de Apolda. Wyrwany z dawnych złudzeń medyk trafia z powrotem w szeregi husyckich armii polnych, by uczestniczyć w niszczycielskich wyprawach na Śląsk, Łużyce oraz w wielkiej rejzie przez Saksonię, Turyngię i Frankonię. Gdy wielka polityka Krakowa, Pragi, Wrocławia i Rzymu zaczyna dyktować warunki bezbronnym ludziom, a ruch husycki pęka od wewnątrz, Reynevan, Szarlej i Samson próbują ocalić resztki przyjaźni i własnego sumienia w świecie, który nie wybacza słabości ani wierności ideałom.
+    Zima 1429 roku przynosi Reynevanowi kościelną anatemę we Wrocławiu, szantaż Inkwizycji i rozpaczliwe poszukiwania uwięzionej Nicoletty. Wyrwany z dawnych złudzeń medyk trafia z powrotem w szeregi husyckich armii polnych, by uczestniczyć w niszczycielskich wyprawach na Śląsk, Łużyce oraz w wielkiej rejzie przez Saksonię, Turyngię i Frankonię. Gdy wielka polityka Krakowa, Pragi, Wrocławia i Rzymu zaczyna dyktować warunki bezbronnym ludziom, a ruch husycki pęka od wewnątrz, Reynevan, Szarlej i Samson próbują ocalić resztki przyjaźni i własnego sumienia w świecie, który nie wybacza słabości ani wierności ideałom.
   inRealHistory: |
     W lutym 1429 roku, po klęsce śląskiego rycerstwa pod Starym Wielisławiem, Sierotki pod wodzą Jana Královca oblegają kolejne śląskie miasta, m.in. Strzegom. W Czechach Tabor i Sierotki szykują się do dalekich wypraw łupieżczych za granicę, a w samej Pradze narasta konflikt między umiarkowanymi kalikstynami a radykałami.
 
 beforeYouStart:
   - title: "Co się stało wcześniej"
-    body: "Pod koniec Bożych bojowników książę Jan Ziębicki wraz z Pomurnikiem wtargnął do klasztoru klarysek w Białym Kościele i wyprowadził Juttę, a wkrótce potem zginął w bitwie pod Starym Wielisławiem. Reynevan dowiedział się, że jego ukochana znajduje się w rękach Świętej Inkwizycji, podczas gdy Samson Miodek wrócił do Pragi do Markety."
+    body: "Pod koniec Bożych bojowników książę Jan Ziębicki wraz z Pomurnikiem wtargnął do klasztoru klarysek w Białym Kościele i wyprowadził Nicolettę, a wkrótce potem zginął w bitwie pod Starym Wielisławiem. Reynevan dowiedział się, że jego ukochana znajduje się w rękach Świętej Inkwizycji, podczas gdy Samson Miodek wrócił do Pragi do Markety."
   - title: "Sytuacja historyczna u progu tomu"
     body: "W lutym 1429 roku, po klęsce śląskiego rycerstwa pod Starym Wielisławiem, Sierotki pod wodzą Jana Královca oblegają kolejne śląskie miasta, m.in. Strzegom. W Czechach Tabor i Sierotki szykują się do dalekich wypraw łupieżczych za granicę, a w samej Pradze narasta konflikt między umiarkowanymi kalikstynami a radykałami."
   - title: "Wielka Rejza i cień klęski"
@@ -64,7 +64,7 @@ inThisBook:
   characters:
     - character: reynevan
       name: "Reinmar z Bielawy (Reynevan)"
-      oneLiner: "Zbieg, medyk i wyklęty heretyk, który przez lata wojny, zdrad i strat szuka ratunku dla Jutty, a na końcu odnajduje własną drogę."
+      oneLiner: "Zbieg, medyk i wyklęty heretyk, który przez lata wojny, zdrad i strat szuka ratunku dla Nicoletty, a na końcu odnajduje własną drogę."
       historical: fictional
     - character: szarlej
       name: "Szarlej"
@@ -76,14 +76,14 @@ inThisBook:
       historical: fictional
     - character: rixa
       name: "Rixa Cartafila de Fonseca"
-      oneLiner: "Tajemnicza agentka o kocich oczach, powiązana ze środowiskiem wywiadu i żydowskimi kontaktami, która pomaga Reynevanowi szukać Jutty."
+      oneLiner: "Tajemnicza agentka o kocich oczach, powiązana ze środowiskiem wywiadu i żydowskimi kontaktami, która pomaga Reynevanowi szukać Nicoletty."
       historical: fictional
     - character: birkart-grellenort
       name: "Birkart von Grellenort (Pomurnik)"
       oneLiner: "Czarownik i bezwzględny Oberlandeshauptmann Wrocławia."
       historical: fictional
     - character: nicoletta
-      name: "Jutta de Apolda"
+      name: "Nicoletta"
       oneLiner: "Ukochana Reynevana przerzucana między kolejnymi klasztorami i ścigana przez Pomurnika."
       historical: fictional
     - character: prokop-goly
@@ -125,7 +125,7 @@ inThisBook:
       chapters: "9"
     - place: jawor
       name: "Jawor"
-      role: "Miasto na szlaku poszukiwań Jutty, gdzie bohaterowie szukają wsparcia u miejscowego finansisty"
+      role: "Miasto na szlaku poszukiwań Nicoletty, gdzie bohaterowie szukają wsparcia u miejscowego finansisty"
       chapters: "12"
     - place: boleslawiec
       name: "Bolesławiec"
@@ -133,7 +133,7 @@ inThisBook:
       chapters: "14"
     - place: marienstern
       name: "Marienstern"
-      role: "Klasztor cysterek na Łużycach, pierwszy trop w poszukiwaniach Jutty"
+      role: "Klasztor cysterek na Łużycach, pierwszy trop w poszukiwaniach Nicoletty"
       chapters: "14"
     - place: oschatz
       name: "Oschatz"
@@ -145,7 +145,7 @@ inThisBook:
       chapters: "15"
     - place: cronschwitz
       name: "Cronschwitz"
-      role: "Klasztor dominikanek w Turyngii, z którego ucieka Jutta"
+      role: "Klasztor dominikanek w Turyngii, z którego ucieka Nicoletta"
       chapters: "16"
     - place: plauen
       name: "Plauen"

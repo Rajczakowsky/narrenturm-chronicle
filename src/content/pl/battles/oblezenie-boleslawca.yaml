@@ -69,14 +69,14 @@ phases:
 result: "Bolesławiec zostaje splądrowany, spalony i zalany krwią; giną burmistrz, rajcy, duchowni i tłumy mieszczan, bez pardonu dla nikogo (LP rozdz. 14)."
 
 inBooks: |
-  Reynevan, Szarlej i Samson jadą do Bolesławca, by przesłuchać burmistrza Arnoldusa w sprawie Jutty. Są bezsilnymi świadkami rzezi: Samson powstrzymuje się od wtrącenia, a Reynevan bezskutecznie prosi Otika z Lozy o ocalenie Arnoldusa. Na ulicy Celnej odnajdują wdowę Wirydę Arnoldusową, po czym przybyła z Piotrem Preischwitzem Rixa pomaga wstrzymać najazd na Żagań (LP rozdz. 14).
+  Reynevan, Szarlej i Samson jadą do Bolesławca, by przesłuchać burmistrza Arnoldusa w sprawie Nicoletty. Są bezsilnymi świadkami rzezi: Samson powstrzymuje się od wtrącenia, a Reynevan bezskutecznie prosi Otika z Lozy o ocalenie Arnoldusa. Na ulicy Celnej odnajdują wdowę Wirydę Arnoldusową, po czym przybyła z Piotrem Preischwitzem Rixa pomaga wstrzymać najazd na Żagań (LP rozdz. 14).
 
 quote:
   text: "Bolesławiec poddawał się. Oferował wykup, byle tylko Tabor ich oszczędził."
   ref: "LP rozdz. 14"
 
 whatItChanges: |
-  Śmierć Arnoldusa zamyka trop poszukiwań Jutty w Bolesławcu, a pokazowa rzeź w odwecie za Kratzau wyznacza bezwzględny ton trzeciego tomu. Interwencja Piotra Preischwitza u boku Rixy ratuje zarazem księstwo żagańskie przed losem Bolesławca (LP rozdz. 14).
+  Śmierć Arnoldusa zamyka trop poszukiwań Nicoletty w Bolesławcu, a pokazowa rzeź w odwecie za Kratzau wyznacza bezwzględny ton trzeciego tomu. Interwencja Piotra Preischwitza u boku Rixy ratuje zarazem księstwo żagańskie przed losem Bolesławca (LP rozdz. 14).
 
 aftermath:
   - when: "Bezpośrednio po rzezi"

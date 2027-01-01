@@ -109,14 +109,14 @@ phases:
 result: "Kampania kończy się pełnym sukcesem łupieżczym i politycznym husytów: wymuszonymi okupami we Frankonii i triumfalnym powrotem do Pragi z trzema tysiącami wozów zdobyczy."
 
 inBooks: |
-  Dla Reynevana Wielka Rejza jest tłem desperackich poszukiwań uwięzionej Jutty. Szantażowany przez Bożyczkę i naciskany przez Rixę nad Muldą zdradza miejsce przeprawy, co okazuje się testem lojalności zaplanowanym przez Prokopa. W boju pod Kössern walczy w pierwszej linii u boku Szarleja i Samsona, by zmyć podejrzenia. Pod Plauen towarzysze bezskutecznie wypatrują Jutty wśród uciekinierów z rzezi, a pod Kulmbachem trafiają w areszt Sierotek, lecz ratuje ich znajomość z Koldą i Brazdą. Pod Chebem Reynevan nie bierze udziału w paleniu wsi, a towarzysze są świadkami samowolnego szturmu Sokoła na bramę miasta.
+  Dla Reynevana Wielka Rejza jest tłem desperackich poszukiwań uwięzionej Nicoletty. Szantażowany przez Bożyczkę i naciskany przez Rixę nad Muldą zdradza miejsce przeprawy, co okazuje się testem lojalności zaplanowanym przez Prokopa. W boju pod Kössern walczy w pierwszej linii u boku Szarleja i Samsona, by zmyć podejrzenia. Pod Plauen towarzysze bezskutecznie wypatrują Nicoletty wśród uciekinierów z rzezi, a pod Kulmbachem trafiają w areszt Sierotek, lecz ratuje ich znajomość z Koldą i Brazdą. Pod Chebem Reynevan nie bierze udziału w paleniu wsi, a towarzysze są świadkami samowolnego szturmu Sokoła na bramę miasta.
 
 quote:
   text: "Pięć tysięcy taborytów runęło do szturmu na Plauen."
   ref: "LP rozdz. 17"
 
 whatItChanges: |
-  Wielka Rejza pokazuje, jak daleko w głąb Rzeszy sięgały husyckie wyprawy łupieżcze, a wymuszone okupy i powrót z tysiącami wozów zdobyczy utrwalają przewagę wojsk polnych. Dla Reynevana kampania jest tłem desperackich poszukiwań uwięzionej Jutty i domyka jego wojenny szlak u boku armii polnych.
+  Wielka Rejza pokazuje, jak daleko w głąb Rzeszy sięgały husyckie wyprawy łupieżcze, a wymuszone okupy i powrót z tysiącami wozów zdobyczy utrwalają przewagę wojsk polnych. Dla Reynevana kampania jest tłem desperackich poszukiwań uwięzionej Nicoletty i domyka jego wojenny szlak u boku armii polnych.
 
 aftermath:
   - when: "Po 12 lutego 1430"
@@ -180,7 +180,7 @@ booksVsHistory:
     inHistory: "ponad 400 zabitych na samym zamku w Plauen (wg Zwickauer Rechtsbuch) i wysokie straty cywilne"
     verdict: "książka dodaje"
   - aspect: "udział bohatera"
-    inBooks: "Reynevan walczy pod Kössern i szuka Jutty pod Plauen i Kulmbachem"
+    inBooks: "Reynevan walczy pod Kössern i szuka Nicoletty pod Plauen i Kulmbachem"
     inHistory: "postać fikcyjna"
     verdict: "książka dodaje"
 

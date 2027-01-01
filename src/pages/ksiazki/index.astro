@@ -205,18 +205,6 @@ const navItems = [
                 {e.data.englishTitle && <p class="bk-english" lang="en">{e.data.englishTitle}</p>}
                 <hr class="bk-rule" />
                 <p class="bk-tagline">{e.data.tagline}</p>
-                {e.data.quote && (
-                  <blockquote class="bk-quote">
-                    <p>„{e.data.quote.text}”</p>
-                    {(e.data.quote.speaker || e.data.quote.ref) && (
-                      <footer>
-                        {e.data.quote.speaker && <span>{e.data.quote.speaker}</span>}
-                        {e.data.quote.speaker && e.data.quote.ref && <span aria-hidden="true"> · </span>}
-                        {e.data.quote.ref && <cite>{e.data.quote.ref}</cite>}
-                      </footer>
-                    )}
-                  </blockquote>
-                )}
                 <a class="bk-link" href={e.href}>
                   {ui.book.openBook}
                   <span class="bk-sr">: {e.data.title}</span>
@@ -574,24 +562,6 @@ const navItems = [
     color: var(--ac);
     text-shadow: 0 2px 16px var(--surface-deep);
   }
-  .bk-quote {
-    margin: 0 0 1.8rem;
-    max-width: 36rem;
-    padding-left: 1.2rem;
-    border-left: 1px solid var(--ac);
-    color: var(--ink-primary);
-  }
-  .bk-quote p { margin: 0; font-size: 1.25rem; font-style: italic; line-height: 1.4; }
-  .bk-quote footer {
-    margin-top: 0.45rem;
-    font-family: var(--font-heading);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-  }
-  .bk-quote cite { font-style: normal; }
-
   .bk-link,
   .bk-small-link {
     display: inline-block;

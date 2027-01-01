@@ -14,6 +14,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { heroTitleSize } from '../../lib/hero';
 import { entryHref, entryTitle, resolveRef } from '../../lib/content';
 import { characterMedia, hasMedia, placeMedia } from '../../lib/media';
+import { PORTRAIT_FALLBACK, PORTRAIT_FALLBACK_GROUP } from '../../lib/portraits';
 import { counted, tomesLabel } from '../../lib/plural';
 
 export async function getStaticPaths() {
@@ -45,15 +46,25 @@ const peopleBg = {
   alt: place.banner.name,
 };
 
+// Unlinked names get the painted hooded fallback too, so every card lines up, but only when that image exists.
+const showFallbackAvatars = hasMedia(PORTRAIT_FALLBACK) || hasMedia(PORTRAIT_FALLBACK_GROUP);
+
 const people = await Promise.all(
   (place.whoYoullMeet ?? []).map(async (person) => {
     const linked = person.character
       ? await resolveRef(person.character, ['characters', 'whos-who'])
       : null;
-    const portrait =
-      linked?.collection === 'characters'
-        ? { key: characterMedia(linked.id, 'portrait'), alt: entryTitle(linked) }
-        : null;
+    // Full character pages and Who's Who entries both keep their portrait under characters/<slug>/portrait,
+    // unless a Who's Who entry names another key.
+    const portrait = linked
+      ? {
+          key:
+            linked.collection === 'whos-who' && linked.data.portrait
+              ? linked.data.portrait
+              : characterMedia(linked.id, 'portrait'),
+          alt: entryTitle(linked),
+        }
+      : null;
     return { person, linked, portrait };
   }),
 );
@@ -281,7 +292,7 @@ const sections = [
                     class:list={['wchip', { nolink: !linked }]}
                     href={linked ? entryHref(linked) : undefined}
                   >
-                    {portrait && (
+                    {(portrait || showFallbackAvatars) && (
                       <span class="av">
                         <MediaFrame portrait={{ kind: person.kind, id: linked?.id, name: linked ? entryTitle(linked) : person.name }} media={portrait} sizes="4rem" />
                       </span>

@@ -603,7 +603,7 @@ export const ui = {
     alliesAndEnemies: 'Sojusznicy i wrogowie',
     emblemFromBooks: 'Godło z książek',
     decorativeColours: 'Barwy dekoracyjne',
-    mixedOrUneasy: 'Różnie lub niepewnie',
+    mixedOrUneasy: 'Mieszane',
     relAlly: 'sojusznik',
     relEnemy: 'wróg',
     relComplex: 'mieszane',

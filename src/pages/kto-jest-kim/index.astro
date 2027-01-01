@@ -146,13 +146,19 @@ const groups = CIRCLES.map((circle) => ({
   cards: panels.filter((card) => card.circle === circle),
 })).filter((group) => group.cards.length > 0);
 
+/** Opens on Towarzysze; falls back to the first circle if that group is empty. */
+const defaultCircle: Circle | 'all' = groups.some((group) => group.circle === 'companions')
+  ? 'companions'
+  : (groups[0]?.circle ?? 'all');
+const defaultCount = groups.find((group) => group.circle === defaultCircle)?.cards.length ?? panels.length;
+
 const total = panels.length;
 const circleCount = groups.length;
 let number = 0;
 ---
 
 <BaseLayout title={ui.whosWho.indexTitle} description={ui.whosWho.indexLead}>
-  <div class="ww" id="whos-who">
+  <div class="ww" id="whos-who" data-default-circle={defaultCircle}>
     <section class="hero chero whero" aria-labelledby="h1">
       <MediaFrame media={{ key: 'whos-who/hero', alt: ui.whosWho.heroAlt }} wide priority />
       <div class="wrap hero-in">
@@ -185,7 +191,7 @@ let number = 0;
           data-of={ui.whosWho.of}
           data-people={ui.whosWho.people}
         >
-          {ui.whosWho.showing}: {total} {ui.whosWho.people}
+          {ui.whosWho.showing}: {defaultCount} {ui.whosWho.of} {total} {ui.whosWho.people}
         </p>
       </div>
     </div>
@@ -193,9 +199,6 @@ let number = 0;
     <nav class="wtabs" id="tabs" aria-label={ui.whosWho.circlesNav}>
       <div class="wrap">
         <div class="wt-row" role="tablist">
-          <button type="button" class="wt" role="tab" data-tab="all" aria-selected="true" aria-controls="wlist">
-            <span>{ui.whosWho.all}</span><span class="n">{total}</span>
-          </button>
           {
             groups.map((group) => (
               <button
@@ -203,14 +206,18 @@ let number = 0;
                 class="wt"
                 role="tab"
                 data-tab={group.circle}
-                aria-selected="false"
-                tabindex="-1"
+                aria-selected={group.circle === defaultCircle ? 'true' : 'false'}
+                tabindex={group.circle === defaultCircle ? 0 : -1}
                 aria-controls="wlist"
               >
                 <span>{group.label}</span><span class="n">{group.cards.length}</span>
               </button>
             ))
           }
+          {/* "Wszyscy" comes last: it shows every card and loads the most portraits. */}
+          <button type="button" class="wt" role="tab" data-tab="all" aria-selected="false" tabindex="-1" aria-controls="wlist">
+            <span>{ui.whosWho.all}</span><span class="n">{total}</span>
+          </button>
         </div>
       </div>
     </nav>
@@ -219,7 +226,7 @@ let number = 0;
     <div id="wlist">
       {
         groups.map((group, groupIndex) => (
-          <section class="wgrp" id={`g-${group.circle}`} data-circle={group.circle} aria-labelledby={`t-${group.circle}`}>
+          <section class="wgrp" id={`g-${group.circle}`} data-circle={group.circle} aria-labelledby={`t-${group.circle}`} hidden={group.circle !== defaultCircle}>
             <header class="wband">
               <div class="wrap">
                 <p class="label">
@@ -431,7 +438,8 @@ let number = 0;
     var qi = document.getElementById('wq');
     var counter = root.querySelector('[data-wcount]');
     var none = document.getElementById('wnone');
-    var cur = 'all';
+    var DEFAULT_CIRCLE = root.dataset.defaultCircle || 'all';
+    var cur = DEFAULT_CIRCLE;
     var flashT = null;
 
     function norm(s) {
@@ -608,7 +616,7 @@ let number = 0;
     });
 
     window.addEventListener('hashchange', function () { route(false); });
-    show('all');
+    show(location.hash ? 'all' : DEFAULT_CIRCLE);
     route(true);
   })();
 </script>

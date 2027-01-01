@@ -127,8 +127,11 @@ const navItems = [
         <nav aria-label={ui.book.timeline}>
           <ol class="bk-legend">
             {
-              entries.map((e) => (
-                <li class={'bk-tome-' + e.tome}>
+              entries.map((e, i) => (
+                <li
+                  class={'bk-tome-' + e.tome}
+                  style={'--at:' + position(e.from) + '%;--next:' + (entries[i + 1] ? position(entries[i + 1].from) : 100) + '%'}
+                >
                   <a href={'#' + e.id} aria-label={ui.book.jumpTo + ' ' + e.tome + ': ' + e.data.title + ', ' + e.periodLabel}>
                     <span class="bk-legend-num" aria-hidden="true">{e.tome}</span>
                     <span>
@@ -383,14 +386,25 @@ const navItems = [
     font-size: 1rem;
     font-style: italic;
   }
+  /* Each label starts where its coloured span starts on the axis: --at is the same
+   year-scale percentage the span uses for `left`. --next is where the following
+   label starts, so a label can be capped to the room before it. */
   .bk-legend {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: relative;
+    display: block;
+    min-height: 3.4rem;
     gap: 1rem;
     list-style: none;
     margin: 0 0 0.5rem;
     padding: 0;
   }
+.bk-legend li {
+    position: absolute;
+    top: 0;
+    left: var(--at);
+    max-width: calc(var(--next) - var(--at) - 0.75rem);
+  }
+  .bk-legend li:last-child { max-width: calc(100% - var(--at)); }
   .bk-legend a {
     display: flex;
     align-items: center;
@@ -734,6 +748,21 @@ const navItems = [
   .bk-sealed .soon-tag { margin: 0; color: var(--ink-muted); white-space: normal; }
   .bk-sealed-blurb { margin: 1rem 0 0; max-width: 42rem; color: var(--ink-muted); }
 
+  /* Below ~980px the aligned labels run into each other (Boży bojownicy wraps into III), so stack them. */
+  @media (max-width: 980px) {
+    /* Narrow screens: three labels aligned to 1425 / 1427 / 1429 would overlap, so stack them. */
+    .bk-legend {
+      position: static;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
+      min-height: 0;
+      margin-bottom: 0.8rem;
+    }
+    .bk-legend li { position: static; max-width: none; }
+    .bk-legend a { flex-direction: row; align-items: center; gap: 0.6rem; }
+  }
+
   @media (max-width: 1100px) {
     .hero.bk-hero { align-items: flex-end; }
     .bk-stats {
@@ -748,8 +777,6 @@ const navItems = [
 
   @media (max-width: 760px) {
     .bk-timeline-head p { display: none; }
-    .bk-legend { gap: 0.6rem; }
-    .bk-legend a { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
     .bk-legend-num { font-size: 0.95rem; line-height: 1; }
     .bk-legend-title { font-size: 1.05rem; }
     .bk-legend-years { font-size: 0.88rem; }

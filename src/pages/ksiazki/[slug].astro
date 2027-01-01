@@ -13,7 +13,8 @@ import { heroTitleSize } from '../../lib/hero';
 import { bookTome, sortBooksByTome } from "../../lib/books";
 import { counted } from "../../lib/plural";
 import { entryHref, entryTitle, refId, resolveRef } from "../../lib/content";
-import { bookMedia, characterMedia } from "../../lib/media";
+import MediaImage from "../../components/astro/MediaImage.astro";
+import { battleMedia, bookMedia, characterMedia, hasMedia, placeMedia } from "../../lib/media";
 
 export async function getStaticPaths() {
   const books = await getCollection("books");
@@ -68,6 +69,48 @@ const [characters, places, battles, factions, nextBook] = await Promise.all([
     ? resolveRef(book.nextVolume.book, "books")
     : Promise.resolve(null),
 ]);
+
+/**
+ * Book battle notes repeat the title and date: "Bitwa pod Rouvray (śledziowa) (luty 1429): Starcie…".
+ * Split off that leading part so the card can show the date as a chip and only the description as text.
+ */
+function splitBattleNote(note: string): { date: string | null; text: string } {
+  const match = note.match(/^(.+?\))\s*:\s*(.+)$/s);
+  if (!match) return { date: null, text: note };
+  const groups = [...match[1].matchAll(/\(([^()]*)\)/g)].map((m) => m[1].trim());
+  // The date is the last parenthesis, unless the title itself ends in one ("(śledziowa)").
+  const date = groups.length ? groups[groups.length - 1] : null;
+  const looksLikeDate = date ? /\d{3,4}|stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paźdz|listopad|grudz|wielk|połow/i.test(date) : false;
+  // A combined entry dates each part: "Bitwa pod Domažlicami (1431) i wyprawa … (1433)".
+  const parts = groups.filter((g) => /\d{3,4}/.test(g));
+  if (looksLikeDate && parts.length > 1) return { date: parts.join(" · "), text: match[2] };
+  return { date: looksLikeDate ? date : null, text: match[2] };
+}
+
+const placeCards = places.map(({ item, entry: place }) => {
+  const key = place ? placeMedia(place.id, "hero") : null;
+  return {
+    name: item.name ?? (place ? entryTitle(place) : (refId(item.place) ?? "")),
+    href: place ? entryHref(place) : null,
+    role: item.role,
+    chapters: item.chapters,
+    image: key && hasMedia(key) ? key : null,
+  };
+});
+
+const battleCards = battles.map(({ item, entry: battle }) => {
+  const name = item.name ?? (battle ? entryTitle(battle) : (refId(item.battle) ?? ""));
+  const { date, text } = splitBattleNote(item.note);
+  const key = battle ? battleMedia(battle.id, "hero") : null;
+  return {
+    name,
+    href: battle ? entryHref(battle) : null,
+    date,
+    text,
+    presence: item.presence,
+    image: key && hasMedia(key) ? key : null,
+  };
+});
 
 const sections = [
   { id: "about", label: ui.book.about },
@@ -505,26 +548,28 @@ const inThisOverline =
       hidden
     >
       <div class="wrap">
-        <ul class="book-rows">
-          {places.map(({ item, entry: place }) => (
-            <li>
-              <h3>
-                {place ? (
-                  <a href={entryHref(place)}>
-                    {item.name ?? entryTitle(place)}
-                  </a>
-                ) : (
-                  (item.name ?? refId(item.place) ?? "")
-                )}
-              </h3>
-              <p>{item.role}</p>
-              {item.chapters && (
-                <p class="fine">
-                  {ui.book.chapters}: {item.chapters}
-                </p>
-              )}
-            </li>
-          ))}
+        <ul class="book-cards">
+          {placeCards.map((card) => {
+            const Tag = card.href ? "a" : "div";
+            return (
+              <li>
+                <Tag class="book-card" href={card.href ?? undefined}>
+                  <span class:list={["book-card-media", { empty: !card.image }]}>
+                    {card.image && <MediaImage media={card.image} alt="" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw" />}
+                  </span>
+                  <span class="book-card-body">
+                    <span class="book-card-title">{card.name}</span>
+                    <span class="book-card-text">{card.role}</span>
+                    {card.chapters && (
+                      <span class="book-card-tags">
+                        <span class="book-card-tag">{ui.book.chapters} {card.chapters}</span>
+                      </span>
+                    )}
+                  </span>
+                </Tag>
+              </li>
+            );
+          })}
         </ul>
         <p class="book-more">
           <a href="/miejsca">
@@ -540,22 +585,31 @@ const inThisOverline =
       hidden
     >
       <div class="wrap">
-        <ul class="book-rows">
-          {battles.map(({ item, entry: battle }) => (
-            <li>
-              <h3>
-                {battle ? (
-                  <a href={entryHref(battle)}>
-                    {item.name ?? entryTitle(battle)}
-                  </a>
-                ) : (
-                  (item.name ?? refId(item.battle) ?? "")
-                )}
-              </h3>
-              <p>{item.note}</p>
-              {item.presence && <p class="fine">{item.presence}</p>}
-            </li>
-          ))}
+        <ul class="book-cards">
+          {battleCards.map((card) => {
+            const Tag = card.href ? "a" : "div";
+            return (
+              <li>
+                <Tag class="book-card" href={card.href ?? undefined}>
+                  <span class:list={["book-card-media", { empty: !card.image }]}>
+                    {card.image && <MediaImage media={card.image} alt="" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw" />}
+                  </span>
+                  <span class="book-card-body">
+                    <span class="book-card-head">
+                      <span class="book-card-title">{card.name}</span>
+                      {card.date && <span class="book-card-date">{card.date}</span>}
+                    </span>
+                    <span class="book-card-text">{card.text}</span>
+                    {card.presence && (
+                      <span class="book-card-tags">
+                        <span class="book-card-tag">{card.presence}</span>
+                      </span>
+                    )}
+                  </span>
+                </Tag>
+              </li>
+            );
+          })}
         </ul>
         <p class="book-more">
           <a href="/bitwy">

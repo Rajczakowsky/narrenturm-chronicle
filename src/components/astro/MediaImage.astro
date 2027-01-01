@@ -1,5 +1,6 @@
 ---
 import { getMediaSources, resolveMediaSrc } from '../../lib/media';
+import { isGenericCardMedia } from '../../lib/card-media';
 
 /** A media slot object as stored in content YAML (`{ key, alt }`), optionally with a crop position. */
 interface MediaObject {
@@ -70,7 +71,7 @@ const styleAttr = [objectPosition ? `object-position: ${objectPosition}` : null,
   src && (
     <img
       {...rest}
-      class={className}
+      class:list={[className, { 'card-fallback': isGenericCardMedia(key) }]}
       src={sources?.src ?? src}
       srcset={sources?.srcset}
       sizes={sources ? sizes : undefined}

@@ -37,6 +37,8 @@ const DEFAULT_BUCKET = 'narrenturm-media';
  */
 const EXTRA_KEYS = [
   'books/hero', // /ksiazki hero (books index redesign)
+  'site/battle-fallback',
+  'site/place-fallback',
 ];
 
 const KEY_PREFIXES = ['characters', 'places', 'factions', 'books', 'battles', 'site', 'whos-who', 'map'];

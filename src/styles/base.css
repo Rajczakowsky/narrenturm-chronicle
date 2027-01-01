@@ -349,6 +349,10 @@ nav.primary a {
   filter: saturate(0.8);
 }
 
+img.card-fallback {
+  opacity: 0.75;
+}
+
 .frame img.missing {
   display: none;
 }

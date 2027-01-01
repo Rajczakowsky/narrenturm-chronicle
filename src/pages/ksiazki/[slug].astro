@@ -14,7 +14,8 @@ import { bookTome, sortBooksByTome } from "../../lib/books";
 import { counted } from "../../lib/plural";
 import { entryHref, entryTitle, refId, resolveRef } from "../../lib/content";
 import MediaImage from "../../components/astro/MediaImage.astro";
-import { battleMedia, bookMedia, characterMedia, hasMedia, placeMedia } from "../../lib/media";
+import { battleCardMediaResolver, placeCardMedia } from "../../lib/card-media";
+import { bookMedia, characterMedia, placeMedia } from "../../lib/media";
 
 export async function getStaticPaths() {
   const books = await getCollection("books");
@@ -94,21 +95,21 @@ const placeCards = places.map(({ item, entry: place }) => {
     href: place ? entryHref(place) : null,
     role: item.role,
     chapters: item.chapters,
-    image: key && hasMedia(key) ? key : null,
+    image: placeCardMedia(key),
   };
 });
 
+const battleCardMedia = await battleCardMediaResolver();
 const battleCards = battles.map(({ item, entry: battle }) => {
   const name = item.name ?? (battle ? entryTitle(battle) : (refId(item.battle) ?? ""));
   const { date, text } = splitBattleNote(item.note);
-  const key = battle ? battleMedia(battle.id, "hero") : null;
   return {
     name,
     href: battle ? entryHref(battle) : null,
     date,
     text,
     presence: item.presence,
-    image: key && hasMedia(key) ? key : null,
+    image: battleCardMedia(battle?.collection === "battles" ? battle : null),
   };
 });
 

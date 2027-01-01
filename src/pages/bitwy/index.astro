@@ -14,8 +14,10 @@ import {
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import MediaImage from '../../components/astro/MediaImage.astro';
 import { battleMedia, hasMedia, resolveMediaSrc } from '../../lib/media';
+import { battleCardMediaResolver } from '../../lib/card-media';
 
 const battles = sortBattlesChronologically(await getCollection('battles'));
+const battleCardMedia = await battleCardMediaResolver();
 const byId = new Map(battles.map((battle) => [battle.id, battle]));
 
 /** First key whose image resolves; null means the plain gradient, never placeholder text. */
@@ -52,7 +54,7 @@ function view(battle: Battle) {
     year,
     railLabel: rail?.label ?? data.banner.name,
     tomes: data.banner.appearsIn,
-    art: firstKey(data.heroMedia?.key, battleMedia(battle.id, 'hero')),
+    art: firstKey(data.heroMedia?.key, battleMedia(battle.id, 'hero')) ?? battleCardMedia(battle),
     sides: data.whoFought.sides.slice(0, 2).map((side, index) => {
       const flagKey = battleMedia(battle.id, `side-${index + 1}`);
       return {

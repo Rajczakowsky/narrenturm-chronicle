@@ -1,0 +1,430 @@
+---
+/**
+ * Shared schematic map canvas used by /mapa and by the zoomed maps on place pages.
+ *
+ * Everything that draws the map lives here: the base geography (borders, ridges,
+ * rivers, region names, context towns), campaign lines, Reynevan's routes, history
+ * events, stops and the furniture (frame, scale bar, compass), plus the CSS that
+ * styles them. A later restyle of /mapa into an old-map look is done in this file
+ * and shows up on both pages.
+ *
+ * The drawing uses one coordinate space (src/lib/map-projection.ts); framing and
+ * zoom are only a `viewBox`. Sizes inside the map are relative to `--u`, which is
+ * 1% of the viewBox width, so markers and labels keep their proportions at any zoom.
+ *
+ * Layers that only make sense on the full map (frame and compass; the legend is
+ * HTML outside the SVG) are separate groups switched by `decor`.
+ */
+import {
+  BORDERS,
+  CONTEXT_TOWNS,
+  REGION_LABELS,
+  RIDGES,
+  RIVERS,
+  pathFromLatLon,
+  project,
+  ridgeHachures,
+  viewBoxAttr,
+  type ViewBox,
+} from '../../lib/map-projection';
+
+export type Anchor = 'start' | 'end' | 'middle';
+
+export interface MapLabelPos {
+  anchor: Anchor;
+  dx: number;
+  dy: number;
+  leader?: { x1: number; y1: number; x2: number; y2: number };
+}
+
+export interface MapStop {
+  key: string;
+  slug: string;
+  book: string;
+  order: number;
+  name: string;
+  x: number;
+  y: number;
+  approximate: boolean;
+  main: boolean;
+  offRoute: boolean;
+  mentioned: boolean;
+  r: number;
+  label: MapLabelPos;
+  fontSize: number;
+  /** Place maps: the place this page is about. */
+  here?: boolean;
+  /** Place maps: marker kept, label dropped to avoid collisions. */
+  hideLabel?: boolean;
+}
+
+export interface MapEvent {
+  ev: {
+    id: string;
+    title: string;
+    dateLabel: string;
+    campaign: boolean;
+    approximate: boolean;
+  };
+  x: number;
+  y: number;
+  r: number;
+  label: MapLabelPos;
+  fontSize: number;
+}
+
+export interface MapCampaign {
+  id: string;
+  campaignStops: { x: number; y: number }[];
+}
+
+export interface MapRoutePoint {
+  x: number;
+  y: number;
+  order: number;
+}
+
+export interface MapCanvasView {
+  view: ViewBox;
+  /** 1% of the viewBox width, in SVG units. */
+  u: number;
+  stops: MapStop[];
+  events: MapEvent[];
+  scaleKm: number;
+  scaleUnits: number;
+}
+
+interface Props {
+  v: MapCanvasView;
+  /** Unique suffix for gradient and clip ids (the tome on /mapa, the slug on place pages). */
+  uid: string;
+  dataView?: string;
+  role?: 'group' | 'img';
+  ariaLabel: string;
+  hidden?: boolean;
+  /** Frame and compass. Off for zoomed place maps. */
+  decor?: boolean;
+  /** Reynevan's routes, one polyline per book. Defaults to this view's own on-route stops in order. */
+  routes?: MapRoutePoint[][];
+  campaigns?: MapCampaign[];
+  /** Focusable, clickable markers with tooltips (/mapa). Off for static place maps. */
+  interactive?: boolean;
+  /** Stop numbers inside main markers. Off on place maps, where numbers differ per book. */
+  showNumbers?: boolean;
+  variant?: 'full' | 'place';
+}
+
+const {
+  v,
+  uid,
+  dataView,
+  role = 'group',
+  ariaLabel,
+  hidden = false,
+  decor = true,
+  routes,
+  campaigns = [],
+  interactive = true,
+  showNumbers = true,
+  variant = 'full',
+} = Astro.props;
+
+const routeLines: MapRoutePoint[][] = routes ?? [v.stops.filter((s) => !s.offRoute)];
+const hachures = ridgeHachures(8);
+const f = (n: number) => n.toFixed(1);
+---
+
+<svg
+  class:list={['mapsvg', variant === 'place' && 'mapsvg-place']}
+  data-view={dataView}
+  viewBox={viewBoxAttr(v.view)}
+  style={'--u:' + v.u.toFixed(3)}
+  role={role}
+  aria-label={ariaLabel}
+  data-hidden={hidden ? 'true' : undefined}
+>
+  <defs>
+    <radialGradient id={'mg-' + uid} cx=".5" cy=".5" r=".8">
+      <stop offset="0" stop-color="#3d2f1c" />
+      <stop offset=".65" stop-color="#2c2113" />
+      <stop offset="1" stop-color="#1b140b" />
+    </radialGradient>
+    <clipPath id={'clip-' + uid}>
+      <rect x={f(v.view.x)} y={f(v.view.y)} width={f(v.view.w)} height={f(v.view.h)} />
+    </clipPath>
+  </defs>
+  <rect x={f(v.view.x)} y={f(v.view.y)} width={f(v.view.w)} height={f(v.view.h)} fill={'url(#mg-' + uid + ')'} />
+
+  <g class="base" clip-path={'url(#clip-' + uid + ')'} aria-hidden="true">
+    <g class="borders">
+      {BORDERS.map((b) => (
+        <path d={pathFromLatLon(b.points)} />
+      ))}
+    </g>
+    <g class="ridges">
+      {hachures.map((h) => (
+        <path
+          d="M-5 3L-2 -3L0 0L2 -4L5 3"
+          transform={'translate(' + f(h.x) + ' ' + f(h.y) + ') rotate(' + h.rotate.toFixed(1) + ') scale(' + (h.scale * v.u * 0.09).toFixed(3) + ')'}
+        />
+      ))}
+      {RIDGES.filter((r) => r.label && r.name).map((r) => {
+        const p = project(r.label!.lat, r.label!.lon);
+        return (
+          <text class="ridge-name" x={f(p.x)} y={f(p.y)} transform={'rotate(' + r.label!.rotate + ' ' + f(p.x) + ' ' + f(p.y) + ')'} text-anchor="middle">
+            {r.name}
+          </text>
+        );
+      })}
+    </g>
+    <g class="rivers">
+      {RIVERS.map((r) => (
+        <path d={pathFromLatLon(r.points)} />
+      ))}
+      {RIVERS.map((r) => {
+        const p = project(r.label.lat, r.label.lon);
+        return (
+          <text class="river-name" x={f(p.x)} y={f(p.y)} transform={'rotate(' + r.label.rotate + ' ' + f(p.x) + ' ' + f(p.y) + ')'} text-anchor="middle">
+            {r.name}
+          </text>
+        );
+      })}
+    </g>
+    <g class="regions">
+      {REGION_LABELS.map((r) => {
+        const p = project(r.lat, r.lon);
+        return (
+          <text x={f(p.x)} y={f(p.y)} text-anchor="middle">
+            {r.name.toLocaleUpperCase('pl')}
+          </text>
+        );
+      })}
+    </g>
+    <g class="ctx">
+      {CONTEXT_TOWNS.map((t) => {
+        const p = project(t.lat, t.lon);
+        const onRoute = v.stops.some((s) => Math.hypot(s.x - p.x, s.y - p.y) < 2 * v.u);
+        return onRoute ? null : (
+          <g transform={'translate(' + f(p.x) + ' ' + f(p.y) + ')'}>
+            <rect x={f(-0.35 * v.u)} y={f(-0.35 * v.u)} width={f(0.7 * v.u)} height={f(0.7 * v.u)} />
+            <text x={f(0.8 * v.u)} y={f(0.45 * v.u)}>{t.name}</text>
+          </g>
+        );
+      })}
+    </g>
+  </g>
+
+  {campaigns.map((c) =>
+    v.events.some((e) => e.ev.id === c.id) ? (
+      <g class="campaign" aria-hidden="true">
+        <path d={c.campaignStops.map((p, i) => (i === 0 ? 'M' : 'L') + f(p.x) + ' ' + f(p.y)).join(' ')} />
+      </g>
+    ) : null,
+  )}
+
+  {routeLines.map((pts) => (
+  <g class="route" aria-hidden="true">
+    {(() => {
+      const line = pts.map((p, i) => (i === 0 ? 'M' : 'L') + f(p.x) + ' ' + f(p.y)).join(' ');
+      return (
+        <>
+          <path class="route-case" d={line} />
+          <path class="route-all" d={line} />
+          {pts.map((p, i) =>
+            i === 0 ? null : (
+              <path
+                class="route-walked"
+                data-order={p.order}
+                d={'M' + f(pts[i - 1]!.x) + ' ' + f(pts[i - 1]!.y) + ' L' + f(p.x) + ' ' + f(p.y)}
+              />
+            ),
+          )}
+        </>
+      );
+    })()}
+  </g>
+  ))}
+
+  <g class="events">
+    {v.events.map((e) => (
+      <g
+        class:list={['evm', { camp: e.ev.campaign, unc: e.ev.approximate }]}
+        data-kind="e"
+        data-id={e.ev.id}
+        data-tip={e.ev.dateLabel + ' · ' + e.ev.title}
+        transform={'translate(' + f(e.x) + ' ' + f(e.y) + ')'}
+        tabindex={interactive ? '0' : undefined}
+        role={interactive ? 'button' : undefined}
+        aria-label={'Historia: ' + e.ev.title + ', ' + e.ev.dateLabel}
+      >
+        <circle class="hit" r={f(e.r * 2.2)} />
+        <circle class="halo" r={f(e.r * 2.1)} />
+        {e.ev.campaign ? (
+          <circle class="camp-ring" r={f(e.r * 1.6)} />
+        ) : (
+          <rect class="dia" x={f(-e.r)} y={f(-e.r)} width={f(e.r * 2)} height={f(e.r * 2)} transform="rotate(45)" />
+        )}
+        {e.ev.campaign && <text class="camp-mark" text-anchor="middle" y={f(e.r * 0.5)}>✦</text>}
+        <text class="elab" x={f(e.label.dx)} y={f(e.label.dy)} text-anchor={e.label.anchor} style={'font-size:' + f(e.fontSize) + 'px'}>
+          {e.ev.title}
+        </text>
+      </g>
+    ))}
+  </g>
+
+  <g class="stops">
+    {v.stops.map((s) => (
+      <g
+        class:list={['stop', s.main ? 'h' : 's', { unc: s.approximate, off: s.offRoute, ment: s.mentioned, here: s.here, nolab: s.hideLabel }]}
+        data-kind="s"
+        data-book={s.book}
+        data-id={s.slug}
+        data-order={s.order}
+        data-tip={(s.offRoute ? 'Przed drogą' : 'Przystanek ' + s.order) + ' · ' + s.name}
+        transform={'translate(' + f(s.x) + ' ' + f(s.y) + ')'}
+        tabindex={interactive ? '0' : undefined}
+        role={interactive ? 'button' : undefined}
+        aria-label={(s.offRoute ? 'Przed drogą' : 'Przystanek ' + s.order) + ': ' + s.name}
+      >
+        {!s.hideLabel && s.label.leader && (
+          <line class="ll" x1={f(s.label.leader.x1 - s.x)} y1={f(s.label.leader.y1 - s.y)} x2={f(s.label.leader.x2 - s.x)} y2={f(s.label.leader.y2 - s.y)} />
+        )}
+        <circle class="hit" r={f(Math.max(s.r * 1.6, 1.9 * v.u))} />
+        <circle class="halo" r={f(s.r + 0.8 * v.u)} />
+        {s.approximate && <circle class="approx" r={f(s.r + 0.45 * v.u)} />}
+        {s.here && <circle class="here-ring" r={f(s.r + 1.1 * v.u)} />}
+        <circle class="dot" r={f(s.r)} />
+        {showNumbers && s.main && !s.offRoute && (
+          <text class="no" y={f(s.r * 0.38)} style={'font-size:' + f(s.r * 1.05) + 'px'}>
+            {s.order}
+          </text>
+        )}
+        {!s.hideLabel && (
+        <text
+          class="lab"
+          x={f(s.label.dx)}
+          y={f(s.label.dy)}
+          text-anchor={s.label.anchor}
+          style={'font-size:' + f(s.fontSize) + 'px'}
+        >
+          {s.name}
+        </text>
+        )}
+      </g>
+    ))}
+  </g>
+
+  <g class="furniture" aria-hidden="true">
+    {decor && <rect class="frm" x={f(v.view.x + 0.6 * v.u)} y={f(v.view.y + 0.6 * v.u)} width={f(v.view.w - 1.2 * v.u)} height={f(v.view.h - 1.2 * v.u)} />}
+    <g class="scalebar" transform={'translate(' + f(v.view.x + 3 * v.u) + ' ' + f(v.view.y + v.view.h - 3 * v.u) + ')'}>
+      <path d={'M0 ' + f(-0.7 * v.u) + 'V0H' + f(v.scaleUnits) + 'V' + f(-0.7 * v.u) + 'M' + f(v.scaleUnits / 2) + ' 0V' + f(-0.4 * v.u)} />
+      <text x={f(v.scaleUnits + 0.8 * v.u)} y={f(0.45 * v.u)}>{v.scaleKm} km</text>
+    </g>
+    {decor && (
+    <g class="compass" transform={'translate(' + f(v.view.x + v.view.w - 4.2 * v.u) + ' ' + f(v.view.y + 5 * v.u) + ')'}>
+      <circle r={f(2.6 * v.u)} />
+      <path class="needle" d={'M0 ' + f(-2.3 * v.u) + 'L' + f(0.7 * v.u) + ' ' + f(0.6 * v.u) + 'L0 0L' + f(-0.7 * v.u) + ' ' + f(0.6 * v.u) + 'Z'} />
+      <path class="needle-s" d={'M0 ' + f(2.3 * v.u) + 'L' + f(0.7 * v.u) + ' ' + f(0.6 * v.u) + 'L0 0L' + f(-0.7 * v.u) + ' ' + f(0.6 * v.u) + 'Z'} />
+      <text y={f(-3 * v.u)} text-anchor="middle">N</text>
+    </g>
+    )}
+  </g>
+</svg>
+
+<style>
+  .mapsvg { display: block; width: 100%; height: auto; }
+  .mapsvg[data-hidden] { display: none; }
+
+  /* Base geography */
+  .borders path { fill: none; stroke: rgba(224, 192, 117, 0.28); stroke-width: calc(var(--u) * 0.12); stroke-dasharray: calc(var(--u) * 0.9) calc(var(--u) * 0.6); }
+  .ridges path { fill: none; stroke: rgba(205, 182, 143, 0.42); stroke-width: 1.1; stroke-linejoin: round; }
+  .ridge-name { font-family: var(--font-body); font-style: italic; font-size: calc(var(--u) * 1.35px); fill: rgba(205, 182, 143, 0.55); letter-spacing: 0.08em; }
+  .rivers path { fill: none; stroke: rgba(138, 164, 178, 0.55); stroke-width: calc(var(--u) * 0.2); stroke-linecap: round; stroke-linejoin: round; }
+  .river-name { font-family: var(--font-body); font-style: italic; font-size: calc(var(--u) * 1.45px); fill: rgba(160, 186, 198, 0.75); }
+  .regions text {
+    font-family: var(--font-heading);
+    font-size: calc(var(--u) * 2.5px);
+    letter-spacing: 0.32em;
+    fill: rgba(224, 192, 117, 0.2);
+  }
+  .ctx rect { fill: rgba(205, 182, 143, 0.45); }
+  .ctx text { font-family: var(--font-body); font-size: calc(var(--u) * 1.3px); fill: rgba(205, 182, 143, 0.55); font-style: italic; }
+
+  /* Furniture */
+  .frm { fill: none; stroke: rgba(224, 192, 117, 0.35); stroke-width: calc(var(--u) * 0.12); }
+  .scalebar path { fill: none; stroke: var(--ink-muted); stroke-width: calc(var(--u) * 0.14); }
+  .scalebar text, .compass text { font-family: var(--font-heading); font-size: calc(var(--u) * 1.3px); fill: var(--ink-muted); }
+  .compass circle { fill: rgba(10, 6, 4, 0.35); stroke: rgba(224, 192, 117, 0.45); stroke-width: calc(var(--u) * 0.1); }
+  .compass .needle { fill: var(--accent-gold); }
+  .compass .needle-s { fill: rgba(205, 182, 143, 0.45); }
+
+  /* Route */
+  .route-case { fill: none; stroke: rgba(10, 6, 4, 0.72); stroke-width: calc(var(--u) * 0.8); stroke-linecap: round; stroke-linejoin: round; }
+  .route-all { fill: none; stroke: #c9a04e; stroke-width: calc(var(--u) * 0.34); stroke-dasharray: calc(var(--u) * 0.8) calc(var(--u) * 0.65); stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+  .route-walked { fill: none; stroke: #ffd98a; stroke-width: calc(var(--u) * 0.42); stroke-linecap: round; opacity: 0; }
+  .route-walked.walked { opacity: 1; }
+
+  /* Stops */
+  .stop, .evm { cursor: pointer; outline: none; }
+  .stop .hit, .evm .hit { fill: transparent; }
+  .stop .halo { fill: rgba(243, 221, 154, 0.14); stroke: var(--accent-gold-bright); stroke-width: calc(var(--u) * 0.2); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+  .stop.on .halo, .stop:focus-visible .halo, .stop:hover .halo { opacity: 1; }
+  .stop .dot { fill: #d9763a; stroke: #f7ebd0; stroke-width: calc(var(--u) * 0.16); }
+  .stop.h .dot { fill: #e9c777; stroke: #2a1a0c; stroke-width: calc(var(--u) * 0.2); }
+  .stop.ment .dot { fill: rgba(217, 118, 58, 0.45); }
+  .stop.off .dot { fill: rgba(10, 6, 4, 0.6); stroke: #f7ebd0; stroke-dasharray: calc(var(--u) * 0.35) calc(var(--u) * 0.28); }
+  .stop .approx { fill: none; stroke: rgba(247, 235, 208, 0.8); stroke-width: calc(var(--u) * 0.12); stroke-dasharray: calc(var(--u) * 0.35) calc(var(--u) * 0.3); }
+  .stop .no { font-family: var(--font-heading); font-weight: 700; text-anchor: middle; fill: #1d1208; pointer-events: none; }
+  .stop .lab {
+    font-family: var(--font-body);
+    fill: #f2e4c4;
+    paint-order: stroke;
+    stroke: #1d140a;
+    stroke-width: calc(var(--u) * 0.38px);
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .stop.h .lab { font-weight: 600; fill: #fff3d0; }
+  .stop.on .lab { fill: var(--accent-gold-bright); }
+  .stop.ahead .dot { opacity: 0.8; }
+  .stop .ll { stroke: rgba(240, 226, 196, 0.5); stroke-width: calc(var(--u) * 0.1); pointer-events: none; }
+
+  /* Events */
+  .evm .dia { fill: #bcc9cd; stroke: #16100a; stroke-width: calc(var(--u) * 0.15); }
+  .evm.unc .dia { stroke-dasharray: calc(var(--u) * 0.3) calc(var(--u) * 0.22); }
+  .evm .camp-ring { fill: rgba(188, 201, 205, 0.12); stroke: #cfe0e4; stroke-width: calc(var(--u) * 0.16); stroke-dasharray: calc(var(--u) * 0.5) calc(var(--u) * 0.35); }
+  .evm .camp-mark { font-size: calc(var(--u) * 1.6px); fill: #e6f0f2; pointer-events: none; }
+  .evm .halo { fill: rgba(207, 224, 228, 0.14); stroke: #cfe0e4; stroke-width: calc(var(--u) * 0.16); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+  .evm.on .halo, .evm:hover .halo, .evm:focus-visible .halo { opacity: 1; }
+  .evm .elab {
+    font-family: var(--font-body);
+    font-style: italic;
+    fill: #d6e3e6;
+    paint-order: stroke;
+    stroke: #1d140a;
+    stroke-width: calc(var(--u) * 0.36px);
+    stroke-linejoin: round;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .evm.on .elab, .evm:hover .elab, .evm:focus-visible .elab { opacity: 1; }
+  .campaign path { fill: none; stroke: rgba(188, 201, 205, 0.55); stroke-width: calc(var(--u) * 0.22); stroke-dasharray: calc(var(--u) * 0.3) calc(var(--u) * 0.5); }
+</style>
+
+<style>
+  /* Place maps: the place the page is about. */
+  .mapsvg .stop.here .here-ring {
+    fill: none;
+    stroke: var(--accent-gold-bright);
+    stroke-width: calc(var(--u) * 0.28);
+  }
+  .mapsvg .stop.here .dot {
+    fill: #ffe6a3;
+    stroke: #2a1a0c;
+    stroke-width: calc(var(--u) * 0.26);
+  }
+  .mapsvg .stop.here .lab {
+    font-weight: 700;
+    fill: #fff6dc;
+  }
+</style>

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import MediaFrame from '../../components/astro/MediaFrame.astro';
 import MediaImage from '../../components/astro/MediaImage.astro';
 import { entryHref, resolveRef } from '../../lib/content';
-import { characterMedia, factionMedia, resolveMediaSrc } from '../../lib/media';
+import { characterMedia, factionMedia, hasMedia, resolveMediaSrc } from '../../lib/media';
 import { ui } from '../../i18n/pl';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -390,13 +390,26 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
                 </div>
                 <div class="fpanel reveal d1">
                   <div class="fp-top">
-                    <div
-                      class:list={['flagp', { solid: lk.solid }]}
-                      style={`--c0:${lk.flag[0]};--c1:${lk.flag[1]};--c2:${lk.flag[2]}`}
-                      aria-hidden="true"
-                    >
-                      <svg viewBox="0 0 100 100" set:html={lk.glyph} />
-                    </div>
+                    {
+                      hasMedia(factionMedia(f.id, 'banner')) ? (
+                        <div class="flagp-image" aria-hidden="true">
+                          <MediaImage
+                            class="faction-banner"
+                            media={factionMedia(f.id, 'banner')}
+                            alt=""
+                            sizes="(max-width: 560px) 5rem, 6.5rem"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          class:list={['flagp', { solid: lk.solid }]}
+                          style={`--c0:${lk.flag[0]};--c1:${lk.flag[1]};--c2:${lk.flag[2]}`}
+                          aria-hidden="true"
+                        >
+                          <svg viewBox="0 0 100 100" set:html={lk.glyph} />
+                        </div>
+                      )
+                    }
                     <p class="fcap2">
                       <b>{decorative ? ui.faction.decorativeColours : ui.faction.emblemFromBooks}</b>
                       {emblem}
@@ -934,6 +947,17 @@ const countLabel = `${COUNT_WORDS[total] ?? total} ${total === 1 ? 'frakcja' : t
   .flagp svg { width: 56%; height: auto; margin-left: -8%; fill: var(--cream); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
   .flagp.solid { background: var(--c0); }
   .flagp.solid svg { fill: #c9992c; stroke: #8a2a12; stroke-width: 3; }
+  .flagp-image { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+  .fp-top .flagp-image :global(.faction-banner) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
   .fcap2 { font-size: 1rem; line-height: 1.4; color: var(--ink-dim); font-style: italic; margin: 0; }
   .fcap2 b {
     display: block;

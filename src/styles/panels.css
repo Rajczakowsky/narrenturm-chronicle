@@ -717,6 +717,21 @@ blockquote.pull cite {
   color: var(--accent-gold);
 }
 
+.frame .media-fallback.round-portrait-fallback {
+  padding: 0;
+  background: var(--surface-deep);
+  border-radius: 50%;
+}
+
+.round-portrait-fallback svg {
+  width: 58%;
+  height: 58%;
+  stroke: var(--accent-gold-dim);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
 .frame:has(img:not(.missing)) .media-fallback {
   display: none;
 }

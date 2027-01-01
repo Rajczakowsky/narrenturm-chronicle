@@ -14,7 +14,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { heroTitleSize } from '../../lib/hero';
 import { entryHref, entryTitle, resolveRef } from '../../lib/content';
 import { characterMedia, hasMedia, placeMedia } from '../../lib/media';
-import { PORTRAIT_FALLBACK, PORTRAIT_FALLBACK_GROUP } from '../../lib/portraits';
 import { counted, tomesLabel } from '../../lib/plural';
 
 export async function getStaticPaths() {
@@ -45,9 +44,6 @@ const peopleBg = {
   key: placeMedia(entry.id, 'hero'),
   alt: place.banner.name,
 };
-
-// Unlinked names get the painted hooded fallback too, so every card lines up, but only when that image exists.
-const showFallbackAvatars = hasMedia(PORTRAIT_FALLBACK) || hasMedia(PORTRAIT_FALLBACK_GROUP);
 
 const people = await Promise.all(
   (place.whoYoullMeet ?? []).map(async (person) => {
@@ -292,17 +288,12 @@ const sections = [
                     class:list={['wchip', { nolink: !linked }]}
                     href={linked ? entryHref(linked) : undefined}
                   >
-                    {(portrait || showFallbackAvatars) && (
-                      <span class="av">
-                        <MediaFrame portrait={{ kind: person.kind, id: linked?.id, name: linked ? entryTitle(linked) : person.name }} media={portrait} sizes="4rem" />
-                      </span>
-                    )}
+                    <span class="av">
+                      <MediaFrame roundPortrait portrait={{ kind: person.kind, id: linked?.id, name: linked ? entryTitle(linked) : person.name }} media={portrait} sizes="4rem" />
+                    </span>
                     <span class="wt">
                       <span class="n">{linked ? entryTitle(linked) : person.name}</span>
-                      <span class="r">
-                        {person.role}
-                        {person.ref && <span class="ref">{person.ref}</span>}
-                      </span>
+                      <span class="r">{person.role}</span>
                       <span class="chips">
                         {person.tomes.map((tome) => (
                           <span class="chip">{tome}</span>
@@ -474,7 +465,8 @@ const sections = [
 
   .wchip {
     display: grid;
-    grid-template-columns: 5.6rem 1fr;
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    min-width: 0;
     gap: 1.2rem;
     align-items: center;
     height: 100%;
@@ -485,8 +477,8 @@ const sections = [
     color: inherit;
   }
 
-  .wchip:not(:has(.av)) {
-    grid-template-columns: 1fr;
+  .who > li {
+    min-width: 0;
   }
 
   a.wchip:hover {
@@ -531,8 +523,10 @@ const sections = [
 
   .wt {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
     min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .wt .n {
@@ -546,6 +540,12 @@ const sections = [
   }
 
   .wt .r {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    min-width: 0;
     font-size: calc(var(--type-body) * 0.9);
     line-height: 1.35;
     color: var(--ink-muted);
